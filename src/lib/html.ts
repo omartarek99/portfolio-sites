@@ -109,18 +109,3 @@ export function sanitizeRichHtml(html: string): string {
 export function hasMarkup(text: string): boolean {
   return /[<&]/.test(text)
 }
-
-/** Escape plain text for safe insertion into HTML. */
-export function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
-}
-
-/** Plain text with line breaks → paragraphs (for AI output and imported CV text). */
-export function textToHtml(text: string): string {
-  return text
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean)
-    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
-    .join('')
-}

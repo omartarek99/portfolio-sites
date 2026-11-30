@@ -62,12 +62,6 @@ export function pick(
   return ''
 }
 
-export function isLocalizedEmpty(value: Localized | string | null | undefined): boolean {
-  if (value == null) return true
-  if (typeof value === 'string') return value.trim() === ''
-  return LOCALES.every((l) => !value[l] || value[l]!.trim() === '')
-}
-
 /** Strip tags from an inline-HTML string to get plain text (for alt, meta, aria). */
 export function plainText(html: string): string {
   return html
@@ -117,8 +111,6 @@ export const linkSchema = z.object({
   newTab: z.boolean().optional(),
 })
 export type LinkRef = z.infer<typeof linkSchema>
-
-export const NO_LINK: LinkRef = { type: 'none', value: '' }
 
 /* ── Media ───────────────────────────────────────────────────────────────── */
 

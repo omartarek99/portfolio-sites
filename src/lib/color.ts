@@ -48,15 +48,6 @@ export function contrastRatio(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** AA for normal text is 4.5; for large text (≥ 24px or ≥ 18.66px bold) 3. */
-export function meetsAA(foreground: string, background: string, large: boolean = false): boolean {
-  return contrastRatio(foreground, background) >= (large ? 3 : 4.5)
-}
-
-export function isDark(hex: string): boolean {
-  return luminance(hex) < 0.4
-}
-
 /**
  * Pick the most readable text color for a background from the candidates
  * (defaults to near-black and white).

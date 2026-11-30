@@ -2,9 +2,7 @@
  * Helpers for exercising blocks in tests and in the /dev/blocks gallery.
  * Isomorphic, components-free.
  */
-import type { BlockType, Section } from '@/schemas/site'
 import { isRecord } from '@/lib/utils'
-import { blockManifests } from './manifests'
 import type { AnyBlockManifest } from './types'
 
 /**
@@ -44,35 +42,4 @@ export function minimalContent(manifest: AnyBlockManifest): Record<string, unkno
     }
   }
   return content
-}
-
-/** A section of a block type and variant for galleries and tests. */
-export function sampleSection(
-  blockType: BlockType,
-  variant: string,
-  content: 'default' | 'minimal' = 'default',
-  overrides: Partial<Section> = {},
-): Section {
-  const manifest = blockManifests[blockType]
-  return {
-    id: `sample-${blockType}-${variant}-${content}`,
-    blockType,
-    variant,
-    content: content === 'minimal' ? minimalContent(manifest) : structuredClone(manifest.defaultContent),
-    style: {},
-    animation: { entrance: 'none' },
-    responsive: {},
-    ...overrides,
-  }
-}
-
-/** Every (block type, variant id) pair in the library. */
-export function allVariants(): { blockType: BlockType; variant: string; global: boolean }[] {
-  return (Object.keys(blockManifests) as BlockType[]).flatMap((blockType) =>
-    blockManifests[blockType].variants.map((v) => ({
-      blockType,
-      variant: v.id,
-      global: Boolean(blockManifests[blockType].global),
-    })),
-  )
 }

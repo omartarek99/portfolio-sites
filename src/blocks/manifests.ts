@@ -70,10 +70,3 @@ export const blockManifests: Record<BlockType, AnyBlockManifest> = {
   footer,
   announcement,
 }
-
-export function getManifest(type: BlockType): AnyBlockManifest {
-  return blockManifests[type]
-}
-
-/** Manifests a user can add to a page, in library order. */
-export const addableManifests: AnyBlockManifest[] = Object.values(blockManifests).filter((m) => !m.global)

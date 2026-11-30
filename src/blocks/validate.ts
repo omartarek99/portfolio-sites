@@ -83,12 +83,3 @@ export function validateSiteContent(raw: unknown): SiteContent {
   }
   return site
 }
-
-/**
- * Lenient variant for rendering stored content: returns the site even when
- * some sections are invalid (the renderer skips those), plus the problems.
- */
-export function inspectSiteContent(raw: unknown): { site: SiteContent; problems: SectionProblem[] } {
-  const site = migrateSiteContent(raw)
-  return { site, problems: findSectionProblems(site) }
-}

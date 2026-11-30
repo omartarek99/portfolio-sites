@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { escapeHtml, hasMarkup, sanitizeInlineHtml, sanitizeRichHtml, textToHtml } from '@/lib/html'
+import { hasMarkup, sanitizeInlineHtml, sanitizeRichHtml } from '@/lib/html'
 
 const SANITIZERS = [
   ['sanitizeInlineHtml', sanitizeInlineHtml],
@@ -290,36 +290,5 @@ describe('hasMarkup', () => {
     expect(hasMarkup('Tom &amp; Jerry')).toBe(true)
     expect(hasMarkup('plain text')).toBe(false)
     expect(hasMarkup('ليلى حداد')).toBe(false)
-  })
-})
-
-describe('escapeHtml', () => {
-  it('escapes every HTML-significant character', () => {
-    expect(escapeHtml('<a href="x">&\'</a>')).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;')
-  })
-
-  it('escapes & first so entities are not double-decoded', () => {
-    expect(escapeHtml('&lt;')).toBe('&amp;lt;')
-  })
-})
-
-describe('textToHtml', () => {
-  it('turns blank-line-separated text into paragraphs', () => {
-    expect(textToHtml('One\n\nTwo')).toBe('<p>One</p><p>Two</p>')
-  })
-
-  it('turns single newlines into line breaks', () => {
-    expect(textToHtml('One\nTwo')).toBe('<p>One<br>Two</p>')
-  })
-
-  it('escapes the text it wraps', () => {
-    const output = textToHtml('<script>alert(1)</script>')
-    expect(output).toBe('<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>')
-    expectInert(output, 'textToHtml')
-  })
-
-  it('drops empty paragraphs', () => {
-    expect(textToHtml('\n\n\nOne\n\n\n\nTwo\n\n')).toBe('<p>One</p><p>Two</p>')
-    expect(textToHtml('   ')).toBe('')
   })
 })

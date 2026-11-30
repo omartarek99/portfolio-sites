@@ -61,10 +61,6 @@ export function paletteFailures(palette: Palette): ContrastFailure[] {
     .map(([check, ratio]) => ({ check: check as PaletteContrastCheck, ratio: Math.round(ratio * 100) / 100 }))
 }
 
-export function paletteMeetsAA(palette: Palette): boolean {
-  return paletteFailures(palette).length === 0
-}
-
 /* ── The 30 curated palettes ─────────────────────────────────────────────── */
 
 const p = (

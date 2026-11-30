@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Theme } from '@/schemas/site'
 import { contrastRatio } from '@/lib/color'
-import { onColor, paletteIsDark, siteRootAttributes, themeToCssVars } from '@/themes/css-vars'
+import { onColor, siteRootAttributes, themeToCssVars } from '@/themes/css-vars'
 import { getPalette } from '@/themes/palettes'
 
 function theme(overrides: Partial<Theme> = {}): Theme {
@@ -143,10 +143,5 @@ describe('siteRootAttributes', () => {
     expect(attrs['data-template']).toBe('aurora')
     expect(siteRootAttributes(theme({ buttonStyle: 'glass' }), 'en')['data-card']).toBe('glass')
     expect(siteRootAttributes(theme({ buttonStyle: 'solid' }), 'en')['data-card']).toBe('soft')
-  })
-
-  it('reports the real lightness of the palette', () => {
-    expect(paletteIsDark({ palette: getPalette('midnight')!.palette })).toBe(true)
-    expect(paletteIsDark({ palette: getPalette('paper-white')!.palette })).toBe(false)
   })
 })

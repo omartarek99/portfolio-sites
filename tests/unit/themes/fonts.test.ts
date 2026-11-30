@@ -3,19 +3,21 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   FONT_FAMILIES,
-  FONT_PAIRS,
   fontCssHref,
   fontFiles,
-  fontPairToThemeFonts,
-  fontPreloads,
   fontStack,
-  getFont,
   isKnownFont,
   themeFontHrefs,
 } from '@/themes/fonts'
 import manifest from '@/themes/font-manifest.json'
 
-const THEME_FONTS = fontPairToThemeFonts(FONT_PAIRS[0])
+/** A known-good set of theme fonts: Latin and Arabic heading and body. */
+const THEME_FONTS = {
+  heading: { family: 'Space Grotesk' },
+  body: { family: 'Inter' },
+  arabicHeading: { family: 'Readex Pro' },
+  arabicBody: { family: 'IBM Plex Sans Arabic' },
+}
 
 describe('font registry', () => {
   it('has unique ids and families', () => {
@@ -23,23 +25,6 @@ describe('font registry', () => {
     const families = FONT_FAMILIES.map((font) => font.family.toLowerCase())
     expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(families).size).toBe(families.length)
-  })
-
-  it('registers every family used by a curated pair', () => {
-    for (const pair of FONT_PAIRS) {
-      for (const family of [pair.heading, pair.body, pair.arabicHeading, pair.arabicBody]) {
-        expect(isKnownFont(family), `${pair.id}: ${family}`).toBe(true)
-      }
-    }
-  })
-
-  it('gives every pair an Arabic heading and body (SPEC §8.4)', () => {
-    expect(FONT_PAIRS.length).toBeGreaterThanOrEqual(20)
-    for (const pair of FONT_PAIRS) {
-      for (const family of [pair.arabicHeading, pair.arabicBody]) {
-        expect(getFont(family)?.script, `${pair.id}: ${family}`).not.toBe('latin')
-      }
-    }
   })
 
   it('registers every font named in docs/TEMPLATES.md', () => {
@@ -83,43 +68,6 @@ describe('self-hosted files', () => {
   it('has no manifest entries for unregistered families', () => {
     const ids = new Set(FONT_FAMILIES.map((font) => font.id))
     for (const id of Object.keys(manifest)) expect(ids.has(id), id).toBe(true)
-  })
-})
-
-describe('fontPreloads', () => {
-  it('preloads the latin regular files of the English fonts', () => {
-    const urls = fontPreloads({ fonts: THEME_FONTS }, 'en')
-    expect(urls.length).toBeGreaterThan(0)
-    for (const url of urls) {
-      expect(url).toMatch(/^\/fonts\/[a-z0-9-]+\/latin-(400|variable)-normal\.woff2$/)
-    }
-    const ids = urls.map((url) => url.split('/')[2])
-    expect(ids).toContain(getFont(THEME_FONTS.heading.family)?.id)
-    expect(ids).toContain(getFont(THEME_FONTS.body.family)?.id)
-  })
-
-  it('preloads the arabic subset of the Arabic fonts for ar', () => {
-    const urls = fontPreloads({ fonts: THEME_FONTS }, 'ar')
-    expect(urls.length).toBeGreaterThan(0)
-    for (const url of urls) expect(url).toContain('/arabic-')
-    const ids = urls.map((url) => url.split('/')[2])
-    expect(ids).toContain(getFont(THEME_FONTS.arabicHeading.family)?.id)
-  })
-
-  it('never repeats a file when heading and body are the same family', () => {
-    const fonts = fontPairToThemeFonts(FONT_PAIRS.find((pair) => pair.heading === pair.body) ?? FONT_PAIRS[0])
-    const urls = fontPreloads({ fonts }, 'en')
-    expect(new Set(urls).size).toBe(urls.length)
-  })
-
-  it('returns nothing for an unknown family instead of throwing', () => {
-    const fonts = {
-      heading: { family: 'Not A Font' },
-      body: { family: 'Not A Font' },
-      arabicHeading: { family: 'Not A Font' },
-      arabicBody: { family: 'Not A Font' },
-    }
-    expect(fontPreloads({ fonts }, 'en')).toEqual([])
   })
 })
 

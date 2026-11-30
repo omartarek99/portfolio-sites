@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   allSections,
-  defaultLocaleOf,
-  findPageById,
   findPageBySlug,
   MAX_PAGES_PER_SITE,
   MAX_SECTIONS_PER_PAGE,
@@ -207,16 +205,11 @@ describe('PAGE_SLUG_REGEX', () => {
 })
 
 describe('site helpers', () => {
-  it('defaultLocaleOf is the first locale', () => {
-    expect(defaultLocaleOf({ locales: ['ar', 'en'] })).toBe('ar')
-  })
-
-  it('findPageBySlug trims slashes and findPageById matches ids', () => {
+  it('findPageBySlug trims slashes', () => {
     const site = siteContentSchema.parse(validSite())
     expect(findPageBySlug(site, '/work/')?.id).toBe('work')
     expect(findPageBySlug(site, '')?.id).toBe('home')
     expect(findPageBySlug(site, 'nope')).toBeUndefined()
-    expect(findPageById(site, 'work')?.slug).toBe('work')
   })
 
   it('allSections lists global sections first, then page sections', () => {

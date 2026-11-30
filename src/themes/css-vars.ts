@@ -13,7 +13,7 @@
 import type { CSSProperties } from 'react'
 import { dirOf, type Locale } from '@/schemas/fields'
 import type { Palette, Theme } from '@/schemas/site'
-import { isDark, mix, readableOn } from '@/lib/color'
+import { mix, readableOn } from '@/lib/color'
 import { fontStack, getFont, themeFontsFor } from './fonts'
 
 /**
@@ -173,9 +173,4 @@ export function siteRootAttributes(theme: Theme, locale: Locale): SiteRootAttrib
     'data-bg': theme.backgroundStyle?.type ?? 'solid',
     'data-template': theme.templateId,
   }
-}
-
-/** Whether the palette is actually dark, regardless of the declared mode. */
-export function paletteIsDark(theme: Pick<Theme, 'palette'>): boolean {
-  return isDark(theme.palette.background)
 }

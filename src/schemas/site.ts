@@ -14,7 +14,6 @@ import {
   localeSchema,
   localizedSchema,
   socialLinkSchema,
-  type Locale,
 } from './fields'
 
 export const CURRENT_SITE_VERSION = 1
@@ -400,17 +399,9 @@ export type SiteContentInput = z.input<typeof siteContentSchema>
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
 
-export function defaultLocaleOf(site: Pick<SiteContent, 'locales'>): Locale {
-  return site.locales[0]
-}
-
 export function findPageBySlug(site: Pick<SiteContent, 'pages'>, slug: string): Page | undefined {
   const normalized = slug.replace(/^\/+|\/+$/g, '')
   return site.pages.find((p) => p.slug === normalized)
-}
-
-export function findPageById(site: Pick<SiteContent, 'pages'>, id: string): Page | undefined {
-  return site.pages.find((p) => p.id === id)
 }
 
 /** Every section of a site, including global sections. */

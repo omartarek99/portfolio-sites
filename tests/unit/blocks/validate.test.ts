@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { blockManifests } from '@/blocks/manifests'
-import { checkSection, findSectionProblems, inspectSiteContent, validateSiteContent } from '@/blocks/validate'
+import { checkSection, findSectionProblems, validateSiteContent } from '@/blocks/validate'
 import { SiteContentError, type Section } from '@/schemas/site'
 import { starterContent } from '@/templates/starter'
 
@@ -127,20 +127,5 @@ describe('checkSection', () => {
         expect(problem, `${blockType}/${variant.id}: ${problem?.message}`).toBeNull()
       }
     }
-  })
-})
-
-describe('inspectSiteContent', () => {
-  it('returns the site and the problems instead of throwing', () => {
-    const content = site()
-    content.pages[0].sections[0].variant = 'nope'
-    const { site: inspected, problems } = inspectSiteContent(content)
-    expect(inspected.pages).toHaveLength(1)
-    expect(problems).toHaveLength(1)
-    expect(problems[0].sectionId).toBe('starter-hero')
-  })
-
-  it('still throws on structural problems', () => {
-    expect(() => inspectSiteContent({ version: 99 })).toThrow(SiteContentError)
   })
 })

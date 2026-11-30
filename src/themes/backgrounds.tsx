@@ -199,51 +199,6 @@ function BlueprintPattern({ className }: { className?: string }) {
 }
 
 /**
- * Aurora: three slow blurred blobs in the brand colors. The `site-aurora-blob`
- * class in `src/styles/site.css` carries the animation and stops it under
- * `prefers-reduced-motion` and `data-motion="none"`.
- */
-export function AuroraBlobs({ className }: { className?: string }): ReactNode {
-  const blobs: { color: string; style: CSSProperties }[] = [
-    {
-      color: 'var(--site-primary)',
-      style: { insetBlockStart: '-10%', insetInlineStart: '-5%', width: '46%', aspectRatio: '1' },
-    },
-    {
-      color: 'var(--site-secondary)',
-      style: {
-        insetBlockStart: '5%',
-        insetInlineEnd: '-8%',
-        width: '38%',
-        aspectRatio: '1',
-        animationDelay: '-7s',
-      },
-    },
-    {
-      color: 'var(--site-accent)',
-      style: {
-        insetBlockEnd: '-15%',
-        insetInlineStart: '25%',
-        width: '42%',
-        aspectRatio: '1',
-        animationDelay: '-14s',
-      },
-    },
-  ]
-  return (
-    <div aria-hidden="true" className={className ?? 'pointer-events-none absolute inset-0 overflow-hidden'}>
-      {blobs.map((blob) => (
-        <div
-          key={blob.color}
-          className="site-aurora-blob"
-          style={{ background: blob.color, ...blob.style }}
-        />
-      ))}
-    </div>
-  )
-}
-
-/**
  * The one gradient that moves. Its keyframes ship with this component (not in
  * `site.css`) so the layer is self-contained; React hoists and de-duplicates
  * the `<style>` on the server and in the editor alike.

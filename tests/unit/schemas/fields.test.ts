@@ -5,7 +5,6 @@ import {
   idSchema,
   imageSchema,
   isLocale,
-  isLocalizedEmpty,
   linkSchema,
   loc,
   localizedSchema,
@@ -44,23 +43,6 @@ describe('loc', () => {
   it('builds a Localized value, with Arabic only when given', () => {
     expect(loc('Hello', 'مرحبا')).toEqual({ en: 'Hello', ar: 'مرحبا' })
     expect(loc('Hello')).toEqual({ en: 'Hello' })
-  })
-})
-
-describe('isLocalizedEmpty', () => {
-  it.each([
-    [undefined, true],
-    [null, true],
-    ['', true],
-    ['   ', true],
-    ['x', false],
-    [{}, true],
-    [{ en: '' }, true],
-    [{ en: '  ', ar: '\n' }, true],
-    [{ ar: 'مرحبا' }, false],
-    [{ en: 'Hi', ar: '' }, false],
-  ] as const)('%o → %s', (value, expected) => {
-    expect(isLocalizedEmpty(value)).toBe(expected)
   })
 })
 

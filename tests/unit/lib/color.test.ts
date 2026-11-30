@@ -2,10 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   contrastRatio,
   hexToRgb,
-  isDark,
   isHexColor,
   luminance,
-  meetsAA,
   mix,
   readableOn,
   rgbToHex,
@@ -82,25 +80,6 @@ describe('contrastRatio', () => {
   })
 })
 
-describe('meetsAA', () => {
-  it('requires 4.5 for normal text and 3 for large text', () => {
-    expect(meetsAA('#767676', WHITE)).toBe(true)
-    expect(meetsAA('#777777', WHITE)).toBe(false)
-    expect(meetsAA('#777777', WHITE, true)).toBe(true)
-    expect(meetsAA('#AAAAAA', WHITE, true)).toBe(false)
-  })
-
-  it('passes for the Positivus pairings', () => {
-    expect(meetsAA(INK, WHITE)).toBe(true)
-    expect(meetsAA(INK, LIME)).toBe(true)
-    expect(meetsAA(WHITE, INK)).toBe(true)
-  })
-
-  it('fails for lime text on white', () => {
-    expect(meetsAA(LIME, WHITE)).toBe(false)
-  })
-})
-
 describe('readableOn', () => {
   it('picks the darker candidate on a light background and the lighter one on a dark background', () => {
     expect(readableOn(WHITE)).toBe('#0B0B0F')
@@ -120,7 +99,8 @@ describe('readableOn', () => {
 
   it('returns a result that meets AA for every palette background in the starter theme', () => {
     for (const background of ['#FFFFFF', '#F3F3F3', '#191A23', '#3D5AFE', '#B9FF66']) {
-      expect(meetsAA(readableOn(background), background), background).toBe(true)
+      // AA for normal text: contrast of at least 4.5.
+      expect(contrastRatio(readableOn(background), background), background).toBeGreaterThanOrEqual(4.5)
     }
   })
 })
@@ -140,17 +120,6 @@ describe('mix', () => {
 
   it('mixes per channel', () => {
     expect(mix('#FF0000', '#0000FF', 0.5)).toBe('#800080')
-  })
-})
-
-describe('isDark', () => {
-  it('splits dark from light backgrounds', () => {
-    expect(isDark(BLACK)).toBe(true)
-    expect(isDark(INK)).toBe(true)
-    expect(isDark('#3D5AFE')).toBe(true)
-    expect(isDark(WHITE)).toBe(false)
-    expect(isDark(LIME)).toBe(false)
-    expect(isDark('#F3F3F3')).toBe(false)
   })
 })
 

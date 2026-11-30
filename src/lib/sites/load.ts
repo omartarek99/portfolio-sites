@@ -43,10 +43,6 @@ export function siteHostTag(hostKey: string): string {
   return `site-host:${hostKey}`
 }
 
-export function siteTag(siteId: string): string {
-  return `site:${siteId}`
-}
-
 export function isTemplateHost(hostKey: string): boolean {
   return hostKey.startsWith(TEMPLATE_HOST_PREFIX)
 }

@@ -73,7 +73,3 @@ export const blockRegistry: Record<BlockType, AnyBlockDefinition> = {
   footer: footerBlock,
   announcement: announcementBlock,
 }
-
-export function getBlock(type: BlockType): AnyBlockDefinition | undefined {
-  return blockRegistry[type]
-}

@@ -3,7 +3,6 @@ import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { Theme } from '@/schemas/site'
 import {
-  AuroraBlobs,
   GRADIENT_PRESETS,
   IslamicDivider,
   PANNING_GRADIENT,
@@ -85,13 +84,6 @@ describe('decorative layers', () => {
       expect(container.firstElementChild?.getAttribute('aria-hidden')).toBe('true')
       unmount()
     }
-  })
-
-  it('renders three aurora blobs that the stylesheet can freeze', () => {
-    const { container } = render(<AuroraBlobs />)
-    const blobs = container.querySelectorAll('.site-aurora-blob')
-    expect(blobs).toHaveLength(3)
-    expect(container.firstElementChild?.getAttribute('aria-hidden')).toBe('true')
   })
 })
 

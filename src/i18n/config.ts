@@ -15,11 +15,6 @@ export { DEFAULT_LOCALE, LOCALES, type Locale }
 export const LOCALE_COOKIE = 'NEXT_LOCALE'
 export const LOCALE_HEADER = 'x-sc-locale'
 
-export const LOCALE_LABELS: Record<Locale, string> = {
-  en: 'English',
-  ar: 'العربية',
-}
-
 /**
  * Message namespaces. One JSON file per namespace per locale in
  * `src/i18n/messages/<locale>/<namespace>.json`.

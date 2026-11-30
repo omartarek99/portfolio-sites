@@ -198,23 +198,6 @@ export interface BlockDefinition<C = Record<string, unknown>> {
   Component: ComponentType<BlockProps<C>>
 }
 
-/* ── Pre-designed sections (SPEC §7.2) ───────────────────────────────────── */
-
-export interface SectionPreset {
-  id: string
-  name: Localized
-  category: BlockCategory
-  blockType: BlockType
-  variant: string
-  tier: Tier
-  /** Template this preset was extracted from, for attribution in the Add tab. */
-  fromTemplate?: string
-  thumbnail?: string
-  style?: Section['style']
-  animation?: Section['animation']
-  content: Record<string, unknown>
-}
-
 /** A manifest / definition with its content type erased, as stored in the registries. */
 export type AnyBlockManifest = BlockManifest<Record<string, unknown>>
 export type AnyBlockDefinition = BlockDefinition<Record<string, unknown>>

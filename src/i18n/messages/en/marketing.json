@@ -90,6 +90,10 @@
       "partscout": {
         "name": "PartScout",
         "body": "Helps first-time builders choose PC parts. Compare processors, graphics cards, RAM, SSDs, cases and laptops side by side with plain-English notes, check that parts fit together, see prices in 8 currencies, and build the PC in 3D."
+      },
+      "dayslip": {
+        "name": "Dayslip",
+        "body": "A day planner that plans for you. Write everything on your mind in one brain dump and it becomes a schedule, reading days, times, lengths, #tags and ! for important. Finish your tasks and it prints a day receipt — tasks done, focus time and your streak — ready to style and print."
       }
     }
   },
@@ -136,19 +140,9 @@
         "presentations": "Presentation"
       },
       "budget": "Budget",
-      "budgets": [
-        "Not sure yet",
-        "Under 500 QAR",
-        "500–1,000 QAR",
-        "1,000–2,000 QAR"
-      ],
+      "budgets": ["Not sure yet", "Under 500 QAR", "500–1,000 QAR", "1,000–2,000 QAR"],
       "deadline": "Deadline",
-      "deadlines": [
-        "Flexible",
-        "Within a month",
-        "Within 2 weeks",
-        "As soon as possible"
-      ],
+      "deadlines": ["Flexible", "Within a month", "Within 2 weeks", "As soon as possible"],
       "name": "Your name",
       "details": "Project details",
       "detailsPlaceholder": "What is it for, and what do you already have (logo, text, examples)?",

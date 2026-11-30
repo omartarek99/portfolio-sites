@@ -140,9 +140,19 @@
         "presentations": "Presentation"
       },
       "budget": "Budget",
-      "budgets": ["Not sure yet", "Under 500 QAR", "500–1,000 QAR", "1,000–2,000 QAR"],
+      "budgets": [
+        "Not sure yet",
+        "Under 500 QAR",
+        "500–1,000 QAR",
+        "1,000–2,000 QAR"
+      ],
       "deadline": "Deadline",
-      "deadlines": ["Flexible", "Within a month", "Within 2 weeks", "As soon as possible"],
+      "deadlines": [
+        "Flexible",
+        "Within a month",
+        "Within 2 weeks",
+        "As soon as possible"
+      ],
       "name": "Your name",
       "details": "Project details",
       "detailsPlaceholder": "What is it for, and what do you already have (logo, text, examples)?",

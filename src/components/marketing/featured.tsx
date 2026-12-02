@@ -1,7 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
-import { Reveal } from './Reveal'
-import { btn } from './site'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { dirOf, type Locale } from '@/schemas/fields'
+import { FeaturedCarousel } from './FeaturedCarousel'
 
 /**
  * Hand-picked client projects, shown first on the showcase and on the home page,
@@ -19,49 +18,21 @@ export const FEATURED: { key: string; url: string; image: string }[] = [
 ]
 
 export async function FeaturedProjects() {
-  const t = await getTranslations('marketing')
+  const [t, a11y, locale] = await Promise.all([
+    getTranslations('marketing'),
+    getTranslations('common.a11y'),
+    getLocale() as Promise<Locale>,
+  ])
   return (
-    <ul className="grid gap-6">
-      {FEATURED.map((project, index) => (
-        <Reveal
-          key={project.key}
-          delay={index * 120}
-          className="border-fg/10 bg-fg/[0.03] grid overflow-hidden rounded-3xl border md:grid-cols-[3fr_2fr]"
-        >
-          {/* Same destination as the button below, so it stays out of the tab order and screen readers. */}
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="group block overflow-hidden"
-          >
-            <img
-              src={project.image}
-              alt=""
-              width={1440}
-              height={900}
-              loading="lazy"
-              className="aspect-[16/10] size-full object-cover transition duration-500 group-hover:scale-[1.03]"
-            />
-          </a>
-          <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
-            <h3 className="text-3xl font-semibold tracking-tight">{t(`showcase.featured.${project.key}.name`)}</h3>
-            <p className="text-fg/70 text-pretty">{t(`showcase.featured.${project.key}.body`)}</p>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t('showcase.featured.visit')}: ${t(`showcase.featured.${project.key}.name`)}`}
-              className={`${btn.primary} self-start`}
-            >
-              {t('showcase.featured.visit')}
-              <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-            </a>
-          </div>
-        </Reveal>
-      ))}
-    </ul>
+    <FeaturedCarousel
+      dir={dirOf(locale)}
+      labels={{ previous: a11y('previous'), next: a11y('next') }}
+      projects={FEATURED.map((p) => ({
+        ...p,
+        name: t(`showcase.featured.${p.key}.name`),
+        body: t(`showcase.featured.${p.key}.body`),
+        visit: t('showcase.featured.visit'),
+      }))}
+    />
   )
 }

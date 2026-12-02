@@ -14,6 +14,8 @@ export const FEATURED: { key: string; url: string; image: string }[] = [
   { key: 'datebook', url: 'https://doha-datebook.vercel.app/', image: '/showcase/datebook.jpg' },
   { key: 'partscout', url: 'https://partscout-blond.vercel.app/#build', image: '/showcase/partscout.jpg' },
   { key: 'dayslip', url: 'https://dayslip-self.vercel.app/', image: '/showcase/dayslip.jpg' },
+  { key: 'skillsignal', url: 'https://skillsignal-sigma.vercel.app/', image: '/showcase/skillsignal.jpg' },
+  { key: 'bozo', url: 'https://bozo-seven.vercel.app/', image: '/showcase/bozo.jpg' },
 ]
 
 export async function FeaturedProjects() {

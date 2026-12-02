@@ -94,6 +94,14 @@
       "dayslip": {
         "name": "Dayslip",
         "body": "A day planner that plans for you. Write everything on your mind in one brain dump and it becomes a schedule, reading days, times, lengths, #tags and ! for important. Finish your tasks and it prints a day receipt — tasks done, focus time and your streak — ready to style and print."
+      },
+      "skillsignal": {
+        "name": "SkillSignal",
+        "body": "A searchable radar of 1,000 AI agent skills published on GitHub. Browse by topic or ecosystem, sort by date or stars, follow new releases on a live activity chart, and bookmark the tools you use."
+      },
+      "bozo": {
+        "name": "Bozo",
+        "body": "A tiny pixel-art robot that lives on your desktop. He wanders, naps, chats with you, reads replies aloud and dances to your music. The website introduces him with animated sprites and a one-click Windows download."
       }
     }
   },

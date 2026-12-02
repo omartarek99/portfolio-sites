@@ -117,9 +117,7 @@ export function BottomBar({ ctx, content, className }: Part) {
         </p>
       )}
       {ctx.site.flags.showBadge ? (
-        ctx.mode === 'editor' ? (
-          <span>{badge}</span>
-        ) : (
+        (
           <a href={APP_URL} target="_blank" rel="noopener" className={cn(LINK, 'underline underline-offset-4')}>
             {badge}
           </a>

@@ -14,8 +14,8 @@ const SANDBOX_SRCDOC = 'allow-scripts allow-popups'
 /** One allow-listed third-party frame at a chosen aspect ratio. */
 export function Frame({ ctx, section, content }: BlockProps<EmbedContent>) {
   const match = matchEmbed(content.url)
-  // Outside the editor an empty block shows only its header.
-  const quiet = !match.ok && match.error === 'empty' && ctx.mode !== 'editor'
+  // An empty block shows only its header.
+  const quiet = !match.ok && match.error === 'empty'
 
   let body = null
   if (match.ok) {
@@ -40,8 +40,7 @@ export function Frame({ ctx, section, content }: BlockProps<EmbedContent>) {
             loading="lazy"
             allow="encrypted-media; fullscreen; picture-in-picture; clipboard-write"
             allowFullScreen
-            // The editor canvas selects the section; the frame must not swallow the click.
-            className={cn('absolute inset-0 size-full border-0', ctx.mode === 'editor' && 'pointer-events-none')}
+            className={cn('absolute inset-0 size-full border-0')}
           />
         </div>
         <T ctx={ctx} path="caption" value={content.caption} as="figcaption" className="text-site-muted mt-3 text-sm" placeholder="Caption" />

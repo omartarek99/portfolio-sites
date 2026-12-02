@@ -10,13 +10,12 @@ const HEIGHT: Record<NonNullable<DividerContent['size']>, string> = {
 }
 
 /** Just height. In the editor a dashed outline shows where it is, so it can be selected. */
-export function Spacer({ content, ctx }: BlockProps<DividerContent>) {
+export function Spacer({ content }: BlockProps<DividerContent>) {
   return (
     <div
       aria-hidden="true"
       className={cn(
         HEIGHT[content.size ?? 'md'],
-        ctx.mode === 'editor' && 'border-site-border border-y border-dashed',
       )}
     />
   )

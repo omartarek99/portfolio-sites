@@ -4,7 +4,7 @@
 import { pick, plainText } from '@/schemas/fields'
 import { cn } from '@/lib/utils'
 import { A, hasImage, hasText, Icon, Img, T } from '../_shared'
-import { filled, stretched } from '../projects/parts'
+import { filled, STRETCHED } from '../projects/parts'
 import type { BlockContext, BlockProps } from '../types'
 import type { CaseSection, CaseStudyContent } from './schema'
 import { t } from './strings'
@@ -98,8 +98,8 @@ export function Results({
   center?: boolean
 }) {
   const results = content.results ?? []
-  // The heading alone says nothing: without numbers there is no results band (outside the editor).
-  if (results.length === 0 && ctx.mode !== 'editor') return null
+  // The heading alone says nothing: without numbers there is no results band.
+  if (results.length === 0) return null
   return (
     <div className={cn('border-site-border flex flex-col gap-8 border-y py-10 md:py-14', center ? 'items-center text-center' : 'text-start')}>
       <T ctx={ctx} path="resultsHeading" value={content.resultsHeading} as={Sub} className="site-h3" placeholder="Results" />
@@ -144,13 +144,13 @@ export function NextProject({ ctx, content }: { ctx: BlockContext; content: Case
         </div>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        {filled(ctx, next?.label) || ctx.mode === 'editor' ? (
+        {filled(ctx, next?.label) ? (
           <T ctx={ctx} path="next.label" value={next?.label} as="p" className="site-eyebrow" placeholder={label} />
         ) : (
           <p className="site-eyebrow">{label}</p>
         )}
         <p className="site-h2 group-hover:text-site-primary group-focus-within:text-site-primary transition-colors">
-          <A ctx={ctx} link={next?.link} className={stretched(ctx)}>
+          <A ctx={ctx} link={next?.link} className={STRETCHED}>
             <T ctx={ctx} path="next.title" value={next?.title} placeholder="Project title" />
           </A>
         </p>

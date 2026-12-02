@@ -3,8 +3,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 interface Props {
-  /** Shown instead of the block when it throws. Live sites pass nothing. */
-  fallback?: ReactNode
   /** Identifies the block in logs. */
   label?: string
   children: ReactNode
@@ -16,8 +14,7 @@ interface State {
 
 /**
  * Error boundary around every block (SPEC §15): a broken block renders
- * nothing instead of breaking the page. The editor passes a visible fallback
- * so the user can select and remove the broken section.
+ * nothing instead of breaking the page.
  */
 export class BlockBoundary extends Component<Props, State> {
   state: State = { failed: false }
@@ -31,7 +28,7 @@ export class BlockBoundary extends Component<Props, State> {
   }
 
   render(): ReactNode {
-    if (this.state.failed) return this.props.fallback ?? null
+    if (this.state.failed) return null
     return this.props.children
   }
 }

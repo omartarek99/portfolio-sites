@@ -1,5 +1,4 @@
 import { Container, SectionHeader } from '../../_shared'
-import { t } from '../strings'
 import { FallbackCta, Note, typesOf, type BookingProps } from './parts'
 import { Picker } from './Picker.client'
 
@@ -17,7 +16,6 @@ export function InlineCalendar({ content, ctx, section }: BookingProps) {
       ) : (
         <div className="flex flex-col gap-4">
           <FallbackCta ctx={ctx} content={content} />
-          {ctx.mode === 'editor' ? <p className="site-small site-muted">{t(ctx.locale, 'notSetUp')}</p> : null}
           <Note ctx={ctx} content={content} />
         </div>
       )}

@@ -18,7 +18,7 @@ export function text(ctx: BlockContext, value: Localized | undefined): string {
 
 /** A video the visitor can actually play: a safe URL, and never inside the editor (a click there selects). */
 export function playable(ctx: BlockContext, item: VideoItem | undefined): boolean {
-  return ctx.mode !== 'editor' && Boolean(item && safeUrl(item.video.url))
+  return Boolean(item && safeUrl(item.video.url))
 }
 
 /** The item's video with its title filled from the item, for the player's labels. */

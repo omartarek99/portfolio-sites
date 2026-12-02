@@ -14,12 +14,6 @@ const HIDE: Record<Device, string> = {
   tablet: 'md:max-lg:hidden',
   desktop: 'lg:hidden',
 }
-/** In the editor hidden sections stay visible but dimmed, so they can still be selected. */
-const HIDE_IN_EDITOR: Record<Device, string> = {
-  mobile: 'max-md:opacity-35',
-  tablet: 'md:max-lg:opacity-35',
-  desktop: 'lg:opacity-35',
-}
 
 type Vars = CSSProperties & Record<`--${string}`, string>
 
@@ -108,23 +102,10 @@ export interface SectionRendererProps {
  */
 export function SectionRenderer({ section, site, index, bare }: SectionRendererProps) {
   const definition = blockRegistry[section.blockType]
-  const editor = site.mode === 'editor'
   if (!definition) return null
 
   const parsed = definition.manifest.schema.safeParse(section.content)
-  if (!parsed.success) {
-    if (!editor) return null
-    return (
-      <div data-sc-section={section.id} data-sc-invalid="" className="site-section">
-        <div className="site-container">
-          <div className="site-card p-6 text-center">
-            <p className="site-h4">This section has content the editor cannot read.</p>
-            <p className="site-small site-muted">Select it to replace or delete it.</p>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  if (!parsed.success) return null
 
   const ctx: BlockContext = {
     site,
@@ -165,25 +146,12 @@ export function SectionRenderer({ section, site, index, bare }: SectionRendererP
     )
 
   const label = `${section.blockType} (${section.id})`
-  const brokenFallback = editor ? (
-    <div data-sc-section={section.id} data-sc-invalid="" className="site-section">
-      <div className="site-container">
-        <div className="site-card p-6 text-center">
-          <p className="site-h4">This section could not be displayed.</p>
-          <p className="site-small site-muted">Select it to change its layout or delete it.</p>
-        </div>
-      </div>
-    </div>
-  ) : null
-
   if (bare) {
     return (
-      <BlockBoundary label={label} fallback={brokenFallback}>
+      <BlockBoundary label={label}>
         <div
           data-block={section.blockType}
           data-variant={variant.id}
-          data-sc-section={editor ? section.id : undefined}
-          data-sc-global={editor ? '' : undefined}
           className={cn(section.style.colorScheme === 'inverted' && 'site-inverted')}
         >
           {body}
@@ -195,11 +163,11 @@ export function SectionRenderer({ section, site, index, bare }: SectionRendererP
   const background = resolveBackground(section, site)
   const hideOn = section.responsive.hideOn ?? []
   const pad = section.style.paddingY ?? (variant.bleed ? 'none' : undefined)
-  const entrance = editor ? 'none' : section.animation.entrance
+  const entrance = section.animation.entrance
   const delay = section.animation.delayMs
 
   return (
-    <BlockBoundary label={label} fallback={brokenFallback}>
+    <BlockBoundary label={label}>
       <section
         id={section.anchor}
         data-block={section.blockType}
@@ -208,12 +176,10 @@ export function SectionRenderer({ section, site, index, bare }: SectionRendererP
         data-bg={background.data}
         data-align={section.style.textAlign === 'center' ? 'center' : undefined}
         data-first={index === 0 ? '' : undefined}
-        data-sc-section={editor ? section.id : undefined}
-        data-sc-example={editor && section.example ? '' : undefined}
         className={cn(
           'site-section',
           section.style.colorScheme === 'inverted' && 'site-inverted',
-          hideOn.map((device) => (editor ? HIDE_IN_EDITOR[device] : HIDE[device])),
+          hideOn.map((device) => HIDE[device]),
         )}
         style={background.style}
       >

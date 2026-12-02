@@ -30,7 +30,6 @@ export function Announcement(props: AnnouncementProps) {
       label={label}
       dismissLabel={t(ctx.locale, 'dismiss')}
       icon={<Icon name="x" className="size-4" />}
-      disabled={ctx.mode === 'editor'}
       className={SHELL}
     >
       {body}

@@ -11,8 +11,8 @@ import type { Locale, Localized } from '@/schemas/fields'
 import type { FormDefinition } from '@/schemas/forms'
 import type { BlockType, Navigation, Page, Section, SiteSettings, Theme } from '@/schemas/site'
 
-/** live: public site · preview: template demo / private preview · editor: editor canvas. */
-export type BlockMode = 'live' | 'editor' | 'preview'
+/** live: public site · preview: template demo / private preview. */
+export type BlockMode = 'live' | 'preview'
 
 export type BlockCategory =
   | 'intro'

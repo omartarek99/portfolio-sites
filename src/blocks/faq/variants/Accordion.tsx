@@ -7,15 +7,14 @@ import type { FaqProps } from '../schema'
 export function Accordion({ content, ctx, section }: FaqProps) {
   const items = content.items ?? []
   if (items.length === 0) return null
-  const editor = ctx.mode === 'editor'
   return (
-    <Group name={ctx.sectionId} single={!editor && !content.multiOpen} className={cn('border-site-border max-w-3xl border-t', section.style.textAlign === 'center' && 'mx-auto')}>
+    <Group name={ctx.sectionId} single={!content.multiOpen} className={cn('border-site-border max-w-3xl border-t', section.style.textAlign === 'center' && 'mx-auto')}>
       {items.map((item, index) => {
         const question = (
           <T ctx={ctx} path={`items.${index}.question`} value={item.question} as="h3" className="site-h4 min-w-0" placeholder="Question" />
         )
         return hasText(ctx, item.answer) ? (
-          <details key={item.id} data-reveal="" open={editor} className="group border-site-border border-b">
+          <details key={item.id} data-reveal="" className="group border-site-border border-b">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
               {question}
               <ChevronDown aria-hidden="true" className="text-site-primary size-5 shrink-0 transition-transform duration-200 group-open:rotate-180" />

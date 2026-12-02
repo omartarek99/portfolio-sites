@@ -50,7 +50,7 @@ function detailLine(ctx: BlockContext, item: GalleryItem): string {
 export function lightboxOf(ctx: BlockContext, items: GalleryItem[]): { images: LightboxImage[]; indexes: number[] } {
   const images: LightboxImage[] = []
   const indexes = items.map((item) => {
-    if (ctx.mode === 'editor' || !item.image?.url) return -1
+    if (!item.image?.url) return -1
     const caption = [text(ctx, item.caption), detailLine(ctx, item)].filter(Boolean).join(' — ')
     images.push({ src: item.image.url, alt: text(ctx, item.image.alt) || text(ctx, item.caption), caption: caption || undefined })
     return images.length - 1

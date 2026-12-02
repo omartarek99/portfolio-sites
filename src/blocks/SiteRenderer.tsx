@@ -16,7 +16,7 @@ export interface SiteRendererProps {
   main?: ReactNode
   /** DOM id of the site root. Must be unique per document. */
   rootId?: string
-  /** No motion at all (thumbnails, screenshots). The editor is always static. */
+  /** No motion at all (thumbnails, screenshots). */
   static?: boolean
   /** Widgets rendered inside the site root after the footer: badge, floating contact, chat, cookie banner. */
   children?: ReactNode
@@ -25,7 +25,7 @@ export interface SiteRendererProps {
 /**
  * Renders a whole site page from JSON: theme tokens on the root, global
  * sections around the page's section stack. The same component serves live
- * sites, previews, template demos and the editor canvas.
+ * sites, previews, and template demos.
  *
  * Fonts are NOT loaded here — the caller adds the stylesheets from
  * `themeFontHrefs(theme, locale)` to the document head.
@@ -39,8 +39,6 @@ export function SiteRenderer({
   static: isStatic,
   children,
 }: SiteRendererProps) {
-  const editor = site.mode === 'editor'
-  const noMotion = editor || isStatic
   const { announcementBar, header, footer } = globalSections
 
   return (
@@ -49,14 +47,12 @@ export function SiteRenderer({
       className="site-root"
       {...siteRootAttributes(site.theme, site.locale)}
       data-nav={site.navigation.style}
-      data-static={noMotion ? '' : undefined}
+      data-static={isStatic ? '' : undefined}
       style={themeToCssVars(site.theme, site.locale)}
     >
-      {!editor ? (
-        <a href="#site-main" className="site-skip">
+      <a href="#site-main" className="site-skip">
           {st(site.locale, 'skipToContent')}
         </a>
-      ) : null}
       <SiteBackground theme={site.theme} />
       {announcementBar ? <SectionRenderer section={announcementBar} site={site} index={-1} bare /> : null}
       <div className="site-layout">
@@ -69,7 +65,7 @@ export function SiteRenderer({
         </div>
       </div>
       {children}
-      {!noMotion ? <RevealRoot rootId={rootId} /> : null}
+      {!isStatic ? <RevealRoot rootId={rootId} /> : null}
     </div>
   )
 }

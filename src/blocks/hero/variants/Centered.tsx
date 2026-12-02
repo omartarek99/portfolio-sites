@@ -24,7 +24,7 @@ export function Centered({ content, ctx, section }: HeroProps) {
   const framed = content.frame === 'pattern'
   return (
     <Container section={section}>
-      {content.progressBar && ctx.mode !== 'editor' ? (
+      {content.progressBar ? (
         <>
           <style href="site-hero-progress" precedence="default">
             {PROGRESS_CSS}

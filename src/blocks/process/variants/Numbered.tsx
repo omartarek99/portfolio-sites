@@ -23,12 +23,11 @@ export function Numbered(props: ProcessProps) {
   const { content, ctx } = props
   const steps = content.steps ?? []
   if (steps.length === 0) return null
-  const editor = ctx.mode === 'editor'
   return (
-    <Accordion name={ctx.sectionId} single={!editor} className="border-site-border border-t">
+    <Accordion name={ctx.sectionId} single className="border-site-border border-t">
       {steps.map((step, index) =>
         hasText(ctx, step.body) ? (
-          <details key={step.id} data-reveal="" open={editor || index === 0} className="group border-site-border border-b">
+          <details key={step.id} data-reveal="" open={index === 0} className="group border-site-border border-b">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 md:py-8 [&::-webkit-details-marker]:hidden">
               <Head props={props} step={step} index={index} />
               <ChevronDown aria-hidden="true" className="text-site-primary size-6 shrink-0 transition-transform duration-200 group-open:rotate-180" />

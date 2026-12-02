@@ -69,7 +69,7 @@ export function Brand({
           className={cn('w-auto max-w-40 shrink-0 object-contain', logoClassName)}
         />
       ) : null}
-      {hasName || ctx.mode === 'editor' ? (
+      {hasName ? (
         <T ctx={ctx} path="heading" value={content.heading} className={nameClass} placeholder="Your name" />
       ) : !hasLogo && owner ? (
         <span className={nameClass}>{owner}</span>
@@ -109,14 +109,14 @@ export function NavLink({
     </>
   )
   const link = resolveLink(ctx.site, item.link)
-  if (ctx.mode !== 'editor' && link.booking !== undefined) {
+  if (link.booking !== undefined) {
     return (
       <button type="button" data-booking={link.booking} className={className}>
         {body}
       </button>
     )
   }
-  if (ctx.mode !== 'editor' && link.href) {
+  if (link.href) {
     return (
       <a
         href={link.href}
@@ -130,7 +130,7 @@ export function NavLink({
       </a>
     )
   }
-  if (trigger && ctx.mode !== 'editor') {
+  if (trigger) {
     return (
       <button type="button" aria-haspopup="true" className={className}>
         {body}
@@ -277,11 +277,7 @@ export function LangSwitch({
             <span lang={l}>{LANGUAGE_NAMES[l]}</span>
           </>
         )
-        return ctx.mode === 'editor' ? (
-          <span key={l} className={cls}>
-            {body}
-          </span>
-        ) : (
+        return (
           <a key={l} href={localeHref(ctx.site, l)} hrefLang={l} title={st(ctx.locale, 'language')} className={cls}>
             {body}
           </a>
@@ -308,7 +304,6 @@ export function Menu({
   return (
     <MobileMenu
       className={className}
-      disabled={ctx.mode === 'editor'}
       openLabel={st(ctx.locale, 'openMenu')}
       closeLabel={st(ctx.locale, 'closeMenu')}
       title={st(ctx.locale, 'menu')}

@@ -48,14 +48,7 @@ export function Btn({ ctx, path, value, variant = 'primary', size = 'md', block,
 
   let rendered: ReactNode = null
   if (label.trim() !== '') {
-    if (ctx.mode === 'editor') {
-      // No navigation inside the editor canvas.
-      rendered = (
-        <span role="button" tabIndex={0} {...attrs}>
-          {content}
-        </span>
-      )
-    } else if (link.booking !== undefined) {
+    if (link.booking !== undefined) {
       rendered = (
         <button type="button" data-booking={link.booking} {...attrs}>
           {content}
@@ -91,9 +84,6 @@ export interface AProps {
  */
 export function A({ ctx, link, className, children, label }: AProps) {
   const resolved = resolveLink(ctx.site, link)
-  if (ctx.mode === 'editor') {
-    return <span className={className}>{children}</span>
-  }
   if (resolved.booking !== undefined) {
     return (
       <button type="button" data-booking={resolved.booking} className={className} aria-label={label}>
@@ -118,5 +108,5 @@ export function A({ ctx, link, className, children, label }: AProps) {
 
 /** True when a button has a label to show in this context (always true in the editor). */
 export function hasButton(ctx: BlockContext, value: ButtonRef | undefined): boolean {
-  return ctx.mode === 'editor' || pick(value?.label, ctx.locale).trim() !== ''
+  return pick(value?.label, ctx.locale).trim() !== ''
 }

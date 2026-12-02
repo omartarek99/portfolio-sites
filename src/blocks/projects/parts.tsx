@@ -57,10 +57,8 @@ export function ordinal(index: number): string {
   return String(index + 1).padStart(2, '0')
 }
 
-/** Covers the nearest positioned ancestor, so the whole card follows the link. Off in the editor, where it would swallow clicks. */
-export function stretched(ctx: BlockContext): string | undefined {
-  return ctx.mode === 'editor' ? undefined : 'after:absolute after:inset-0'
-}
+/** Covers the nearest positioned ancestor, so the whole card follows the link. */
+export const STRETCHED = 'after:absolute after:inset-0'
 
 /** Categories that at least one project uses, for the filter. Empty when the filter is off or pointless. */
 export function filterCategories(ctx: BlockContext, content: ProjectsContent): FilterCategory[] {
@@ -182,7 +180,7 @@ export function ProjectActions({ ctx, item, className, stretch }: Omit<ItemProps
   return (
     <div className={cn('flex flex-wrap gap-x-5 gap-y-2', className)}>
       {caseStudy ? (
-        <A ctx={ctx} link={item.caseStudy} label={name(st(ctx.locale, 'viewCaseStudy'))} className={cn(base, stretch && stretched(ctx))}>
+        <A ctx={ctx} link={item.caseStudy} label={name(st(ctx.locale, 'viewCaseStudy'))} className={cn(base, stretch && STRETCHED)}>
           {st(ctx.locale, 'viewCaseStudy')}
           <Icon name="arrow-right" className="size-4 shrink-0 rtl:-scale-x-100" />
         </A>
@@ -192,7 +190,7 @@ export function ProjectActions({ ctx, item, className, stretch }: Omit<ItemProps
           ctx={ctx}
           link={item.link}
           label={name(st(ctx.locale, 'viewProject'))}
-          className={cn(base, stretch && (caseStudy ? 'relative z-10' : stretched(ctx)))}
+          className={cn(base, stretch && (caseStudy ? 'relative z-10' : STRETCHED))}
         >
           {st(ctx.locale, 'viewProject')}
           <Icon name="arrow-up-right" className="size-4 shrink-0 rtl:-scale-x-100" />

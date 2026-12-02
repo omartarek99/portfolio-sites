@@ -10,7 +10,7 @@ import { StickyBar } from './StickyBar.client'
 export function Banner({ content, ctx, section }: CtaProps) {
   return (
     <Container section={section}>
-      <StickyBar id={ctx.sectionId} fixed={ctx.mode !== 'editor'} dismissLabel={t(ctx.locale, 'dismiss')}>
+      <StickyBar id={ctx.sectionId} fixed dismissLabel={t(ctx.locale, 'dismiss')}>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <T ctx={ctx} path="eyebrow" value={content.eyebrow} as="p" className="site-eyebrow max-md:hidden" placeholder="Eyebrow" />
           <T ctx={ctx} path="heading" value={content.heading} as="h2" className="site-h4 line-clamp-2 max-md:text-base" placeholder="Heading" />

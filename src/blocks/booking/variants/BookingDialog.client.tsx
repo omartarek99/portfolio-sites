@@ -21,7 +21,7 @@ export function BookingDialog({ ctx, label, title, children }: { ctx: BlockConte
         data-size="lg"
         aria-haspopup="dialog"
         onClick={() => {
-          if (ctx.mode !== 'editor') dialog.current?.showModal()
+          dialog.current?.showModal()
         }}
       >
         {label}

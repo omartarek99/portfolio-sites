@@ -1,7 +1,6 @@
 import { pageHref } from '@/lib/links'
 import { A, Container, Icon, SectionHeader, st } from '../_shared'
 import type { BlogListProps } from './schema'
-import { EXAMPLE_POSTS } from './variants/parts'
 import { Featured } from './variants/Featured'
 import { Grid } from './variants/Grid'
 import { List } from './variants/List'
@@ -12,8 +11,7 @@ const DEFAULT_COUNT = { grid: 3, list: 5, featured: 4 }
 export function BlogList({ content, ctx, section, variant }: BlogListProps) {
   const id = variant in VARIANTS ? (variant as keyof typeof VARIANTS) : 'grid'
   const Variant = VARIANTS[id]
-  // The editor shows example posts so the layout is visible before the first post exists.
-  const source = ctx.site.posts.length === 0 && ctx.mode === 'editor' ? EXAMPLE_POSTS : ctx.site.posts
+  const source = ctx.site.posts
   const tag = content.tag?.trim()
   const posts = (tag ? source.filter((post) => post.tags.includes(tag)) : source).slice(0, content.count ?? DEFAULT_COUNT[id])
   const blogSlug = ctx.site.blogSlug

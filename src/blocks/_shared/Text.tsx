@@ -55,5 +55,5 @@ export function T({ ctx, path, value, as = 'span', className, style, placeholder
 
 /** True when a Localized value has something to show in this context (always true in the editor). */
 export function hasText(ctx: BlockContext, value: Localized | string | undefined): boolean {
-  return ctx.mode === 'editor' || pick(value, ctx.locale).trim() !== ''
+  return pick(value, ctx.locale).trim() !== ''
 }

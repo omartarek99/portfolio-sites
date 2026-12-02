@@ -8,7 +8,7 @@ import {
   ordinal,
   ProjectMeta,
   ProjectsShell,
-  stretched,
+  STRETCHED,
   type ProjectsVariantProps,
 } from '../parts'
 
@@ -35,8 +35,8 @@ const FLOAT_LAST = 'lg:pointer-fine:bottom-3'
 export function HoverReveal({ ctx, section, content }: ProjectsVariantProps) {
   const Heading = itemHeading(ctx, content)
   const count = content.items.length
-  // Floating previews need room above and below, and would hide the image slot in the editor.
-  const float = ctx.mode !== 'editor' && count >= 3
+  // Floating previews need room above and below.
+  const float = count >= 3
   return (
     <ProjectsShell ctx={ctx} section={section} content={content}>
       {count === 0 ? null : (
@@ -60,7 +60,7 @@ export function HoverReveal({ ctx, section, content }: ProjectsVariantProps) {
                   <div className={cn('flex min-w-0 flex-1 flex-col gap-2', float && image && 'lg:pointer-fine:pe-88')}>
                     {hasText(ctx, item.title) ? (
                       <Heading className="site-h2 group-hover/row:text-site-primary group-focus-within/row:text-site-primary transition-colors">
-                        <A ctx={ctx} link={main} className={main ? stretched(ctx) : undefined}>
+                        <A ctx={ctx} link={main} className={main ? STRETCHED : undefined}>
                           <T ctx={ctx} path={`items.${index}.title`} value={item.title} placeholder="Project title" />
                         </A>
                       </Heading>

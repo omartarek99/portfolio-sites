@@ -15,7 +15,7 @@ import {
   ProjectMeta,
   ProjectsShell,
   ProjectTags,
-  stretched,
+  STRETCHED,
   type ItemProps,
   type ProjectsVariantProps,
 } from '../parts'
@@ -113,7 +113,7 @@ function ProjectCell({ ctx, item, index, heading, size }: CellProps) {
           ctx={ctx}
           item={item}
           index={index}
-          className={cn('site-muted site-small', !big && ctx.mode !== 'editor' && 'line-clamp-2')}
+          className={cn('site-muted site-small', !big && 'line-clamp-2')}
         />
         {big ? <ProjectTags ctx={ctx} item={item} index={index} /> : null}
         <ProjectActions ctx={ctx} item={item} stretch className="site-small pt-1" />
@@ -165,7 +165,7 @@ function PhotoCell({ ctx, item, index }: CellProps) {
         placeholder="Caption"
       />
       {link ? (
-        <A ctx={ctx} link={link} label={title || st(ctx.locale, 'open')} className={stretched(ctx)}>
+        <A ctx={ctx} link={link} label={title || st(ctx.locale, 'open')} className={STRETCHED}>
           <span className="sr-only">{title || st(ctx.locale, 'open')}</span>
         </A>
       ) : null}
@@ -268,7 +268,7 @@ function SocialCell({ ctx, item, index, heading: Tag }: CellProps) {
       </div>
       <div className="flex min-w-0 flex-col gap-1">
         <Tag className="site-h4">
-          <A ctx={ctx} link={link} label={st(ctx.locale, 'followOn', { platform: name })} className={stretched(ctx)}>
+          <A ctx={ctx} link={link} label={st(ctx.locale, 'followOn', { platform: name })} className={STRETCHED}>
             {filled(ctx, item.title) ? <T ctx={ctx} path={`items.${index}.title`} value={item.title} /> : name}
           </A>
         </Tag>
@@ -297,7 +297,7 @@ function ContactCell({ ctx, item, index, heading }: CellProps) {
       <div className="flex flex-col gap-1">
         <Title ctx={ctx} item={item} index={index} heading={heading} className="site-h3">
           {link ? (
-            <A ctx={ctx} link={link} label={title || undefined} className={stretched(ctx)}>
+            <A ctx={ctx} link={link} label={title || undefined} className={STRETCHED}>
               <T ctx={ctx} path={`items.${index}.title`} value={item.title} placeholder="Title" />
             </A>
           ) : undefined}

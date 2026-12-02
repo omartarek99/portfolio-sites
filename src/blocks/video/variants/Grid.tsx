@@ -31,7 +31,7 @@ export function Grid({ ctx, section, content }: VideoVariantProps) {
   const videos: GridVideo[] = []
   const tiles = content.items.map((item, index) => {
     const live = playable(ctx, item)
-    if (!live && ctx.mode !== 'editor' && !item.video.poster?.url) return null
+    if (!live && !item.video.poster?.url) return null
     const lightbox = live ? videos.push({ video: withTitle(item), title: text(ctx, item.title), description: text(ctx, item.description) }) - 1 : -1
     const url = live ? safeUrl(item.video.url) : undefined
     const preview = url && (item.video.provider ?? detectVideoProvider(url)) === 'file' ? url : undefined
@@ -51,7 +51,7 @@ export function Grid({ ctx, section, content }: VideoVariantProps) {
             className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-[playing]:opacity-100 motion-reduce:transition-none"
           />
         ) : null}
-        {live || ctx.mode === 'editor' ? <PlayBadge className="opacity-90 group-hover:opacity-100" /> : null}
+        {live ? <PlayBadge className="opacity-90 group-hover:opacity-100" /> : null}
         <Duration ctx={ctx} item={item} index={index} />
       </>
     )

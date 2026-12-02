@@ -17,7 +17,7 @@ const SHADOWS = {
 
 const WEIGHTS = { regular: 400, medium: 500, bold: 700, black: 900 } as const
 
-/** Blob outlines in a 100×100 box, stretched to the frame. */
+/** Blob outlines in a 100×100 box, STRETCHED to the frame. */
 const BLOBS = [
   'M50 4C70 4 92 16 95 40s-8 47-30 55S20 98 9 78 2 34 18 17 38 4 50 4Z',
   'M57 3c18 3 37 18 39 38s-10 30-12 45-19 15-35 11S12 85 6 66 5 26 20 12 45 1 57 3Z',
@@ -229,7 +229,7 @@ export function Canvas({ ctx, section, content }: BlockProps<FreeformContent>) {
     .filter(({ el }) => visible(ctx, el))
     .sort((a, b) => middle(a.el) - middle(b.el) || a.el.frame.x - b.el.frame.x)
 
-  if (items.length === 0 && ctx.mode !== 'editor') return null
+  if (items.length === 0) return null
 
   const bg = color(content.background)
   return (

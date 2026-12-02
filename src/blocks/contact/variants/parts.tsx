@@ -38,7 +38,7 @@ export function detailRows(ctx: BlockContext, content: ContactContent): DetailRo
 export const socialOf = (ctx: BlockContext, content: ContactContent) => (content.showSocial === false ? [] : ctx.site.settings.social)
 
 export function hasDetails(ctx: BlockContext, content: ContactContent): boolean {
-  return detailRows(ctx, content).length > 0 || socialOf(ctx, content).length > 0 || ctx.mode === 'editor' || Boolean(pick(content.note, ctx.locale).trim())
+  return detailRows(ctx, content).length > 0 || socialOf(ctx, content).length > 0 || Boolean(pick(content.note, ctx.locale).trim())
 }
 
 /** Details as a definition list with icon bubbles, then the note and social links. */

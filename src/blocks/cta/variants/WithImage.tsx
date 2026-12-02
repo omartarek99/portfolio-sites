@@ -22,7 +22,7 @@ export function WithImage({ content, ctx, section }: CtaProps) {
         </div>
         {image ? (
           <div className="-order-1 mx-auto -mt-16 w-full max-w-60 md:order-none md:-mt-20 md:max-w-80 md:self-stretch">
-            {/* md+: STRETCHED to the card height plus the 5rem it rises above the edge. */}
+            {/* md+: stretched to the card height plus the 5rem it rises above the edge. */}
             <div className="site-media aspect-[3/4] rounded-b-none shadow-xl md:aspect-auto md:h-full md:min-h-96">
               <Img ctx={ctx} path="image" value={content.image} sizes="(min-width: 768px) 20rem, 15rem" maxWidth={720} />
             </div>

@@ -3,7 +3,7 @@
 /**
  * Before/after comparison slider (architecture plans, retouching, redesigns).
  *
- * The handle is a native `<input type="range">` STRETCHED over the image: that
+ * The handle is a native `<input type="range">` stretched over the image: that
  * gives dragging, clicking, touch and arrow-key control — and a real
  * accessible name and value — without a line of gesture code. In RTL the input
  * flips with `dir`, and the clip follows.

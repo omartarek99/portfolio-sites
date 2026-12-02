@@ -1,4 +1,4 @@
-import { itemAttrs, T } from '../../_shared'
+import { T } from '../../_shared'
 import { SKILL_MAX_LEVEL, type SkillsProps } from '../schema'
 import { levelText, meterAttrs, SkillGroups } from './Groups'
 
@@ -13,7 +13,7 @@ export function Bars({ content, ctx }: SkillsProps) {
       {(entries) => (
         <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2 lg:gap-x-20">
           {entries.map(({ item, index }) => (
-            <li key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="">
+            <li key={item.id} data-reveal="">
               <div className="flex items-baseline justify-between gap-4">
                 <T ctx={ctx} path={`items.${index}.name`} value={item.name} className="font-medium" placeholder="Skill" />
                 {item.level ? (

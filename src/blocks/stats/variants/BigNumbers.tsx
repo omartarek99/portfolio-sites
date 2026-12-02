@@ -1,4 +1,4 @@
-import { hasIcon, Icon, itemAttrs, T } from '../../_shared'
+import { hasIcon, Icon, T } from '../../_shared'
 import type { StatsProps } from '../schema'
 
 /** Oversized numerals over a hairline, labels beneath. */
@@ -7,7 +7,7 @@ export function BigNumbers({ content, ctx }: StatsProps) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-10 gap-y-12">
       {items.map((item, i) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', i)} data-reveal="" className="flex min-w-0 flex-col">
+        <li key={item.id} data-reveal="" className="flex min-w-0 flex-col">
           <T
             ctx={ctx}
             path={`items.${i}.value`}

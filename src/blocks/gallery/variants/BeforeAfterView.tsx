@@ -1,6 +1,6 @@
 import { pick, plainText } from '@/schemas/fields'
 import { cn } from '@/lib/utils'
-import { BeforeAfter, hasText, Img, itemAttrs, st, T } from '../../_shared'
+import { BeforeAfter, hasText, Img, st, T } from '../../_shared'
 import { GalleryShell, type GalleryVariantProps } from '../parts'
 
 /** Before/after comparison sliders, one per pair (Blueprint). */
@@ -17,7 +17,7 @@ export function BeforeAfterView({ ctx, section, content }: GalleryVariantProps) 
             const after = item.after?.url
             if (!editor && !(before && after)) return null
             return (
-              <figure key={item.id} data-reveal className="min-w-0" {...itemAttrs(ctx, 'items', index)}>
+              <figure key={item.id} data-reveal className="min-w-0">
                 {before && after && !editor ? (
                   <BeforeAfter
                     before={{ src: before, alt: alt(item.image?.alt) || alt(item.caption) }}

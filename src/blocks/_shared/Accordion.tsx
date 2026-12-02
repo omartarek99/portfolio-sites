@@ -8,7 +8,7 @@
  *
  *   <Accordion name={ctx.sectionId}>
  *     {items.map((item, i) => (
- *       <AccordionItem key={item.id} summary={<T … />} {...itemAttrs(ctx, 'items', i)}>
+ *       <AccordionItem key={item.id} summary={<T … />}>
  *         <T ctx={ctx} path={`items.${i}.answer`} value={item.answer} as="p" />
  *       </AccordionItem>
  *     ))}

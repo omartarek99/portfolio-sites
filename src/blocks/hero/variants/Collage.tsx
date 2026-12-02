@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Container, hasImage, hasText, Img, itemAttrs, T } from '../../_shared'
+import { Container, hasImage, hasText, Img, T } from '../../_shared'
 import { heroSlides, HeroText, personName, type HeroProps } from './parts'
 
 /**
@@ -42,7 +42,6 @@ export function Collage({ content, ctx, section }: HeroProps) {
                 <div
                   key={item.id}
                   data-reveal
-                  {...itemAttrs(ctx, 'images', index)}
                   className={cn('site-media border-site-bg border-4 shadow-xl sm:border-[6px]', TILES[position])}
                 >
                   <Img
@@ -59,7 +58,6 @@ export function Collage({ content, ctx, section }: HeroProps) {
             {stickers.map(({ item, index }, position) => (
               <div
                 key={item.id}
-                {...itemAttrs(ctx, 'stickers', index)}
                 className={cn(
                   'z-10 flex max-w-full items-center self-start rounded-full px-4 py-2 text-sm font-bold shadow-lg sm:text-base',
                   position === 0 && 'site-wobble',

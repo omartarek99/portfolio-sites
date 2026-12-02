@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { pick, plainText, type LinkRef } from '@/schemas/fields'
 import { SOCIAL_LABELS, socialUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
-import { A, BrandIcon, hasImage, hasText, Icon, Img, itemAttrs, SocialLinks, st, T } from '../../_shared'
+import { A, BrandIcon, hasImage, hasText, Icon, Img, SocialLinks, st, T } from '../../_shared'
 import type { ProjectKind, ProjectSize } from '../schema'
 import {
   filled,
@@ -335,7 +335,6 @@ export function Bento({ ctx, section, content }: ProjectsVariantProps) {
             return (
               <article
                 key={item.id}
-                {...itemAttrs(ctx, 'items', index)}
                 data-reveal=""
                 data-interactive=""
                 data-kind={kind}

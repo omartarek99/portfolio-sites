@@ -1,4 +1,4 @@
-import { Container, itemAttrs, T } from '../../_shared'
+import { Container, T } from '../../_shared'
 import { ordinal } from '../../projects/parts'
 import { Cover, Figures, hasHeader, headingTags, NextProject, Results, type CaseStudyVariantProps } from '../parts'
 
@@ -27,7 +27,7 @@ export function ProblemProcessResult({ ctx, section, content }: CaseStudyVariant
             {meta.length > 0 ? (
               <dl className="border-site-border grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 md:grid-cols-4">
                 {meta.map((fact, index) => (
-                  <div key={fact.id} {...itemAttrs(ctx, 'meta', index)} className="flex min-w-0 flex-col gap-1">
+                  <div key={fact.id} className="flex min-w-0 flex-col gap-1">
                     <T ctx={ctx} path={`meta.${index}.label`} value={fact.label} as="dt" className="site-small site-muted" placeholder="Label" />
                     <T ctx={ctx} path={`meta.${index}.value`} value={fact.value} as="dd" className="font-semibold" placeholder="Value" />
                   </div>
@@ -44,7 +44,6 @@ export function ProblemProcessResult({ ctx, section, content }: CaseStudyVariant
             {content.sections.map((part, index) => (
               <section
                 key={part.id}
-                {...itemAttrs(ctx, 'sections', index)}
                 data-reveal=""
                 className="border-site-border grid gap-5 border-t pt-8 md:pt-10 lg:grid-cols-12 lg:gap-10"
               >

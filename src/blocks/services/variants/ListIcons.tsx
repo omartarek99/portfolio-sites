@@ -1,4 +1,4 @@
-import { Btn, Icon, ICONS, itemAttrs, T } from '../../_shared'
+import { Btn, Icon, ICONS, T } from '../../_shared'
 import type { ServicesProps } from '../schema'
 import { PriceLine } from './parts'
 
@@ -9,7 +9,7 @@ export function ListIcons({ content, ctx }: ServicesProps) {
   return (
     <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" className="flex gap-4">
+        <li key={item.id} data-reveal="" className="flex gap-4">
           <span className="bg-site-primary/10 text-site-primary rounded-site grid size-11 shrink-0 place-items-center">
             <Icon name={item.icon ?? ''} fallback={ICONS.sparkles} className="size-5" />
           </span>

@@ -1,6 +1,6 @@
 import { pick, plainText } from '@/schemas/fields'
 import { cn } from '@/lib/utils'
-import { A, hasImage, hasText, Icon, Img, itemAttrs, st, T } from '../../_shared'
+import { A, hasImage, hasText, Icon, Img, st, T } from '../../_shared'
 import {
   itemHeading,
   linkWorks,
@@ -48,7 +48,6 @@ export function HoverReveal({ ctx, section, content }: ProjectsVariantProps) {
             return (
               <li
                 key={item.id}
-                {...itemAttrs(ctx, 'items', index)}
                 data-reveal=""
                 // A row without a link still has to reveal its image from the keyboard.
                 tabIndex={float && image && !main ? 0 : undefined}

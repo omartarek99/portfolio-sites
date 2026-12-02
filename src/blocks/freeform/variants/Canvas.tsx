@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { pick, plainText } from '@/schemas/fields'
 import { cn } from '@/lib/utils'
-import { A, Btn, Container, hasButton, hasIcon, hasImage, hasText, Icon, Img, itemAttrs, T } from '../../_shared'
+import { A, Btn, Container, hasButton, hasIcon, hasImage, hasText, Icon, Img, T } from '../../_shared'
 import type { BlockContext, BlockProps } from '../../types'
 import type { FreeformColor, FreeformContent, FreeformElement, MobileFrame } from '../schema'
 
@@ -183,7 +183,6 @@ function Element({
 
   return (
     <div
-      {...itemAttrs(ctx, 'elements', index)}
       data-reveal=""
       data-entrance={el.animation && el.animation.entrance !== 'none' ? el.animation.entrance : undefined}
       data-type={el.type}

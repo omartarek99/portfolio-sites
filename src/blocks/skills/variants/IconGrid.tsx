@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Icon, ICONS, itemAttrs, T } from '../../_shared'
+import { Icon, ICONS, T } from '../../_shared'
 import { SKILL_MAX_LEVEL, type SkillsProps } from '../schema'
 import { t } from '../strings'
 import { SkillGroups } from './Groups'
@@ -15,7 +15,6 @@ export function IconGrid({ content, ctx }: SkillsProps) {
           {entries.map(({ item, index }) => (
             <li
               key={item.id}
-              {...itemAttrs(ctx, 'items', index)}
               data-reveal=""
               className="site-card flex flex-col items-center gap-3 p-5 text-center md:p-6"
             >

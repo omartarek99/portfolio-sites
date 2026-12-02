@@ -1,4 +1,4 @@
-import { hasImage, Icon, itemAttrs, T } from '../../_shared'
+import { hasImage, Icon, T } from '../../_shared'
 import type { EducationProps } from '../schema'
 import { InstitutionLine, Logo } from './parts'
 
@@ -7,7 +7,7 @@ export function Cards({ content, ctx }: EducationProps) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', i)} data-reveal="" className="site-card flex flex-col gap-4 p-6 md:p-8">
+        <li key={item.id} data-reveal="" className="site-card flex flex-col gap-4 p-6 md:p-8">
           <div className="flex items-center justify-between gap-4">
             {hasImage(ctx, item.logo) ? (
               <Logo ctx={ctx} item={item} index={i} />

@@ -1,7 +1,7 @@
 import { safeUrl } from '@/lib/links'
 import { detectVideoProvider } from '@/lib/media-url'
 import { cn } from '@/lib/utils'
-import { FilterTabs, itemAttrs, st, type FilterCategory } from '../../_shared'
+import { FilterTabs, st, type FilterCategory } from '../../_shared'
 import type { BlockContext } from '../../types'
 import { Duration, ItemText, playable, PlayBadge, Poster, text, VideoShell, withTitle, type VideoVariantProps } from '../parts'
 import type { VideoContent } from '../schema'
@@ -58,7 +58,7 @@ export function Grid({ ctx, section, content }: VideoVariantProps) {
     const frame = 'site-media group relative block aspect-video w-full overflow-hidden'
     const title = text(ctx, item.title)
     return (
-      <article key={item.id} data-reveal data-category={item.category || undefined} className="flex min-w-0 flex-col gap-4" {...itemAttrs(ctx, 'items', index)}>
+      <article key={item.id} data-reveal data-category={item.category || undefined} className="flex min-w-0 flex-col gap-4">
         {live ? (
           <button
             type="button"

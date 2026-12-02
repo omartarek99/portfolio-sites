@@ -14,7 +14,6 @@ import {
   hasText,
   Icon,
   Img,
-  itemAttrs,
   SectionHeader,
   st,
   T,
@@ -223,7 +222,6 @@ export function ProjectCard({
   const Heading = heading
   return (
     <article
-      {...itemAttrs(ctx, 'items', index)}
       data-reveal=""
       data-category={item.category || undefined}
       data-interactive={interactive && mainLink(ctx, item) ? '' : undefined}

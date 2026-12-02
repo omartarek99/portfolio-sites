@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { hasIcon, Icon, itemAttrs, T } from '../../_shared'
+import { hasIcon, Icon, T } from '../../_shared'
 import type { ProcessProps } from '../schema'
 
 /**
@@ -14,7 +14,7 @@ export function Flow({ content, ctx }: ProcessProps) {
       {steps.map((step, index) => {
         const last = index === steps.length - 1
         return (
-          <li key={step.id} {...itemAttrs(ctx, 'steps', index)} data-reveal="" className="relative flex gap-5 lg:flex-col lg:gap-6">
+          <li key={step.id} data-reveal="" className="relative flex gap-5 lg:flex-col lg:gap-6">
             <span className="bg-site-primary text-site-on-primary font-site-heading relative z-10 grid size-12 shrink-0 place-items-center rounded-full font-semibold tabular-nums">
               {hasIcon(step.icon) ? <Icon name={step.icon ?? ''} className="size-5" /> : index + 1}
             </span>

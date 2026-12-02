@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Btn, hasButton, hasImage, hasText, Img, itemAttrs, T } from '../../_shared'
+import { Btn, hasButton, hasImage, hasText, Img, T } from '../../_shared'
 import { FULL_HEIGHT, heroTitle, ON_MEDIA, personName, ScrollCue, type HeroProps } from './parts'
 
 /**
@@ -67,7 +67,7 @@ export function MagazineCover({ content, ctx }: HeroProps) {
           {lines.length > 0 ? (
             <ul className="flex flex-col gap-4">
               {lines.map(({ item, index }) => (
-                <li key={item.id} data-reveal {...itemAttrs(ctx, 'coverLines', index)} className="border-site-text pointer-events-auto border-s-2 ps-4">
+                <li key={item.id} data-reveal className="border-site-text pointer-events-auto border-s-2 ps-4">
                   <T ctx={ctx} path={`coverLines.${index}.text`} value={item.text} className="site-h4" placeholder="Cover line" />
                 </li>
               ))}

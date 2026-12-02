@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { itemAttrs, T } from '../../_shared'
+import { T } from '../../_shared'
 import type { ExperienceProps } from '../schema'
 import { Logo, OrgLine, Period, Tags } from './parts'
 
@@ -33,7 +33,6 @@ export function Timeline({ content, ctx }: ExperienceProps) {
         {items.map((item, i) => (
           <li
             key={item.id}
-            {...itemAttrs(ctx, 'items', i)}
             data-reveal=""
             className="relative grid gap-x-16 gap-y-1 pb-12 ps-8 last:pb-0 md:grid-cols-[9rem_minmax(0,1fr)] md:ps-0"
           >

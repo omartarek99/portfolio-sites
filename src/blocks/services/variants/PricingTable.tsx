@@ -1,4 +1,4 @@
-import { Btn, hasIcon, hasImage, Icon, Img, itemAttrs, T } from '../../_shared'
+import { Btn, hasIcon, hasImage, Icon, Img, T } from '../../_shared'
 import type { ServicesProps } from '../schema'
 import { Features, priceText } from './parts'
 
@@ -14,7 +14,6 @@ export function PricingTable({ content, ctx }: ServicesProps) {
         return (
           <li
             key={item.id}
-            {...itemAttrs(ctx, 'items', index)}
             data-reveal=""
             className="border-site-border grid gap-6 border-b py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12 md:py-10"
           >

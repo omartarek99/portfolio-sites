@@ -1,4 +1,4 @@
-import { hasIcon, Icon, itemAttrs, T } from '../../_shared'
+import { hasIcon, Icon, T } from '../../_shared'
 import type { SkillsProps } from '../schema'
 import { SkillGroups } from './Groups'
 
@@ -9,7 +9,7 @@ export function Tags({ content, ctx }: SkillsProps) {
       {(entries) => (
         <ul className="flex flex-wrap gap-2.5 md:gap-3">
           {entries.map(({ item, index }) => (
-            <li key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" className="site-tag px-4 py-2 text-[0.9375rem]">
+            <li key={item.id} data-reveal="" className="site-tag px-4 py-2 text-[0.9375rem]">
               {item.icon && hasIcon(item.icon) ? <Icon name={item.icon} className="size-4 shrink-0 opacity-70" /> : null}
               <T ctx={ctx} path={`items.${index}.name`} value={item.name} placeholder="Skill" />
             </li>

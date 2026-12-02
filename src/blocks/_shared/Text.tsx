@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { pick, type Localized } from '@/schemas/fields'
 import { hasMarkup, sanitizeInlineHtml, sanitizeRichHtml } from '@/lib/html'
 import type { BlockContext } from '../types'
-import { getEditorSlots, type TextTag } from './slots'
+import type { TextTag } from './slots'
 
 export interface TProps {
   ctx: BlockContext
@@ -33,24 +33,6 @@ export interface TProps {
  * never leave empty headings behind.
  */
 export function T({ ctx, path, value, as = 'span', className, style, placeholder, multiline, rich, id }: TProps) {
-  if (ctx.mode === 'editor') {
-    const slots = getEditorSlots()
-    if (slots) {
-      return (
-        <slots.Text
-          ctx={ctx}
-          path={path}
-          value={value}
-          as={as}
-          className={className}
-          style={style}
-          placeholder={placeholder}
-          multiline={multiline}
-          rich={rich}
-        />
-      )
-    }
-  }
 
   const text = pick(value, ctx.locale)
   if (text.trim() === '') return null

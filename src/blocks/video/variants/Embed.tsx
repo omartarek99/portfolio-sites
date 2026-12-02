@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { itemAttrs, VideoPlayer } from '../../_shared'
+import { VideoPlayer } from '../../_shared'
 import { ItemText, playable, PlayBadge, Poster, VideoShell, withTitle, type VideoVariantProps } from '../parts'
 
 /**
@@ -15,7 +15,7 @@ export function Embed({ ctx, section, content, big }: VideoVariantProps & { big?
   return (
     <VideoShell ctx={ctx} section={section} content={content} hasBody={Boolean(visible)}>
       {visible ? (
-        <figure data-reveal className={cn('min-w-0', !big && 'max-w-5xl')} {...itemAttrs(ctx, 'items', 0)}>
+        <figure data-reveal className={cn('min-w-0', !big && 'max-w-5xl')}>
           {live ? (
             <VideoPlayer
               video={withTitle(item)}

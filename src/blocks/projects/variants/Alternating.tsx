@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { hasText, itemAttrs, T } from '../../_shared'
+import { hasText, T } from '../../_shared'
 import {
   hasMedia,
   itemHeading,
@@ -24,7 +24,6 @@ export function Alternating({ ctx, section, content }: ProjectsVariantProps) {
             return (
               <article
                 key={item.id}
-                {...itemAttrs(ctx, 'items', index)}
                 data-reveal=""
                 className={cn('grid items-center gap-8 text-start lg:gap-16', media && 'lg:grid-cols-12')}
               >

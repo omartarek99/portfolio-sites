@@ -1,4 +1,4 @@
-import { itemAttrs, T } from '../../_shared'
+import { T } from '../../_shared'
 import type { EducationProps } from '../schema'
 import { InstitutionLine, Logo } from './parts'
 
@@ -9,7 +9,6 @@ export function List({ content, ctx }: EducationProps) {
       {items.map((item, i) => (
         <li
           key={item.id}
-          {...itemAttrs(ctx, 'items', i)}
           data-reveal=""
           className="grid gap-x-10 gap-y-1 py-6 md:grid-cols-[9rem_minmax(0,1fr)] md:py-8"
         >

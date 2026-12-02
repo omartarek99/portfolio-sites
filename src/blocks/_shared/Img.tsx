@@ -3,7 +3,6 @@ import { pick, plainText, type ImageRef } from '@/schemas/fields'
 import { imageSrcSet, imageUrl } from '@/lib/media-url'
 import { cn } from '@/lib/utils'
 import type { BlockContext } from '../types'
-import { getEditorSlots } from './slots'
 
 export interface ImgProps {
   ctx: BlockContext
@@ -71,16 +70,6 @@ export function Img({ ctx, path, value, className, sizes = '100vw', maxWidth = 1
 
   const rendered = image && filter === 'duotone' ? <span className="site-duotone block size-full">{image}</span> : image
 
-  if (ctx.mode === 'editor') {
-    const slots = getEditorSlots()
-    if (slots) {
-      return (
-        <slots.Image ctx={ctx} path={path} value={value} className={className}>
-          {rendered}
-        </slots.Image>
-      )
-    }
-  }
   return rendered
 }
 

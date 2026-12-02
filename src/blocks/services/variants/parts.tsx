@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import type { BlockContext } from '../../types'
-import { hasText, Icon, itemAttrs, st, T } from '../../_shared'
+import { hasText, Icon, st, T } from '../../_shared'
 import { formatMoney } from '../../pricing/price'
 import type { ServiceItem } from '../schema'
 
@@ -33,7 +33,7 @@ export function Features({ ctx, item, index, className }: { ctx: BlockContext; i
   return (
     <ul className={cn('flex flex-col gap-2', className)}>
       {features.map((feature, i) => (
-        <li key={feature.id} {...itemAttrs(ctx, `items.${index}.features`, i)} className="site-small flex gap-2">
+        <li key={feature.id} className="site-small flex gap-2">
           <Icon name="check" className="text-site-primary mt-[0.2em] size-4 shrink-0" />
           <T ctx={ctx} path={`items.${index}.features.${i}.text`} value={feature.text} placeholder="Feature" />
         </li>

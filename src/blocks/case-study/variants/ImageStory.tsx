@@ -1,4 +1,4 @@
-import { Container, hasText, itemAttrs, T } from '../../_shared'
+import { Container, hasText, T } from '../../_shared'
 import { Cover, Figures, hasHeader, headingTags, NextProject, Results, type CaseStudyVariantProps } from '../parts'
 
 /** A centred title, then a narrow column of narrative that alternates with full-width pictures. */
@@ -24,7 +24,7 @@ export function ImageStory({ ctx, section, content }: CaseStudyVariantProps) {
             {meta.length > 0 ? (
               <dl className="flex flex-wrap justify-center gap-x-8 gap-y-2 pt-2">
                 {meta.map((fact, index) => (
-                  <div key={fact.id} {...itemAttrs(ctx, 'meta', index)} className="flex items-baseline gap-2">
+                  <div key={fact.id} className="flex items-baseline gap-2">
                     <T ctx={ctx} path={`meta.${index}.label`} value={fact.label} as="dt" className="site-small site-muted" placeholder="Label" />
                     <T ctx={ctx} path={`meta.${index}.value`} value={fact.value} as="dd" className="font-semibold" placeholder="Value" />
                   </div>
@@ -39,7 +39,7 @@ export function ImageStory({ ctx, section, content }: CaseStudyVariantProps) {
         {content.sections.map((part, index) => {
           const text = hasText(ctx, part.label) || hasText(ctx, part.heading) || hasText(ctx, part.body)
           return (
-            <section key={part.id} {...itemAttrs(ctx, 'sections', index)} data-reveal="" className="flex flex-col gap-8 md:gap-12">
+            <section key={part.id} data-reveal="" className="flex flex-col gap-8 md:gap-12">
               {text ? (
                 <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 text-start">
                   <T ctx={ctx} path={`sections.${index}.label`} value={part.label} as="p" className="site-eyebrow" placeholder="Label" />

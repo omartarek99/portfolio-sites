@@ -1,4 +1,4 @@
-import { itemAttrs, T } from '../../_shared'
+import { T } from '../../_shared'
 import type { ExperienceProps } from '../schema'
 import { OrgLine, Period } from './parts'
 
@@ -10,7 +10,6 @@ export function Compact({ content, ctx }: ExperienceProps) {
       {items.map((item, i) => (
         <li
           key={item.id}
-          {...itemAttrs(ctx, 'items', i)}
           data-reveal=""
           className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
         >

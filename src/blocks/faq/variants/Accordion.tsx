@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { ChevronDown } from 'lucide-react'
-import { Accordion as Group, hasText, itemAttrs, T } from '../../_shared'
+import { Accordion as Group, hasText, T } from '../../_shared'
 import type { FaqProps } from '../schema'
 
 /** Questions that open to show the answer. The editor opens them all for inline editing. */
@@ -15,7 +15,7 @@ export function Accordion({ content, ctx, section }: FaqProps) {
           <T ctx={ctx} path={`items.${index}.question`} value={item.question} as="h3" className="site-h4 min-w-0" placeholder="Question" />
         )
         return hasText(ctx, item.answer) ? (
-          <details key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" open={editor} className="group border-site-border border-b">
+          <details key={item.id} data-reveal="" open={editor} className="group border-site-border border-b">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
               {question}
               <ChevronDown aria-hidden="true" className="text-site-primary size-5 shrink-0 transition-transform duration-200 group-open:rotate-180" />
@@ -25,7 +25,7 @@ export function Accordion({ content, ctx, section }: FaqProps) {
             </div>
           </details>
         ) : (
-          <div key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" className="border-site-border border-b py-5">
+          <div key={item.id} data-reveal="" className="border-site-border border-b py-5">
             {question}
           </div>
         )

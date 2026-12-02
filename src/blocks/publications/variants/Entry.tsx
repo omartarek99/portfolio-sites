@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { A, hasText, Icon, itemAttrs, T } from '../../_shared'
+import { A, hasText, Icon, T } from '../../_shared'
 import type { BlockContext } from '../../types'
 import type { Publication } from '../schema'
 import { t } from '../strings'
@@ -10,7 +10,6 @@ export function Entry({ ctx, item, index, showYear }: { ctx: BlockContext; item:
   const links = item.links ?? []
   return (
     <li
-      {...itemAttrs(ctx, 'items', index)}
       data-reveal=""
       data-category={item.type ?? ''}
       className={cn('border-site-border grid gap-x-8 gap-y-2 border-b py-6 first:pt-0 last:border-b-0', showYear && 'sm:grid-cols-[4.5rem_minmax(0,1fr)]')}
@@ -28,7 +27,7 @@ export function Entry({ ctx, item, index, showYear }: { ctx: BlockContext; item:
           <div className="mt-1 flex flex-wrap items-center gap-2">
             {item.type ? <span className="site-small site-muted me-2 font-semibold">{t(ctx.locale, item.type)}</span> : null}
             {links.map((link, j) => (
-              <span key={link.id} {...itemAttrs(ctx, `${path}.links`, j)} className="inline-flex">
+              <span key={link.id} className="inline-flex">
                 <A ctx={ctx} link={link.link} className="site-tag hover:border-site-primary transition-colors">
                   <T ctx={ctx} path={`${path}.links.${j}.label`} value={link.label} placeholder="PDF" />
                   <Icon name="arrow-up-right" className="size-3.5 rtl:-scale-x-100" />

@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { Accordion, hasText, itemAttrs, T } from '../../_shared'
+import { Accordion, hasText, T } from '../../_shared'
 import type { ProcessProps, ProcessStep } from '../schema'
 
 const num = (i: number) => String(i + 1).padStart(2, '0')
@@ -28,7 +28,7 @@ export function Numbered(props: ProcessProps) {
     <Accordion name={ctx.sectionId} single={!editor} className="border-site-border border-t">
       {steps.map((step, index) =>
         hasText(ctx, step.body) ? (
-          <details key={step.id} {...itemAttrs(ctx, 'steps', index)} data-reveal="" open={editor || index === 0} className="group border-site-border border-b">
+          <details key={step.id} data-reveal="" open={editor || index === 0} className="group border-site-border border-b">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 md:py-8 [&::-webkit-details-marker]:hidden">
               <Head props={props} step={step} index={index} />
               <ChevronDown aria-hidden="true" className="text-site-primary size-6 shrink-0 transition-transform duration-200 group-open:rotate-180" />
@@ -42,7 +42,7 @@ export function Numbered(props: ProcessProps) {
             </div>
           </details>
         ) : (
-          <div key={step.id} {...itemAttrs(ctx, 'steps', index)} data-reveal="" className="border-site-border border-b py-6 md:py-8">
+          <div key={step.id} data-reveal="" className="border-site-border border-b py-6 md:py-8">
             <Head props={props} step={step} index={index} />
           </div>
         ),

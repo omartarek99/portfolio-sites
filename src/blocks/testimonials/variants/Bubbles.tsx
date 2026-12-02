@@ -1,4 +1,4 @@
-import { Carousel, itemAttrs } from '../../_shared'
+import { Carousel } from '../../_shared'
 import type { TestimonialsProps } from '../schema'
 import { Author, carouselLabel, Quote, Rating } from './parts'
 
@@ -14,7 +14,7 @@ export function Bubbles({ content, ctx }: TestimonialsProps) {
       slideBasis="min(26rem, 88%)"
     >
       {items.map((item, i) => (
-        <figure key={item.id} {...itemAttrs(ctx, 'items', i)} className="flex h-full flex-col gap-7 pb-1">
+        <figure key={item.id} className="flex h-full flex-col gap-7 pb-1">
           <div className="relative flex flex-1">
             {/* The tail: a rotated square behind the card, so only its lower half shows. */}
             <span

@@ -3,7 +3,7 @@
  */
 import { pick, plainText } from '@/schemas/fields'
 import { cn } from '@/lib/utils'
-import { A, hasImage, hasText, Icon, Img, itemAttrs, T } from '../_shared'
+import { A, hasImage, hasText, Icon, Img, T } from '../_shared'
 import { filled, stretched } from '../projects/parts'
 import type { BlockContext, BlockProps } from '../types'
 import type { CaseSection, CaseStudyContent } from './schema'
@@ -58,7 +58,6 @@ export function Figures({ ctx, section, sectionIndex }: { ctx: BlockContext; sec
         return (
           <figure
             key={entry.id}
-            {...itemAttrs(ctx, `sections.${sectionIndex}.images`, index)}
             className={cn('flex min-w-0 flex-col gap-3', full && 'sm:col-span-2')}
           >
             <div className={cn('site-media', full ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]')}>
@@ -107,7 +106,7 @@ export function Results({
       {results.length > 0 ? (
         <dl className="grid w-full grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6 gap-y-8">
           {results.map((result, index) => (
-            <div key={result.id} {...itemAttrs(ctx, 'results', index)} data-reveal="" className="flex min-w-0 flex-col-reverse gap-1">
+            <div key={result.id} data-reveal="" className="flex min-w-0 flex-col-reverse gap-1">
               <T ctx={ctx} path={`results.${index}.label`} value={result.label} as="dt" className="site-muted" placeholder="Label" />
               <T
                 ctx={ctx}

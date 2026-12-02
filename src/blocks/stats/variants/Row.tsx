@@ -1,4 +1,4 @@
-import { hasIcon, Icon, itemAttrs, T } from '../../_shared'
+import { hasIcon, Icon, T } from '../../_shared'
 import type { StatsProps } from '../schema'
 
 /**
@@ -14,7 +14,6 @@ export function Row({ content, ctx }: StatsProps) {
         {items.map((item, i) => (
           <li
             key={item.id}
-            {...itemAttrs(ctx, 'items', i)}
             data-reveal=""
             className="border-site-border flex min-w-0 flex-1 basis-[9rem] flex-col gap-1 border-s px-5 md:px-8"
           >

@@ -1,4 +1,4 @@
-import { Icon, ICONS, itemAttrs, T } from '../../_shared'
+import { Icon, ICONS, T } from '../../_shared'
 import { SKILL_MAX_LEVEL, type SkillsProps } from '../schema'
 import { levelText, meterAttrs, SkillGroups } from './Groups'
 
@@ -12,7 +12,7 @@ export function Radial({ content, ctx }: SkillsProps) {
       {(entries) => (
         <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           {entries.map(({ item, index }) => (
-            <li key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" className="flex flex-col items-center gap-3 text-center">
+            <li key={item.id} data-reveal="" className="flex flex-col items-center gap-3 text-center">
               <div className="relative size-28" {...(item.level ? meterAttrs(ctx, item, item.level) : {})}>
                 {/* Mirrored in RTL so the ring fills in the reading direction. */}
                 <svg viewBox="0 0 100 100" aria-hidden="true" className="size-full rtl:-scale-x-100">

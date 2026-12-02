@@ -1,4 +1,4 @@
-import { Carousel, Icon, itemAttrs } from '../../_shared'
+import { Carousel, Icon } from '../../_shared'
 import type { TestimonialsProps } from '../schema'
 import { Author, carouselLabel, Quote, Rating } from './parts'
 
@@ -14,7 +14,7 @@ export function Single({ content, ctx }: TestimonialsProps) {
       className="mx-auto max-w-4xl"
     >
       {items.map((item, i) => (
-        <figure key={item.id} {...itemAttrs(ctx, 'items', i)} className="flex flex-col items-center gap-7 px-1 text-center">
+        <figure key={item.id} className="flex flex-col items-center gap-7 px-1 text-center">
           <Icon name="quote" aria-hidden="true" className="text-site-primary size-10 rtl:-scale-x-100 md:size-12" />
           <Quote ctx={ctx} item={item} index={i} className="font-site-heading text-2xl leading-snug text-balance md:text-4xl" />
           <Rating ctx={ctx} item={item} />

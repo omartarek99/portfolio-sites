@@ -1,4 +1,4 @@
-import { hasImage, itemAttrs, T } from '../../_shared'
+import { hasImage, T } from '../../_shared'
 import type { ExperienceProps } from '../schema'
 import { Logo, OrgLine, Period, periodLabel, Tags } from './parts'
 
@@ -7,7 +7,7 @@ export function Cards({ content, ctx }: ExperienceProps) {
   return (
     <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item, i) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', i)} data-reveal="" className="site-card flex flex-col gap-4 p-6 md:p-8">
+        <li key={item.id} data-reveal="" className="site-card flex flex-col gap-4 p-6 md:p-8">
           {periodLabel(ctx, item) || hasImage(ctx, item.logo) ? (
             <div className="flex min-h-12 items-center justify-between gap-4">
               <Period ctx={ctx} item={item} className="text-site-primary font-semibold" />

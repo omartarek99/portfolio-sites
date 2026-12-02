@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import { pick } from '@/schemas/fields'
 import type { BlockContext } from '../../types'
-import { Btn, itemAttrs, T } from '../../_shared'
+import { Btn, T } from '../../_shared'
 import type { CompareRow, PricingProps } from '../schema'
 import { t } from '../strings'
 import { Mark, PopularBadge, TierPrice } from './parts'
@@ -52,7 +52,6 @@ export function Compare({ content, ctx }: PricingProps) {
               {tiers.map((tier, index) => (
                 <th
                   key={tier.id}
-                  {...itemAttrs(ctx, 'tiers', index)}
                   scope="col"
                   className={cn('rounded-t-site p-5 text-start align-top font-normal', tier.popular && 'bg-site-primary/5')}
                 >
@@ -64,7 +63,7 @@ export function Compare({ content, ctx }: PricingProps) {
           {rows.length > 0 ? (
             <tbody>
               {rows.map((row, r) => (
-                <tr key={row.id} {...itemAttrs(ctx, 'rows', r)} className="border-site-border border-t">
+                <tr key={row.id} className="border-site-border border-t">
                   <th scope="row" className="py-4 pe-4 text-start font-medium">
                     <T ctx={ctx} path={`rows.${r}.label`} value={row.label} placeholder="Feature" />
                   </th>
@@ -84,7 +83,6 @@ export function Compare({ content, ctx }: PricingProps) {
         {tiers.map((tier, index) => (
           <li
             key={tier.id}
-            {...itemAttrs(ctx, 'tiers', index)}
             data-reveal=""
             className={cn('site-card flex flex-col gap-6 p-6', tier.popular && 'border-site-primary')}
           >

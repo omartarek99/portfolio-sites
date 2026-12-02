@@ -11,8 +11,7 @@ import {
   hasButton,
   hasImage,
   hasText,
-  Img,
-  itemAttrs,
+  Img,
   Lightbox,
   SectionHeader,
   T,
@@ -148,7 +147,7 @@ export function Tile({ ctx, item, index, lightbox, className, style, mediaClassN
   const hasCaption = hasText(ctx, item.caption) || parts.length > 0
 
   return (
-    <figure data-reveal data-category={item.category || undefined} className={cn('min-w-0', className)} style={style} {...itemAttrs(ctx, 'items', index)}>
+    <figure data-reveal data-category={item.category || undefined} className={cn('min-w-0', className)} style={style}>
       {lightbox >= 0 ? (
         <button
           type="button"

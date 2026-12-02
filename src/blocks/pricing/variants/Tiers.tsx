@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Btn, Icon, itemAttrs, T } from '../../_shared'
+import { Btn, Icon, T } from '../../_shared'
 import type { PricingProps } from '../schema'
 import { PopularBadge, TierPrice } from './parts'
 
@@ -15,7 +15,6 @@ export function Tiers({ content, ctx }: PricingProps) {
       {tiers.map((tier, index) => (
         <li
           key={tier.id}
-          {...itemAttrs(ctx, 'tiers', index)}
           data-reveal=""
           className={cn('site-card relative flex flex-col gap-6 p-7 md:p-8', tier.popular && 'border-site-primary shadow-lg')}
         >
@@ -29,7 +28,7 @@ export function Tiers({ content, ctx }: PricingProps) {
           {tier.features?.length ? (
             <ul className="border-site-border flex flex-col gap-3 border-t pt-6">
               {tier.features.map((feature, i) => (
-                <li key={feature.id} {...itemAttrs(ctx, `tiers.${index}.features`, i)} className="site-small flex gap-2.5">
+                <li key={feature.id} className="site-small flex gap-2.5">
                   <Icon name="check" className="text-site-primary mt-[0.15em] size-4 shrink-0" />
                   <T ctx={ctx} path={`tiers.${index}.features.${i}.text`} value={feature.text} placeholder="Feature" />
                 </li>

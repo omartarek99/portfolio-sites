@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Btn, hasButton, hasIcon, hasImage, hasText, Icon, Img, itemAttrs, T } from '../../_shared'
+import { Btn, hasButton, hasIcon, hasImage, hasText, Icon, Img, T } from '../../_shared'
 import type { ServicesProps } from '../schema'
 import { Features, priceText, PriceLine } from './parts'
 
@@ -15,7 +15,7 @@ export function Cards({ content, ctx }: ServicesProps) {
         const image = hasImage(ctx, item.image)
         const footer = priceText(ctx, item) !== '' || hasText(ctx, item.duration) || hasButton(ctx, item.cta)
         return (
-          <li key={item.id} {...itemAttrs(ctx, 'items', index)} data-reveal="" className="site-card flex flex-col overflow-hidden">
+          <li key={item.id} data-reveal="" className="site-card flex flex-col overflow-hidden">
             {image ? (
               <div className="site-media aspect-[16/10] rounded-none">
                 <Img

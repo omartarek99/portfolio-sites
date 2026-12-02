@@ -1,4 +1,4 @@
-import { A, Img, itemAttrs, T } from '../../_shared'
+import { A, Img, T } from '../../_shared'
 import type { LinkHubProps } from '../schema'
 import { ItemIcon, NewBadge } from './parts'
 
@@ -7,7 +7,7 @@ export function IconGrid({ content, ctx }: LinkHubProps) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {(content.items ?? []).map((item, i) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', i)} data-reveal="" className="flex">
+        <li key={item.id} data-reveal="" className="flex">
           <A
             ctx={ctx}
             link={item.link}

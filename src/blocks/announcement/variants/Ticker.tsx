@@ -1,4 +1,4 @@
-import { itemAttrs, Marquee, T } from '../../_shared'
+import { Marquee, T } from '../../_shared'
 import { TEXT, visibleItems, type AnnouncementProps } from '../parts'
 
 /**
@@ -31,7 +31,6 @@ export function Ticker({ ctx, content }: AnnouncementProps) {
         {items.map(({ item, index }) => (
           <span
             key={item.id}
-            {...itemAttrs(ctx, 'items', index)}
             className="inline-flex items-center gap-10 whitespace-nowrap"
           >
             <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current opacity-60" />

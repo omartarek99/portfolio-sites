@@ -1,4 +1,4 @@
-import { A, Icon, Img, itemAttrs, T } from '../../_shared'
+import { A, Icon, Img, T } from '../../_shared'
 import type { LinkHubProps } from '../schema'
 import { ItemIcon, NewBadge } from './parts'
 
@@ -7,7 +7,7 @@ export function Stacked({ content, ctx }: LinkHubProps) {
   return (
     <ul className="mx-auto flex w-full max-w-xl flex-col gap-3 sm:gap-4">
       {(content.items ?? []).map((item, i) => (
-        <li key={item.id} {...itemAttrs(ctx, 'items', i)} data-reveal="">
+        <li key={item.id} data-reveal="">
           <A
             ctx={ctx}
             link={item.link}

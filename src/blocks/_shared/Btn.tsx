@@ -4,7 +4,6 @@ import { resolveLink } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import type { BlockContext } from '../types'
 import { Icon } from './Icon'
-import { getEditorSlots } from './slots'
 
 type Variant = NonNullable<ButtonRef['style']>
 
@@ -73,16 +72,6 @@ export function Btn({ ctx, path, value, variant = 'primary', size = 'md', block,
     }
   }
 
-  if (ctx.mode === 'editor') {
-    const slots = getEditorSlots()
-    if (slots) {
-      return (
-        <slots.Button ctx={ctx} path={path} value={value}>
-          {rendered}
-        </slots.Button>
-      )
-    }
-  }
   return rendered
 }
 

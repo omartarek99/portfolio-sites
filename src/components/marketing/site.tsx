@@ -61,9 +61,10 @@ export function Wrap({ id, className, children }: { id?: string; className?: str
 export async function SiteHeader() {
   const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
   const links = [
+    { href: localePath(locale, '/'), label: t('links.work') },
     { href: localePath(locale, '/services'), label: t('links.services') },
-    { href: localePath(locale, '/showcase'), label: t('links.work') },
     { href: localePath(locale, '/about'), label: t('links.about') },
+    { href: localePath(locale, '/contact'), label: t('links.contact') },
   ]
 
   return (

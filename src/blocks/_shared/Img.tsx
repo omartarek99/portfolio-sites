@@ -6,7 +6,7 @@ import type { BlockContext } from '../types'
 
 export interface ImgProps {
   ctx: BlockContext
-  /** Dot path of the ImageRef relative to `section.content`, e.g. "image" or "items.0.image". */
+  /** @deprecated Unused: it addressed the field for the editor, which has been removed. */
   path: string
   value: ImageRef | undefined
   /** Classes for the <img>. It fills its container by default (`site-img`). */
@@ -30,8 +30,7 @@ export interface ImgProps {
 }
 
 /**
- * Image slot. Renders a responsive <img> for an ImageRef; inside the editor it
- * becomes click-to-replace (upload, library, stock, crop, focal point, filter, alt).
+ * Image slot. Renders a responsive <img> for an ImageRef.
  *
  * Wrap it in a sized container — the image fills it:
  *
@@ -39,10 +38,10 @@ export interface ImgProps {
  *     <Img ctx={ctx} path="image" value={content.image} sizes="(min-width: 1024px) 50vw, 100vw" />
  *   </div>
  *
- * Renders nothing when there is no image (outside the editor): check
+ * Renders nothing when there is no image: check
  * `hasImage(ctx, value)` to adapt the layout.
  */
-export function Img({ ctx, path, value, className, sizes = '100vw', maxWidth = 1920, priority, alt, decorative, parallax, style }: ImgProps) {
+export function Img({ ctx, value, className, sizes = '100vw', maxWidth = 1920, priority, alt, decorative, parallax, style }: ImgProps) {
   const url = value?.url
   const focal = value?.focal
   const altText = decorative ? '' : plainText(pick(value?.alt, ctx.locale)) || alt || ''

@@ -9,7 +9,7 @@ type Variant = NonNullable<ButtonRef['style']>
 
 export interface BtnProps {
   ctx: BlockContext
-  /** Dot path of the ButtonRef relative to `section.content`, e.g. "primaryCta". */
+  /** @deprecated Unused: it addressed the field for the editor, which has been removed. */
   path: string
   value: ButtonRef | undefined
   /** Variant used when the button has no explicit style. Default: primary. */
@@ -21,15 +21,14 @@ export interface BtnProps {
 }
 
 /**
- * Button slot. Renders a themed link button for a ButtonRef; inside the editor
- * it becomes click-to-edit (label, link, style).
+ * Button slot. Renders a themed link button for a ButtonRef.
  *
  *   <Btn ctx={ctx} path="primaryCta" value={content.primaryCta} />
  *   <Btn ctx={ctx} path="secondaryCta" value={content.secondaryCta} variant="outline" />
  *
- * Renders nothing when the label is empty (outside the editor).
+ * Renders nothing when the label is empty.
  */
-export function Btn({ ctx, path, value, variant = 'primary', size = 'md', block, className }: BtnProps) {
+export function Btn({ ctx, value, variant = 'primary', size = 'md', block, className }: BtnProps) {
   const label = pick(value?.label, ctx.locale)
   const style = value?.style ?? variant
   const link = resolveLink(ctx.site, value?.link)

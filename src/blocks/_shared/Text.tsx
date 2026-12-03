@@ -6,7 +6,7 @@ import type { TextTag } from './slots'
 
 export interface TProps {
   ctx: BlockContext
-  /** Dot path relative to `section.content`, e.g. "headline" or "items.2.title". */
+  /** @deprecated Unused: it addressed the field for the editor, which has been removed. */
   path: string
   /** Usually a Localized value read from content. */
   value: Localized | string | undefined
@@ -14,7 +14,7 @@ export interface TProps {
   as?: TextTag
   className?: string
   style?: CSSProperties
-  /** Ghost text shown in the editor while the field is empty. */
+  /** @deprecated Unused: ghost text for the editor, which has been removed. */
   placeholder?: string
   /** Preserve line breaks. */
   multiline?: boolean
@@ -24,16 +24,14 @@ export interface TProps {
 }
 
 /**
- * Text slot. Renders a Localized value for the current locale; inside the
- * editor it becomes click-to-edit in place.
+ * Text slot. Renders a Localized value for the current locale.
  *
  *   <T ctx={ctx} path="headline" value={content.headline} as="h1" className="site-h1" />
  *
- * Renders nothing when the value is empty (outside the editor), so blocks
+ * Renders nothing when the value is empty, so blocks
  * never leave empty headings behind.
  */
-export function T({ ctx, path, value, as = 'span', className, style, placeholder, multiline, rich, id }: TProps) {
-
+export function T({ ctx, value, as = 'span', className, style, multiline, rich, id }: TProps) {
   const text = pick(value, ctx.locale)
   if (text.trim() === '') return null
 

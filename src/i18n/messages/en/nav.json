@@ -1,5 +1,6 @@
 {
   "links": {
+    "home": "Home",
     "services": "Services",
     "about": "About"
   },

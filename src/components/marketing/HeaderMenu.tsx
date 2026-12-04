@@ -1,6 +1,6 @@
 'use client'
 
-import { Ellipsis } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 export function HeaderMenu({ label, children }: { label: string; children: ReactNode }) {
@@ -39,9 +39,9 @@ export function HeaderMenu({ label, children }: { label: string; children: React
       <summary
         ref={triggerRef}
         aria-label={label}
-        className="grid size-10 cursor-pointer list-none place-items-center rounded-lg border border-fg/15 text-fg transition hover:bg-fg/5 group-open/menu:bg-fg/5 [&::-webkit-details-marker]:hidden"
+        className="grid size-10 cursor-pointer list-none place-items-center rounded-lg text-fg transition hover:bg-fg/5 group-open/menu:bg-fg/5 [&::-webkit-details-marker]:hidden"
       >
-        <Ellipsis className="size-5" aria-hidden="true" />
+        <Menu className="size-7" strokeWidth={1.25} aria-hidden="true" />
       </summary>
       <div className="bg-vz-bg absolute end-0 top-full mt-2 max-h-[calc(100dvh-5rem)] w-64 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-xl border border-fg/10 p-2 shadow-2xl">
         {children}

@@ -42,7 +42,15 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 /** `display` sets the title in the slanted gradient face of the page titles (e.g. Showcase). */
-export function SectionHead({ title, subtitle, display }: { title: string; subtitle?: string; display?: boolean }) {
+export function SectionHead({
+  title,
+  subtitle,
+  display,
+}: {
+  title: string
+  subtitle?: string
+  display?: boolean
+}) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
       <h2
@@ -54,7 +62,7 @@ export function SectionHead({ title, subtitle, display }: { title: string; subti
       >
         {title}
       </h2>
-      {subtitle ? <p className="mt-4 text-pretty text-fg/60">{subtitle}</p> : null}
+      {subtitle ? <p className="text-fg/60 mt-4 text-pretty">{subtitle}</p> : null}
     </div>
   )
 }
@@ -70,37 +78,41 @@ export function Wrap({ id, className, children }: { id?: string; className?: str
 export async function SiteHeader() {
   const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
   const links = [
+    { href: localePath(locale, '/'), label: t('links.home') },
     { href: localePath(locale, '/services'), label: t('links.services') },
     { href: localePath(locale, '/about'), label: t('links.about') },
   ]
 
   return (
-    <header className="bg-vz-bg/70 sticky top-0 z-40 border-b border-fg/5 backdrop-blur-lg">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-        <a href={localePath(locale, '/')} className="rounded-md">
-          <Logo className="text-fg" size={30} />
-        </a>
-        <ul className="hidden items-center gap-8 text-base font-medium text-fg/80 md:flex">
-          <NavLinks links={links} variant="bar" />
-        </ul>
-        <div className="ms-auto flex shrink-0 items-center gap-2">
-          <HeaderMenu label={t('options')}>
-            <ul className="mb-2 border-b border-fg/10 pb-2 md:hidden">
-              <NavLinks links={links} variant="menu" />
-            </ul>
-            <div className="space-y-2 p-2">
-              <div className="flex min-h-11 items-center justify-between gap-4">
-                <span>{t('languageLabel')}</span>
-                <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
+    <header className="bg-vz-bg/70 sticky top-0 z-40 backdrop-blur-lg">
+      {/* Logo left, links centred, menu right, a hairline beneath. */}
+      <div className="mx-auto max-w-6xl px-5">
+        <nav className="border-fg/20 relative flex h-20 items-center gap-6 border-b md:h-24">
+          <a href={localePath(locale, '/')} className="rounded-md">
+            <Logo className="text-fg" size={30} />
+          </a>
+          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-14 text-base md:flex rtl:translate-x-1/2">
+            <NavLinks links={links} variant="bar" />
+          </ul>
+          <div className="ms-auto flex shrink-0 items-center gap-2">
+            <HeaderMenu label={t('options')}>
+              <ul className="border-fg/10 mb-2 border-b pb-2 md:hidden">
+                <NavLinks links={links} variant="menu" />
+              </ul>
+              <div className="space-y-2 p-2">
+                <div className="flex min-h-11 items-center justify-between gap-4">
+                  <span>{t('languageLabel')}</span>
+                  <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
+                </div>
+                <div className="flex min-h-11 items-center justify-between gap-4">
+                  <span>{t('theme.label')}</span>
+                  <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
+                </div>
               </div>
-              <div className="flex min-h-11 items-center justify-between gap-4">
-                <span>{t('theme.label')}</span>
-                <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
-              </div>
-            </div>
-          </HeaderMenu>
-        </div>
-      </nav>
+            </HeaderMenu>
+          </div>
+        </nav>
+      </div>
     </header>
   )
 }
@@ -108,11 +120,11 @@ export async function SiteHeader() {
 export async function SiteFooter() {
   const [t, locale, wa] = await Promise.all([getTranslations('nav'), getLocale(), waHref()])
   return (
-    <footer className="border-t border-fg/5">
+    <footer className="border-fg/5 border-t">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xs">
           <Logo className="text-fg" size={28} />
-          <p className="mt-3 text-sm text-fg/65">{t('footer.tagline')}</p>
+          <p className="text-fg/65 mt-3 text-sm">{t('footer.tagline')}</p>
         </div>
         <div className="flex flex-col gap-3 text-sm" dir="ltr">
           <a
@@ -120,19 +132,22 @@ export async function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${t('whatsapp')}: ${t('footer.name')}`}
-            className="inline-flex items-center gap-2 text-fg/80 transition hover:text-fg"
+            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 transition"
           >
             <WhatsAppIcon className="text-[#25D366]" />
             {t('footer.name')}
             <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
           </a>
-          <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-fg/80 transition hover:text-fg">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 transition"
+          >
             <Mail className="text-vz-accent size-4" aria-hidden="true" />
             {EMAIL}
           </a>
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-fg/5 px-5 py-6 text-xs text-fg/60">
+      <div className="border-fg/5 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-6 text-xs">
         <p>
           © {APP_NAME}. {t('footer.rights')}
         </p>

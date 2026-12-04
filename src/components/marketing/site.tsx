@@ -71,7 +71,6 @@ export async function SiteHeader() {
   const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
   const links = [
     { href: localePath(locale, '/services'), label: t('links.services') },
-    { href: localePath(locale, '/showcase'), label: t('links.work') },
     { href: localePath(locale, '/about'), label: t('links.about') },
   ]
 

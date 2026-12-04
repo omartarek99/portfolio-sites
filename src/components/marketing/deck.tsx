@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { dirOf, type Locale } from '@/schemas/fields'
 import { DeckSlider } from './DeckSlider'
-import { SectionHead, Wrap } from './site'
 
 /** Slides of the featured presentation, exported from PowerPoint (title slide first). */
 const DECK = Array.from({ length: 10 }, (_, i) => `/showcase/deck/slide-${String(i + 1).padStart(2, '0')}.webp`)
@@ -26,16 +25,5 @@ export async function Deck({ className }: { className?: string }) {
         <span className="text-sm text-fg/65">{t('showcase.decks.caption')}</span>
       </figcaption>
     </figure>
-  )
-}
-
-/** The Presentations section of the showcase page. */
-export async function DeckSection() {
-  const t = await getTranslations('marketing')
-  return (
-    <Wrap id="presentations">
-      <SectionHead title={t('showcase.decks.title')} subtitle={t('showcase.decks.subtitle')} />
-      <Deck />
-    </Wrap>
   )
 }

@@ -1,9 +1,8 @@
-import { Play } from 'lucide-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { Deck } from './deck'
 import { FeaturedProjects } from './featured'
 import { OmarBio } from './OmarBio'
-import { btn, localePath, SectionHead, Wrap } from './site'
+import { SectionHead, Wrap } from './site'
 
 /** Sections shared by the Vizo pages (home, services, about). */
 
@@ -14,41 +13,22 @@ function WorkGroup({ title, className }: { title: string; className?: string }) 
 
 /** Recent work, grouped by service: websites, videos, presentations. */
 export async function WorkSection() {
-  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  const t = await getTranslations('marketing')
   return (
     <Wrap id="work">
       <SectionHead display title={t('work.title')} subtitle={t('work.subtitle')} />
       <WorkGroup title={t('services.websites.title')} />
       <FeaturedProjects />
       <WorkGroup title={t('services.videos.title')} className="mt-14" />
-      <a
-        href={localePath(locale, '/showcase#videos')}
-        className="group relative block overflow-hidden rounded-2xl border border-fg/10 bg-black"
-      >
-        <img
-          src="/showcase/explainer-poster.webp"
-          alt=""
-          width={1280}
-          height={720}
-          loading="lazy"
-          className="block aspect-video w-full object-cover"
-        />
-        <span className="absolute inset-0 grid place-items-center bg-black/30 transition group-hover:bg-black/20">
-          <span className="grid size-14 place-items-center rounded-full bg-white text-black">
-            <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
-          </span>
-        </span>
-        <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 p-5 text-start font-semibold text-white">
-          {t('work.videoTitle')}
-        </span>
-      </a>
+      <figure className="border-fg/10 overflow-hidden rounded-2xl border bg-black">
+        <video controls playsInline preload="metadata" poster="/showcase/explainer-poster.webp" className="block aspect-video w-full">
+          <source src="/showcase-explainer.webm" type={'video/webm; codecs="vp9, opus"'} />
+          <source src="/showcase-explainer.mp4" type="video/mp4" />
+        </video>
+        <figcaption className="bg-vz-bg border-fg/10 border-t p-5 font-semibold">{t('work.videoTitle')}</figcaption>
+      </figure>
       <WorkGroup title={t('services.presentations.title')} className="mt-14" />
       <Deck className="w-full" />
-      <div className="mt-10 text-center">
-        <a href={localePath(locale, '/showcase')} className={btn.ghost}>
-          {t('work.cta')}
-        </a>
-      </div>
     </Wrap>
   )
 }

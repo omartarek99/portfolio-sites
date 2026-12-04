@@ -7,14 +7,6 @@ const APP_NAME = process.env.APP_NAME ?? 'Vizo'
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN ?? 'localhost:3000'
 
 const nextConfig: NextConfig = {
-  // The showcase is now the home page.
-  async redirects() {
-    return [
-      { source: '/showcase', destination: '/', permanent: true },
-      { source: '/ar/showcase', destination: '/ar', permanent: true },
-    ]
-  },
-
   // Next 16 caching model: data is dynamic by default, `'use cache'` opts in.
   // Public sites are cached and revalidated on publish; the platform
   // (dashboard, editor, admin) opts out with `export const instant = false`.

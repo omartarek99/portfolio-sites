@@ -22,7 +22,7 @@ export async function WorkSection() {
       <FeaturedProjects />
       <WorkGroup title={t('services.videos.title')} className="mt-14" />
       <a
-        href={localePath(locale, '/#videos')}
+        href={localePath(locale, '/showcase#videos')}
         className="group relative block overflow-hidden rounded-2xl border border-fg/10 bg-black"
       >
         <img
@@ -45,7 +45,7 @@ export async function WorkSection() {
       <WorkGroup title={t('services.presentations.title')} className="mt-14" />
       <Deck className="w-full" />
       <div className="mt-10 text-center">
-        <a href={localePath(locale, '/')} className={btn.ghost}>
+        <a href={localePath(locale, '/showcase')} className={btn.ghost}>
           {t('work.cta')}
         </a>
       </div>

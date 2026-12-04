@@ -17,7 +17,7 @@ export async function WorkSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
   return (
     <Wrap id="work">
-      <SectionHead title={t('work.title')} subtitle={t('work.subtitle')} />
+      <SectionHead display title={t('work.title')} subtitle={t('work.subtitle')} />
       <WorkGroup title={t('services.websites.title')} />
       <FeaturedProjects />
       <WorkGroup title={t('services.videos.title')} className="mt-14" />

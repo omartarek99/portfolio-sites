@@ -41,10 +41,19 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
-export function SectionHead({ title, subtitle }: { title: string; subtitle?: string }) {
+/** `display` sets the title in the slanted gradient face of the page titles (e.g. Showcase). */
+export function SectionHead({ title, subtitle, display }: { title: string; subtitle?: string; display?: boolean }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
-      <h2 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">{title}</h2>
+      <h2
+        className={
+          display
+            ? 'vz-title from-fg to-fg/55 bg-linear-to-b bg-clip-text text-4xl text-balance text-transparent md:text-6xl'
+            : 'text-3xl font-semibold tracking-tight text-balance md:text-4xl'
+        }
+      >
+        {title}
+      </h2>
       {subtitle ? <p className="mt-4 text-pretty text-fg/60">{subtitle}</p> : null}
     </div>
   )

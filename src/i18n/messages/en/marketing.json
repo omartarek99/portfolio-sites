@@ -42,7 +42,7 @@
   },
   "about": {
     "title": "Hi, I'm Omar",
-    "body1": "I’m a software engineer and the person behind {app}. I build professional, bilingual websites and web apps, from an education platform to a live events calendar and a 3D PC builder.",
+    "body1": "I’m a software engineer and the person behind {app}. I build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
     "body2": "Every project is made to look polished, load fast and stay simple to run. I also create animated explainers and short videos."
   },
   "cta": {
@@ -116,7 +116,7 @@
     "output": {
       "whoami": "Omar, a software engineer and the person behind {app}.",
       "services": "websites/  videos/  presentations/",
-      "work": "Anees (learning platform) · Doha Datebook (live events calendar) · PartScout (3D PC builder) · an explainer video · a research presentation",
+      "work": "websites · web apps · explainer videos · presentations",
       "contact": "WhatsApp: Omar Tarek · omartarekesmat@gmail.com",
       "hire": "Send a message on WhatsApp or by email and you will get ideas and a quote."
     }

@@ -144,7 +144,7 @@ test('focus collections use changed files and keep excluded mirrors out of live 
 test('the catalog preserves 500 skills and adds 100 star-ranked development picks', async () => {
   const {sources} = JSON.parse(await readFile(new URL('../dist/catalog.json', import.meta.url)));
   const development = sources.filter(source => source.development);
-  assert.equal(sources.filter(source => !source.development).flatMap(source => source.skills.filter(skill => !skill.curated)).length, 500);
+  assert.equal(sources.filter(source => !source.development && !source.video).flatMap(source => source.skills.filter(skill => !skill.curated)).length, 500);
   const picks = development.flatMap(source => source.skills.filter(skill => !skill.curated));
   assert.equal(picks.length, 100);
   assert.equal(new Set(picks.map(skill => skillIdentity(skill.name))).size, 100);
@@ -162,7 +162,7 @@ test('the catalog preserves 500 skills and adds 100 star-ranked development pick
 test('the 1,000-skill snapshot classifies every manifest and retains its 400 curated additions', async () => {
   const {sources} = JSON.parse(await readFile(new URL('../dist/catalog.json', import.meta.url)));
   const skills = sources.flatMap(source => source.skills);
-  assert.equal(skills.length, 1000);
+  assert.equal(skills.length, 1050);
   assert.equal(skills.filter(skill => skill.curated).length, 400);
   const categories = new Set();
   for (const source of sources) {
@@ -193,4 +193,13 @@ test('curated source sync updates tracked files while skipping unrelated sibling
   assert.equal(result.skills.length, 1);
   assert.equal(result.skills[0].subject, 'productivity');
   assert.equal(result.skills[0].curated, true);
+});
+
+
+test('the expanded snapshot includes 50 video editing skills', async () => {
+  const catalog = JSON.parse(await readFile(new URL('../dist/catalog.json', import.meta.url)));
+  const video = catalog.sources.filter(source => source.video).flatMap(source => source.skills);
+  assert.equal(video.length, 50);
+  assert.ok(video.every(skill => skill.subject === 'video' && skill.video));
+  assert.equal(new Set(video.map(skill => skill.blob)).size, 50);
 });

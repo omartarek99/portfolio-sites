@@ -6,6 +6,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sources, topics, discoveryUrl, discoveryCandidates, isSkillPath, skillMetadata } from '../dist/catalog.mjs';
 import { expandToThousand } from './curated-catalog.mjs';
+import { addVideoSkills } from './video-catalog.mjs';
 import { addDevelopment } from './development.mjs';
 import { expandCatalog } from './focus-catalog.mjs';
 
@@ -68,7 +69,7 @@ try {
     }
   }
   const foundation = await addDevelopment(await expandCatalog({ version: 1, generatedAt: new Date().toISOString(), sources: indexed }));
-  const catalog = { ...foundation, ...await expandToThousand(foundation) };
+  const catalog = await addVideoSkills({ ...foundation, ...await expandToThousand(foundation) });
   const out = join(root, 'dist', 'catalog.json');
   await writeFile(out + '.tmp', JSON.stringify(catalog) + '\n');
   await rename(out + '.tmp', out);

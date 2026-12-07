@@ -14,7 +14,7 @@ Open [the local feed](http://127.0.0.1:4173). The site serves the included catal
 
 ## Catalog
 
-The published snapshot indexes 1,000 distinct skill files. It combines publisher catalogs, specialist collections, and candidates from popular GitHub repositories. Categories cover analytics, frontend design, software development, and other fields. Stars measure repository popularity. They do not measure individual skill quality or token savings.
+The published snapshot indexes 1,050 distinct skill files. It combines publisher catalogs, specialist collections, and candidates from popular GitHub repositories. Categories cover analytics, frontend design, software development, and other fields. Stars measure repository popularity. They do not measure individual skill quality or token savings.
 
 The feed periodically checks GitHub while the page is open. GitHub rate limits can delay a refresh. The bundled snapshot remains available, and bookmarks and user-added repositories stay in browser storage.
 

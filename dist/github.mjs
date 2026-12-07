@@ -110,9 +110,10 @@ export async function syncSource(source, { discovery = false, fetcher = fetch, e
       if (metadata && !duplicate) {
         const { publishedAt, commit } = old || await firstPublication(repo, file.path, latest.sha, fetcher);
         const curated = curatedPaths.has(file.path) || old?.curated;
-        const subject = curated ? classifySkill(repo, file.path, metadata) : source.development ? 'development' :
+        const subject = source.video ? 'video' : curated ? classifySkill(repo, file.path, metadata) : source.development ? 'development' :
           source.focus ? subjectFor(repo, file.path, metadata) : classifySkill(repo, file.path, metadata);
         skills.set(file.path, { ...metadata, path: file.path, blob: file.sha, revision: latest.sha, publishedAt, commit, subject,
+          ...(source.video ? { video: true } : {}),
           ...(curated ? { curated: true } : source.development ? { purpose: source.purposes?.[file.path] || old?.purpose } : {}) });
         existingNames.add(identity);
         delete ignored[file.path];

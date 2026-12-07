@@ -1,5 +1,5 @@
 export const subjectLabels = {
-  analytics: 'Data analytics', frontend: 'Frontend design', development: 'Software development',
+  video: 'Video editing', analytics: 'Data analytics', frontend: 'Frontend design', development: 'Software development',
   ai: 'AI & agents', infrastructure: 'Cloud & infrastructure', creative: 'Creative media',
   business: 'Business & marketing', research: 'Research & learning', integrations: 'Integrations',
   productivity: 'Productivity & operations',

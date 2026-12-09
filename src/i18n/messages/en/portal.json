@@ -1,0 +1,68 @@
+{
+  "auth": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password"
+  },
+  "login": {
+    "title": "Log in",
+    "submit": "Log in",
+    "switch": "No account yet?"
+  },
+  "register": {
+    "title": "Create an account",
+    "submit": "Register",
+    "switch": "Already registered?"
+  },
+  "err": {
+    "invalid": "Check your name and email and try again.",
+    "short": "The password needs at least 8 characters.",
+    "taken": "That email is already registered.",
+    "login": "Wrong email or password."
+  },
+  "home": {
+    "title": "Projects",
+    "hello": "Signed in as {name}",
+    "logout": "Log out",
+    "empty": "No projects yet. Your project will appear here once {app} adds you to it.",
+    "emptyAdmin": "No projects yet. Create the first one.",
+    "progress": "{done} of {total} milestones done",
+    "new": {
+      "title": "New project",
+      "name": "Project name",
+      "blurb": "Short description",
+      "noClient": "No client yet",
+      "create": "Create project"
+    }
+  },
+  "project": {
+    "back": "All projects",
+    "milestones": "Milestones",
+    "chat": "Updates",
+    "status": {
+      "todo": "To do",
+      "doing": "In progress",
+      "review": "In review",
+      "done": "Done"
+    },
+    "due": "Due {date}",
+    "none": "No milestones yet.",
+    "move": "Move",
+    "approve": "Approve",
+    "changes": "Request changes",
+    "add": {
+      "title": "Milestone title",
+      "detail": "Details",
+      "due": "Due date",
+      "submit": "Add"
+    },
+    "write": "Write an update",
+    "about": "About",
+    "general": "General",
+    "send": "Send",
+    "noMessages": "No updates yet.",
+    "team": "{app}",
+    "client": "Client",
+    "assign": "Assign"
+  }
+}

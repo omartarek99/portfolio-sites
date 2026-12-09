@@ -84,6 +84,7 @@ export async function SiteHeader() {
     { href: localePath(locale, '/'), label: t('links.home') },
     { href: localePath(locale, '/services'), label: t('links.services') },
     { href: localePath(locale, '/about'), label: t('links.about') },
+    { href: localePath(locale, '/portal'), label: t('links.portal') },
   ]
 
   return (

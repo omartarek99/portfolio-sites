@@ -26,6 +26,7 @@ export const NAMESPACES = [
   'common', // shared words, accessibility labels
   'nav', // header, footer
   'marketing', // page content
+  'portal', // login, registration, client portal
 ] as const
 export type Namespace = (typeof NAMESPACES)[number]
 

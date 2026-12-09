@@ -2,7 +2,8 @@
   "links": {
     "home": "الرئيسية",
     "services": "الخدمات",
-    "about": "من أنا"
+    "about": "من أنا",
+    "portal": "بوابة العملاء"
   },
   "languageLabel": "اللغة",
   "language": "Switch to English",

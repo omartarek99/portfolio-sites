@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Vizo site — project guide
 
-The public website of **Vizo**: website design and AI video creation. Contact is WhatsApp (+974 7741 8054) and email. There are no accounts, payments or plans.
+The public website of **Vizo**: website design and AI video creation. Contact is WhatsApp (+974 7741 8054) and email. There are no payments or plans. Clients register and log in to a portal (`/portal`): projects, a Jira-style milestone board and a Slack-style updates thread per project. Code in `src/lib/portal` (Postgres via `DATABASE_URL`, tables self-create; signed-cookie sessions; the first registered account is the admin).
 
 - Pages: `src/app/(platform)/(marketing)` — home, `/showcase` (AI videos and websites), `/legal/[doc]`. The header, footer, theme switch and WhatsApp button live in `src/components/marketing`.
 - Copy: next-intl, `src/i18n/messages/{en,ar}/{common,nav,marketing}.json`. Both languages, same keys (a test checks). Write `{app}` for the product name. Only video copy says "AI".

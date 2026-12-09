@@ -6,12 +6,14 @@ export type User = { id: string; email: string; name: string; role: Role }
 export const STATUSES = ['todo', 'doing', 'review', 'done'] as const
 export type Status = (typeof STATUSES)[number]
 
-export const listClients = async () =>
-  (await (await db())`select id, name, email from users where role = 'client' order by name`) as {
+export async function listClients() {
+  const sql = await db()
+  return (await sql`select id, name, email from users where role = 'client' order by name`) as {
     id: string
     name: string
     email: string
   }[]
+}
 
 let client: NeonQueryFunction<false, false> | undefined
 let ready: Promise<void> | undefined

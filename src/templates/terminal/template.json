@@ -109,17 +109,6 @@
             "type": "page",
             "value": "blog"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "contact.sh",
-            "ar": "‎contact.sh‎"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -143,17 +132,6 @@
           "link": {
             "type": "page",
             "value": "blog"
-          }
-        },
-        {
-          "id": "fnav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -228,15 +206,6 @@
                   "typed": false
                 },
                 {
-                  "id": "c-contact",
-                  "command": "contact",
-                  "output": {
-                    "en": "omar@example.com · github.com/omarfarouk · replies within 24h",
-                    "ar": "omar@example.com · github.com/omarfarouk · أرد خلال 24 ساعة"
-                  },
-                  "typed": false
-                },
-                {
                   "id": "c-hire",
                   "command": "hire",
                   "output": {
@@ -265,19 +234,6 @@
                 },
                 "style": "primary",
                 "icon": "terminal"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "GitHub",
-                  "ar": "GitHub"
-                },
-                "link": {
-                  "type": "url",
-                  "value": "https://example.com/github/omarfarouk",
-                  "newTab": true
-                },
-                "style": "outline",
-                "icon": "external-link"
               }
             },
             "style": {},
@@ -332,11 +288,6 @@
                     "MongoDB"
                   ],
                   "year": "2025",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/reellearn",
-                    "newTab": true
-                  },
                   "caseStudy": {
                     "type": "page",
                     "value": "projects"
@@ -367,12 +318,7 @@
                     "PostgreSQL",
                     "Docker"
                   ],
-                  "year": "2024",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/quizforge",
-                    "newTab": true
-                  }
+                  "year": "2024"
                 },
                 {
                   "id": "arabic-utils",
@@ -398,12 +344,7 @@
                     "npm",
                     "Open source"
                   ],
-                  "year": "2023",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/arabic-text-utils",
-                    "newTab": true
-                  }
+                  "year": "2023"
                 }
               ],
               "cta": {
@@ -666,20 +607,7 @@
                     "ar": "عمّان"
                   }
                 }
-              ],
-              "cta": {
-                "label": {
-                  "en": "Full history on LinkedIn",
-                  "ar": "السجل الكامل على LinkedIn"
-                },
-                "link": {
-                  "type": "url",
-                  "value": "https://example.com/linkedin/omarfarouk",
-                  "newTab": true
-                },
-                "style": "outline",
-                "icon": "external-link"
-              }
+              ]
             },
             "style": {},
             "animation": {
@@ -715,38 +643,6 @@
             },
             "responsive": {},
             "anchor": "notes",
-            "example": true
-          },
-          {
-            "id": "terminal-contact",
-            "blockType": "contact",
-            "variant": "minimal",
-            "content": {
-              "eyebrow": {
-                "en": "./contact.sh",
-                "ar": "‎./contact.sh‎"
-              },
-              "heading": {
-                "en": "Say hello",
-                "ar": "لنتحدث"
-              },
-              "intro": {
-                "en": "Have a project, a bug or a job? Email is fastest; I reply within a day.",
-                "ar": "لديك مشروع أو خلل برمجي أو فرصة عمل؟ البريد الإلكتروني أسرع وسيلة، وأرد خلال يوم."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "note": {
-                "en": "Usually online 9:00–18:00 (GMT+3).",
-                "ar": "متصل عادةً من 9:00 إلى 18:00 (بتوقيت غرينتش +3)."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
             "example": true
           }
         ],
@@ -936,31 +832,7 @@
                     "ar": "متوسط استجابة الواجهة"
                   }
                 }
-              ],
-              "next": {
-                "label": {
-                  "en": "Next project",
-                  "ar": "المشروع التالي"
-                },
-                "title": {
-                  "en": "QuizForge",
-                  "ar": "QuizForge"
-                },
-                "link": {
-                  "type": "url",
-                  "value": "https://example.com/github/omarfarouk/quizforge",
-                  "newTab": true
-                },
-                "image": {
-                  "url": "/templates/bloom-coach/preview-desktop.jpg",
-                  "alt": {
-                    "en": "QuizForge dashboard",
-                    "ar": "لوحة QuizForge"
-                  },
-                  "width": 1440,
-                  "height": 900
-                }
-              }
+              ]
             },
             "style": {},
             "animation": {
@@ -1009,12 +881,7 @@
                     "Node.js",
                     "MongoDB"
                   ],
-                  "year": "2025",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/reellearn",
-                    "newTab": true
-                  }
+                  "year": "2025"
                 },
                 {
                   "id": "quizforge-all",
@@ -1041,12 +908,7 @@
                     "PostgreSQL",
                     "Docker"
                   ],
-                  "year": "2024",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/quizforge",
-                    "newTab": true
-                  }
+                  "year": "2024"
                 },
                 {
                   "id": "arabic-utils-all",
@@ -1072,12 +934,7 @@
                     "npm",
                     "Open source"
                   ],
-                  "year": "2023",
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/github/omarfarouk/arabic-text-utils",
-                    "newTab": true
-                  }
+                  "year": "2023"
                 }
               ]
             },
@@ -1128,49 +985,6 @@
           }
         ],
         "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "terminal-contact-form",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "./contact.sh --verbose",
-                "ar": "‎./contact.sh --verbose‎"
-              },
-              "heading": {
-                "en": "Let’s build something useful",
-                "ar": "لنبنِ شيئًا مفيدًا"
-              },
-              "intro": {
-                "en": "Tell me about the project: what it does, who uses it and when you need it. I take two freelance projects at a time.",
-                "ar": "حدّثني عن المشروع: ماذا يفعل، ومن يستخدمه، ومتى تحتاجه. أعمل على مشروعين مستقلين فقط في الوقت نفسه."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "note": {
-                "en": "Replies within 24 hours, Sunday to Thursday.",
-                "ar": "أرد خلال 24 ساعة، من الأحد إلى الخميس."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
       }
     ],
     "globalSections": {
@@ -1182,17 +996,6 @@
           "heading": {
             "en": "omar@farouk",
             "ar": "omar@farouk"
-          },
-          "cta": {
-            "label": {
-              "en": "./hire-me",
-              "ar": "وظّفني"
-            },
-            "link": {
-              "type": "page",
-              "value": "contact"
-            },
-            "style": "outline"
           },
           "sticky": true,
           "showLanguage": true
@@ -1237,29 +1040,8 @@
           "ar": "عمر فاروق مطور ويب متكامل في عمّان يبني أدوات تعليمية باستخدام React وNode وMongoDB."
         }
       },
-      "social": [
-        {
-          "platform": "github",
-          "url": "https://example.com/github/omarfarouk"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://example.com/linkedin/omarfarouk"
-        },
-        {
-          "platform": "x",
-          "url": "https://example.com/x/omarfarouk"
-        }
-      ],
-      "contact": {
-        "email": "omar@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Amman, Jordan",
-          "ar": "عمّان، الأردن"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Omar Farouk",

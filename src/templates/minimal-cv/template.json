@@ -136,17 +136,6 @@
             "type": "anchor",
             "value": "projects"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "anchor",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -159,17 +148,6 @@
           "link": {
             "type": "anchor",
             "value": "about"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "anchor",
-            "value": "contact"
           }
         }
       ]
@@ -204,17 +182,6 @@
               "tagline": {
                 "en": "Mechanical engineer · Energy efficiency · Open to roles in Qatar",
                 "ar": "مهندس ميكانيكي · كفاءة الطاقة · متاح لفرص العمل في قطر"
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Download CV",
-                  "ar": "حمّل السيرة الذاتية"
-                },
-                "link": {
-                  "type": "file",
-                  "value": "https://example.com/files/ahmed-saleh-cv.pdf"
-                },
-                "icon": "download"
               },
               "badge": {
                 "en": "Available from June 2026",
@@ -688,34 +655,6 @@
             "responsive": {},
             "anchor": "projects",
             "example": true
-          },
-          {
-            "id": "minimal-cv-contact",
-            "blockType": "contact",
-            "variant": "minimal",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Let’s talk about the role",
-                "ar": "لنتحدث عن الوظيفة"
-              },
-              "intro": {
-                "en": "I reply to every recruiter and hiring manager within one working day.",
-                "ar": "أردّ على كل مسؤول توظيف خلال يوم عمل واحد."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
-            "example": true
           }
         ],
         "visibility": "public"
@@ -743,17 +682,6 @@
               "en": "Portrait of Ahmed Saleh",
               "ar": "صورة شخصية لأحمد صالح"
             }
-          },
-          "cta": {
-            "label": {
-              "en": "Download CV",
-              "ar": "حمّل السيرة الذاتية"
-            },
-            "link": {
-              "type": "file",
-              "value": "https://example.com/files/ahmed-saleh-cv.pdf"
-            },
-            "icon": "download"
           },
           "sticky": true,
           "showLanguage": true
@@ -794,21 +722,8 @@
           "ar": "أحمد صالح مهندس ميكانيكي في الدوحة متخصص في تصميم أنظمة التكييف وكفاءة الطاقة، ومتاح لفرص العمل في قطر."
         }
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example"
-        }
-      ],
-      "contact": {
-        "email": "ahmed.saleh@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Doha, Qatar",
-          "ar": "الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Ahmed Saleh",

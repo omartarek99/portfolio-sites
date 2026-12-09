@@ -109,17 +109,6 @@
             "type": "page",
             "value": "packages"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -143,17 +132,6 @@
           "link": {
             "type": "page",
             "value": "packages"
-          }
-        },
-        {
-          "id": "fnav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -193,16 +171,6 @@
                 "link": {
                   "type": "page",
                   "value": "portfolio"
-                }
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Check my availability",
-                  "ar": "تحقّق من المواعيد المتاحة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
                 }
               },
               "images": [
@@ -512,17 +480,7 @@
                 "width": 200,
                 "height": 200
               },
-              "imageSide": "start",
-              "cta": {
-                "label": {
-                  "en": "Check my availability",
-                  "ar": "تحقّق من المواعيد المتاحة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                }
-              }
+              "imageSide": "start"
             },
             "style": {},
             "animation": {
@@ -591,17 +549,7 @@
                         "ar": "تسليم المعرض خلال 7 أيام"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "pkg-engagement",
@@ -644,17 +592,7 @@
                         "ar": "صورة مطبوعة للذكرى بمقاس 20 × 30 سم"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "pkg-wedding",
@@ -705,17 +643,7 @@
                         "ar": "صور أولى خلال 48 ساعة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 }
               ]
             },
@@ -797,177 +725,6 @@
               "entrance": "fade"
             },
             "responsive": {},
-            "example": true
-          },
-          {
-            "id": "noir-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "eyebrow": {
-                "en": "2026 – 2027 dates",
-                "ar": "مواعيد 2026 – 2027"
-              },
-              "heading": {
-                "en": "Is your date still open?",
-                "ar": "هل ما زال موعدك متاحًا؟"
-              },
-              "intro": {
-                "en": "I photograph a limited number of weddings each season so every couple gets my full attention.",
-                "ar": "أصوّر عددًا محدودًا من الأعراس في كل موسم، ليحظى كل زوجين باهتمامي الكامل."
-              },
-              "buttonLabel": {
-                "en": "Check my availability",
-                "ar": "تحقّق من المواعيد المتاحة"
-              },
-              "note": {
-                "en": "Replies within one working day.",
-                "ar": "أردّ خلال يوم عمل واحد."
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "noir-contact",
-            "blockType": "contact",
-            "variant": "split-map",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Tell me about your day",
-                "ar": "حدّثيني عن يومك"
-              },
-              "intro": {
-                "en": "Share the date, the venue and a few words about you. I will reply with availability and a tailored quote.",
-                "ar": "شاركيني التاريخ والمكان وكلمات قليلة عنكم، وسأردّ بالمواعيد المتاحة وعرض سعر مناسب لكم."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "map": {
-                "enabled": true,
-                "query": "Msheireb Downtown, Doha, Qatar"
-              },
-              "form": {
-                "name": "Enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "session",
-                    "type": "select",
-                    "label": {
-                      "en": "Session",
-                      "ar": "نوع الجلسة"
-                    },
-                    "required": true,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "portrait",
-                        "label": {
-                          "en": "Portrait session",
-                          "ar": "جلسة بورتريه"
-                        }
-                      },
-                      {
-                        "value": "engagement",
-                        "label": {
-                          "en": "Engagement",
-                          "ar": "الخطوبة"
-                        }
-                      },
-                      {
-                        "value": "wedding",
-                        "label": {
-                          "en": "Full wedding",
-                          "ar": "العرس كاملًا"
-                        }
-                      },
-                      {
-                        "value": "event",
-                        "label": {
-                          "en": "Event",
-                          "ar": "مناسبة"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "date",
-                    "type": "date",
-                    "label": {
-                      "en": "Date",
-                      "ar": "التاريخ"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "required": true,
-                    "placeholder": {
-                      "en": "Venue, number of guests, anything I should know…",
-                      "ar": "المكان وعدد الضيوف وأي تفاصيل تودّين مشاركتها…"
-                    }
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "إرسال الطلب"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you. I will be in touch within one working day.",
-                      "ar": "شكرًا لك، سأتواصل معك خلال يوم عمل واحد."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
             "example": true
           }
         ],
@@ -1268,47 +1025,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "noir-portfolio-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Planning a wedding in Qatar?",
-                "ar": "تخطّطين لعرس في قطر؟"
-              },
-              "intro": {
-                "en": "Dates for next season are filling quickly.",
-                "ar": "مواعيد الموسم القادم تُحجز بسرعة."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Check my availability",
-                  "ar": "تحقّق من المواعيد المتاحة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                }
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "See packages",
-                  "ar": "اطّلعي على الباقات"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "packages"
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1381,17 +1097,7 @@
                         "ar": "تسليم المعرض خلال 7 أيام"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "pkg-engagement",
@@ -1434,17 +1140,7 @@
                         "ar": "صورة مطبوعة للذكرى بمقاس 20 × 30 سم"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "pkg-wedding",
@@ -1495,17 +1191,7 @@
                         "ar": "صور أولى خلال 48 ساعة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Check my availability",
-                      "ar": "تحقّق من المواعيد المتاحة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 }
               ]
             },
@@ -1540,221 +1226,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "noir-packages-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "eyebrow": {
-                "en": "2026 – 2027 dates",
-                "ar": "مواعيد 2026 – 2027"
-              },
-              "heading": {
-                "en": "Is your date still open?",
-                "ar": "هل ما زال موعدك متاحًا؟"
-              },
-              "intro": {
-                "en": "I photograph a limited number of weddings each season so every couple gets my full attention.",
-                "ar": "أصوّر عددًا محدودًا من الأعراس في كل موسم، ليحظى كل زوجين باهتمامي الكامل."
-              },
-              "buttonLabel": {
-                "en": "Check my availability",
-                "ar": "تحقّق من المواعيد المتاحة"
-              },
-              "note": {
-                "en": "Replies within one working day.",
-                "ar": "أردّ خلال يوم عمل واحد."
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "noir-contact-page",
-            "blockType": "contact",
-            "variant": "split-map",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Tell me about your day",
-                "ar": "حدّثيني عن يومك"
-              },
-              "intro": {
-                "en": "Share the date, the venue and a few words about you. I will reply with availability and a tailored quote.",
-                "ar": "شاركيني التاريخ والمكان وكلمات قليلة عنكم، وسأردّ بالمواعيد المتاحة وعرض سعر مناسب لكم."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "map": {
-                "enabled": true,
-                "query": "Msheireb Downtown, Doha, Qatar"
-              },
-              "form": {
-                "name": "Enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "session",
-                    "type": "select",
-                    "label": {
-                      "en": "Session",
-                      "ar": "نوع الجلسة"
-                    },
-                    "required": true,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "portrait",
-                        "label": {
-                          "en": "Portrait session",
-                          "ar": "جلسة بورتريه"
-                        }
-                      },
-                      {
-                        "value": "engagement",
-                        "label": {
-                          "en": "Engagement",
-                          "ar": "الخطوبة"
-                        }
-                      },
-                      {
-                        "value": "wedding",
-                        "label": {
-                          "en": "Full wedding",
-                          "ar": "العرس كاملًا"
-                        }
-                      },
-                      {
-                        "value": "event",
-                        "label": {
-                          "en": "Event",
-                          "ar": "مناسبة"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "date",
-                    "type": "date",
-                    "label": {
-                      "en": "Date",
-                      "ar": "التاريخ"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "required": true,
-                    "placeholder": {
-                      "en": "Venue, number of guests, anything I should know…",
-                      "ar": "المكان وعدد الضيوف وأي تفاصيل تودّين مشاركتها…"
-                    }
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "إرسال الطلب"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you. I will be in touch within one working day.",
-                      "ar": "شكرًا لك، سأتواصل معك خلال يوم عمل واحد."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "noir-contact-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "eyebrow": {
-                "en": "2026 – 2027 dates",
-                "ar": "مواعيد 2026 – 2027"
-              },
-              "heading": {
-                "en": "Is your date still open?",
-                "ar": "هل ما زال موعدك متاحًا؟"
-              },
-              "intro": {
-                "en": "I photograph a limited number of weddings each season so every couple gets my full attention.",
-                "ar": "أصوّر عددًا محدودًا من الأعراس في كل موسم، ليحظى كل زوجين باهتمامي الكامل."
-              },
-              "buttonLabel": {
-                "en": "Check my availability",
-                "ar": "تحقّق من المواعيد المتاحة"
-              },
-              "note": {
-                "en": "Replies within one working day.",
-                "ar": "أردّ خلال يوم عمل واحد."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1769,16 +1240,6 @@
           "heading": {
             "en": "Noor Studio",
             "ar": "نور ستوديو"
-          },
-          "cta": {
-            "label": {
-              "en": "Check my availability",
-              "ar": "تحقّق من المواعيد المتاحة"
-            },
-            "link": {
-              "type": "booking",
-              "value": ""
-            }
           },
           "sticky": true,
           "showLanguage": true
@@ -1823,29 +1284,8 @@
           "ar": "مريم الخطيب تصوّر الأعراس والبورتريه والمناسبات في الدوحة. لحظات هادئة بصدق."
         }
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://example.com/instagram/noorstudio"
-        },
-        {
-          "platform": "pinterest",
-          "url": "https://example.com/pinterest/noorstudio"
-        },
-        {
-          "platform": "whatsapp",
-          "url": "https://wa.me/97477418054"
-        }
-      ],
-      "contact": {
-        "email": "hello@noorstudio.example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Msheireb Downtown, Doha, Qatar",
-          "ar": "مشيرب قلب الدوحة، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Noor Studio — Mariam Al-Khatib",

@@ -110,17 +110,6 @@
             "type": "page",
             "value": "studio"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -145,17 +134,6 @@
             "type": "page",
             "value": "studio"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ]
     },
@@ -172,17 +150,6 @@
           "text": {
             "en": "Architecture & interiors · Doha",
             "ar": "عمارة وتصميم داخلي · الدوحة"
-          },
-          "cta": {
-            "label": {
-              "en": "Start a project",
-              "ar": "ابدأ مشروعًا"
-            },
-            "link": {
-              "type": "page",
-              "value": "contact"
-            },
-            "style": "outline"
           },
           "sticky": true,
           "showLanguage": true
@@ -261,17 +228,6 @@
                 },
                 "style": "outline",
                 "icon": "arrow-right"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Start a project",
-                  "ar": "ابدأ مشروعًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "outline"
               },
               "image": {
                 "url": "/stock/photo/budapest.jpg",
@@ -699,38 +655,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "blueprint-contact",
-            "blockType": "contact",
-            "variant": "split-map",
-            "content": {
-              "eyebrow": {
-                "en": "05 — Contact",
-                "ar": "05 — تواصل"
-              },
-              "heading": {
-                "en": "Tell us about your site",
-                "ar": "حدّثنا عن موقعك"
-              },
-              "intro": {
-                "en": "Share a location, a rough size and a timeline. We reply within three working days.",
-                "ar": "شاركنا الموقع والمساحة التقريبية والجدول الزمني، ونردّ خلال ثلاثة أيام عمل."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "map": {
-                "enabled": false,
-                "query": "Al Wakra, Qatar"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true,
-            "anchor": "contact"
           }
         ],
         "visibility": "public"
@@ -962,38 +886,6 @@
             "style": {},
             "animation": {
               "entrance": "reveal-mask"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "blueprint-projects-cta",
-            "blockType": "cta",
-            "variant": "banner",
-            "content": {
-              "heading": {
-                "en": "Have a site in mind?",
-                "ar": "لديك موقع في ذهنك؟"
-              },
-              "intro": {
-                "en": "We take on four new projects a year.",
-                "ar": "نستقبل أربعة مشاريع جديدة كل عام."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Start a project",
-                  "ar": "ابدأ مشروعًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "icon": "arrow-right"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
             },
             "responsive": {},
             "example": true
@@ -1563,202 +1455,6 @@
           }
         ],
         "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "blueprint-contact-form",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Start a project",
-                "ar": "ابدأ مشروعًا"
-              },
-              "intro": {
-                "en": "Tell us where the site is, what you want to build and when. A short description is enough to begin.",
-                "ar": "أخبرنا أين يقع الموقع وما الذي تريد بناءه ومتى. يكفي وصف قصير للبداية."
-              },
-              "form": {
-                "name": "Project enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": {
-                      "en": "Phone",
-                      "ar": "الهاتف"
-                    },
-                    "placeholder": {
-                      "en": "5550 0000",
-                      "ar": "5550 0000"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "service",
-                    "type": "select",
-                    "label": {
-                      "en": "Project type",
-                      "ar": "نوع المشروع"
-                    },
-                    "required": false,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "house",
-                        "label": {
-                          "en": "New house",
-                          "ar": "بيت جديد"
-                        }
-                      },
-                      {
-                        "value": "interior",
-                        "label": {
-                          "en": "Interior",
-                          "ar": "تصميم داخلي"
-                        }
-                      },
-                      {
-                        "value": "workplace",
-                        "label": {
-                          "en": "Workplace",
-                          "ar": "مساحة عمل"
-                        }
-                      },
-                      {
-                        "value": "other",
-                        "label": {
-                          "en": "Something else",
-                          "ar": "أمر آخر"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "budget",
-                    "type": "budget",
-                    "label": {
-                      "en": "Construction budget",
-                      "ar": "ميزانية البناء"
-                    },
-                    "required": false,
-                    "options": [
-                      {
-                        "value": "lt-1m",
-                        "label": {
-                          "en": "Under QAR 1M",
-                          "ar": "أقل من مليون ريال"
-                        }
-                      },
-                      {
-                        "value": "1-3m",
-                        "label": {
-                          "en": "QAR 1–3M",
-                          "ar": "1–3 ملايين ريال"
-                        }
-                      },
-                      {
-                        "value": "3-6m",
-                        "label": {
-                          "en": "QAR 3–6M",
-                          "ar": "3–6 ملايين ريال"
-                        }
-                      },
-                      {
-                        "value": "gt-6m",
-                        "label": {
-                          "en": "QAR 6M+",
-                          "ar": "أكثر من 6 ملايين ريال"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "About the project",
-                      "ar": "عن المشروع"
-                    },
-                    "placeholder": {
-                      "en": "Site, size and timeline",
-                      "ar": "الموقع والمساحة والجدول الزمني"
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "أرسل الاستفسار"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you — we will reply within three working days.",
-                      "ar": "شكرًا لك، سنردّ خلال ثلاثة أيام عمل."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "note": {
-                "en": "Studio visits by appointment, Sunday to Thursday.",
-                "ar": "زيارة الاستوديو بموعد مسبق، من الأحد إلى الخميس."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
       }
     ],
     "settings": {
@@ -1777,29 +1473,8 @@
         "en": "Architect, Studio Faris",
         "ar": "معماري، استوديو فارس"
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://instagram.com/example"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://linkedin.com/company/example"
-        },
-        {
-          "platform": "pinterest",
-          "url": "https://pinterest.com/example"
-        }
-      ],
-      "contact": {
-        "email": "studio@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Warehouse 4, Msheireb, Doha, Qatar",
-          "ar": "المستودع 4، مشيرب، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

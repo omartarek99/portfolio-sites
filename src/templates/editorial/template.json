@@ -115,17 +115,6 @@
             "type": "page",
             "value": "about"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -149,17 +138,6 @@
           "link": {
             "type": "page",
             "value": "about"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -495,63 +473,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "editorial-newsletter",
-            "blockType": "newsletter",
-            "variant": "inline",
-            "content": {
-              "heading": {
-                "en": "Get my weekly letter",
-                "ar": "اشترك في رسالتي الأسبوعية"
-              },
-              "intro": {
-                "en": "One story, three links and a sentence I could not stop thinking about. Every Sunday morning.",
-                "ar": "قصة واحدة وثلاثة روابط وجملة لم أتوقف عن التفكير فيها. صباح كل أحد."
-              },
-              "buttonLabel": {
-                "en": "Subscribe",
-                "ar": "اشترك"
-              },
-              "note": {
-                "en": "2,400 readers. No spam, unsubscribe anytime.",
-                "ar": "ألفان وأربعمئة قارئ. بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "editorial-contact",
-            "blockType": "contact",
-            "variant": "minimal",
-            "content": {
-              "heading": {
-                "en": "Commissions and conversations",
-                "ar": "للتكليفات والحوارات"
-              },
-              "intro": {
-                "en": "Editors, producers and founders with a story worth telling — write to me.",
-                "ar": "إلى المحررين والمنتجين والمؤسسين الذين لديهم قصة تستحق أن تُروى: راسلوني."
-              },
-              "note": {
-                "en": "I reply to every pitch within a week.",
-                "ar": "أرد على كل مقترح خلال أسبوع."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
-            "example": true
           }
         ],
         "visibility": "public"
@@ -583,31 +504,6 @@
                 "ar": "مقالات وتحقيقات وملاحظات عن التقنية والثقافة والاقتصاد الإبداعي في الخليج."
               },
               "count": 12
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "editorial-articles-newsletter",
-            "blockType": "newsletter",
-            "variant": "card",
-            "content": {
-              "heading": {
-                "en": "Never miss a story",
-                "ar": "لا تفوّت أي قصة"
-              },
-              "intro": {
-                "en": "New articles arrive in my Sunday letter first.",
-                "ar": "تصل المقالات الجديدة أولًا في رسالتي يوم الأحد."
-              },
-              "buttonLabel": {
-                "en": "Subscribe",
-                "ar": "اشترك"
-              }
             },
             "style": {},
             "animation": {
@@ -654,18 +550,7 @@
                   "ar": "صورة يوسف الأمين"
                 }
               },
-              "imageSide": "end",
-              "cta": {
-                "label": {
-                  "en": "Commission a story",
-                  "ar": "اطلب قصة"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "outline"
-              }
+              "imageSide": "end"
             },
             "style": {},
             "animation": {
@@ -743,73 +628,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "editorial-about-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Have a story for me?",
-                "ar": "لديك قصة لي؟"
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Get in touch",
-                  "ar": "تواصل معي"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "editorial-contact-page",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Write to me",
-                "ar": "راسلني"
-              },
-              "intro": {
-                "en": "For commissions, interviews, speaking or workshop requests. A short pitch is perfect.",
-                "ar": "للتكليفات والمقابلات والمحاضرات وطلبات الورش. يكفي مقترح قصير."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -871,28 +689,8 @@
           "ar": "يوسف الأمين يكتب عن التقنية والثقافة والاقتصاد الإبداعي في الخليج."
         }
       },
-      "social": [
-        {
-          "platform": "x",
-          "url": "https://x.com/example"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example"
-        },
-        {
-          "platform": "medium",
-          "url": "https://medium.com/@example"
-        }
-      ],
-      "contact": {
-        "email": "yousef@example.com",
-        "phone": "+974 7741 8054",
-        "address": {
-          "en": "Msheireb, Doha, Qatar",
-          "ar": "مشيرب، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Yousef Al-Amin",

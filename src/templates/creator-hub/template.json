@@ -98,17 +98,6 @@
             "type": "page",
             "value": "media-kit"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -121,17 +110,6 @@
           "link": {
             "type": "page",
             "value": "media-kit"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Business enquiries",
-            "ar": "استفسارات الأعمال"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -271,146 +249,6 @@
             "example": true
           },
           {
-            "id": "creator-hub-links",
-            "blockType": "linkHub",
-            "variant": "stacked",
-            "content": {
-              "heading": {
-                "en": "Start here",
-                "ar": "ابدأ من هنا"
-              },
-              "intro": {
-                "en": "Everything I cook, write and record — in one place.",
-                "ar": "كل ما أطبخه وأكتبه وأسجّله في مكان واحد."
-              },
-              "items": [
-                {
-                  "id": "l-video",
-                  "label": {
-                    "en": "New video: 15-min machboos",
-                    "ar": "فيديو جديد: مجبوس في 15 دقيقة"
-                  },
-                  "description": {
-                    "en": "Weeknight chicken machboos in one pot",
-                    "ar": "مجبوس دجاج سريع في قدر واحد"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://youtube.com/@example",
-                    "newTab": true
-                  },
-                  "icon": "youtube",
-                  "thumbnail": {
-                    "url": "/stock/food-clay.svg",
-                    "width": 1400,
-                    "height": 1400,
-                    "alt": {
-                      "en": "Chicken machboos served in a wide bowl",
-                      "ar": "مجبوس دجاج في طبق واسع"
-                    }
-                  },
-                  "isNew": true
-                },
-                {
-                  "id": "l-book",
-                  "label": {
-                    "en": "My recipe e-book",
-                    "ar": "كتاب وصفاتي الإلكتروني"
-                  },
-                  "description": {
-                    "en": "40 family recipes, step by step, with shopping lists",
-                    "ar": "40 وصفة عائلية خطوة بخطوة مع قوائم التسوّق"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/reemcooks/ebook",
-                    "newTab": true
-                  },
-                  "icon": "book-open",
-                  "thumbnail": {
-                    "url": "/stock/food-olive.svg",
-                    "width": 1400,
-                    "height": 1400,
-                    "alt": {
-                      "en": "Cover of the recipe e-book with a herb salad",
-                      "ar": "غلاف كتاب الوصفات مع سلطة أعشاب"
-                    }
-                  }
-                },
-                {
-                  "id": "l-pod",
-                  "label": {
-                    "en": "Podcast: Kitchen Talks",
-                    "ar": "بودكاست: أحاديث المطبخ"
-                  },
-                  "description": {
-                    "en": "Grandmothers, chefs and home cooks — new episode every Thursday",
-                    "ar": "جدّات وطهاة وهواة طبخ، حلقة جديدة كل خميس"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/kitchen-talks",
-                    "newTab": true
-                  },
-                  "icon": "mic"
-                },
-                {
-                  "id": "l-shop",
-                  "label": {
-                    "en": "Shop my kitchen tools",
-                    "ar": "تسوّق أدوات مطبخي"
-                  },
-                  "description": {
-                    "en": "The pots, spices and knives I use every day",
-                    "ar": "القدور والبهارات والسكاكين التي أستخدمها يوميًا"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/reemcooks/shop",
-                    "newTab": true
-                  },
-                  "icon": "shopping-bag"
-                },
-                {
-                  "id": "l-news",
-                  "label": {
-                    "en": "Sunday recipe letter",
-                    "ar": "رسالة وصفات الأحد"
-                  },
-                  "description": {
-                    "en": "One recipe and one tip in your inbox each week",
-                    "ar": "وصفة ونصيحة واحدة في بريدك كل أسبوع"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/reemcooks/newsletter",
-                    "newTab": true
-                  },
-                  "icon": "mail"
-                },
-                {
-                  "id": "l-ig",
-                  "label": {
-                    "en": "Follow me on Instagram",
-                    "ar": "تابعني على إنستغرام"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://instagram.com/example",
-                    "newTab": true
-                  },
-                  "icon": "instagram"
-                }
-              ]
-            },
-            "style": {},
-            "animation": {
-              "entrance": "stagger"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
             "id": "creator-hub-videos",
             "blockType": "video",
             "variant": "grid",
@@ -528,62 +366,7 @@
                 "en": "Over half a million home cooks across the Gulf follow my quick recipes every week.",
                 "ar": "أكثر من نصف مليون محبٍّ للطبخ في الخليج يتابعون وصفاتي السريعة كل أسبوع."
               },
-              "platforms": [
-                {
-                  "id": "p-ig",
-                  "platform": "instagram",
-                  "handle": "@reemcooks",
-                  "followers": {
-                    "en": "185K",
-                    "ar": "185 ألف"
-                  },
-                  "engagement": {
-                    "en": "6.8%",
-                    "ar": "6.8%"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://instagram.com/example",
-                    "newTab": true
-                  }
-                },
-                {
-                  "id": "p-tt",
-                  "platform": "tiktok",
-                  "handle": "@reemcooks",
-                  "followers": {
-                    "en": "320K",
-                    "ar": "320 ألف"
-                  },
-                  "engagement": {
-                    "en": "9.1%",
-                    "ar": "9.1%"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://tiktok.com/@example",
-                    "newTab": true
-                  }
-                },
-                {
-                  "id": "p-yt",
-                  "platform": "youtube",
-                  "handle": "@reemcooks",
-                  "followers": {
-                    "en": "64K",
-                    "ar": "64 ألف"
-                  },
-                  "engagement": {
-                    "en": "4.2%",
-                    "ar": "4.2%"
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://youtube.com/@example",
-                    "newTab": true
-                  }
-                }
-              ],
+              "platforms": [],
               "audienceHeading": {
                 "en": "Audience",
                 "ar": "الجمهور"
@@ -691,19 +474,7 @@
                     "ar": "350$"
                   }
                 }
-              ],
-              "download": {
-                "label": {
-                  "en": "Download media kit (PDF)",
-                  "ar": "حمّل الملف الإعلامي (PDF)"
-                },
-                "link": {
-                  "type": "url",
-                  "value": "https://example.com/reemcooks-media-kit.pdf",
-                  "newTab": true
-                },
-                "icon": "download"
-              }
+              ]
             },
             "style": {},
             "animation": {
@@ -776,34 +547,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "creator-hub-contact",
-            "blockType": "contact",
-            "variant": "minimal",
-            "content": {
-              "eyebrow": {
-                "en": "Business enquiries",
-                "ar": "استفسارات الأعمال"
-              },
-              "heading": {
-                "en": "Let’s cook something together",
-                "ar": "لنطبخ شيئًا معًا"
-              },
-              "intro": {
-                "en": "For brand partnerships, events and press, write to my team. We reply within two working days.",
-                "ar": "للشراكات مع العلامات والفعاليات والصحافة، راسل فريقي. نردّ خلال يومَي عمل."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "example": true,
-            "anchor": "contact"
           }
         ],
         "visibility": "public"
@@ -944,18 +687,7 @@
                         "ar": "جولة تعديل واحدة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Enquire",
-                      "ar": "استفسر"
-                    },
-                    "link": {
-                      "type": "page",
-                      "value": "contact"
-                    },
-                    "icon": "arrow-right"
-                  }
+                  ]
                 },
                 {
                   "id": "pk-series",
@@ -999,18 +731,7 @@
                         "ar": "ذكر في الرسالة الأسبوعية"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Enquire",
-                      "ar": "استفسر"
-                    },
-                    "link": {
-                      "type": "page",
-                      "value": "contact"
-                    },
-                    "icon": "arrow-right"
-                  }
+                  ]
                 },
                 {
                   "id": "pk-launch",
@@ -1054,18 +775,7 @@
                         "ar": "تصميم بطاقة الوصفة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Enquire",
-                      "ar": "استفسر"
-                    },
-                    "link": {
-                      "type": "page",
-                      "value": "contact"
-                    },
-                    "icon": "arrow-right"
-                  }
+                  ]
                 }
               ]
             },
@@ -1238,55 +948,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "creator-hub-mk-cta",
-            "blockType": "cta",
-            "variant": "gradient",
-            "content": {
-              "eyebrow": {
-                "en": "Booking for spring 2027",
-                "ar": "الحجز مفتوح لربيع 2027"
-              },
-              "heading": {
-                "en": "Have a product people should cook with?",
-                "ar": "لديك منتج يستحق أن يُطبخ به؟"
-              },
-              "intro": {
-                "en": "Send a short brief and your dates. I’ll reply with ideas and availability.",
-                "ar": "أرسل موجزًا قصيرًا ومواعيدك، وسأردّ بأفكار ومواعيد متاحة."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Send a brief",
-                  "ar": "أرسل موجزًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "icon": "send"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Download media kit",
-                  "ar": "حمّل الملف الإعلامي"
-                },
-                "link": {
-                  "type": "url",
-                  "value": "https://example.com/reemcooks-media-kit.pdf",
-                  "newTab": true
-                },
-                "style": "outline",
-                "icon": "download"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public",
@@ -1296,202 +957,6 @@
             "ar": "الجمهور والمنصات والباقات والأسعار للشراكات مع ريم تطبخ."
           }
         }
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "creator-hub-contact-form",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Business enquiries",
-                "ar": "استفسارات الأعمال"
-              },
-              "intro": {
-                "en": "Tell us about your brand, your product and when you’d like to go live.",
-                "ar": "أخبرنا عن علامتك ومنتجك والموعد الذي تريد النشر فيه."
-              },
-              "form": {
-                "name": "Brand enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Work email",
-                      "ar": "البريد الإلكتروني للعمل"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "brand",
-                    "type": "text",
-                    "label": {
-                      "en": "Brand",
-                      "ar": "العلامة التجارية"
-                    },
-                    "placeholder": {
-                      "en": "Brand or agency",
-                      "ar": "العلامة أو الوكالة"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "service",
-                    "type": "select",
-                    "label": {
-                      "en": "Package",
-                      "ar": "الباقة"
-                    },
-                    "required": false,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "single",
-                        "label": {
-                          "en": "Single recipe",
-                          "ar": "وصفة واحدة"
-                        }
-                      },
-                      {
-                        "value": "series",
-                        "label": {
-                          "en": "Ramadan series",
-                          "ar": "سلسلة رمضان"
-                        }
-                      },
-                      {
-                        "value": "launch",
-                        "label": {
-                          "en": "Product launch",
-                          "ar": "إطلاق منتج"
-                        }
-                      },
-                      {
-                        "value": "other",
-                        "label": {
-                          "en": "Something else",
-                          "ar": "أمر آخر"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "budget",
-                    "type": "budget",
-                    "label": {
-                      "en": "Budget",
-                      "ar": "الميزانية"
-                    },
-                    "required": false,
-                    "options": [
-                      {
-                        "value": "lt-2k",
-                        "label": {
-                          "en": "Under $2,000",
-                          "ar": "أقل من 2,000$"
-                        }
-                      },
-                      {
-                        "value": "2-5k",
-                        "label": {
-                          "en": "$2,000–5,000",
-                          "ar": "2,000–5,000$"
-                        }
-                      },
-                      {
-                        "value": "5-10k",
-                        "label": {
-                          "en": "$5,000–10,000",
-                          "ar": "5,000–10,000$"
-                        }
-                      },
-                      {
-                        "value": "gt-10k",
-                        "label": {
-                          "en": "$10,000+",
-                          "ar": "أكثر من 10,000$"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Your brief",
-                      "ar": "الموجز"
-                    },
-                    "placeholder": {
-                      "en": "Product, timing and what success looks like",
-                      "ar": "المنتج والتوقيت وما يعنيه النجاح لك"
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "أرسل الاستفسار"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you — my team will reply within two working days.",
-                      "ar": "شكرًا لك، سيردّ فريقي خلال يومَي عمل."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "note": {
-                "en": "Press and podcast guests are welcome too.",
-                "ar": "نرحّب أيضًا بطلبات الصحافة وضيوف البودكاست."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
       }
     ],
     "settings": {
@@ -1510,33 +975,8 @@
         "en": "Food creator",
         "ar": "صانعة محتوى الطبخ"
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://instagram.com/example"
-        },
-        {
-          "platform": "tiktok",
-          "url": "https://tiktok.com/@example"
-        },
-        {
-          "platform": "youtube",
-          "url": "https://youtube.com/@example"
-        },
-        {
-          "platform": "spotify",
-          "url": "https://open.spotify.com/show/example"
-        }
-      ],
-      "contact": {
-        "email": "partners@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Muscat, Oman",
-          "ar": "مسقط، عُمان"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

@@ -137,17 +137,6 @@
             "type": "page",
             "value": "blog"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -182,17 +171,6 @@
           "link": {
             "type": "page",
             "value": "blog"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -329,19 +307,7 @@
                         "ar": "حقيبة موارد قابلة للطباعة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Download the outline",
-                      "ar": "حمّل المخطط"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/active-learning-outline.pdf"
-                    },
-                    "style": "link",
-                    "icon": "download"
-                  }
+                  ]
                 },
                 {
                   "id": "course-management",
@@ -373,19 +339,7 @@
                         "ar": "مكالمة إرشاد فردية"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Download the outline",
-                      "ar": "حمّل المخطط"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/classroom-management-outline.pdf"
-                    },
-                    "style": "link",
-                    "icon": "download"
-                  }
+                  ]
                 },
                 {
                   "id": "course-marketing",
@@ -417,19 +371,7 @@
                         "ar": "نماذج لكتابة التعريف"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Download the outline",
-                      "ar": "حمّل المخطط"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/self-marketing-outline.pdf"
-                    },
-                    "style": "link",
-                    "icon": "download"
-                  }
+                  ]
                 }
               ]
             },
@@ -467,18 +409,7 @@
                   "ar": "مكتب عليه ملاحظات الدروس وكوب شاي"
                 }
               },
-              "imageSide": "start",
-              "cta": {
-                "label": {
-                  "en": "Download my CV",
-                  "ar": "حمّل سيرتي الذاتية"
-                },
-                "link": {
-                  "type": "file",
-                  "value": "https://example.com/files/fatima-al-hajri-cv.pdf"
-                },
-                "style": "outline"
-              }
+              "imageSide": "start"
             },
             "style": {
               "background": {
@@ -526,20 +457,7 @@
                   },
                   "year": 2025,
                   "type": "article",
-                  "links": [
-                    {
-                      "id": "pub-pair-work-pdf",
-                      "label": {
-                        "en": "PDF",
-                        "ar": "PDF"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/papers/pair-work.pdf",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pub-feedback",
@@ -557,20 +475,7 @@
                   },
                   "year": 2024,
                   "type": "article",
-                  "links": [
-                    {
-                      "id": "pub-feedback-read",
-                      "label": {
-                        "en": "Read",
-                        "ar": "اقرأ"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/articles/two-minute-feedback",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pub-new-teachers",
@@ -588,20 +493,7 @@
                   },
                   "year": 2023,
                   "type": "article",
-                  "links": [
-                    {
-                      "id": "pub-new-teachers-doi",
-                      "label": {
-                        "en": "DOI",
-                        "ar": "DOI"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/doi/10.0000/oelt.2023.014",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pub-plan-debate",
@@ -619,19 +511,7 @@
                   },
                   "year": 2025,
                   "type": "report",
-                  "links": [
-                    {
-                      "id": "pub-plan-debate-pdf",
-                      "label": {
-                        "en": "Download PDF",
-                        "ar": "تنزيل PDF"
-                      },
-                      "link": {
-                        "type": "file",
-                        "value": "https://example.com/files/lesson-plan-class-debate.pdf"
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pub-plan-story",
@@ -649,19 +529,7 @@
                   },
                   "year": 2024,
                   "type": "report",
-                  "links": [
-                    {
-                      "id": "pub-plan-story-pdf",
-                      "label": {
-                        "en": "Download PDF",
-                        "ar": "تنزيل PDF"
-                      },
-                      "link": {
-                        "type": "file",
-                        "value": "https://example.com/files/lesson-plan-story-circles.pdf"
-                      }
-                    }
-                  ]
+                  "links": []
                 }
               ]
             },
@@ -877,38 +745,6 @@
               "entrance": "stagger"
             },
             "responsive": {}
-          },
-          {
-            "id": "scholar-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "anchor": "contact",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Invite me to your school",
-                "ar": "ادعني إلى مدرستك"
-              },
-              "intro": {
-                "en": "Workshops, mentoring or a talk for your conference: tell me about your teachers and what they need.",
-                "ar": "ورش عمل أو إرشاد أو محاضرة في مؤتمرك: أخبرني عن معلميك وما يحتاجون إليه."
-              },
-              "note": {
-                "en": "I reply within two working days.",
-                "ar": "أردّ خلال يومي عمل."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {}
           }
         ]
       },
@@ -984,18 +820,6 @@
                   "duration": {
                     "en": "3 hours",
                     "ar": "3 ساعات"
-                  },
-                  "cta": {
-                    "label": {
-                      "en": "Download resources",
-                      "ar": "تنزيل الموارد"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/active-learning-pack.pdf"
-                    },
-                    "style": "outline",
-                    "icon": "download"
                   }
                 },
                 {
@@ -1020,18 +844,6 @@
                   "duration": {
                     "en": "4 weeks",
                     "ar": "4 أسابيع"
-                  },
-                  "cta": {
-                    "label": {
-                      "en": "Download resources",
-                      "ar": "تنزيل الموارد"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/classroom-management-pack.pdf"
-                    },
-                    "style": "outline",
-                    "icon": "download"
                   }
                 },
                 {
@@ -1056,18 +868,6 @@
                   "duration": {
                     "en": "2 hours",
                     "ar": "ساعتان"
-                  },
-                  "cta": {
-                    "label": {
-                      "en": "Download resources",
-                      "ar": "تنزيل الموارد"
-                    },
-                    "link": {
-                      "type": "file",
-                      "value": "https://example.com/files/self-marketing-pack.pdf"
-                    },
-                    "style": "outline",
-                    "icon": "download"
                   }
                 },
                 {
@@ -1092,17 +892,6 @@
                   "duration": {
                     "en": "3 sessions",
                     "ar": "3 جلسات"
-                  },
-                  "cta": {
-                    "label": {
-                      "en": "Ask about mentoring",
-                      "ar": "استفسر عن الإرشاد"
-                    },
-                    "link": {
-                      "type": "page",
-                      "value": "contact"
-                    },
-                    "style": "outline"
                   }
                 }
               ]
@@ -1114,38 +903,6 @@
             },
             "animation": {
               "entrance": "stagger"
-            },
-            "responsive": {}
-          },
-          {
-            "id": "scholar-teaching-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "example": true,
-            "content": {
-              "heading": {
-                "en": "Planning a training day?",
-                "ar": "تخطط ليوم تدريبي؟"
-              },
-              "intro": {
-                "en": "I tailor every workshop to your school's level and goals.",
-                "ar": "أصمّم كل ورشة بما يناسب مستوى مدرستك وأهدافها."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Get in touch",
-                  "ar": "تواصل معي"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
             },
             "responsive": {}
           }
@@ -1200,20 +957,7 @@
                     "en": "A classroom study of three structures for pair speaking tasks and their effect on participation.",
                     "ar": "دراسة صفية لثلاثة أشكال من مهام المحادثة الثنائية وأثرها في المشاركة."
                   },
-                  "links": [
-                    {
-                      "id": "pa-pair-work-pdf",
-                      "label": {
-                        "en": "PDF",
-                        "ar": "PDF"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/papers/pair-work.pdf",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-plan-debate",
@@ -1231,19 +975,7 @@
                   },
                   "year": 2025,
                   "type": "report",
-                  "links": [
-                    {
-                      "id": "pa-plan-debate-pdf",
-                      "label": {
-                        "en": "Download PDF",
-                        "ar": "تنزيل PDF"
-                      },
-                      "link": {
-                        "type": "file",
-                        "value": "https://example.com/files/lesson-plan-class-debate.pdf"
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-keynote",
@@ -1261,20 +993,7 @@
                   },
                   "year": 2025,
                   "type": "talk",
-                  "links": [
-                    {
-                      "id": "pa-keynote-slides",
-                      "label": {
-                        "en": "Slides",
-                        "ar": "الشرائح"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/slides/joy-is-a-strategy",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-feedback",
@@ -1292,20 +1011,7 @@
                   },
                   "year": 2024,
                   "type": "article",
-                  "links": [
-                    {
-                      "id": "pa-feedback-read",
-                      "label": {
-                        "en": "Read",
-                        "ar": "اقرأ"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/articles/two-minute-feedback",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-plan-story",
@@ -1323,19 +1029,7 @@
                   },
                   "year": 2024,
                   "type": "report",
-                  "links": [
-                    {
-                      "id": "pa-plan-story-pdf",
-                      "label": {
-                        "en": "Download PDF",
-                        "ar": "تنزيل PDF"
-                      },
-                      "link": {
-                        "type": "file",
-                        "value": "https://example.com/files/lesson-plan-story-circles.pdf"
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-chapter",
@@ -1370,20 +1064,7 @@
                   },
                   "year": 2023,
                   "type": "article",
-                  "links": [
-                    {
-                      "id": "pa-new-teachers-doi",
-                      "label": {
-                        "en": "DOI",
-                        "ar": "DOI"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/doi/10.0000/oelt.2023.014",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "pa-panel",
@@ -1497,20 +1178,7 @@
                   },
                   "year": 2025,
                   "type": "talk",
-                  "links": [
-                    {
-                      "id": "tl-keynote-slides",
-                      "label": {
-                        "en": "Slides",
-                        "ar": "الشرائح"
-                      },
-                      "link": {
-                        "type": "url",
-                        "value": "https://example.com/slides/joy-is-a-strategy",
-                        "newTab": true
-                      }
-                    }
-                  ]
+                  "links": []
                 },
                 {
                   "id": "tl-webinar",
@@ -1589,49 +1257,6 @@
             "responsive": {}
           }
         ]
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "visibility": "public",
-        "sections": [
-          {
-            "id": "scholar-contact-page",
-            "blockType": "contact",
-            "variant": "form-details",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Let's plan something for your teachers",
-                "ar": "لنخطط معًا لشيء يفيد معلميك"
-              },
-              "intro": {
-                "en": "Workshops, mentoring, conference talks or a question about an article: write to me.",
-                "ar": "ورش عمل أو إرشاد أو محاضرات في المؤتمرات أو سؤال عن مقال: راسلني."
-              },
-              "note": {
-                "en": "Sunday to Thursday, 8 am – 3 pm (Muscat time).",
-                "ar": "من الأحد إلى الخميس، 8 صباحًا – 3 مساءً (بتوقيت مسقط)."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {}
-          }
-        ]
       }
     ],
     "globalSections": {
@@ -1643,17 +1268,6 @@
           "heading": {
             "en": "Fatima Al-Hajri",
             "ar": "فاطمة الهاجري"
-          },
-          "cta": {
-            "label": {
-              "en": "Invite me",
-              "ar": "ادعني"
-            },
-            "link": {
-              "type": "page",
-              "value": "contact"
-            },
-            "style": "primary"
           },
           "sticky": true,
           "showLanguage": true
@@ -1701,29 +1315,8 @@
         "en": "English teacher and teacher trainer",
         "ar": "معلمة لغة إنجليزية ومدربة معلمين"
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example-fatima-alhajri"
-        },
-        {
-          "platform": "x",
-          "url": "https://x.com/example_fatima"
-        },
-        {
-          "platform": "youtube",
-          "url": "https://www.youtube.com/@example-fatima"
-        }
-      ],
-      "contact": {
-        "email": "fatima@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Muscat, Oman",
-          "ar": "مسقط، عُمان"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

@@ -111,17 +111,6 @@
             "type": "anchor",
             "value": "work"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "anchor",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -145,17 +134,6 @@
           "link": {
             "type": "page",
             "value": "case-sahra"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "anchor",
-            "value": "contact"
           }
         }
       ]
@@ -230,17 +208,6 @@
                 },
                 "style": "primary",
                 "icon": "arrow-down"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Let's talk",
-                  "ar": "لنتحدث"
-                },
-                "link": {
-                  "type": "anchor",
-                  "value": "contact"
-                },
-                "style": "outline"
               },
               "scrollCue": true
             },
@@ -597,71 +564,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "aurora-cta",
-            "blockType": "cta",
-            "variant": "gradient",
-            "content": {
-              "heading": {
-                "en": "Have a story to tell? Let's talk.",
-                "ar": "لديك قصة ترويها؟ لنتحدث."
-              },
-              "intro": {
-                "en": "I take on two new identity projects each quarter. Tell me about yours.",
-                "ar": "أتولى مشروعَي هوية جديدين كل ربع سنة. أخبرني عن مشروعك."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Start a conversation",
-                  "ar": "ابدأ المحادثة"
-                },
-                "link": {
-                  "type": "anchor",
-                  "value": "contact"
-                },
-                "style": "primary",
-                "icon": "arrow-right"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "aurora-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Tell me about your project",
-                "ar": "حدّثني عن مشروعك"
-              },
-              "intro": {
-                "en": "A few lines are enough. I reply within two working days.",
-                "ar": "بضعة أسطر تكفي. أرد خلال يومَي عمل."
-              },
-              "note": {
-                "en": "Based in Doha, working with teams worldwide.",
-                "ar": "مقيمة في الدوحة وأعمل مع فرق حول العالم."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "anchor": "contact",
-            "example": true
           }
         ],
         "visibility": "public"
@@ -944,39 +846,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "aurora-case-cta",
-            "blockType": "cta",
-            "variant": "gradient",
-            "content": {
-              "heading": {
-                "en": "Want results like these?",
-                "ar": "تريد نتائج كهذه؟"
-              },
-              "intro": {
-                "en": "Tell me where your brand is today and where you want it to go.",
-                "ar": "أخبرني أين تقف علامتك اليوم وإلى أين تريد أن تصل."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Let's talk",
-                  "ar": "لنتحدث"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "home"
-                },
-                "style": "primary",
-                "icon": "arrow-right"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "seo": {
@@ -997,17 +866,6 @@
           "heading": {
             "en": "Layla Haddad",
             "ar": "ليلى حداد"
-          },
-          "cta": {
-            "label": {
-              "en": "Let's talk",
-              "ar": "لنتحدث"
-            },
-            "link": {
-              "type": "anchor",
-              "value": "contact"
-            },
-            "style": "primary"
           },
           "sticky": true,
           "showLanguage": true
@@ -1052,29 +910,8 @@
           "ar": "ليلى حداد مصممة هوية بصرية في الدوحة تساعد الشركات الناشئة والمؤسسات الثقافية في إيجاد صوتها البصري."
         }
       },
-      "social": [
-        {
-          "platform": "behance",
-          "url": "https://www.behance.net/example"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/example"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example"
-        }
-      ],
-      "contact": {
-        "email": "layla@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "West Bay, Doha, Qatar",
-          "ar": "الخليج الغربي، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Layla Haddad",

@@ -110,17 +110,6 @@
             "type": "page",
             "value": "news"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -144,17 +133,6 @@
           "link": {
             "type": "page",
             "value": "news"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact us",
-            "ar": "تواصل معنا"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -187,18 +165,6 @@
               "tagline": {
                 "en": "Helping tutoring centers in the Gulf run classes, payments and parent updates in one place.",
                 "ar": "نساعد مراكز الدروس الخصوصية في الخليج على إدارة الحصص والمدفوعات وتواصل أولياء الأمور في مكان واحد."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Book a demo",
-                  "ar": "احجز عرضًا تجريبيًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary",
-                "icon": "arrow-right"
               },
               "secondaryCta": {
                 "label": {
@@ -591,156 +557,6 @@
               "entrance": "fade"
             },
             "responsive": {}
-          },
-          {
-            "id": "founder-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "anchor": "contact",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "05 · Contact",
-                "ar": "05 · تواصل"
-              },
-              "heading": {
-                "en": "Let’s talk",
-                "ar": "لنتحدث"
-              },
-              "intro": {
-                "en": "Investor, partner, center owner or journalist — tell us who you are and we will route you to the right person.",
-                "ar": "مستثمرًا كنت أو شريكًا أو صاحب مركز أو صحفيًا، أخبرنا من أنت وسنوصلك بالشخص المناسب."
-              },
-              "form": {
-                "name": "Pitch contact",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "role",
-                    "type": "select",
-                    "label": {
-                      "en": "I am a…",
-                      "ar": "أنا…"
-                    },
-                    "required": true,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "investor",
-                        "label": {
-                          "en": "Investor",
-                          "ar": "مستثمر"
-                        }
-                      },
-                      {
-                        "value": "partner",
-                        "label": {
-                          "en": "Partner",
-                          "ar": "شريك"
-                        }
-                      },
-                      {
-                        "value": "customer",
-                        "label": {
-                          "en": "Customer (center owner)",
-                          "ar": "عميل (صاحب مركز)"
-                        }
-                      },
-                      {
-                        "value": "press",
-                        "label": {
-                          "en": "Press",
-                          "ar": "صحافة"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "company",
-                    "type": "text",
-                    "label": {
-                      "en": "Company or center",
-                      "ar": "الشركة أو المركز"
-                    },
-                    "placeholder": {
-                      "en": "Optional",
-                      "ar": "اختياري"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "placeholder": {
-                      "en": "What would you like to talk about?",
-                      "ar": "عمّ تودّ أن نتحدث؟"
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send message",
-                    "ar": "إرسال الرسالة"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you — we reply within one working day.",
-                      "ar": "شكرًا لك، نردّ خلال يوم عمل واحد."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "note": {
-                "en": "Investors: our deck is available on request.",
-                "ar": "للمستثمرين: عرضنا التقديمي متاح عند الطلب."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {}
           }
         ]
       },
@@ -925,43 +741,6 @@
               "entrance": "stagger"
             },
             "responsive": {}
-          },
-          {
-            "id": "founder-hiring",
-            "blockType": "cta",
-            "variant": "gradient",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "We’re hiring",
-                "ar": "نحن نوظّف"
-              },
-              "heading": {
-                "en": "Help us take centers off the group chat",
-                "ar": "ساعدنا على إخراج المراكز من مجموعات المحادثة"
-              },
-              "intro": {
-                "en": "Open roles in engineering, sales and customer success in Dubai, Doha and Riyadh.",
-                "ar": "وظائف شاغرة في الهندسة والمبيعات ونجاح العملاء في دبي والدوحة والرياض."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Get in touch",
-                  "ar": "تواصل معنا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary",
-                "icon": "arrow-right"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {}
           }
         ]
       },
@@ -1002,223 +781,6 @@
             "responsive": {}
           }
         ]
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "visibility": "public",
-        "sections": [
-          {
-            "id": "founder-contact-page",
-            "blockType": "contact",
-            "variant": "form-details",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "Contact us",
-                "ar": "تواصل معنا"
-              },
-              "heading": {
-                "en": "Talk to the Tutorly team",
-                "ar": "تحدّث مع فريق توتورلي"
-              },
-              "intro": {
-                "en": "Book a demo for your center, ask about partnerships or request our investor deck.",
-                "ar": "احجز عرضًا تجريبيًا لمركزك، أو اسأل عن الشراكات، أو اطلب عرضنا التقديمي للمستثمرين."
-              },
-              "form": {
-                "name": "Contact",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "role",
-                    "type": "select",
-                    "label": {
-                      "en": "I am a…",
-                      "ar": "أنا…"
-                    },
-                    "required": true,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "investor",
-                        "label": {
-                          "en": "Investor",
-                          "ar": "مستثمر"
-                        }
-                      },
-                      {
-                        "value": "partner",
-                        "label": {
-                          "en": "Partner",
-                          "ar": "شريك"
-                        }
-                      },
-                      {
-                        "value": "customer",
-                        "label": {
-                          "en": "Customer (center owner)",
-                          "ar": "عميل (صاحب مركز)"
-                        }
-                      },
-                      {
-                        "value": "press",
-                        "label": {
-                          "en": "Press",
-                          "ar": "صحافة"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": {
-                      "en": "Phone",
-                      "ar": "الهاتف"
-                    },
-                    "placeholder": {
-                      "en": "5550 0000",
-                      "ar": "5550 0000"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "placeholder": {
-                      "en": "Tell us a little about your center or fund.",
-                      "ar": "أخبرنا قليلًا عن مركزك أو صندوقك."
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send message",
-                    "ar": "إرسال الرسالة"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you — we reply within one working day.",
-                      "ar": "شكرًا لك، نردّ خلال يوم عمل واحد."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "note": {
-                "en": "Office hours: Sunday to Thursday, 9:00–18:00 Gulf time.",
-                "ar": "ساعات العمل: من الأحد إلى الخميس، 9:00–18:00 بتوقيت الخليج."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {}
-          },
-          {
-            "id": "founder-faq",
-            "blockType": "faq",
-            "variant": "accordion",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "FAQ",
-                "ar": "أسئلة شائعة"
-              },
-              "heading": {
-                "en": "Before you write",
-                "ar": "قبل أن تراسلنا"
-              },
-              "items": [
-                {
-                  "id": "founder-faq-setup",
-                  "question": {
-                    "en": "How long does it take to set up a center?",
-                    "ar": "كم يستغرق تجهيز المركز؟"
-                  },
-                  "answer": {
-                    "en": "Most centers are running within a week. We import your spreadsheet and train your coordinators for free.",
-                    "ar": "تبدأ معظم المراكز العمل خلال أسبوع. نستورد ملفاتك وندرّب منسّقيك مجانًا."
-                  }
-                },
-                {
-                  "id": "founder-faq-price",
-                  "question": {
-                    "en": "How much does Tutorly cost?",
-                    "ar": "كم تبلغ تكلفة توتورلي؟"
-                  },
-                  "answer": {
-                    "en": "A monthly fee per active student, in local currency, with no setup fee and no contract.",
-                    "ar": "رسوم شهرية عن كل طالب نشط، بالعملة المحلية، من دون رسوم تجهيز ولا عقود ملزمة."
-                  }
-                },
-                {
-                  "id": "founder-faq-invest",
-                  "question": {
-                    "en": "Are you raising?",
-                    "ar": "هل تجمعون تمويلًا حاليًا؟"
-                  },
-                  "answer": {
-                    "en": "Yes — our seed round is open until the end of the quarter. Choose “Investor” in the form and we will send the deck.",
-                    "ar": "نعم، جولتنا التأسيسية مفتوحة حتى نهاية الربع الحالي. اختر «مستثمر» في النموذج وسنرسل إليك العرض التقديمي."
-                  }
-                }
-              ]
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {}
-          }
-        ]
       }
     ],
     "globalSections": {
@@ -1230,17 +792,6 @@
           "heading": {
             "en": "Tutorly",
             "ar": "توتورلي"
-          },
-          "cta": {
-            "label": {
-              "en": "Contact us",
-              "ar": "تواصل معنا"
-            },
-            "link": {
-              "type": "page",
-              "value": "contact"
-            },
-            "style": "primary"
           },
           "sticky": true,
           "showLanguage": true
@@ -1293,29 +844,8 @@
         "en": "Software for tutoring centers",
         "ar": "برنامج لإدارة مراكز الدروس الخصوصية"
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/company/example-tutorly"
-        },
-        {
-          "platform": "x",
-          "url": "https://x.com/example_tutorly"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/example.tutorly"
-        }
-      ],
-      "contact": {
-        "email": "hello@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Dubai, United Arab Emirates",
-          "ar": "دبي، الإمارات العربية المتحدة"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

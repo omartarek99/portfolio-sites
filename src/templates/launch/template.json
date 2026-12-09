@@ -99,17 +99,6 @@
             "type": "page",
             "value": "case-studies"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -145,17 +134,6 @@
             "type": "page",
             "value": "case-bayt"
           }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ]
     },
@@ -189,17 +167,6 @@
               "tagline": {
                 "en": "Strategy, copy and design in Arabic and English — launched in weeks, measured in enquiries.",
                 "ar": "استراتيجية ومحتوى وتصميم بالعربية والإنجليزية، يُطلق خلال أسابيع ويُقاس بعدد الطلبات."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Book a call",
-                  "ar": "احجز مكالمة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                },
-                "icon": "calendar"
               },
               "secondaryCta": {
                 "label": {
@@ -960,17 +927,7 @@
                         "ar": "جاهز خلال أسبوعين"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Get started",
-                      "ar": "ابدأ الآن"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "tier-growth",
@@ -1020,17 +977,7 @@
                         "ar": "30 يومًا من التعديلات المجانية"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Choose Growth",
-                      "ar": "اختر باقة النمو"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "tier-partner",
@@ -1073,17 +1020,7 @@
                         "ar": "دعم مُقدَّم عبر واتساب"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a call",
-                      "ar": "احجز مكالمة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 }
               ]
             },
@@ -1163,52 +1100,6 @@
             },
             "responsive": {},
             "anchor": "faq",
-            "example": true
-          },
-          {
-            "id": "launch-booking",
-            "blockType": "booking",
-            "variant": "inline-calendar",
-            "content": {
-              "eyebrow": {
-                "en": "Free 20-min intro call",
-                "ar": "مكالمة تعارف مجانية لمدة 20 دقيقة"
-              },
-              "heading": {
-                "en": "Let’s plan your launch",
-                "ar": "لنخطط لإطلاقك معًا"
-              },
-              "intro": {
-                "en": "Pick a time that suits you. We will look at your current site, your goals and which plan fits — no obligation.",
-                "ar": "اختر الوقت الذي يناسبك. سنراجع موقعك الحالي وأهدافك والباقة المناسبة لك، دون أي التزام."
-              },
-              "meetingTypeIds": [],
-              "buttonLabel": {
-                "en": "See available times",
-                "ar": "اطّلع على المواعيد المتاحة"
-              },
-              "cta": {
-                "label": {
-                  "en": "Message me instead",
-                  "ar": "أو راسلني مباشرة"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "icon": "arrow-right"
-              },
-              "note": {
-                "en": "Calls in Arabic or English, Sunday to Thursday, Doha time.",
-                "ar": "المكالمات بالعربية أو الإنجليزية، من الأحد إلى الخميس، بتوقيت الدوحة."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "anchor": "book",
             "example": true
           }
         ],
@@ -1392,53 +1283,6 @@
             "style": {},
             "animation": {
               "entrance": "stagger"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "launch-cases-cta",
-            "blockType": "cta",
-            "variant": "gradient",
-            "content": {
-              "eyebrow": {
-                "en": "Your launch next?",
-                "ar": "هل إطلاقك هو التالي؟"
-              },
-              "heading": {
-                "en": "Let’s find the one number your site should move.",
-                "ar": "لنحدد الرقم الذي يجب أن يحرّكه موقعك."
-              },
-              "intro": {
-                "en": "Book a free 20-minute call and leave with a clear plan, whether we work together or not.",
-                "ar": "احجز مكالمة مجانية لمدة 20 دقيقة واخرج منها بخطة واضحة، سواء عملنا معًا أم لا."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Book a call",
-                  "ar": "احجز مكالمة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                },
-                "icon": "calendar"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "See pricing",
-                  "ar": "الأسعار"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "home"
-                },
-                "style": "outline"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
             },
             "responsive": {},
             "example": true
@@ -1674,53 +1518,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "launch-case-bayt-cta",
-            "blockType": "cta",
-            "variant": "gradient",
-            "content": {
-              "eyebrow": {
-                "en": "Your launch next?",
-                "ar": "هل إطلاقك هو التالي؟"
-              },
-              "heading": {
-                "en": "Let’s find the one number your site should move.",
-                "ar": "لنحدد الرقم الذي يجب أن يحرّكه موقعك."
-              },
-              "intro": {
-                "en": "Book a free 20-minute call and leave with a clear plan, whether we work together or not.",
-                "ar": "احجز مكالمة مجانية لمدة 20 دقيقة واخرج منها بخطة واضحة، سواء عملنا معًا أم لا."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Book a call",
-                  "ar": "احجز مكالمة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                },
-                "icon": "calendar"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "See pricing",
-                  "ar": "الأسعار"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "home"
-                },
-                "style": "outline"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public",
@@ -1730,205 +1527,6 @@
             "ar": "كيف ضاعف موقع طلبات باللغتين طلبات مخبز بيت ثلاث مرات."
           }
         }
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "launch-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Tell me about your launch",
-                "ar": "حدّثني عن إطلاقك"
-              },
-              "intro": {
-                "en": "A few lines about your business and what the site should do. I reply within one working day.",
-                "ar": "بضعة أسطر عن مشروعك وما يجب أن يحققه الموقع، وسأردّ خلال يوم عمل واحد."
-              },
-              "form": {
-                "name": "Project enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "business",
-                    "type": "text",
-                    "label": {
-                      "en": "Business",
-                      "ar": "اسم المشروع"
-                    },
-                    "placeholder": {
-                      "en": "Bayt Bakery",
-                      "ar": "مخبز بيت"
-                    },
-                    "required": false,
-                    "half": true
-                  },
-                  {
-                    "id": "plan",
-                    "type": "select",
-                    "label": {
-                      "en": "Plan",
-                      "ar": "الباقة"
-                    },
-                    "required": false,
-                    "half": true,
-                    "options": [
-                      {
-                        "value": "starter",
-                        "label": {
-                          "en": "Starter",
-                          "ar": "البداية"
-                        }
-                      },
-                      {
-                        "value": "growth",
-                        "label": {
-                          "en": "Growth",
-                          "ar": "النمو"
-                        }
-                      },
-                      {
-                        "value": "partner",
-                        "label": {
-                          "en": "Partner",
-                          "ar": "الشراكة"
-                        }
-                      },
-                      {
-                        "value": "unsure",
-                        "label": {
-                          "en": "Not sure yet",
-                          "ar": "لم أقرر بعد"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "What should the site do?",
-                      "ar": "ما الذي يجب أن يحققه الموقع؟"
-                    },
-                    "placeholder": {
-                      "en": "More orders, more bookings…",
-                      "ar": "طلبات أكثر، حجوزات أكثر…"
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "إرسال الطلب"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you — I will reply within one working day.",
-                      "ar": "شكرًا لك، سأردّ خلال يوم عمل واحد."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "note": {
-                "en": "Prefer to talk? Book a free 20-minute call.",
-                "ar": "تفضّل الحديث؟ احجز مكالمة مجانية لمدة 20 دقيقة."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "map": {
-                "enabled": false,
-                "query": ""
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "launch-contact-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "eyebrow": {
-                "en": "Free 20-min intro call",
-                "ar": "مكالمة تعارف مجانية لمدة 20 دقيقة"
-              },
-              "heading": {
-                "en": "Rather talk it through?",
-                "ar": "تفضّل أن نتحدث؟"
-              },
-              "intro": {
-                "en": "Pick a slot and we will plan your launch together.",
-                "ar": "اختر موعدًا وسنخطط لإطلاقك معًا."
-              },
-              "meetingTypeIds": [],
-              "buttonLabel": {
-                "en": "Book a call",
-                "ar": "احجز مكالمة"
-              },
-              "note": {
-                "en": "Sunday to Thursday, Doha time.",
-                "ar": "من الأحد إلى الخميس بتوقيت الدوحة."
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
       }
     ],
     "globalSections": {
@@ -1941,18 +1539,6 @@
             "en": "Sara Mansour",
             "ar": "سارة منصور"
           },
-          "cta": {
-            "label": {
-              "en": "Book a call",
-              "ar": "احجز مكالمة"
-            },
-            "link": {
-              "type": "booking",
-              "value": ""
-            },
-            "style": "primary",
-            "icon": "calendar"
-          },
           "sticky": true,
           "showLanguage": true
         },
@@ -1961,35 +1547,6 @@
           "entrance": "none"
         },
         "responsive": {}
-      },
-      "announcementBar": {
-        "id": "launch-announcement",
-        "blockType": "announcement",
-        "variant": "bar",
-        "content": {
-          "text": {
-            "en": "Free 20-minute intro call — 2 launch slots left for April.",
-            "ar": "مكالمة تعارف مجانية لمدة 20 دقيقة، وبقي موعدان للإطلاق في أبريل."
-          },
-          "cta": {
-            "label": {
-              "en": "Book a call",
-              "ar": "احجز مكالمة"
-            },
-            "link": {
-              "type": "booking",
-              "value": ""
-            },
-            "icon": "arrow-right"
-          },
-          "dismissible": true
-        },
-        "style": {},
-        "animation": {
-          "entrance": "none"
-        },
-        "responsive": {},
-        "example": true
       },
       "footer": {
         "id": "launch-footer",
@@ -2025,29 +1582,8 @@
           "ar": "تساعد سارة منصور الشركات الصغيرة في الخليج على إطلاق مواقع ثنائية اللغة تجلب العملاء."
         }
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/example"
-        },
-        {
-          "platform": "x",
-          "url": "https://x.com/example"
-        }
-      ],
-      "contact": {
-        "email": "sara@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Msheireb, Doha, Qatar",
-          "ar": "مشيرب، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Sara Mansour",

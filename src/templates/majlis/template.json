@@ -115,17 +115,6 @@
             "type": "page",
             "value": "articles"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -149,17 +138,6 @@
           "link": {
             "type": "page",
             "value": "articles"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -190,16 +168,6 @@
               "tagline": {
                 "en": "Dr. Abdullah Al-Kuwari",
                 "ar": "Dr. Abdullah Al-Kuwari"
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Request a consultation",
-                  "ar": "اطلب استشارة"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                }
               },
               "secondaryCta": {
                 "label": {
@@ -541,38 +509,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "majlis-contact",
-            "blockType": "contact",
-            "variant": "split-map",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Let us discuss your project",
-                "ar": "لنتحدث عن مشروعكم"
-              },
-              "intro": {
-                "en": "For consultations, speaking invitations or research collaboration, send a short note and my office will respond within two working days.",
-                "ar": "للاستشارات أو دعوات المحاضرات أو التعاون البحثي، أرسلوا رسالة موجزة وسيردّ مكتبي خلال يومَي عمل."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "map": {
-                "enabled": false,
-                "query": ""
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
-            "example": true
           }
         ],
         "visibility": "public"
@@ -868,49 +804,6 @@
           }
         ],
         "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "majlis-contact-form",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Office of Dr. Abdullah Al-Kuwari",
-                "ar": "مكتب د. عبدالله الكواري"
-              },
-              "intro": {
-                "en": "Please include your organisation, the nature of the request and any timelines.",
-                "ar": "يُرجى ذكر الجهة وطبيعة الطلب وأي مواعيد مرتبطة به."
-              },
-              "note": {
-                "en": "Office hours: Sunday to Thursday, 8:00–15:00.",
-                "ar": "ساعات العمل: من الأحد إلى الخميس، ٨:٠٠ – ١٥:٠٠."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
       }
     ],
     "globalSections": {
@@ -922,16 +815,6 @@
           "heading": {
             "en": "Dr. Abdullah Al-Kuwari",
             "ar": "د. عبدالله الكواري"
-          },
-          "cta": {
-            "label": {
-              "en": "Request a consultation",
-              "ar": "اطلب استشارة"
-            },
-            "link": {
-              "type": "page",
-              "value": "contact"
-            }
           },
           "sticky": true,
           "showLanguage": true
@@ -984,29 +867,8 @@
         "en": "Advisor in education policy and institutional development",
         "ar": "مستشار في السياسات التعليمية والتطوير المؤسسي"
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://linkedin.com/in/example"
-        },
-        {
-          "platform": "x",
-          "url": "https://x.com/example"
-        },
-        {
-          "platform": "email",
-          "url": "mailto:office@example.com"
-        }
-      ],
-      "contact": {
-        "email": "office@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Tower 3, West Bay, Doha, Qatar",
-          "ar": "البرج ٣، الخليج الغربي، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

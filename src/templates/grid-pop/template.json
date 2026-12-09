@@ -406,11 +406,6 @@
                     "Side project",
                     "Motion"
                   ],
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/plantly",
-                    "newTab": true
-                  },
                   "year": "2024"
                 },
                 {
@@ -709,170 +704,6 @@
             "responsive": {},
             "anchor": "about",
             "example": true
-          },
-          {
-            "id": "gridpop-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Let’s make something loud",
-                "ar": "لنصنع شيئًا لافتًا"
-              },
-              "intro": {
-                "en": "Got an app that needs more joy and fewer taps? I have room for one new project this spring.",
-                "ar": "لديك تطبيق يحتاج إلى متعة أكثر ولمسات أقل؟ لديّ متّسع لمشروع جديد واحد هذا الربيع."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Say hello",
-                  "ar": "قل مرحبًا"
-                },
-                "link": {
-                  "type": "email",
-                  "value": "khalid@example.com"
-                }
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "See case studies",
-                  "ar": "دراسات الحالة"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "qareeb"
-                }
-              }
-            },
-            "style": {
-              "background": {
-                "type": "secondary"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "gridpop-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Tell me about your project",
-                "ar": "حدّثني عن مشروعك"
-              },
-              "intro": {
-                "en": "A few lines are enough. I reply within two working days.",
-                "ar": "تكفي بضعة أسطر، وأردّ خلال يومي عمل."
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "form": {
-                "name": "Project enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "type",
-                    "type": "select",
-                    "label": {
-                      "en": "Project type",
-                      "ar": "نوع المشروع"
-                    },
-                    "required": true,
-                    "options": [
-                      {
-                        "value": "app",
-                        "label": {
-                          "en": "Mobile app",
-                          "ar": "تطبيق جوّال"
-                        }
-                      },
-                      {
-                        "value": "web",
-                        "label": {
-                          "en": "Web app or dashboard",
-                          "ar": "تطبيق ويب أو لوحة تحكم"
-                        }
-                      },
-                      {
-                        "value": "system",
-                        "label": {
-                          "en": "Design system",
-                          "ar": "نظام تصميم"
-                        }
-                      },
-                      {
-                        "value": "audit",
-                        "label": {
-                          "en": "UX audit",
-                          "ar": "تقييم تجربة المستخدم"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "required": true,
-                    "placeholder": {
-                      "en": "What are you building, and for whom?",
-                      "ar": "ماذا تبني، ولمن؟"
-                    }
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send it",
-                    "ar": "أرسل"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Got it! I will get back to you within two working days.",
-                      "ar": "وصلتني رسالتك! سأردّ عليك خلال يومي عمل."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1108,51 +939,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "gridpop-qareeb-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Want results like these?",
-                "ar": "تريد نتائج كهذه؟"
-              },
-              "intro": {
-                "en": "Tell me about your app and where people get stuck.",
-                "ar": "حدّثني عن تطبيقك وأين يتعثّر الناس فيه."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Say hello",
-                  "ar": "قل مرحبًا"
-                },
-                "link": {
-                  "type": "email",
-                  "value": "khalid@example.com"
-                }
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Back to all work",
-                  "ar": "العودة إلى الأعمال"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "home"
-                }
-              }
-            },
-            "style": {
-              "background": {
-                "type": "accent"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1372,51 +1158,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "gridpop-souq-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Want results like these?",
-                "ar": "تريد نتائج كهذه؟"
-              },
-              "intro": {
-                "en": "Tell me about your app and where people get stuck.",
-                "ar": "حدّثني عن تطبيقك وأين يتعثّر الناس فيه."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Say hello",
-                  "ar": "قل مرحبًا"
-                },
-                "link": {
-                  "type": "email",
-                  "value": "khalid@example.com"
-                }
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Back to all work",
-                  "ar": "العودة إلى الأعمال"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "home"
-                }
-              }
-            },
-            "style": {
-              "background": {
-                "type": "accent"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1455,16 +1196,6 @@
                 },
                 "width": 1380,
                 "height": 552
-              },
-              "cta": {
-                "label": {
-                  "en": "Say hello",
-                  "ar": "قل مرحبًا"
-                },
-                "link": {
-                  "type": "email",
-                  "value": "khalid@example.com"
-                }
               }
             },
             "style": {},
@@ -1694,41 +1425,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "gridpop-about-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Let’s make something loud",
-                "ar": "لنصنع شيئًا لافتًا"
-              },
-              "intro": {
-                "en": "Coffee in Dubai or a call anywhere.",
-                "ar": "قهوة في دبي أو مكالمة من أي مكان."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Say hello",
-                  "ar": "قل مرحبًا"
-                },
-                "link": {
-                  "type": "email",
-                  "value": "khalid@example.com"
-                }
-              }
-            },
-            "style": {
-              "background": {
-                "type": "secondary"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1743,16 +1439,6 @@
           "heading": {
             "en": "Khalid Rahman",
             "ar": "خالد رحمن"
-          },
-          "cta": {
-            "label": {
-              "en": "Say hello",
-              "ar": "قل مرحبًا"
-            },
-            "link": {
-              "type": "email",
-              "value": "khalid@example.com"
-            }
           },
           "sticky": true,
           "showLanguage": true
@@ -1797,33 +1483,8 @@
           "ar": "خالد رحمن مصمم واجهات وتجربة مستخدم في دبي يصنع تطبيقات يستمتع بها الناس."
         }
       },
-      "social": [
-        {
-          "platform": "dribbble",
-          "url": "https://example.com/dribbble/khalid"
-        },
-        {
-          "platform": "behance",
-          "url": "https://example.com/behance/khalid"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://example.com/linkedin/khalid"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://example.com/instagram/khalid"
-        }
-      ],
-      "contact": {
-        "email": "khalid@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Dubai Design District, Dubai, UAE",
-          "ar": "حي دبي للتصميم، دبي، الإمارات"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Khalid Rahman",

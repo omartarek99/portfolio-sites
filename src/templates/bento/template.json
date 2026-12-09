@@ -85,31 +85,7 @@
     "navigation": {
       "style": "minimal",
       "header": [],
-      "footer": [
-        {
-          "id": "nav-foot-linkedin",
-          "label": {
-            "en": "LinkedIn",
-            "ar": "لينكدإن"
-          },
-          "link": {
-            "type": "url",
-            "value": "https://www.linkedin.com/in/example-mona-alsayed",
-            "newTab": true
-          }
-        },
-        {
-          "id": "nav-foot-email",
-          "label": {
-            "en": "Email",
-            "ar": "البريد"
-          },
-          "link": {
-            "type": "email",
-            "value": "mona@example.com"
-          }
-        }
-      ]
+      "footer": []
     },
     "pages": [
       {
@@ -236,11 +212,6 @@
                       "ar": "لوحة مخطِّط الرحلات"
                     }
                   },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/rahal-planner",
-                    "newTab": true
-                  },
                   "year": "2026"
                 },
                 {
@@ -276,27 +247,6 @@
                   "kind": "social",
                   "platform": "github",
                   "handle": "example-mona"
-                },
-                {
-                  "id": "bento-contact",
-                  "kind": "contact",
-                  "size": "md",
-                  "label": {
-                    "en": "Open to coffee chats",
-                    "ar": "متاحة لفنجان قهوة وحديث"
-                  },
-                  "title": {
-                    "en": "Say hi",
-                    "ar": "قل مرحبًا"
-                  },
-                  "description": {
-                    "en": "mona@example.com — I reply within a day.",
-                    "ar": "mona@example.com — أردّ خلال يوم واحد."
-                  },
-                  "link": {
-                    "type": "email",
-                    "value": "mona@example.com"
-                  }
                 }
               ]
             },
@@ -370,11 +320,6 @@
                   "description": {
                     "en": "A free tool that tells Gulf travellers exactly which documents to bring.",
                     "ar": "أداة مجانية تخبر مسافري الخليج بالمستندات المطلوبة بالضبط."
-                  },
-                  "link": {
-                    "type": "url",
-                    "value": "https://example.com/visa-checklist",
-                    "newTab": true
                   }
                 },
                 {
@@ -530,29 +475,8 @@
         "en": "Product manager",
         "ar": "مديرة منتجات"
       },
-      "social": [
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example-mona-alsayed"
-        },
-        {
-          "platform": "x",
-          "url": "https://x.com/example_mona"
-        },
-        {
-          "platform": "github",
-          "url": "https://github.com/example-mona"
-        }
-      ],
-      "contact": {
-        "email": "mona@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Doha, Qatar",
-          "ar": "الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

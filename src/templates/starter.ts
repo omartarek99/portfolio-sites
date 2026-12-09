@@ -61,15 +61,6 @@ export function starterContent(options: StarterOptions = {}): SiteContent {
       },
     },
   })
-  const contact = createSection('contact', undefined, {
-    id: 'starter-contact',
-    anchor: 'contact',
-    content: {
-      heading: { en: 'Get in touch', ar: 'تواصل معي' },
-      text: { en: 'Add your email, phone or a contact form.', ar: 'أضف بريدك الإلكتروني أو هاتفك أو نموذج تواصل.' },
-    },
-  })
-
   return {
     version: CURRENT_SITE_VERSION,
     locales: options.locales ?? ['en', 'ar'],
@@ -78,7 +69,6 @@ export function starterContent(options: StarterOptions = {}): SiteContent {
       style: 'top',
       header: [
         { id: 'nav-about', label: { en: 'About', ar: 'نبذة' }, link: { type: 'anchor', value: 'about' } },
-        { id: 'nav-contact', label: { en: 'Contact', ar: 'تواصل' }, link: { type: 'anchor', value: 'contact' } },
       ],
       footer: [],
     },
@@ -88,7 +78,7 @@ export function starterContent(options: StarterOptions = {}): SiteContent {
         slug: '',
         title: { en: 'Home', ar: 'الرئيسية' },
         type: 'standard',
-        sections: [hero, about, contact],
+        sections: [hero, about],
         visibility: 'public',
       },
     ],

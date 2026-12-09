@@ -104,17 +104,6 @@
             "type": "page",
             "value": "about"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -149,17 +138,6 @@
           "link": {
             "type": "page",
             "value": "about"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -208,17 +186,6 @@
                 },
                 "style": "primary",
                 "icon": "play"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "Book a shoot",
-                  "ar": "احجز تصويرًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "outline"
               },
               "image": {
                 "url": "/stock/photo/madrid.jpg",
@@ -623,86 +590,6 @@
               "entrance": "reveal-mask"
             },
             "responsive": {}
-          },
-          {
-            "id": "motion-reel-cta",
-            "blockType": "cta",
-            "variant": "with-image",
-            "example": true,
-            "content": {
-              "heading": {
-                "en": "Let's make your next film",
-                "ar": "لنصنع فيلمك القادم"
-              },
-              "intro": {
-                "en": "Tell me about your idea, your date and your audience. I'll come back with a plan within 48 hours.",
-                "ar": "أخبرني بفكرتك وموعدك وجمهورك، وسأعود إليك بخطة خلال 48 ساعة."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Start a project",
-                  "ar": "ابدأ مشروعًا"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary"
-              },
-              "secondaryCta": {
-                "label": {
-                  "en": "WhatsApp me",
-                  "ar": "راسلني على واتساب"
-                },
-                "link": {
-                  "type": "whatsapp",
-                  "value": "+97477418054"
-                },
-                "style": "outline"
-              },
-              "image": {
-                "url": "/stock/photo/vr-redblue.jpg",
-                "width": 740,
-                "height": 740,
-                "alt": {
-                  "en": "Abstract frame in ink tones",
-                  "ar": "لقطة تجريدية بدرجات الحبر"
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {}
-          },
-          {
-            "id": "motion-reel-contact",
-            "blockType": "contact",
-            "variant": "minimal",
-            "anchor": "contact",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Say hello",
-                "ar": "قل مرحبًا"
-              },
-              "note": {
-                "en": "Based in Dubai, shooting across the Gulf.",
-                "ar": "مقيم في دبي، وأصوّر في أنحاء الخليج."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {}
           }
         ]
       },
@@ -885,34 +772,6 @@
             "style": {},
             "animation": {
               "entrance": "stagger"
-            },
-            "responsive": {}
-          },
-          {
-            "id": "motion-reel-work-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "example": true,
-            "content": {
-              "heading": {
-                "en": "Have a brief?",
-                "ar": "لديك فكرة مشروع؟"
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Send it over",
-                  "ar": "أرسلها إليّ"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
             },
             "responsive": {}
           }
@@ -1203,49 +1062,6 @@
             "responsive": {}
           }
         ]
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "visibility": "public",
-        "sections": [
-          {
-            "id": "motion-reel-contact-page",
-            "blockType": "contact",
-            "variant": "form-details",
-            "example": true,
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Let's make your next film",
-                "ar": "لنصنع فيلمك القادم"
-              },
-              "intro": {
-                "en": "Share your idea, your date and your budget range. I'll reply within 48 hours.",
-                "ar": "شاركني فكرتك وموعدك ونطاق ميزانيتك، وسأردّ خلال 48 ساعة."
-              },
-              "note": {
-                "en": "Available for shoots across the UAE, Oman and Qatar.",
-                "ar": "متاح للتصوير في الإمارات وعُمان وقطر."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {}
-          }
-        ]
       }
     ],
     "globalSections": {
@@ -1304,29 +1120,8 @@
         "en": "Director and editor, Tariq Films",
         "ar": "مخرج ومونتير، طارق فيلمز"
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://instagram.com/example.tariqfilms"
-        },
-        {
-          "platform": "youtube",
-          "url": "https://www.youtube.com/@example-tariqfilms"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://www.linkedin.com/in/example-tariq-hamdan"
-        }
-      ],
-      "contact": {
-        "email": "hello@tariqfilms.example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Dubai, United Arab Emirates",
-          "ar": "دبي، الإمارات العربية المتحدة"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

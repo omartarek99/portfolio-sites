@@ -109,17 +109,6 @@
             "type": "page",
             "value": "blog"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -143,28 +132,6 @@
           "link": {
             "type": "page",
             "value": "blog"
-          }
-        },
-        {
-          "id": "foot-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
-        },
-        {
-          "id": "foot-book",
-          "label": {
-            "en": "Book a session",
-            "ar": "احجز جلسة"
-          },
-          "link": {
-            "type": "booking",
-            "value": ""
           }
         }
       ]
@@ -199,17 +166,6 @@
               "tagline": {
                 "en": "Calm, practical sessions that help you understand your strengths, tell your story and walk into interviews with confidence.",
                 "ar": "جلسات هادئة وعملية تساعدك على فهم نقاط قوتك، ورواية قصتك، ودخول المقابلات بثقة."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Book a session",
-                  "ar": "احجز جلسة"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                },
-                "icon": "calendar"
               },
               "secondaryCta": {
                 "label": {
@@ -307,17 +263,7 @@
                         "ar": "رسالة متابعة واحدة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "bloom-svc-cv",
@@ -360,17 +306,7 @@
                         "ar": "ملاحظات على كل إجابة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "bloom-svc-workshop",
@@ -414,17 +350,7 @@
                         "ar": "أسعار خاصة للمدارس والفرق"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 }
               ]
             },
@@ -452,16 +378,6 @@
               "body": {
                 "en": "I taught English for eight years before moving into career guidance. I know how it feels to love your work and still wonder what comes next. Today I help teachers and new graduates find their direction, write CVs that sound like them and prepare for interviews without the panic. My sessions are warm, honest and always end with a clear next step.",
                 "ar": "درّستُ اللغة الإنجليزية ثماني سنوات قبل أن أتّجه إلى الإرشاد المهني، وأعرف شعور أن تحب عملك وتتساءل مع ذلك عن الخطوة التالية. أساعد اليوم المعلمين والخريجين الجدد على تحديد وجهتهم، وكتابة سيرة ذاتية تشبههم، والاستعداد للمقابلات دون توتر. جلساتي دافئة وصريحة، وتنتهي دائمًا بخطوة واضحة."
-              },
-              "cta": {
-                "label": {
-                  "en": "Book a free intro call",
-                  "ar": "احجز مكالمة تعارف مجانية"
-                },
-                "link": {
-                  "type": "booking",
-                  "value": ""
-                }
               }
             },
             "style": {},
@@ -668,56 +584,6 @@
             "example": true
           },
           {
-            "id": "bloom-booking",
-            "blockType": "booking",
-            "variant": "inline-calendar",
-            "content": {
-              "eyebrow": {
-                "en": "Book a session",
-                "ar": "احجز جلسة"
-              },
-              "heading": {
-                "en": "Let's find your next step together",
-                "ar": "لنكتشف خطوتك التالية معًا"
-              },
-              "intro": {
-                "en": "Pick a time that suits you. Your first 20-minute call is free.",
-                "ar": "اختر الوقت الذي يناسبك، فمكالمتك الأولى لمدة ٢٠ دقيقة مجانية."
-              },
-              "meetingTypeIds": [],
-              "buttonLabel": {
-                "en": "See available times",
-                "ar": "اطّلع على المواعيد المتاحة"
-              },
-              "cta": {
-                "label": {
-                  "en": "Message me instead",
-                  "ar": "أو راسلني"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "icon": "arrow-right"
-              },
-              "note": {
-                "en": "Sessions in Arabic or English, Sunday to Thursday.",
-                "ar": "الجلسات بالعربية أو الإنجليزية، من الأحد إلى الخميس."
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "booking",
-            "example": true
-          },
-          {
             "id": "bloom-faq",
             "blockType": "faq",
             "variant": "accordion",
@@ -794,62 +660,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "bloom-newsletter",
-            "blockType": "newsletter",
-            "variant": "inline",
-            "content": {
-              "eyebrow": {
-                "en": "Free guide",
-                "ar": "دليل مجاني"
-              },
-              "heading": {
-                "en": "10 ways to stand out in your next interview",
-                "ar": "١٠ طرق لتتميّز في مقابلتك القادمة"
-              },
-              "intro": {
-                "en": "A short, practical guide plus one encouraging email a month. No spam, ever.",
-                "ar": "دليل قصير وعملي، ورسالة مشجّعة واحدة كل شهر. بلا رسائل مزعجة أبدًا."
-              },
-              "buttonLabel": {
-                "en": "Send me the guide",
-                "ar": "أرسلي لي الدليل"
-              },
-              "note": {
-                "en": "Unsubscribe with one click.",
-                "ar": "يمكنك إلغاء الاشتراك بنقرة واحدة."
-              },
-              "incentive": {
-                "title": {
-                  "en": "Free PDF guide",
-                  "ar": "دليل PDF مجاني"
-                },
-                "description": {
-                  "en": "12 pages · 10 minutes to read",
-                  "ar": "١٢ صفحة · ١٠ دقائق قراءة"
-                },
-                "image": {
-                  "url": "/stock/photo/p-pool.jpg",
-                  "width": 498,
-                  "height": 332,
-                  "alt": {
-                    "en": "Notebook and coffee on a desk",
-                    "ar": "دفتر وقهوة على مكتب"
-                  }
-                }
-              }
-            },
-            "style": {
-              "background": {
-                "type": "accent"
-              }
-            },
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -922,17 +732,7 @@
                         "ar": "رسالة متابعة واحدة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "bloom-svc-cv-p",
@@ -975,17 +775,7 @@
                         "ar": "ملاحظات على كل إجابة"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 },
                 {
                   "id": "bloom-svc-workshop-p",
@@ -1029,17 +819,7 @@
                         "ar": "أسعار خاصة للمدارس والفرق"
                       }
                     }
-                  ],
-                  "cta": {
-                    "label": {
-                      "en": "Book a session",
-                      "ar": "احجز جلسة"
-                    },
-                    "link": {
-                      "type": "booking",
-                      "value": ""
-                    }
-                  }
+                  ]
                 }
               ]
             },
@@ -1187,40 +967,6 @@
             "example": true
           },
           {
-            "id": "bloom-programs-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "eyebrow": {
-                "en": "Ready when you are",
-                "ar": "جاهزة متى كنت جاهزًا"
-              },
-              "heading": {
-                "en": "Book your first session",
-                "ar": "احجز جلستك الأولى"
-              },
-              "intro": {
-                "en": "Not sure which program? Start with the free 20-minute call.",
-                "ar": "لم تحدد البرنامج بعد؟ ابدأ بالمكالمة المجانية لمدة ٢٠ دقيقة."
-              },
-              "meetingTypeIds": [],
-              "buttonLabel": {
-                "en": "Book a session",
-                "ar": "احجز جلسة"
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "zoom"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
             "id": "bloom-programs-faq",
             "blockType": "faq",
             "variant": "two-column",
@@ -1338,104 +1084,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "bloom-blog-newsletter",
-            "blockType": "newsletter",
-            "variant": "card",
-            "content": {
-              "heading": {
-                "en": "Get the free interview guide",
-                "ar": "احصل على دليل المقابلات المجاني"
-              },
-              "intro": {
-                "en": "Ten ideas you can use this week, straight to your inbox.",
-                "ar": "عشر أفكار يمكنك تطبيقها هذا الأسبوع، تصلك إلى بريدك."
-              },
-              "buttonLabel": {
-                "en": "Send me the guide",
-                "ar": "أرسلي لي الدليل"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "bloom-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Say hello — I'd love to hear from you",
-                "ar": "قل مرحبًا، يسعدني أن أسمع منك"
-              },
-              "intro": {
-                "en": "Tell me a little about where you are and what you are hoping for. I reply to every message myself.",
-                "ar": "أخبرني قليلًا عن وضعك وما تطمح إليه. أردّ على كل رسالة بنفسي."
-              },
-              "note": {
-                "en": "I reply within one working day, Sunday to Thursday.",
-                "ar": "أردّ خلال يوم عمل واحد، من الأحد إلى الخميس."
-              },
-              "showDetails": true,
-              "showSocial": true
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "bloom-contact-booking",
-            "blockType": "booking",
-            "variant": "button-modal",
-            "content": {
-              "heading": {
-                "en": "Prefer to talk?",
-                "ar": "تفضّل الحديث مباشرة؟"
-              },
-              "intro": {
-                "en": "Book a free 20-minute intro call at a time that suits you.",
-                "ar": "احجز مكالمة تعارف مجانية لمدة ٢٠ دقيقة في الوقت الذي يناسبك."
-              },
-              "meetingTypeIds": [],
-              "buttonLabel": {
-                "en": "Book a session",
-                "ar": "احجز جلسة"
-              }
-            },
-            "style": {
-              "background": {
-                "type": "surface"
-              }
-            },
-            "animation": {
-              "entrance": "slide-up"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1450,17 +1098,6 @@
           "heading": {
             "en": "Hana Ibrahim",
             "ar": "هناء إبراهيم"
-          },
-          "cta": {
-            "label": {
-              "en": "Book a session",
-              "ar": "احجز جلسة"
-            },
-            "link": {
-              "type": "booking",
-              "value": ""
-            },
-            "icon": "calendar"
           },
           "sticky": true,
           "showLanguage": true
@@ -1495,35 +1132,6 @@
           "entrance": "none"
         },
         "responsive": {}
-      },
-      "announcementBar": {
-        "id": "bloom-announcement",
-        "blockType": "announcement",
-        "variant": "bar",
-        "content": {
-          "text": {
-            "en": "Free 20-minute intro calls this week — two spots left.",
-            "ar": "مكالمات تعارف مجانية لمدة ٢٠ دقيقة هذا الأسبوع — بقي موعدان."
-          },
-          "cta": {
-            "label": {
-              "en": "Book a session",
-              "ar": "احجز جلسة"
-            },
-            "link": {
-              "type": "booking",
-              "value": ""
-            },
-            "icon": "arrow-right"
-          },
-          "dismissible": true
-        },
-        "style": {},
-        "animation": {
-          "entrance": "none"
-        },
-        "responsive": {},
-        "example": true
       }
     },
     "settings": {
@@ -1542,29 +1150,8 @@
         "en": "Career coach",
         "ar": "مرشدة مهنية"
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://instagram.com/example"
-        },
-        {
-          "platform": "linkedin",
-          "url": "https://linkedin.com/in/example"
-        },
-        {
-          "platform": "whatsapp",
-          "url": "https://wa.me/97477418054"
-        }
-      ],
-      "contact": {
-        "email": "hana@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "West Bay, Doha, Qatar",
-          "ar": "الخليج الغربي، الدوحة، قطر"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false
     }
   }

@@ -123,17 +123,6 @@
             "type": "page",
             "value": "commissions"
           }
-        },
-        {
-          "id": "nav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
-          }
         }
       ],
       "footer": [
@@ -157,17 +146,6 @@
           "link": {
             "type": "page",
             "value": "commissions"
-          }
-        },
-        {
-          "id": "fnav-contact",
-          "label": {
-            "en": "Contact",
-            "ar": "تواصل"
-          },
-          "link": {
-            "type": "page",
-            "value": "contact"
           }
         }
       ]
@@ -429,18 +407,7 @@
                   },
                   "year": "2024"
                 }
-              ],
-              "cta": {
-                "label": {
-                  "en": "Enquire about a work",
-                  "ar": "استفسر عن عمل"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "outline"
-              }
+              ]
             },
             "style": {},
             "animation": {
@@ -604,210 +571,6 @@
             },
             "responsive": {},
             "anchor": "commissions",
-            "example": true
-          },
-          {
-            "id": "atelier-newsletter",
-            "blockType": "newsletter",
-            "variant": "card",
-            "content": {
-              "eyebrow": {
-                "en": "Newsletter",
-                "ar": "النشرة البريدية"
-              },
-              "heading": {
-                "en": "Studio notes, once a month",
-                "ar": "ملاحظات من المرسم، مرة كل شهر"
-              },
-              "intro": {
-                "en": "New works before they go on show, exhibition dates and the occasional story from the desk.",
-                "ar": "أعمال جديدة قبل عرضها، ومواعيد المعارض، وحكاية من طاولة العمل بين حين وآخر."
-              },
-              "buttonLabel": {
-                "en": "Subscribe",
-                "ar": "اشترك"
-              },
-              "note": {
-                "en": "One email a month. Unsubscribe anytime.",
-                "ar": "رسالة واحدة في الشهر. يمكنك إلغاء الاشتراك متى شئت."
-              },
-              "incentive": {
-                "title": {
-                  "en": "A free printable alphabet sheet",
-                  "ar": "لوحة حروف مجانية للطباعة"
-                },
-                "description": {
-                  "en": "The 28 letters in Diwani, ready to trace with any pen.",
-                  "ar": "الحروف الثمانية والعشرون بالخط الديواني، جاهزة للتدرّب عليها بأي قلم."
-                },
-                "image": {
-                  "url": "/stock/photo/colosseum.jpg",
-                  "alt": {
-                    "en": "Calligraphy practice sheet",
-                    "ar": "لوحة تدريب على الخط"
-                  },
-                  "width": 512,
-                  "height": 374,
-                  "filter": "warm"
-                }
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          },
-          {
-            "id": "atelier-contact",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Enquire about a work",
-                "ar": "استفسر عن عمل"
-              },
-              "intro": {
-                "en": "Ask about an available artwork, a commission or a studio visit.",
-                "ar": "اسأل عن عمل متاح أو عمل بالطلب أو زيارة للمرسم."
-              },
-              "form": {
-                "name": "Artwork enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "enquiry",
-                    "type": "select",
-                    "label": {
-                      "en": "I am enquiring about",
-                      "ar": "أستفسر عن"
-                    },
-                    "required": true,
-                    "options": [
-                      {
-                        "value": "artwork",
-                        "label": {
-                          "en": "An available artwork",
-                          "ar": "عمل فني متاح"
-                        }
-                      },
-                      {
-                        "value": "commission",
-                        "label": {
-                          "en": "A commission",
-                          "ar": "عمل بالطلب"
-                        }
-                      },
-                      {
-                        "value": "exhibition",
-                        "label": {
-                          "en": "An exhibition or collaboration",
-                          "ar": "معرض أو تعاون"
-                        }
-                      },
-                      {
-                        "value": "workshop",
-                        "label": {
-                          "en": "A calligraphy workshop",
-                          "ar": "ورشة خط عربي"
-                        }
-                      },
-                      {
-                        "value": "other",
-                        "label": {
-                          "en": "Something else",
-                          "ar": "أمر آخر"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "artwork",
-                    "type": "text",
-                    "label": {
-                      "en": "Artwork title (if any)",
-                      "ar": "اسم العمل (إن وُجد)"
-                    },
-                    "placeholder": {
-                      "en": "e.g. Night Script",
-                      "ar": "مثلًا: كتابة الليل"
-                    },
-                    "required": false
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "placeholder": {
-                      "en": "Tell me about the space, the occasion or the words you have in mind.",
-                      "ar": "حدّثيني عن المكان أو المناسبة أو الكلمات التي تفكّر فيها."
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "إرسال الاستفسار"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you. I read every enquiry myself and reply within three days.",
-                      "ar": "شكرًا لك. أقرأ كل استفسار بنفسي وأرد خلال ثلاثة أيام."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "note": {
-                "en": "Studio visits by appointment, Sunday to Thursday.",
-                "ar": "زيارة المرسم بموعد مسبق، من الأحد إلى الخميس."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "anchor": "contact",
             "example": true
           }
         ],
@@ -1067,18 +830,7 @@
                   },
                   "year": "2026"
                 }
-              ],
-              "cta": {
-                "label": {
-                  "en": "Enquire about a work",
-                  "ar": "استفسر عن عمل"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "outline"
-              }
+              ]
             },
             "style": {},
             "animation": {
@@ -1439,200 +1191,6 @@
             },
             "responsive": {},
             "example": true
-          },
-          {
-            "id": "atelier-commissions-cta",
-            "blockType": "cta",
-            "variant": "simple",
-            "content": {
-              "heading": {
-                "en": "Have words in mind?",
-                "ar": "هل في ذهنك كلمات؟"
-              },
-              "intro": {
-                "en": "Tell me what you would like to see on your wall.",
-                "ar": "أخبرني بما تحب أن تراه على جدارك."
-              },
-              "primaryCta": {
-                "label": {
-                  "en": "Start a commission",
-                  "ar": "ابدأ طلبك"
-                },
-                "link": {
-                  "type": "page",
-                  "value": "contact"
-                },
-                "style": "primary"
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
-          }
-        ],
-        "visibility": "public"
-      },
-      {
-        "id": "contact",
-        "slug": "contact",
-        "title": {
-          "en": "Contact",
-          "ar": "تواصل"
-        },
-        "type": "standard",
-        "sections": [
-          {
-            "id": "atelier-contact-page",
-            "blockType": "contact",
-            "variant": "form-details",
-            "content": {
-              "eyebrow": {
-                "en": "Contact",
-                "ar": "تواصل"
-              },
-              "heading": {
-                "en": "Write to the studio",
-                "ar": "راسل المرسم"
-              },
-              "intro": {
-                "en": "For artworks, commissions, exhibitions and workshops. I reply to every message within three days.",
-                "ar": "للأعمال الفنية والأعمال بالطلب والمعارض والورش. أرد على كل رسالة خلال ثلاثة أيام."
-              },
-              "form": {
-                "name": "Artwork enquiry",
-                "fields": [
-                  {
-                    "id": "name",
-                    "type": "text",
-                    "label": {
-                      "en": "Name",
-                      "ar": "الاسم"
-                    },
-                    "placeholder": {
-                      "en": "Your name",
-                      "ar": "اسمك"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "email",
-                    "type": "email",
-                    "label": {
-                      "en": "Email",
-                      "ar": "البريد الإلكتروني"
-                    },
-                    "placeholder": {
-                      "en": "you@example.com",
-                      "ar": "you@example.com"
-                    },
-                    "required": true,
-                    "half": true
-                  },
-                  {
-                    "id": "enquiry",
-                    "type": "select",
-                    "label": {
-                      "en": "I am enquiring about",
-                      "ar": "أستفسر عن"
-                    },
-                    "required": true,
-                    "options": [
-                      {
-                        "value": "artwork",
-                        "label": {
-                          "en": "An available artwork",
-                          "ar": "عمل فني متاح"
-                        }
-                      },
-                      {
-                        "value": "commission",
-                        "label": {
-                          "en": "A commission",
-                          "ar": "عمل بالطلب"
-                        }
-                      },
-                      {
-                        "value": "exhibition",
-                        "label": {
-                          "en": "An exhibition or collaboration",
-                          "ar": "معرض أو تعاون"
-                        }
-                      },
-                      {
-                        "value": "workshop",
-                        "label": {
-                          "en": "A calligraphy workshop",
-                          "ar": "ورشة خط عربي"
-                        }
-                      },
-                      {
-                        "value": "other",
-                        "label": {
-                          "en": "Something else",
-                          "ar": "أمر آخر"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "artwork",
-                    "type": "text",
-                    "label": {
-                      "en": "Artwork title (if any)",
-                      "ar": "اسم العمل (إن وُجد)"
-                    },
-                    "placeholder": {
-                      "en": "e.g. Night Script",
-                      "ar": "مثلًا: كتابة الليل"
-                    },
-                    "required": false
-                  },
-                  {
-                    "id": "message",
-                    "type": "textarea",
-                    "label": {
-                      "en": "Message",
-                      "ar": "الرسالة"
-                    },
-                    "placeholder": {
-                      "en": "Tell me about the space, the occasion or the words you have in mind.",
-                      "ar": "حدّثيني عن المكان أو المناسبة أو الكلمات التي تفكّر فيها."
-                    },
-                    "required": true
-                  }
-                ],
-                "settings": {
-                  "submitLabel": {
-                    "en": "Send enquiry",
-                    "ar": "إرسال الاستفسار"
-                  },
-                  "afterSubmit": {
-                    "type": "message",
-                    "message": {
-                      "en": "Thank you. I read every enquiry myself and reply within three days.",
-                      "ar": "شكرًا لك. أقرأ كل استفسار بنفسي وأرد خلال ثلاثة أيام."
-                    }
-                  },
-                  "notifyOwner": true
-                }
-              },
-              "showDetails": true,
-              "showSocial": true,
-              "note": {
-                "en": "Studio: Al-Balad, Jeddah — visits by appointment.",
-                "ar": "المرسم: البلد، جدة — الزيارة بموعد مسبق."
-              }
-            },
-            "style": {},
-            "animation": {
-              "entrance": "fade"
-            },
-            "responsive": {},
-            "example": true
           }
         ],
         "visibility": "public"
@@ -1695,29 +1253,8 @@
           "ar": "رانيا يوسف خطّاطة ورسّامة في جدة تصنع خطًّا عربيًا معاصرًا ولوحات بالحبر."
         }
       },
-      "social": [
-        {
-          "platform": "instagram",
-          "url": "https://example.com/instagram/raniayoussef"
-        },
-        {
-          "platform": "pinterest",
-          "url": "https://example.com/pinterest/raniayoussef"
-        },
-        {
-          "platform": "behance",
-          "url": "https://example.com/behance/raniayoussef"
-        }
-      ],
-      "contact": {
-        "email": "studio@example.com",
-        "phone": "+974 7741 8054",
-        "whatsapp": "+97477418054",
-        "address": {
-          "en": "Al-Balad, Jeddah, Saudi Arabia",
-          "ar": "البلد، جدة، المملكة العربية السعودية"
-        }
-      },
+      "social": [],
+      "contact": {},
       "cookieBanner": false,
       "ownerName": {
         "en": "Rania Youssef",

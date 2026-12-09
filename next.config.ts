@@ -69,6 +69,17 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
         ],
       },
+      // Files in public/ are not fingerprinted, so they cannot be cached forever. A day, then a
+      // quiet refresh in the background, saves a revalidation round trip per file on every
+      // repeat visit (the default is max-age=0, so each one was re-checked every time).
+      {
+        source: '/:folder(showcase|images|stock|templates|fonts)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/showcase-explainer.:ext(mp4|webm)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
     ]
   },
 

@@ -2,6 +2,9 @@ import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { NextResponse } from 'next/server'
 import { UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
+/** A refusal whose reason is safe, and useful, to show the caller. */
+class UploadRejected extends Error {}
+
 /**
  * Issues short-lived tokens so the browser uploads enquiry files straight to
  * Vercel Blob (BLOB_READ_WRITE_TOKEN). The limits are enforced by Blob itself.
@@ -13,12 +16,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
-        if (!pathname.startsWith('enquiries/')) throw new Error('Uploads go to enquiries/ only.')
+        if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Uploads go to enquiries/ only.')
         return { allowedContentTypes: UPLOAD_TYPES, maximumSizeInBytes: UPLOAD_MAX_BYTES, addRandomSuffix: true }
       },
     })
     return NextResponse.json(result)
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Upload failed' }, { status: 400 })
+    // Anything else (a malformed body, a storage error) stays on the server: its text can name internals.
+    return NextResponse.json({ error: error instanceof UploadRejected ? error.message : 'Upload failed' }, { status: 400 })
   }
 }

@@ -3,7 +3,7 @@ import { dirOf, type Locale } from '@/schemas/fields'
 import { DeckSlider } from './DeckSlider'
 
 /** Slides of the featured presentation, exported from PowerPoint (title slide first). */
-const DECK = Array.from({ length: 10 }, (_, i) => `/showcase/deck/slide-${String(i + 1).padStart(2, '0')}.webp`)
+const DECK = Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0'))
 
 /** The featured deck in a slider, with its title and caption. */
 export async function Deck({ className }: { className?: string }) {
@@ -12,7 +12,12 @@ export async function Deck({ className }: { className?: string }) {
     <figure className={className ?? 'mx-auto max-w-5xl'}>
       <DeckSlider
         dir={dirOf(locale)}
-        slides={DECK.map((src, i) => ({ src, alt: t('showcase.decks.slide', { n: i + 1, total: DECK.length }) }))}
+        slides={DECK.map((n, i) => ({
+          src: `/showcase/deck/slide-${n}.webp`,
+          // A 320 px copy for the strip: the full 1600 px slide would load just to draw a thumbnail.
+          thumb: `/showcase/deck/thumb-${n}.webp`,
+          alt: t('showcase.decks.slide', { n: i + 1, total: DECK.length }),
+        }))}
         labels={{
           region: t('showcase.decks.name'),
           previous: t('showcase.decks.previous'),

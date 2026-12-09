@@ -6,6 +6,7 @@ import { cx } from './lib/cx';
 import { QuickAdd } from './features/braindump/QuickAdd';
 import { nowIn } from './lib/dates';
 import { applyDocument } from './lib/i18n';
+import { navKeyFor } from './lib/routeTitle';
 import { useClock, useStore } from './store';
 import { firebaseConfigured } from './store/account';
 
@@ -56,9 +57,18 @@ function Nav({ rail }: { rail?: boolean }) {
 export default function App() {
   const { t } = useTranslation();
   const { lang, theme, timeZone } = useStore((s) => s.settings);
-  const og = new URLSearchParams(useLocation().search).has('og');
+  const { pathname, search } = useLocation();
+  const og = new URLSearchParams(search).has('og');
 
   useEffect(() => applyDocument(lang, theme), [lang, theme]);
+
+  // Each screen titles the tab ("Week · Dayslip"), so tabs and history can be told apart and a
+  // screen reader hears where it landed. Home keeps the full title. This runs after the effect
+  // above, which resets the title whenever the language or theme changes.
+  useEffect(() => {
+    const key = navKeyFor(pathname);
+    document.title = key ? `${t(`nav.${key}`)} · ${t('app.name')}` : t('app.title');
+  }, [pathname, lang, theme, t]);
 
   // The clock: keeps "today" right across midnight, sleep, time zone changes and DST.
   useEffect(() => {

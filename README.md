@@ -39,7 +39,7 @@ vercel             # first run links the project; accept the Vite preset (build:
 vercel --prod
 ```
 
-Or push to GitHub and import the repository at vercel.com/new with the same settings. Before launch, replace the placeholder domain `dayslip.app` in `src/config.ts`, `index.html`, `ar/index.html`, `public/robots.txt` and `public/sitemap.xml`.
+Or push to GitHub and import the repository at vercel.com/new with the same settings. The live address, `dayslip-self.vercel.app`, is written in `src/config.ts` (printed on every receipt and memories slip), `index.html`, `ar/index.html`, `public/robots.txt` and `public/sitemap.xml` (canonical links, share previews, sitemap). When you connect a custom domain in Vercel, change it in all five.
 
 To regenerate the share images after changing the receipt, run the dev server and capture `/receipt?og&lang=en` and `/receipt?og&lang=ar` at 1200 × 630 into `public/og-en.png` and `public/og-ar.png` (any headless Chrome or Edge `--screenshot`).
 

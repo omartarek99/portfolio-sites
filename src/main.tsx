@@ -3,6 +3,7 @@ import '@fontsource/michroma';
 import '@fontsource/vt323';
 import '@fontsource-variable/noto-kufi-arabic';
 import './styles/index.css';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
@@ -12,6 +13,11 @@ import Today from './features/today/Today';
 import Week from './features/week/Week';
 import { applyDocument } from './lib/i18n';
 import { useStore } from './store';
+
+// Counts visits (pages, country, device) with no cookies and no personal data. It reaches
+// Vercel only once Web Analytics is enabled on the project; until then its script request
+// 404s, which is harmless.
+injectAnalytics();
 
 // The receipt (motion, image export, barcode) and settings load on first visit, not up front.
 const ReceiptPage = lazy(() => import('./features/receipt/ReceiptPage'));

@@ -232,7 +232,7 @@ export function EnquiryForm({
       </div>
 
       {error ? (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-vz-danger text-sm">
           {error}
         </p>
       ) : null}

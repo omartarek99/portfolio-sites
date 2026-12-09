@@ -378,6 +378,7 @@
   --color-vz-bg: var(--vz-bg);
   --color-fg: var(--vz-fg);
   --color-vz-accent: var(--vz-accent);
+  --color-vz-danger: var(--vz-danger);
 }
 @theme {
   --color-vz-blue: #2e5bff;
@@ -387,18 +388,22 @@
   --vz-bg: #f7f8fb;
   --vz-fg: #0b0d14;
   --vz-accent: #2e5bff;
+  /* Error text: 6.1:1 on the light background (the old fixed red-500 was 3.5:1). */
+  --vz-danger: #b91c1c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --vz-bg: #08090d;
     --vz-fg: #ffffff;
     --vz-accent: #ffcf3f;
+    --vz-danger: #ef4444;
   }
 }
 :root[data-theme='dark'] {
   --vz-bg: #08090d;
   --vz-fg: #ffffff;
   --vz-accent: #ffcf3f;
+  --vz-danger: #ef4444;
 }
 /* Native controls (dropdown menus, scrollbars) follow the Vizo theme, not the OS. */
 .vz {

@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Readex_Pro, Space_Grotesk } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
@@ -53,6 +54,7 @@ export default async function PlatformLayout({ children }: { children: ReactNode
     <html suppressHydrationWarning lang={locale} dir={dirOf(locale)} className={`${platformFont.variable} ${platformArabicFont.variable} h-full`}>
       <body className="platform min-h-full bg-white text-ink antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   )

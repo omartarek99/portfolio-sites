@@ -1,5 +1,7 @@
+import { Analytics } from '@vercel/analytics/next'
 import { host as hostParam, locale as localeParam } from 'next/root-params'
 import type { ReactNode } from 'react'
+import { APP_NAME, APP_URL } from '@/lib/config'
 import { getSiteForHost } from '@/lib/sites/load'
 import { resolveSiteLocale } from '@/lib/sites/runtime'
 import { dirOf, isLocale, type Locale } from '@/schemas/fields'
@@ -26,6 +28,26 @@ export async function generateStaticParams() {
   return ['starter', ...TEMPLATE_IDS].map((id) => ({ host: `tpl--${id}`, locale: 'default' }))
 }
 
+/**
+ * The credit on every template demo: each demo a visitor opens advertises who made it.
+ * It sits over arbitrary site themes, so it keeps its own fixed dark pill and white text
+ * (like an image overlay) instead of theme colours. Never print it on a client's own site
+ * unless they agree to it.
+ */
+function MadeBy({ locale }: { locale: Locale }) {
+  const ar = locale === 'ar'
+  return (
+    <a
+      href={`${APP_URL}${ar ? '/ar' : ''}?ref=demo`}
+      target="_blank"
+      rel="noopener"
+      className="fixed bottom-4 start-4 z-50 rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-black print:hidden"
+    >
+      {ar ? `من تصميم ${APP_NAME}` : `Made by ${APP_NAME}`}
+    </a>
+  )
+}
+
 export default async function SiteRootLayout({ children }: { children: ReactNode }) {
   const hostKey = await hostParam()
   const requested = await localeParam()
@@ -41,6 +63,8 @@ export default async function SiteRootLayout({ children }: { children: ReactNode
             ))
           : null}
         {children}
+        {site ? <MadeBy locale={locale} /> : null}
+        <Analytics />
       </body>
     </html>
   )

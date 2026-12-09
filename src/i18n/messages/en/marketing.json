@@ -94,7 +94,8 @@
       "title": "Privacy",
       "body": [
         "{app} only collects what you choose to share — usually your name, phone number and project details when you message on WhatsApp.",
-        "We use this information to reply to you and deliver your project, and for nothing else. We do not sell personal data, and this website does not use third-party tracking.",
+        "We use this information to reply to you and deliver your project, and for nothing else. We do not sell personal data, and this website uses no advertising trackers or third-party cookies.",
+        "We count visits (pages viewed, country and device type) with privacy-friendly analytics. It uses no cookies and does not identify you.",
         "To have your information deleted, send a message on WhatsApp."
       ]
     },

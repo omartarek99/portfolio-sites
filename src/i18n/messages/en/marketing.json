@@ -1,7 +1,11 @@
 {
   "meta": {
     "title": "{app} — websites, videos and presentations",
-    "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Message on WhatsApp to start."
+    "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Message on WhatsApp to start.",
+    "pages": {
+      "services": "See {app}'s recent work, from websites and web apps to videos and presentations, plus how fast the sites load and how a project runs.",
+      "about": "Meet Omar, the software engineer behind {app}: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast."
+    }
   },
   "whatsappMessage": "Hi {app}! I'd like to talk about a project.",
   "services": {

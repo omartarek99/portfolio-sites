@@ -1,25 +1,44 @@
 import { Mail } from 'lucide-react'
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { EnquiryForm, type EnquiryLabels } from '@/components/marketing/EnquiryForm'
 import { IntroTerminal } from '@/components/marketing/IntroTerminal'
+import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
 import { btn, EMAIL, SectionHead, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
+import { APP_NAME, APP_URL } from '@/lib/config'
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('marketing')])
-  const path = locale === 'ar' ? '/ar' : '/'
   return {
     title: { absolute: t('meta.title') },
     description: t('meta.description'),
-    alternates: { canonical: path, languages: { en: '/', ar: '/ar', 'x-default': '/' } },
+    alternates: alternatesFor(locale, '/'),
+    openGraph: openGraphFor(locale, '/', await inheritedImages(parent)),
   }
 }
 
 export default async function HomePage() {
   const [t, wa] = await Promise.all([getTranslations('marketing'), waHref()])
+  // What search engines may show about the business. Only facts the page already shows publicly.
+  const businessData = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: APP_NAME,
+    url: APP_URL,
+    description: t('meta.description'),
+    telephone: `+${WHATSAPP}`,
+    knowsLanguage: ['en', 'ar'],
+    serviceType: ['Website design', 'Web app development', 'Explainer videos', 'Presentations'],
+    founder: { '@type': 'Person', name: 'Omar Tarek' },
+  }
 
   return (
     <>
+      {/* "<" is escaped so no text in the data can close the script tag */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData).replace(/</g, '\u003c') }}
+      />
       {/* Page title */}
       <div className="mx-auto flex max-w-6xl justify-center px-5 pt-20 text-center md:pt-28">
         <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-fg to-fg/55 bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">

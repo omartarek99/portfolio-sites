@@ -46,14 +46,17 @@ export function SectionHead({
   title,
   subtitle,
   display,
+  as: Heading = 'h2',
 }: {
   title: string
   subtitle?: string
   display?: boolean
+  /** The heading level. Use h1 for the first heading of a page that has no other. */
+  as?: 'h1' | 'h2'
 }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
-      <h2
+      <Heading
         className={
           display
             ? 'vz-title from-fg to-fg/55 bg-linear-to-b bg-clip-text text-4xl text-balance text-transparent md:text-6xl'
@@ -61,7 +64,7 @@ export function SectionHead({
         }
       >
         {title}
-      </h2>
+      </Heading>
       {subtitle ? <p className="text-fg/60 mt-4 text-pretty">{subtitle}</p> : null}
     </div>
   )

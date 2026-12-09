@@ -16,7 +16,7 @@ export async function WorkSection() {
   const t = await getTranslations('marketing')
   return (
     <Wrap id="work">
-      <SectionHead display title={t('work.title')} subtitle={t('work.subtitle')} />
+      <SectionHead display as="h1" title={t('work.title')} subtitle={t('work.subtitle')} />
       <WorkGroup title={t('services.websites.title')} />
       <FeaturedProjects />
       <WorkGroup title={t('services.videos.title')} className="mt-14" />
@@ -59,7 +59,7 @@ export async function AboutSection() {
   return (
     <Wrap id="about">
       <div className="rounded-3xl border border-fg/10 bg-fg/[0.03] p-8 md:p-12">
-        <h2 className="vz-title text-4xl md:text-5xl">{t('about.title')}</h2>
+        <h1 className="vz-title text-4xl md:text-5xl">{t('about.title')}</h1>
         <OmarBio text={t('about.body1')} />
         <OmarBio text={t('about.body2')} className="mt-3" />
       </div>

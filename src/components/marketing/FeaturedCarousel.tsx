@@ -84,7 +84,7 @@ export function FeaturedCarousel({
                     />
                   </a>
                   <div className="flex flex-col gap-3 p-6 md:p-8">
-                    <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{project.name}</h3>
+                    <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{project.name}</h2>
                     <p className="text-fg/70 text-pretty">{project.body}</p>
                     <a
                       href={project.url}

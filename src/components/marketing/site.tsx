@@ -129,13 +129,13 @@ export async function SiteFooter() {
           <Logo className="text-fg" size={28} />
           <p className="text-fg/65 mt-3 text-sm">{t('footer.tagline')}</p>
         </div>
-        <div className="flex flex-col gap-3 text-sm" dir="ltr">
+        <div className="flex flex-col gap-1 text-sm" dir="ltr">
           <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${t('whatsapp')}: ${t('footer.name')}`}
-            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 transition"
+            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <WhatsAppIcon className="text-[#25D366]" />
             {t('footer.name')}
@@ -143,22 +143,22 @@ export async function SiteFooter() {
           </a>
           <a
             href={`mailto:${EMAIL}`}
-            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 transition"
+            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <Mail className="text-vz-accent size-4" aria-hidden="true" />
             {EMAIL}
           </a>
         </div>
       </div>
-      <div className="border-fg/5 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-6 text-xs">
+      <div className="border-fg/5 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-4 text-xs">
         <p>
           © {APP_NAME}. {t('footer.rights')}
         </p>
         <div className="flex gap-5">
-          <a href={localePath(locale, '/legal/privacy')} className="hover:text-fg/70">
+          <a href={localePath(locale, '/legal/privacy')} className="hover:text-fg/70 inline-block py-2">
             {t('footer.privacy')}
           </a>
-          <a href={localePath(locale, '/legal/terms')} className="hover:text-fg/70">
+          <a href={localePath(locale, '/legal/terms')} className="hover:text-fg/70 inline-block py-2">
             {t('footer.terms')}
           </a>
         </div>

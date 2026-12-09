@@ -8,7 +8,7 @@ import { SectionHead, Wrap } from './site'
 
 /** A centred service title heading one group of Recent work. */
 function WorkGroup({ title, className }: { title: string; className?: string }) {
-  return <h3 className={`mb-6 text-center text-2xl font-semibold tracking-tight md:text-3xl ${className ?? ''}`}>{title}</h3>
+  return <h2 className={`mb-6 text-center text-2xl font-semibold tracking-tight md:text-3xl ${className ?? ''}`}>{title}</h2>
 }
 
 /** Recent work, grouped by service: websites, videos, presentations. */

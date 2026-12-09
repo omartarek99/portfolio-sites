@@ -1,21 +1,15 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { isLegalDoc, type LegalDoc } from '@/lib/legal'
+import { snippet } from '@/lib/snippet'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
 
-const DOCS = ['privacy', 'terms'] as const
-type Doc = (typeof DOCS)[number]
-
-async function resolve(params: Promise<{ doc: string }>): Promise<Doc> {
+async function resolve(params: Promise<{ doc: string }>): Promise<LegalDoc> {
   const { doc } = await params
-  if (!(DOCS as readonly string[]).includes(doc)) notFound()
-  return doc as Doc
-}
-
-/** Cut a sentence to a search-result length at a word boundary. */
-function snippet(text: string, max = 155): string {
-  if (text.length <= max) return text
-  return `${text.slice(0, max).replace(/s+S*$/, '')}…`
+  // The proxy already answers an unknown name with a real 404; this is the backstop.
+  if (!isLegalDoc(doc)) notFound()
+  return doc
 }
 
 export async function generateMetadata(

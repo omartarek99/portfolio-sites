@@ -1,0 +1,24 @@
+{
+  "hero": { "cta": "Start a brief" },
+  "project": {
+    "open": "Open project",
+    "tasksDone": "Tasks done: {{done}} of {{total}}",
+    "unavailable": "Couldn't load your project right now. Open it to try again.",
+    "status": { "active": "In progress", "paused": "Paused", "delivered": "Delivered" }
+  },
+  "terminal": {
+    "help": "Commands: whoami · ls services · cat work.txt · contact · hire · clear",
+    "contact": "Opening the Contact tab…",
+    "hire": "Opening the brief form…",
+    "notFound": "command not found: {{cmd}}",
+    "run": "Run command {{cmd}}"
+  },
+  "services": { "title": "What I make", "subtitle": "Four ways Vizo can help.", "all": "All services" },
+  "work": { "all": "See all work" },
+  "why": {
+    "title": "Why Vizo",
+    "owner": { "title": "Built by one person", "body": "You talk directly to Omar, who designs and builds your project himself. No middlemen, no handoffs." },
+    "bilingual": { "title": "Arabic and English, done right", "body": "Every website and video works in both languages, with proper right-to-left layouts." },
+    "fast": { "title": "Fast turnaround", "body": "A polished first version quickly, then we refine it together." }
+  }
+}

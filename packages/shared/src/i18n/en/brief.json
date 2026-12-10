@@ -1,0 +1,104 @@
+{
+  "progress": "Step {{n}} of {{total}}",
+  "steps": {
+    "service": "Service",
+    "budget": "Budget",
+    "deadline": "Deadline",
+    "details": "Details",
+    "review": "Review"
+  },
+  "sub": {
+    "service": "What would you like Vizo to make?",
+    "budget": "A rough range helps Omar plan. You can change it later.",
+    "deadline": "When do you need it?",
+    "details": "Everything on this step is optional.",
+    "review": "Check your answers, then send."
+  },
+  "hint": {
+    "website": "Landing pages and web apps",
+    "video": "Explainer and promo videos",
+    "presentation": "Clear, polished slide decks"
+  },
+  "nav": {
+    "review": "Review",
+    "send": "Send brief",
+    "choose": "Choose an option to continue"
+  },
+  "draft": {
+    "restored": "We kept your draft.",
+    "startOver": "Start over"
+  },
+  "leave": {
+    "title": "Keep your draft?",
+    "body": "You haven't sent this brief yet. Keep it and finish later, or discard it.",
+    "keep": "Keep draft",
+    "discard": "Discard",
+    "stay": "Keep editing"
+  },
+  "details": {
+    "dictation": "Tip: tap the microphone on your keyboard to dictate."
+  },
+  "files": {
+    "title": "Attachments",
+    "remove": "Remove {{name}}",
+    "full": "You've reached the limit of {{max}} files.",
+    "skipped": "{{name}} wasn't added. {{reason}}",
+    "missing": "A file was removed because it's no longer on this phone."
+  },
+  "review": {
+    "title": "Review and send",
+    "empty": "Not provided",
+    "edit": "Change {{field}}"
+  },
+  "errors": {
+    "invalid": "Please check your answers and try again."
+  },
+  "sending": {
+    "title": "Sending your brief…",
+    "body": "You can close this screen. It keeps sending in the background.",
+    "upload": "Uploading files, {{pct}}"
+  },
+  "queued": {
+    "title": "Saved. We'll send it when you're back online.",
+    "body": "Your brief is stored on this phone and goes out automatically. You can close this screen.",
+    "another": "Start another brief"
+  },
+  "failed": {
+    "title": "We couldn't send your brief",
+    "body": "Your answers are still saved. Check them and try again.",
+    "retry": "Check and try again"
+  },
+  "sent": {
+    "title": "Brief sent",
+    "body": "Thank you! Omar has your brief.",
+    "ref": "Your reference code",
+    "refHint": "Keep it handy if you get in touch.",
+    "copyLabel": "Copy reference code"
+  },
+  "next": {
+    "title": "What happens next",
+    "1": "Omar reads your brief and replies with ideas and a quote.",
+    "2": "Keep your reference code. It identifies your brief.",
+    "3": "Once you agree, you get a project code to follow every step in this app."
+  },
+  "whatsapp": {
+    "continue": "Continue on WhatsApp",
+    "intro": "Hi Vizo! I just sent a brief.",
+    "ref": "Reference"
+  },
+  "push": {
+    "title": "We'll tell you when Omar replies.",
+    "body": "Turn on notifications so you don't miss the reply.",
+    "enable": "Turn on notifications",
+    "later": "Not now",
+    "granted": "Notifications are on.",
+    "denied": "Okay. You can turn notifications on later in Settings.",
+    "unavailable": "Notifications aren't available right now. You can try again later in Settings."
+  },
+  "toast": {
+    "sent": "Your brief was sent. Reference {{ref}}"
+  },
+  "pending": {
+    "title": "Your brief is waiting to send"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "language": {
+    "title": "Choose your language",
+    "en": "English",
+    "ar": "العربية",
+    "suggested": "Suggested for your device"
+  },
+  "value": {
+    "subtitle": "Websites, videos and presentations — from your first message to the final delivery.",
+    "start": { "title": "Start a project", "body": "Send a quick brief in under a minute." },
+    "track": { "title": "Track it", "body": "See progress, files and tasks, and chat with Omar, all in one place." },
+    "notify": { "title": "Get notified", "body": "We'll tell you when there's an update — and only then." }
+  },
+  "cta": "Get started"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Let's talk",
+  "subtitle": "Tell me about your project. WhatsApp is the fastest way to reach me.",
+  "whatsapp": { "label": "WhatsApp", "hint": "Fastest reply" },
+  "email": { "label": "Email" },
+  "call": { "label": "Call", "failed": "Couldn't open the phone app. Try WhatsApp or email instead." },
+  "reply": { "title": "Typical reply time", "value": "Within a few hours on working days" },
+  "hours": {
+    "title": "Working hours (Qatar time)",
+    "days": "{{first}} – {{last}}",
+    "range": "{{from}} – {{to}}",
+    "open": "Open now · until {{time}}",
+    "closed": "Closed · opens {{day}} {{time}}"
+  },
+  "brief": "Prefer to write it down? Send a quick brief",
+  "about": "About Omar"
+}

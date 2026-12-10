@@ -1,0 +1,86 @@
+{
+  "brand": "Vizo",
+  "tagline": "Professional websites, videos and presentations.",
+  "nav": { "home": "Home", "services": "Services", "about": "About" },
+  "hero": { "title": "Your brand, built beautifully" },
+  "cta": {
+    "title": "Have a project in mind?",
+    "body": "Send a message on WhatsApp or by email — you'll get ideas and a quote.",
+    "whatsapp": "Message on WhatsApp",
+    "email": "Email me",
+    "brief": "Quick brief"
+  },
+  "terminal": {
+    "title": "Terminal — meet Vizo",
+    "inputLabel": "Type a command",
+    "prompt": "vizo ~ $",
+    "hint": "Try: help · contact · hire",
+    "whoami": "Omar, a software engineer and the person behind Vizo.",
+    "ls": "websites/  videos/  presentations/",
+    "cat": "websites · web apps · explainer videos · presentations"
+  },
+  "form": {
+    "title": "Tell me what you need",
+    "service": "Service",
+    "services": { "website": "Website", "video": "Video", "presentation": "Presentation" },
+    "budget": "Budget",
+    "budgets": { "unsure": "Not sure yet", "lt500": "Under 500 QAR", "500-1000": "500–1,000 QAR", "1000-2000": "1,000–2,000 QAR" },
+    "deadline": "Deadline",
+    "deadlines": { "flexible": "Flexible", "month": "Within a month", "2weeks": "Within 2 weeks", "asap": "As soon as possible" },
+    "name": "Your name",
+    "optional": "(optional)",
+    "details": "Project details",
+    "detailsPlaceholder": "What is it for, and what do you already have (logo, text, examples)?",
+    "addFiles": "Add files",
+    "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
+    "sendWhatsApp": "Send on WhatsApp"
+  },
+  "work": {
+    "title": "Recent work",
+    "subtitle": "A taste of what Vizo makes.",
+    "websites": "Websites",
+    "videos": "Videos",
+    "presentations": "Presentations",
+    "explainer": "Explainer video",
+    "visit": "Visit",
+    "items": {
+      "anees": "A learning platform that feels like a game: short lesson reels in a swipe feed, quizzes that earn XP, a 50-level adventure map with boss battles, practice worksheets and a studio for teachers. Arabic and English, light and dark.",
+      "datebook": "A live city events calendar. Events update automatically from a live feed, on the web and in an Android app.",
+      "partscout": "Helps first-time builders choose PC parts. Compare processors, graphics cards, RAM, SSDs, cases and laptops side by side with plain-English notes, check that parts fit together, see prices in 8 currencies, and build the PC in 3D.",
+      "dayslip": "A day planner that plans for you. Write everything on your mind in one brain dump and it becomes a schedule, reading days, times, lengths, #tags and ! for important. Finish your tasks and it prints a day receipt — tasks done, focus time and your streak — ready to style and print.",
+      "skillsignal": "A searchable radar of 1,000 AI agent skills published on GitHub. Browse by topic or ecosystem, sort by date or stars, follow new releases on a live activity chart, and bookmark the tools you use.",
+      "bozo": "A tiny pixel-art robot that lives on your desktop. He wanders, naps, chats with you, reads replies aloud and dances to your music. The website introduces him with animated sprites and a one-click Windows download."
+    }
+  },
+  "deck": {
+    "title": "Improving Campus Emergency Response",
+    "meta": "University research presentation · 10 slides",
+    "counter": "{{n}} / {{total}}"
+  },
+  "speed": {
+    "title": "Fast by design",
+    "body": "This site, tested with Google PageSpeed Insights on a mid-range phone over slow 4G.",
+    "performance": "Performance",
+    "accessibility": "Accessibility",
+    "bestPractices": "Best practices",
+    "seo": "SEO",
+    "report": "See the full report"
+  },
+  "steps": {
+    "title": "From a message to finished work",
+    "1": { "title": "Tell me what you need", "body": "Send a WhatsApp message with your idea, your goal and any examples you like." },
+    "2": { "title": "I create it", "body": "I design and build a polished first version for you, quickly." },
+    "3": { "title": "Refine and receive", "body": "We adjust it together, then you get your live website or the final video." }
+  },
+  "about": {
+    "title": "Hi, I'm Omar",
+    "p1": "I’m a software engineer and the person behind Vizo. I build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
+    "p2": "Every project is made to look polished, load fast and stay simple to run. I also create animated explainers and short videos."
+  },
+  "footer": {
+    "rights": "© Vizo. All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "whatsappGreeting": "Hi Vizo! I'd like to talk about a project."
+}

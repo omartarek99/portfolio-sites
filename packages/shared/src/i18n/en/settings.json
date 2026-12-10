@@ -1,0 +1,53 @@
+{
+  "title": "Settings",
+  "language": {
+    "title": "Language",
+    "en": "English",
+    "ar": "العربية",
+    "note": "Switching between English and Arabic restarts the app to flip the layout."
+  },
+  "theme": { "title": "Theme", "system": "System", "light": "Light", "dark": "Dark" },
+  "digits": {
+    "title": "Digits",
+    "western": "Western (0–9)",
+    "arabic": "Arabic-Indic (٠–٩)",
+    "preview": "Preview"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "forProject": "For {{project}}",
+    "level": "Notify me about",
+    "levels": { "all": "Everything", "mentions": "Mentions & my tasks", "none": "Nothing" },
+    "levelHints": {
+      "all": "Every message, task update and file.",
+      "mentions": "@mentions, replies, tasks assigned to you and review requests.",
+      "none": "No push notifications. Everything is still in the app."
+    },
+    "digest": { "title": "Weekly digest", "body": "A summary every Thursday: what's done, what's next and what we need from you." },
+    "quiet": { "title": "Quiet hours", "body": "No notifications between {{from}} and {{to}} (Qatar time)." },
+    "noProject": "Notification settings are per project. Link a project to manage them.",
+    "goToProjects": "Go to Projects"
+  },
+  "projects": {
+    "title": "Linked projects",
+    "empty": "No project is linked to this device yet.",
+    "active": "Active",
+    "code": "Code {{code}}",
+    "makeActive": "Make active",
+    "unlink": "Unlink",
+    "unlinkTitle": "Unlink this project?",
+    "unlinkBody": "{{project}} will disappear from this device and you'll need its project code to link it again. Nothing is deleted."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "policy": "Privacy policy",
+    "terms": "Terms of use",
+    "delete": "Request data deletion",
+    "deleteTitle": "Delete your data?",
+    "deleteBody": "We'll delete your data for {{project}} (messages, files and settings) and unlink it from this device. This can't be undone.",
+    "deleteConfirm": "Request deletion",
+    "deleteDone": "Deletion requested. The project was unlinked from this device."
+  },
+  "about": { "title": "About", "link": "About Vizo", "version": "Version {{version}}" },
+  "demo": "Demo mode — you're seeing sample data stored on this device."
+}

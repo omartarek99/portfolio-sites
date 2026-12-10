@@ -1,0 +1,15 @@
+# Used automatically by BuildKit for apps/api/Dockerfile (context = repo root).
+**/node_modules
+**/dist
+**/.expo
+**/.turbo
+**/coverage
+.git
+docs
+infra
+**/.env
+**/.env.*
+!**/.env.example
+# the mobile app: only its package.json is copied (pnpm lockfile needs the importer to exist)
+apps/mobile/*
+!apps/mobile/package.json

@@ -1,0 +1,177 @@
+{
+  "title": "Tasks",
+  "view": { "label": "View", "board": "Board", "list": "List" },
+  "status": { "todo": "To do", "in_progress": "In progress", "client_review": "Client review", "done": "Done" },
+  "priority": { "low": "Low", "medium": "Medium", "high": "High", "urgent": "Urgent", "a11y": "{{label}} priority" },
+  "label": { "design": "Design", "content": "Content", "dev": "Dev", "video": "Video", "revision": "Revision" },
+  "milestone": {
+    "brief": "Brief",
+    "discovery": "Discovery",
+    "design": "Design",
+    "script": "Script",
+    "build": "Build",
+    "production": "Production",
+    "review": "Review",
+    "delivered": "Delivered",
+    "none": "General"
+  },
+  "who": { "omar": "Omar", "client": "You", "system": "Vizo" },
+  "assignee": { "omar": "Omar", "client": "Client (you)", "a11y": "Assigned to {{who}}" },
+  "due": {
+    "overdue": "Overdue · {{date}}",
+    "overdueA11y": "Overdue, was due {{date}}",
+    "today": "Due today",
+    "tomorrow": "Due tomorrow",
+    "on": "Due {{date}}",
+    "none": "No due date"
+  },
+  "lane": { "requests": "Requests" },
+  "taskCount_one": "{{n}} task",
+  "taskCount_other": "{{n}} tasks",
+  "sep": ", ",
+  "noProject": { "title": "No project linked yet", "body": "Enter your project code in the Projects tab to see your tasks." },
+  "error": { "title": "Couldn't load your tasks" },
+  "empty": {
+    "all": {
+      "title": "No tasks yet",
+      "body": "Omar will add tasks here as your project moves forward. Need something changed? Send a request."
+    },
+    "status": {
+      "todo": { "title": "Nothing waiting to start", "body": "Tasks that haven't started yet show up here." },
+      "in_progress": { "title": "Nothing in progress", "body": "Tasks Omar is working on show up here." },
+      "client_review": { "title": "Nothing to review", "body": "When Omar needs your approval, the task appears here." },
+      "done": { "title": "Nothing done yet", "body": "Finished tasks collect here." }
+    },
+    "filtered": { "title": "No matching tasks", "body": "Try removing a filter.", "clear": "Clear filters" },
+    "requests": {
+      "title": "No requests yet",
+      "body": "Want something changed? Ask Omar. He'll schedule it, or explain why not."
+    }
+  },
+  "board": { "segment": "{{label}}\n{{count}}", "group": "Task status", "requests": "Requests · {{count}}" },
+  "filter": {
+    "group": "Filters",
+    "mine": "Mine",
+    "waiting": "Waiting on me",
+    "dueWeek": "Due this week",
+    "blocked": "Blocked"
+  },
+  "sort": { "label": "Sort: {{by}}", "priority": "Priority", "due": "Due date", "hint": "Changes how tasks are ordered" },
+  "checklist": {
+    "progress": "{{done}} of {{total}} done",
+    "progressA11y": "Checklist, {{done}} of {{total}} done",
+    "omar": "Omar's step",
+    "doneTask": "Task is finished",
+    "locked": "Only steps assigned to you can be ticked."
+  },
+  "blocked": { "flag": "Blocked: {{reason}}" },
+  "a11y": {
+    "openTask": "Opens task details",
+    "card": "{{key}}, {{title}}"
+  },
+  "waiting": {
+    "title": "Waiting on you",
+    "count_one": "{{n}} task needs you",
+    "count_other": "{{n}} tasks need you",
+    "review": "Review and approve",
+    "provide": "Needs your input",
+    "all": "See all"
+  },
+  "detail": {
+    "expand": "Expand to full screen",
+    "collapse": "Collapse",
+    "notFound": { "title": "Task not found", "body": "It may have been removed." },
+    "loadError": "Couldn't load this task"
+  },
+  "fact": {
+    "status": "Status",
+    "priority": "Priority",
+    "milestone": "Milestone",
+    "assignee": "Assigned to",
+    "due": "Due",
+    "labels": "Labels"
+  },
+  "section": {
+    "description": "Description",
+    "checklist": "Checklist",
+    "attachments": "Attachments",
+    "thread": "Discussion",
+    "history": "History"
+  },
+  "attachments": { "sentByYou": "Sent by you" },
+  "thread": {
+    "empty": "No messages yet. Start the conversation.",
+    "error": "Couldn't load the discussion.",
+    "open": "Open thread",
+    "attached_one": "{{n}} attachment",
+    "attached_other": "{{n}} attachments"
+  },
+  "history": {
+    "empty": "Nothing has happened on this task yet.",
+    "line": "{{text}} · {{when}}",
+    "moved": "{{who}} moved {{key}} to {{status}}",
+    "completed": "{{who}} completed {{key}}",
+    "commented": "{{who}} commented on {{key}}",
+    "requested": "{{who}} sent a request ({{key}})",
+    "accepted": "{{who}} accepted request {{key}}",
+    "declined": "{{who}} declined request {{key}}",
+    "updated": "{{who}} updated {{key}}"
+  },
+  "action": {
+    "approve": "Approve",
+    "changes": "Request changes",
+    "upload": "Upload content",
+    "uploading": "Uploading…",
+    "approveTitle": "Approve {{key}}?",
+    "approveBody": "This marks the task as done and lets Omar know.",
+    "approveConfirm": "Yes, approve",
+    "changesTitle": "What should change?",
+    "changesLabel": "Your notes for Omar",
+    "changesHint": "Be as specific as you can. He'll see this in the task discussion.",
+    "changesSend": "Send to Omar",
+    "changesRequired": "Please describe what should change.",
+    "approved": "{{key}} approved",
+    "changesSent": "Sent to Omar. {{key}} is back in progress.",
+    "uploaded_one": "{{n}} file uploaded. Omar can see it in Files.",
+    "uploaded_other": "{{n}} files uploaded. Omar can see them in Files.",
+    "uploadFailed": "Couldn't upload {{name}}.",
+    "stepApprove": "This task is waiting for your review",
+    "stepUpload": "Omar is waiting for your content"
+  },
+  "request": {
+    "new": "New request",
+    "intro": "Ask Omar for a change. He'll review it and either schedule it or explain why not.",
+    "fieldTitle": "What would you like?",
+    "titlePlaceholder": "e.g. Make the hero background warmer",
+    "fieldDetails": "More details",
+    "send": "Send request",
+    "errTitle": "Please enter at least 3 characters.",
+    "errDetails": "That's too long. Please shorten it.",
+    "offline": "You're offline. We'll send it as soon as you're back online.",
+    "saved": "Request sent to Omar",
+    "savedOffline": "Saved. It will send when you're back online.",
+    "retry": "Try again",
+    "dismiss": "Dismiss",
+    "state": {
+      "sending": "Pending",
+      "pending": "Waiting for Omar",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "failed": "Couldn't send"
+    },
+    "help": {
+      "sending": "We'll send this as soon as you're connected.",
+      "pending": "Omar will schedule it or explain why not.",
+      "accepted": "Omar added this to the plan.",
+      "failed": "Something went wrong sending this request."
+    },
+    "reason": "Omar's reason: {{reason}}"
+  },
+  "errors": {
+    "offline": "You're offline. Try again when you're back online.",
+    "forbidden": "You can't do that on this task.",
+    "conflict": "This task just changed. Pull down to refresh and try again.",
+    "rateLimited": "Too many attempts. Please wait a moment.",
+    "generic": "That didn't work. Please try again."
+  }
+}

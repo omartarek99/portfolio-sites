@@ -1,0 +1,167 @@
+# Vizo backend: Caddy (HTTPS) + API + worker + Mongo + MinIO + nightly backup.
+# Run from this directory with a filled-in .env (cp .env.example .env):  docker compose up -d --build
+# Only Caddy publishes ports. Mongo and MinIO live on an internal network with no internet access.
+name: vizo
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+# Everything the API and the worker read (see docs/API.md "Environment"). Nothing else from .env reaches them.
+x-app-env: &app-env
+  NODE_ENV: production
+  PORT: "3000"
+  TRUST_PROXY: "1" # exactly one proxy hop (Caddy); never "true" for a service reachable without a proxy
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to 64+ random characters}
+  ADMIN_ORIGIN: ${ADMIN_ORIGIN:-}
+  ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+  ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET:-}
+  MONGO_URL: mongodb://${MONGO_APP_USER:-vizo}:${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD}@mongo:27017/${MONGO_DB:-vizo}
+  MONGO_DB: ${MONGO_DB:-vizo}
+  S3_ENDPOINT: https://${FILES_DOMAIN:-files.vizo.qa} # what the phone uploads to (presigned URLs are signed for this host)
+  S3_INTERNAL_ENDPOINT: http://minio:9000 # what the API itself calls (HEAD checks)
+  S3_BUCKET: ${S3_BUCKET:-vizo}
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY}
+  S3_SECRET_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  MAIL_FROM: ${MAIL_FROM:-Vizo <onboarding@resend.dev>}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+  FCM_SERVICE_ACCOUNT_JSON: ${FCM_SERVICE_ACCOUNT_JSON:-}
+
+x-app: &app
+  image: ${API_IMAGE:-vizo-api:local}
+  build: { context: .., dockerfile: apps/api/Dockerfile }
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [edge, backend] # edge = outbound internet (Resend, Telegram, FCM)
+  logging: *logging
+  depends_on:
+    mongo: { condition: service_healthy }
+    minio-init: { condition: service_completed_successfully }
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL (Let's Encrypt notices)}
+      API_DOMAIN: ${API_DOMAIN:-api.vizo.qa}
+      FILES_DOMAIN: ${FILES_DOMAIN:-files.vizo.qa}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.vizo.qa}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./admin-dist:/srv/admin:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api, minio]
+    networks: [edge, backend]
+    logging: *logging
+
+  api:
+    <<: *app
+    environment: *app-env
+    expose: ["3000"]
+
+  worker: # pushes, bundles, quiet-hours deferrals, weekly digest (Thu 17:00 Asia/Qatar). Same image, no HTTP.
+    <<: *app
+    command: ["node", "dist/worker.js"]
+    environment: *app-env
+    healthcheck: { disable: true }
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD}
+      MONGO_DB: ${MONGO_DB:-vizo}
+      MONGO_APP_USER: ${MONGO_APP_USER:-vizo}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/10-app-user.js:ro # runs once, on an empty volume
+    networks: [backend]
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  minio:
+    image: ${MINIO_IMAGE:-minio/minio:latest} # pin a RELEASE tag in .env once you have a known-good one
+    restart: unless-stopped
+    command: server /data --console-address "127.0.0.1:9001" # console never leaves the container
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-vizoadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD (>= 12 chars)}
+    volumes: [minio_data:/data]
+    networks: [backend]
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  minio-init: # one-shot: private bucket + an API user that can only touch that bucket
+    image: minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio: { condition: service_healthy }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-vizoadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: ${S3_BUCKET:-vizo}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    entrypoint: ["/bin/sh", "/init-minio.sh"]
+    volumes: ["./minio-init.sh:/init-minio.sh:ro"]
+    networks: [backend]
+
+  backup: # nightly 02:00 Asia/Qatar: mongodump + MinIO mirror -> off-site (see infra/README.md)
+    build: ./backup
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+    environment:
+      MONGO_BACKUP_URL: mongodb://${MONGO_APP_USER:-vizo}:${MONGO_APP_PASSWORD}@mongo:27017/${MONGO_DB:-vizo}
+      S3_BUCKET: ${S3_BUCKET:-vizo}
+      OFFSITE_REMOTE: ${OFFSITE_REMOTE:?set OFFSITE_REMOTE, e.g. offsite:vizo-backups}
+      BACKUP_CRON: ${BACKUP_CRON:-0 2 * * *}
+      # rclone remotes are configured purely from the environment (no config file on disk)
+      RCLONE_CONFIG_MINIO_TYPE: s3
+      RCLONE_CONFIG_MINIO_PROVIDER: Minio
+      RCLONE_CONFIG_MINIO_ENDPOINT: http://minio:9000
+      RCLONE_CONFIG_MINIO_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      RCLONE_CONFIG_MINIO_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      RCLONE_CONFIG_OFFSITE_TYPE: ${OFFSITE_TYPE:-s3}
+      RCLONE_CONFIG_OFFSITE_PROVIDER: ${OFFSITE_PROVIDER:-Cloudflare}
+      RCLONE_CONFIG_OFFSITE_ENDPOINT: ${OFFSITE_ENDPOINT:-}
+      RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID: ${OFFSITE_ACCESS_KEY_ID:?set OFFSITE_ACCESS_KEY_ID}
+      RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY: ${OFFSITE_SECRET_ACCESS_KEY:?set OFFSITE_SECRET_ACCESS_KEY}
+    volumes: [backup_data:/backups]
+    networks: [edge, backend]
+    logging: *logging
+
+networks:
+  edge: {}
+  backend:
+    internal: true
+
+volumes:
+  caddy_data:
+  caddy_config:
+  mongo_data:
+  minio_data:
+  backup_data:

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.expo/
+.turbo/
+android/
+ios/
+*.log
+.env
+.env.*
+!.env.example
+infra/admin-dist/
+coverage/
+.DS_Store

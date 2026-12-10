@@ -1,0 +1,67 @@
+{
+  "title": "What I make",
+  "subtitle": "Websites, web apps, explainer videos and presentations, made by Omar one project at a time.",
+  "weeks_one": "{{from}}–{{to}} week",
+  "weeks_other": "{{from}}–{{to}} weeks",
+  "items": {
+    "website": {
+      "name": "Website",
+      "short": "A fast, polished, bilingual site for your brand, from a simple landing page to a full business site.",
+      "intro": "A professional website that looks sharp on every phone, loads fast and is simple to run, in Arabic, English or both.",
+      "included": {
+        "1": "Custom design that fits your brand",
+        "2": "Mobile-first, responsive layout",
+        "3": "Arabic and English with proper right-to-left support",
+        "4": "Fast loading, with search and sharing basics set up",
+        "5": "Contact form or WhatsApp button, hosting setup and a simple handover"
+      }
+    },
+    "web-app": {
+      "name": "Web app",
+      "short": "Interactive tools and platforms: dashboards, planners, calculators and more.",
+      "intro": "When one page isn't enough: a web app with accounts, data and the logic your business needs.",
+      "included": {
+        "1": "A planning session to shape the features and priorities",
+        "2": "Custom interface and clear user flows",
+        "3": "Sign-in, data storage and an admin area if you need one",
+        "4": "Works in Arabic and English, light and dark",
+        "5": "Testing, deployment and a handover so it stays simple to run"
+      }
+    },
+    "explainer-video": {
+      "name": "Explainer video",
+      "short": "Short animated videos that explain your product or idea clearly.",
+      "intro": "A clear, animated video that explains what you do, made for social media, your website or a pitch.",
+      "included": {
+        "1": "Script and storyboard written with you",
+        "2": "Custom animation in your brand colours",
+        "3": "Voice-over or captions in Arabic, English or both",
+        "4": "Music and sound effects",
+        "5": "Adjustments together with you, then final files for social media and your website"
+      }
+    },
+    "presentation": {
+      "name": "Presentation",
+      "short": "Clean, persuasive slide decks for pitches, research and reports.",
+      "intro": "A presentation that is easy to follow and looks professional, for a pitch, a class or a board meeting.",
+      "included": {
+        "1": "Story structure and slide outline",
+        "2": "Consistent, on-brand slide design",
+        "3": "Charts, diagrams and icons that make data clear",
+        "4": "Arabic, English or bilingual slides",
+        "5": "An editable PowerPoint file and a PDF copy"
+      }
+    }
+  },
+  "detail": {
+    "included": "What's included",
+    "timeline": "Typical timeline",
+    "timelineNote": "It depends on the scope and how quickly we agree on the details.",
+    "process": "How it works",
+    "price": { "title": "Price on brief", "body": "Every project is different, so there is no fixed price list. Send a quick brief and you'll get a quote." },
+    "cta": "Start a brief",
+    "notFound": { "title": "Service not found", "body": "That service doesn't exist. Pick one from the list.", "action": "All services" }
+  },
+  "carousel": { "prev": "Previous", "next": "Next" },
+  "video": { "play": "Play explainer video", "failed": "The video couldn't be played.", "open": "Open in browser" }
+}

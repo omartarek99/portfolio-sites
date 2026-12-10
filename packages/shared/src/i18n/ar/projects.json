@@ -1,0 +1,235 @@
+{
+  "tabs": {
+    "overview": "نظرة عامة",
+    "tasks": "المهام",
+    "chat": "المحادثة",
+    "files": "الملفات",
+    "activity": "النشاط",
+    "withUnread": "{{name}}، {{count}} غير مقروء"
+  },
+  "milestone": {
+    "brief": "الملخّص",
+    "discovery": "الاستكشاف",
+    "design": "التصميم",
+    "build": "التطوير",
+    "review": "المراجعة",
+    "delivered": "التسليم",
+    "script": "السيناريو",
+    "production": "الإنتاج"
+  },
+  "header": {
+    "switch": "تبديل المشروع",
+    "switchHint": "يفتح مشاريعك المرتبطة",
+    "copyCode": "نسخ رمز المشروع {{code}}",
+    "copied": "تم نسخ رمز المشروع",
+    "switcherTitle": "مشاريعك",
+    "addAnother": "إضافة مشروع آخر",
+    "addTitle": "إضافة مشروع آخر",
+    "current": "المشروع الحالي",
+    "status": {
+      "active": "قيد التنفيذ",
+      "paused": "متوقف مؤقتًا",
+      "delivered": "تم التسليم"
+    }
+  },
+  "entry": {
+    "title": "أدخل رمز المشروع",
+    "body": "يرسل لك عمر رمزًا من 6 خانات عند بدء مشروعك. أدخله هنا لتتابع مشروعك.",
+    "label": "رمز المشروع",
+    "placeholder": "AB12CD",
+    "hint": "أحرف وأرقام. لا بأس بالمسافات والشرطات.",
+    "submit": "افتح مشروعي",
+    "brief": "ابدأ نموذج المشروع",
+    "briefHint": "ليس لديك رمز بعد؟ أخبر عمر بما تحتاجه.",
+    "demo": "وضع تجريبي: جرّب الرمز التجريبي {{code}}.",
+    "useDemo": "استخدم {{code}}",
+    "expired": "انتهت صلاحية وصولك إلى {{project}}. أدخل رمزه مرة أخرى لإعادة الاتصال.",
+    "how": {
+      "title": "في مساحة مشروعك",
+      "track": "شاهد كل مرحلة وما أُنجز حتى الآن",
+      "approve": "اعتمد العمل أو اطلب تعديلات بنقرة واحدة",
+      "chat": "راسل عمر وشارك الملفات",
+      "notify": "يصلك إشعار عندما يحتاج أمر ما إلى انتباهك"
+    }
+  },
+  "link": {
+    "opening": "جارٍ فتح مشروعك…",
+    "linked": "مشروع {{project}} جاهز",
+    "errors": {
+      "invalid": "يبدو أن الرمز غير صحيح. الرمز من 6 أحرف وأرقام، ولا يحتوي أبدًا على 0 أو O أو 1 أو I.",
+      "notFound": "لم نعثر على مشروع بهذا الرمز. تحقق منه وحاول مرة أخرى.",
+      "rateLimited": "محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.",
+      "offline": "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+      "server": "الخادم يواجه مشكلة. حاول مرة أخرى بعد قليل.",
+      "generic": "حدث خطأ ما. حاول مرة أخرى."
+    }
+  },
+  "overview": {
+    "loadFailed": "تعذّر تحميل مشروعك",
+    "progress": "التقدّم",
+    "due": "الموعد {{date}}",
+    "approvedOn": "اعتُمدت في {{date}}",
+    "rated": "التقييم {{n}} من 5",
+    "paused": "هذا المشروع متوقف مؤقتًا. سيخبرك عمر عند استئناف العمل.",
+    "approve": "اعتماد",
+    "changes": "طلب تعديلات",
+    "done": {
+      "title": "ما أُنجز حتى الآن",
+      "count": "أُنجزت {{done}} من {{total}} مهمة",
+      "last": "أُنجز مؤخرًا",
+      "next": "القادم",
+      "nothing": "لم يكتمل شيء بعد. ما زلنا في البداية.",
+      "nextNone": "لا شيء في الانتظار الآن."
+    },
+    "current": {
+      "title": "المرحلة الحالية",
+      "stepOf": "المرحلة {{n}} من {{total}}",
+      "deliverables": "جاهز لمراجعتك",
+      "none": "لا شيء للمراجعة بعد. سنخبرك عندما تجهز هذه المرحلة.",
+      "more": "+{{count}} أخرى",
+      "viewAll": "عرض كل الملفات",
+      "open": "فتح {{name}}"
+    },
+    "delivered": {
+      "title": "تم التسليم",
+      "body": "اكتملت كل المراحل. شكرًا لتعاملك مع Vizo!"
+    },
+    "timeline": "مراحل المشروع"
+  },
+  "approve": {
+    "title": "اعتماد مرحلة {{milestone}}؟",
+    "body": "سيبدأ عمر بعدها مرحلة {{next}}. لا يمكن التراجع عن الاعتماد، لكن يمكنك مراسلته في أي وقت.",
+    "bodyLast": "هذه المرحلة الأخيرة. اعتمادها يعني أن مشروعك سُلّم بالكامل.",
+    "rate": "كيف كانت هذه المرحلة؟ (اختياري)",
+    "rating": "التقييم",
+    "star_zero": "لا نجوم",
+    "star_one": "نجمة واحدة",
+    "star_two": "نجمتان",
+    "star_few": "{{count}} نجوم",
+    "star_many": "{{count}} نجمة",
+    "star_other": "{{count}} نجمة",
+    "comment": "تعليق",
+    "commentPlaceholder": "هل هناك شيء تودّ أن يعرفه عمر؟",
+    "confirm": "اعتماد",
+    "success": "تم اعتماد مرحلة {{milestone}}. شكرًا لك!",
+    "conflict": "تم تحديث هذه المرحلة مسبقًا. حدّثنا مشروعك."
+  },
+  "changes": {
+    "title": "طلب تعديلات",
+    "body": "أخبر عمر بما يجب تعديله في مرحلة {{milestone}}.",
+    "label": "ما الذي يجب تعديله؟",
+    "placeholder": "صف التعديلات التي تريدها…",
+    "attach": "إرفاق ملفات",
+    "remove": "إزالة {{name}}",
+    "send": "إرسال إلى عمر",
+    "sending": "جارٍ الإرسال…",
+    "success": "أُرسل إلى عمر. سيرد عليك قريبًا.",
+    "noteRequired": "يرجى توضيح التعديلات المطلوبة."
+  },
+  "files": {
+    "upload": "رفع ملف",
+    "uploading": "جارٍ رفع {{name}}",
+    "uploadFailed": "تعذّر رفع {{name}}",
+    "retry": "إعادة المحاولة",
+    "retryFile": "إعادة رفع {{name}}",
+    "dismiss": "إخفاء",
+    "dismissFile": "إخفاء {{name}}",
+    "added": "تم رفع {{name}}",
+    "mine": "ملفاتك",
+    "other": "ملفات أخرى",
+    "from": {
+      "omar": "من عمر",
+      "client": "منك"
+    },
+    "version": "ن{{n}}",
+    "row": "{{name}}. {{from}}. {{size}}. {{date}}.",
+    "empty": {
+      "title": "لا ملفات بعد",
+      "body": "ستظهر هنا الملفات المسلّمة من عمر وكل ما ترفعه أنت."
+    },
+    "loadFailed": "تعذّر تحميل ملفاتك",
+    "openFailed": "تعذّر فتح هذا الملف.",
+    "progress": "جارٍ رفع {{name}}، {{pct}}"
+  },
+  "activity": {
+    "filterLabel": "تصفية حسب النوع",
+    "filters": {
+      "all": "الكل",
+      "task_moved": "نقل المهام",
+      "task_completed": "المكتملة",
+      "file_uploaded": "الملفات",
+      "milestone_approved": "الاعتمادات",
+      "milestone_changes": "طلبات التعديل",
+      "comment_added": "التعليقات",
+      "request_created": "الطلبات",
+      "request_triaged": "تحديثات الطلبات",
+      "digest": "الملخصات"
+    },
+    "actor": {
+      "omar": "عمر",
+      "client": "أنت",
+      "system": "Vizo"
+    },
+    "status": {
+      "todo": "للإنجاز",
+      "in_progress": "قيد التنفيذ",
+      "client_review": "بانتظار مراجعتك",
+      "done": "مكتملة"
+    },
+    "thread": {
+      "task": "مهمة",
+      "milestone": "مرحلة",
+      "file": "ملف",
+      "message": "رسالة"
+    },
+    "sentence": {
+      "task_moved": "انتقلت {{taskKey}} من «{{from}}» إلى «{{to}}»",
+      "task_moved_plain": "تم تحديث {{taskKey}}",
+      "task_completed": "اكتملت {{taskKey}}: {{title}}",
+      "task_completed_plain": "اكتملت {{taskKey}}",
+      "file_uploaded": "تم رفع ملف: {{fileName}}",
+      "file_uploaded_plain": "تم رفع ملف",
+      "milestone_approved": "تم اعتماد مرحلة {{milestone}}",
+      "milestone_approved_rated": "تم اعتماد مرحلة {{milestone}} وتقييمها {{rating}} من 5",
+      "milestone_changes": "طُلبت تعديلات على مرحلة {{milestone}}",
+      "comment_added": "تعليق جديد على {{taskKey}}",
+      "comment_added_on": "تعليق جديد على {{what}}",
+      "comment_added_plain": "تعليق جديد",
+      "request_created": "تم إنشاء الطلب {{taskKey}}: {{title}}",
+      "request_created_plain": "تم إنشاء طلب",
+      "request_deletion": "تم طلب حذف البيانات",
+      "request_triaged": "تمت مراجعة الطلب {{taskKey}}",
+      "request_triaged_accepted": "تم قبول الطلب {{taskKey}}",
+      "request_triaged_declined": "تعذّر قبول الطلب {{taskKey}}",
+      "digest": "ملخصك الأسبوعي جاهز"
+    },
+    "digest": {
+      "title": "الملخص الأسبوعي",
+      "done": "مكتملة",
+      "next": "قادمة",
+      "needed": "بانتظارك",
+      "summary": "{{done}} مكتملة، {{next}} قادمة، {{needed}} بانتظارك"
+    },
+    "empty": {
+      "title": "لا نشاط بعد",
+      "body": "ستظهر التحديثات هنا مع تقدّم مشروعك.",
+      "filtered": "لا شيء هنا لهذه التصفية."
+    },
+    "loadFailed": "تعذّر تحميل النشاط",
+    "loadingMore": "جارٍ تحميل المزيد…",
+    "openHint": "يفتح العنصر المرتبط"
+  },
+  "push": {
+    "channelUpdates": "تحديثات المشروع",
+    "channelUpdatesDesc": "الرسائل والمهام والملفات من عمر.",
+    "channelDigest": "الملخص الأسبوعي",
+    "channelDigestDesc": "ملخص قصير كل خميس."
+  },
+  "notify": {
+    "title": "لا يفوتك أي تحديث",
+    "body": "فعّل الإشعارات وسنخبرك عندما يرد عمر أو يحتاج أمر ما إلى مراجعتك.",
+    "enable": "تفعيل الإشعارات",
+    "later": "ليس الآن",
+    "denied": "الإشعارات محظورة. يمكنك تفعيلها من إعدادات هاتفك."
+  }
+}

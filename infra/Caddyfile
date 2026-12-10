@@ -1,0 +1,43 @@
+# HTTPS for the three public hostnames. Certificates are obtained automatically on the first request;
+# the A records for $API_DOMAIN, $FILES_DOMAIN and $ADMIN_DOMAIN must point at this VM first.
+{
+	email {$ACME_EMAIL}
+}
+
+# REST + Socket.IO (Caddy upgrades WebSockets by itself). Real client IPs reach the API through X-Forwarded-For (TRUST_PROXY=1).
+{$API_DOMAIN:api.vizo.qa} {
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy api:3000 {
+		health_uri /health
+		health_interval 15s
+	}
+}
+
+# MinIO behind presigned URLs. The Host header is passed through untouched because it is part of the S3 signature.
+{$FILES_DOMAIN:files.vizo.qa} {
+	# presigned URLs carry their signature in the query string: no access log for this host
+	log {
+		output discard
+	}
+	request_body {
+		max_size 11MB
+	}
+	reverse_proxy minio:9000
+}
+
+# Static admin panel (built separately, copied to ./admin-dist). It talks to the API above (CORS: ADMIN_ORIGIN).
+{$ADMIN_DOMAIN:admin.vizo.qa} {
+	encode zstd gzip
+	root * /srv/admin
+	try_files {path} /index.html
+	file_server
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; connect-src 'self' https://{$API_DOMAIN:api.vizo.qa} wss://{$API_DOMAIN:api.vizo.qa}; img-src 'self' data: https://{$FILES_DOMAIN:files.vizo.qa}; frame-ancestors 'none'"
+	}
+}

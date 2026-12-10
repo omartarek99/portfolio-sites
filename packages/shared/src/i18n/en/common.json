@@ -1,0 +1,81 @@
+{
+  "app": {
+    "name": "Vizo"
+  },
+  "tabs": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "actions": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "retry": "Retry",
+    "send": "Send",
+    "save": "Save",
+    "close": "Close",
+    "skip": "Skip",
+    "delete": "Delete",
+    "open": "Open",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "state": {
+    "loading": "Loading…",
+    "pending": "Pending",
+    "sending": "Sending",
+    "sent": "Sent",
+    "seen": "Seen",
+    "edited": "edited",
+    "empty": "Nothing here yet",
+    "offline": "You're offline — showing saved content",
+    "online": "Back online",
+    "updated": "Updated {{when}}",
+    "justNow": "just now"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "No connection. We'll try again when you're back online.",
+    "rateLimited": "Too many attempts. Please wait a moment and try again.",
+    "tooLarge": "That file is larger than 10 MB.",
+    "badType": "That file type isn't supported.",
+    "tooMany": "You can attach up to 3 files.",
+    "unauthorized": "This link has expired. Enter your project code again.",
+    "notFound": "We couldn't find that."
+  },
+  "a11y": {
+    "settings": "Settings",
+    "back": "Back",
+    "close": "Close",
+    "switchToArabic": "Switch to Arabic",
+    "switchToEnglish": "Switch to English",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "whatsapp": "Message on WhatsApp",
+    "logo": "Vizo",
+    "percentComplete": "{{pct}} percent complete",
+    "stepOf": "Step {{n}} of {{total}}, {{name}}, {{state}}",
+    "opensExternal": "Opens in another app",
+    "unread": "{{count}} unread"
+  },
+  "step": {
+    "done": "done",
+    "current": "in progress",
+    "upcoming": "upcoming"
+  },
+  "currency": "QAR",
+  "browser": {
+    "reload": "Reload",
+    "openExternal": "Open in browser",
+    "error": "This site couldn't be loaded. Check your connection and try again."
+  },
+  "ago": {
+    "m": "{{n}}m ago",
+    "h": "{{n}}h ago",
+    "d": "{{n}}d ago"
+  }
+}

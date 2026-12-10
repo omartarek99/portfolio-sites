@@ -1,0 +1,125 @@
+{
+  "you": "You",
+  "typing": "Omar is typing…",
+  "loadingOlder": "Loading earlier messages…",
+  "start": "This is the start of the conversation",
+  "jumpLatest": "Jump to the latest message",
+  "newCount_one": "{{n}} new message",
+  "newCount_other": "{{n}} new messages",
+  "resolved": "Resolved",
+  "day": { "today": "Today", "yesterday": "Yesterday" },
+  "status": {
+    "failed": "Not sent",
+    "retryA11y": "Try sending this message again",
+    "discard": "Discard this message"
+  },
+  "attachment": {
+    "a11y": "Attachment {{name}}, {{size}}",
+    "openHint": "Opens the file viewer",
+    "unavailable": "This file isn't available yet. Pull to refresh Files and try again.",
+    "openFailed": "Couldn't open the file."
+  },
+  "reactions": {
+    "a11y_one": "{{emoji}}, {{n}} reaction",
+    "a11y_other": "{{emoji}}, {{n}} reactions",
+    "addHint": "Adds your reaction",
+    "removeHint": "Removes your reaction",
+    "add": "Add a reaction",
+    "more": "More reactions",
+    "react": "React with {{emoji}}",
+    "remove": "Remove {{emoji}}",
+    "pickerTitle": "Pick a reaction"
+  },
+  "pinned": {
+    "count_one": "{{n}} pinned message",
+    "count_other": "{{n}} pinned messages",
+    "open_one": "{{n}} pinned message, show it",
+    "open_other": "{{n}} pinned messages, show them",
+    "title": "Pinned"
+  },
+  "actions": {
+    "title": "Message",
+    "reply": "Reply in thread",
+    "resolve": "Mark as resolved",
+    "reopen": "Reopen"
+  },
+  "a11y": {
+    "message": "{{name}}: {{text}}, {{time}}",
+    "actionsHint": "Long-press for reactions, reply and copy"
+  },
+  "pin": {
+    "label": "Pin {{n}}",
+    "atTime": "Pin {{n}} · {{time}}",
+    "atPage": "Pin {{n}} · page {{page}}",
+    "open": "{{label}}, open the file"
+  },
+  "composer": {
+    "label": "Message",
+    "placeholder": "Write a message…",
+    "attach": "Attach files",
+    "mention": "Mention Omar",
+    "mentionToken": "@Omar",
+    "remove": "Remove {{name}}",
+    "uploading": "Uploading {{name}}, {{pct}}",
+    "uploadFailed": "Couldn't upload {{name}}. Please try again."
+  },
+  "quick": {
+    "label": "Quick replies",
+    "great": "Looks great",
+    "changes": "Small changes needed",
+    "discuss": "Let's discuss"
+  },
+  "channel": {
+    "title": "#general",
+    "emptyTitle": "Say hello to Omar",
+    "emptyBody": "Questions, feedback and quick updates about your project all live here.",
+    "noProjectTitle": "No project linked yet",
+    "noProjectBody": "Enter your project code in Projects to chat with Omar.",
+    "toProjects": "Go to Projects"
+  },
+  "thread": {
+    "title": {
+      "task": "{{key}} · {{title}}",
+      "milestone": "{{name}} feedback",
+      "file": "Comments on {{name}}",
+      "message": "Thread"
+    },
+    "kind": { "task": "Task thread", "milestone": "Step feedback", "file": "File comments", "message": "Reply thread" },
+    "summary_one": "{{resolved}}/{{n}} feedback item resolved",
+    "summary_other": "{{resolved}}/{{n}} feedback items resolved",
+    "emptyTitle": "No comments yet",
+    "emptyBody": "Start the thread. Omar gets notified.",
+    "invalidTitle": "This conversation can't be opened",
+    "invalidBody": "The link is broken, or this project isn't linked on this phone.",
+    "openTask": "Open task",
+    "openFile": "Open file",
+    "replyingTo": "Replying to {{name}}"
+  },
+  "file": {
+    "notFound": "We couldn't find this file. It may have been replaced by a newer version.",
+    "imageA11y": "{{name}}. Double-tap to pin a comment at the centre, or use the button below.",
+    "hintImage": "Tap the image to pin a comment. Pinch to zoom.",
+    "hintVideo": "Pause where you want to comment, then tap Comment at.",
+    "addComment": "Comment on the whole file",
+    "commentAt": "Comment at {{time}}",
+    "resetZoom": "Reset zoom",
+    "pageLabel": "Page number",
+    "pageComment": "Comment on this page",
+    "pageInvalid": "Enter a page number from 1 to 9999.",
+    "open": "Open file",
+    "noPreview": "This file opens in another app. Read it there, then come back to leave comments on a page.",
+    "videoUnavailable": "This video can't play here. Open it instead.",
+    "comments": "Comments",
+    "noComments": "No comments on this file yet.",
+    "composerTitle": "Comment · {{pin}}",
+    "composerLabel": "Your comment",
+    "send": "Send comment",
+    "toRequest": "Convert to request",
+    "converting": "Creating the request…",
+    "converted": "Request created. Omar will review it.",
+    "requestTitle": "{{pin}} on {{name}}",
+    "requestBody": "{{body}}\n\nFile: {{name}} ({{pin}})",
+    "pinA11y": "Pin {{n}}: {{text}}",
+    "selected": "Selected"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "tabs": {
+    "overview": "Overview",
+    "tasks": "Tasks",
+    "chat": "Chat",
+    "files": "Files",
+    "activity": "Activity",
+    "withUnread": "{{name}}, {{count}} unread"
+  },
+  "milestone": {
+    "brief": "Brief",
+    "discovery": "Discovery",
+    "design": "Design",
+    "build": "Build",
+    "review": "Review",
+    "delivered": "Delivered",
+    "script": "Script",
+    "production": "Production"
+  },
+  "header": {
+    "switch": "Switch project",
+    "switchHint": "Opens your linked projects",
+    "copyCode": "Copy project code {{code}}",
+    "copied": "Project code copied",
+    "switcherTitle": "Your projects",
+    "addAnother": "Add another project",
+    "addTitle": "Add another project",
+    "current": "Current project",
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "delivered": "Delivered"
+    }
+  },
+  "entry": {
+    "title": "Enter project code",
+    "body": "Omar shares a 6-character code when your project starts. Enter it to follow your project here.",
+    "label": "Project code",
+    "placeholder": "AB12CD",
+    "hint": "Letters and numbers. Spaces and dashes are fine.",
+    "submit": "Open my project",
+    "brief": "Start a brief",
+    "briefHint": "No code yet? Tell Omar what you need.",
+    "demo": "Demo mode: try the sample code {{code}}.",
+    "useDemo": "Use {{code}}",
+    "expired": "Your access to {{project}} has expired. Enter its code again to reconnect.",
+    "how": {
+      "title": "In your project space",
+      "track": "See every milestone and what's done so far",
+      "approve": "Approve work or ask for changes in one tap",
+      "chat": "Message Omar and share files",
+      "notify": "Get a notification when something needs you"
+    }
+  },
+  "link": {
+    "opening": "Opening your project…",
+    "linked": "{{project}} is ready",
+    "errors": {
+      "invalid": "That code doesn't look right. Codes have 6 letters and numbers, and never 0, O, 1 or I.",
+      "notFound": "We couldn't find a project with that code. Check it and try again.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "offline": "No connection. Check your internet and try again.",
+      "server": "Our server is having trouble. Please try again in a moment.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "overview": {
+    "loadFailed": "We couldn't load your project",
+    "progress": "Progress",
+    "due": "Due {{date}}",
+    "approvedOn": "Approved {{date}}",
+    "rated": "Rated {{n}} of 5",
+    "paused": "This project is paused. Omar will let you know when work resumes.",
+    "approve": "Approve",
+    "changes": "Request changes",
+    "done": {
+      "title": "Done so far",
+      "count": "{{done}} of {{total}} tasks done",
+      "last": "Recently completed",
+      "next": "Up next",
+      "nothing": "Nothing completed yet. We're just getting started.",
+      "nextNone": "Nothing queued right now."
+    },
+    "current": {
+      "title": "Current step",
+      "stepOf": "Step {{n}} of {{total}}",
+      "deliverables": "Ready for your review",
+      "none": "Nothing to review yet. We'll tell you when this step is ready.",
+      "more": "+{{count}} more",
+      "viewAll": "See all files",
+      "open": "Open {{name}}"
+    },
+    "delivered": {
+      "title": "Delivered",
+      "body": "Every step is approved. Thank you for working with Vizo!"
+    },
+    "timeline": "Milestones"
+  },
+  "approve": {
+    "title": "Approve {{milestone}}?",
+    "body": "Omar will start {{next}} next. Approval can't be undone, but you can always message him.",
+    "bodyLast": "This is the final step. Approving it marks your project as delivered.",
+    "rate": "How did this step go? (optional)",
+    "rating": "Rating",
+    "star_one": "{{count}} star",
+    "star_other": "{{count}} stars",
+    "comment": "Comment",
+    "commentPlaceholder": "Anything you'd like Omar to know?",
+    "confirm": "Approve",
+    "success": "{{milestone}} approved. Thank you!",
+    "conflict": "This step was already updated. We've refreshed your project."
+  },
+  "changes": {
+    "title": "Request changes",
+    "body": "Tell Omar what to change in {{milestone}}.",
+    "label": "What should change?",
+    "placeholder": "Describe the changes you'd like…",
+    "attach": "Attach files",
+    "remove": "Remove {{name}}",
+    "send": "Send to Omar",
+    "sending": "Sending…",
+    "success": "Sent to Omar. He'll get back to you.",
+    "noteRequired": "Please describe what should change."
+  },
+  "files": {
+    "upload": "Upload a file",
+    "uploading": "Uploading {{name}}",
+    "uploadFailed": "Couldn't upload {{name}}",
+    "retry": "Retry",
+    "retryFile": "Retry uploading {{name}}",
+    "dismiss": "Dismiss",
+    "dismissFile": "Dismiss {{name}}",
+    "added": "{{name}} uploaded",
+    "mine": "Your uploads",
+    "other": "Other files",
+    "from": {
+      "omar": "From Omar",
+      "client": "From you"
+    },
+    "version": "v{{n}}",
+    "row": "{{name}}. {{from}}. {{size}}. {{date}}.",
+    "empty": {
+      "title": "No files yet",
+      "body": "Deliverables from Omar and anything you upload will show up here."
+    },
+    "loadFailed": "We couldn't load your files",
+    "openFailed": "Couldn't open this file.",
+    "progress": "Uploading {{name}}, {{pct}}"
+  },
+  "activity": {
+    "filterLabel": "Filter by type",
+    "filters": {
+      "all": "All",
+      "task_moved": "Task moves",
+      "task_completed": "Completed",
+      "file_uploaded": "Files",
+      "milestone_approved": "Approvals",
+      "milestone_changes": "Change requests",
+      "comment_added": "Comments",
+      "request_created": "Requests",
+      "request_triaged": "Request updates",
+      "digest": "Digests"
+    },
+    "actor": {
+      "omar": "Omar",
+      "client": "You",
+      "system": "Vizo"
+    },
+    "status": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "client_review": "Client review",
+      "done": "Done"
+    },
+    "thread": {
+      "task": "a task",
+      "milestone": "a step",
+      "file": "a file",
+      "message": "a message"
+    },
+    "sentence": {
+      "task_moved": "{{taskKey}} moved from {{from}} to {{to}}",
+      "task_moved_plain": "{{taskKey}} was updated",
+      "task_completed": "{{taskKey}} completed: {{title}}",
+      "task_completed_plain": "{{taskKey}} completed",
+      "file_uploaded": "File uploaded: {{fileName}}",
+      "file_uploaded_plain": "A file was uploaded",
+      "milestone_approved": "{{milestone}} approved",
+      "milestone_approved_rated": "{{milestone}} approved and rated {{rating}} of 5",
+      "milestone_changes": "Changes requested on {{milestone}}",
+      "comment_added": "New comment on {{taskKey}}",
+      "comment_added_on": "New comment on {{what}}",
+      "comment_added_plain": "New comment",
+      "request_created": "Request {{taskKey}} created: {{title}}",
+      "request_created_plain": "Request created",
+      "request_deletion": "Data deletion requested",
+      "request_triaged": "Request {{taskKey}} was reviewed",
+      "request_triaged_accepted": "Request {{taskKey}} was accepted",
+      "request_triaged_declined": "Request {{taskKey}} was declined",
+      "digest": "Your weekly digest is ready"
+    },
+    "digest": {
+      "title": "Weekly digest",
+      "done": "Done",
+      "next": "Coming up",
+      "needed": "Needs you",
+      "summary": "{{done}} done, {{next}} coming up, {{needed}} need you"
+    },
+    "empty": {
+      "title": "No activity yet",
+      "body": "Updates appear here as your project moves forward.",
+      "filtered": "Nothing here for this filter."
+    },
+    "loadFailed": "We couldn't load the activity",
+    "loadingMore": "Loading more…",
+    "openHint": "Opens the related item"
+  },
+  "push": {
+    "channelUpdates": "Project updates",
+    "channelUpdatesDesc": "Messages, tasks and files from Omar.",
+    "channelDigest": "Weekly digest",
+    "channelDigestDesc": "A short summary every Thursday."
+  },
+  "notify": {
+    "title": "Don't miss an update",
+    "body": "Turn on notifications and we'll tell you when Omar replies or something needs your review.",
+    "enable": "Turn on notifications",
+    "later": "Not now",
+    "denied": "Notifications are blocked. You can turn them on in your phone's settings."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "vizo",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "mobile": "pnpm --filter @vizo/mobile start",
+    "api": "pnpm --filter @vizo/api dev"
+  }
+}

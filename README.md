@@ -1,25 +1,93 @@
 # Vizo
 
-The public website of **Vizo** — website design and AI video creation. English and Arabic, light and dark mode.
+The public website of **Vizo**: website design and AI video creation. English and Arabic (RTL), light and dark mode. Clients reach Vizo by WhatsApp or email (no payments or plans), and signed-in clients follow their projects in a portal.
+
+Built with Next.js 16 (Cache Components), React 19, Tailwind CSS 4, next-intl and GSAP.
 
 ## Run it
 
 ```bash
 npm install
+cp .env.example .env.local   # Windows: copy .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000 (Arabic: http://localhost:3000/ar).
+Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pages run without any keys. The portal needs `DATABASE_URL`.
+
+## Pages
+
+| Route | What it is |
+|---|---|
+| `/` | Home |
+| `/services` | Services and **Recent work** (`/showcase` redirects to `/services#work`) |
+| `/about` | About |
+| `/legal/<doc>` | Legal pages (an unknown document is a real 404) |
+| `/demo/<template>` | A live demo website rendered from a template (`/demo/<template>/ar` for Arabic) |
+| `/register`, `/login` | Client accounts |
+| `/portal`, `/portal/<id>` | Client portal: projects, milestone board, updates thread |
+
+Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
+
+## Client portal
+
+Clients register and log in at `/register` and `/login`. Each project has a milestone board (To do, Doing, Review, Done) and an updates thread. A client can move a milestone that is in Review to Doing or Done. Everything else is the admin's job.
+
+- **The first account registered becomes the admin.** Everyone after that is a client. Register your own account first on a fresh database.
+- Data is in Postgres (Neon) through `DATABASE_URL`. The tables are created on first use, so there's nothing to migrate.
+- Sessions are signed httpOnly cookies that last 30 days. The signing key comes from `DATABASE_URL`, so changing that URL signs everyone out.
+- Code: `src/lib/portal` (database, auth, actions), `src/components/portal`, `src/app/(platform)/(marketing)/portal`.
+
+## Environment variables
+
+| Variable | Needed for |
+|---|---|
+| `DATABASE_URL` | The client portal (Postgres connection string) |
+| `NEXT_PUBLIC_APP_URL` | Canonical and Open Graph links (e.g. `https://your-domain.com`) |
+| `APP_NAME` | Product name everywhere (default `Vizo`) |
+| `BLOB_READ_WRITE_TOKEN` | File uploads in the enquiry form (Vercel Blob). Without it, the form offers no uploads. |
+
+The enquiry form sends everything to WhatsApp. Uploaded files go from the browser straight to Vercel Blob under `enquiries/`, and their links are added to the message. Page visits are counted with Vercel Analytics.
 
 ## Edit content
 
-- Text: `src/i18n/messages/en/marketing.json` and `ar/marketing.json` (keep both in step).
-- Contact details: `src/components/marketing/site.tsx` (`WHATSAPP`, `EMAIL`).
-- Showcase video: `public/showcase-explainer.mp4`.
-- Website demos: `src/templates/<id>/template.json`. Refresh their preview images with `npm run screenshots` while the dev server runs.
+- **Text:** `src/i18n/messages/{en,ar}/{common,nav,marketing,portal}.json`. Keep both languages on the same keys (a test checks). Write `{app}` for the product name.
+- **Contact details:** `src/components/marketing/site.tsx` (`WHATSAPP`, `EMAIL`).
+- **Showcase video:** `public/showcase-explainer.webm`.
+- **Theme colours:** light and dark tokens in `src/app/globals.css`.
+- **Website demos:** `src/templates/<id>/template.json`, built from the section library in `src/blocks`.
+  - Check a template with `npx tsx scripts/check-template.ts`.
+  - Hide a demo by adding its id to `src/templates/hidden.ts`. Its `/demo/<id>` page then returns 404.
+  - Refresh the preview images with `npm run screenshots` while the dev server is running.
 
 ## Checks
 
-`npm test`, `npx tsc --noEmit` and `npx eslint src tests scripts`.
+```bash
+npm test
+npx tsc --noEmit
+npx eslint src tests scripts
+```
 
-`docs/` keeps the original product spec this codebase started from.
+`npm run format` runs Prettier.
+
+## Deploy
+
+Deploy on Vercel. Set the environment variables above in the project settings. HSTS comes from Vercel. The other security headers are in `next.config.ts`.
+
+## Project structure
+
+```
+src/
+  app/(platform)/   the Vizo site: marketing pages, login/register, portal
+  app/(sites)/      renders the demo websites (reached through /demo/...)
+  app/api/upload/   issues Vercel Blob upload tokens for the enquiry form
+  blocks/           section library the demos are built from
+  templates/        demo websites (one template.json each)
+  components/       marketing and portal components
+  i18n/             next-intl setup and the en/ar messages
+  lib/portal/       portal database, auth and server actions
+  themes/           palettes, fonts and backgrounds for the demos
+  proxy.ts          locale and /demo routing, real 404s
+scripts/            template check, screenshots, font sync
+tests/unit/         Vitest tests
+docs/               the original product spec, design notes and template guide
+```

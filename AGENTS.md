@@ -12,10 +12,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 The public website of **Vizo**: website design and AI video creation. Contact is WhatsApp (+974 7741 8054) and email. There are no payments or plans. Clients register and log in to a portal (`/portal`): projects, a Jira-style milestone board and a Slack-style updates thread per project. Code in `src/lib/portal` (Postgres via `DATABASE_URL`, tables self-create; signed-cookie sessions; the first registered account is the admin).
 
-- Pages: `src/app/(platform)/(marketing)` — home, `/showcase` (AI videos and websites), `/legal/[doc]`. The header, footer, theme switch and WhatsApp button live in `src/components/marketing`.
-- Copy: next-intl, `src/i18n/messages/{en,ar}/{common,nav,marketing}.json`. Both languages, same keys (a test checks). Write `{app}` for the product name. Only video copy says "AI".
+- Pages: `src/app/(platform)/(marketing)` — home, `/services` (with Recent work: AI videos and websites), `/about`, `/legal/[doc]`, `/login`, `/register`, `/portal`. `/showcase` is gone and redirects to `/services#work` (`next.config.ts`). The header, footer, theme switch and WhatsApp button live in `src/components/marketing`.
+- Routing: `src/proxy.ts` handles `/ar` (Arabic), `/en` (redirects to no prefix), `/demo/...` and real 404s.
+- Copy: next-intl, `src/i18n/messages/{en,ar}/{common,nav,marketing,portal}.json`. Both languages, same keys (a test checks). Write `{app}` for the product name. Only video copy says "AI".
 - Theme: light/dark tokens in `src/app/globals.css` (`bg-vz-bg`, `text-fg`, `text-vz-accent`). Never hard-code white or black text outside image overlays.
-- Website demos on the showcase: `/demo/<template>` renders `src/templates/<id>/template.json` with the block library in `src/blocks` (route `src/app/(sites)`). Validate with `npx tsx scripts/check-template.ts`.
+- Website demos (Recent work on Services): `/demo/<template>` (Arabic: `/demo/<template>/ar`) renders `src/templates/<id>/template.json` with the block library in `src/blocks`. The proxy rewrites it to `src/app/(sites)/s/[host]/[locale]`; `/s/` itself is a 404 in production. Demos listed in `src/templates/hidden.ts` return 404. Validate with `npx tsx scripts/check-template.ts`.
+- Enquiry form: sends to WhatsApp; file uploads go to Vercel Blob through `/api/upload` (needs `BLOB_READ_WRITE_TOKEN`).
 - RTL: logical properties only (ms/me/ps/pe/start/end).
 - Next 16.4 with Cache Components: no `dynamic`/`revalidate` exports; no `new Date()` or random values in server components.
 - Checks: `npx tsc --noEmit`, `npx eslint src tests scripts`, `npm test`. Keep machine load low: no parallel heavy jobs.

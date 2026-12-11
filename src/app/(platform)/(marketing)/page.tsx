@@ -70,6 +70,10 @@ export default async function HomePage() {
             <a href="#start" className={btn.ghost}>
               {t('enquiry.link')}
             </a>
+            <a href={APK_URL} download className={btn.ghost}>
+              <Smartphone className="size-4" aria-hidden="true" />
+              {t('cta.android')}
+            </a>
           </div>
         </div>
       </Wrap>

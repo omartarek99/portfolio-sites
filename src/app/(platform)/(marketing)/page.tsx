@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+import { Mail, Smartphone } from 'lucide-react'
 import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { EnquiryForm, type EnquiryLabels } from '@/components/marketing/EnquiryForm'
@@ -7,6 +7,8 @@ import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marke
 import { btn, EMAIL, SectionHead, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
+
+const APK_URL = 'https://github.com/omartarek99/portfolio-sites/releases/download/android-v0.1.0/vizo-arm64.apk'
 
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('marketing')])

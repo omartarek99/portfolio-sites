@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { CONTACT, HOURS } from '@vizo/shared';
+import { HOURS } from '@vizo/shared';
 import { SiteFooter } from '@/features/home/SiteFooter';
 import { useOpen } from '@/features/home/useOpen';
 import { useTranslation } from '@/i18n';
@@ -11,8 +11,6 @@ import { useStyles, useTheme, type Theme } from '@/theme';
 import { Button, Card, Divider, GradientTitle, Icon, Reveal, Screen, StatusChip, Text, Touchable, type IconName } from '@/ui';
 import { clockLabel, dayLabel, openNow } from './hours';
 
-/** +97477418054 → +974 7741 8054 (always Western digits: it is a phone number, not prose). */
-const PHONE = CONTACT.tel.replace(/^\+974(\d{4})(\d{4})$/, '+974 $1 $2');
 
 const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
@@ -124,10 +122,7 @@ export default function ContactScreen() {
             <ContactRow whatsapp icon="whatsapp" label={t('whatsapp.label')} detail={t('whatsapp.hint')} onPress={open.whatsapp} />
           </Reveal>
           <Reveal index={3}>
-            <ContactRow icon="mail" label={t('email.label')} detail={CONTACT.email} onPress={open.mail} />
-          </Reveal>
-          <Reveal index={4}>
-            <ContactRow icon="phone" label={t('call.label')} detail={PHONE} onPress={() => open.call(t('call.failed'))} />
+            <ContactRow icon="mail" label={t('email.label')} detail="Vizo" onPress={open.mail} />
           </Reveal>
         </View>
 

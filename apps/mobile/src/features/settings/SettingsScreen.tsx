@@ -5,7 +5,7 @@ import { Stack, useRouter } from 'expo-router';
 import { SITE_URL, isRetryable, type Locale } from '@vizo/shared';
 import { reloadApp, setLanguage, useTranslation } from '@/i18n';
 import { useFmt } from '@/i18n/format';
-import { isDemo, useApi } from '@/lib/api';
+import { useApi } from '@/lib/api';
 import { openExternal } from '@/lib/links';
 import { usePrefs, type Digits, type ThemeMode } from '@/lib/prefs';
 import { routes } from '@/lib/routes';
@@ -24,7 +24,6 @@ const makeStyles = ({ c }: Theme) =>
     project: { gap: 8 },
     actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
     preview: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: 12, borderRadius: 8, backgroundColor: c.surfaceRaised },
-    demo: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     version: { textAlign: 'center', writingDirection: 'ltr' },
   });
 
@@ -102,15 +101,6 @@ export default function SettingsScreen() {
       />
       <Screen edges={['bottom']}>
         <View style={s.page}>
-          {isDemo ? (
-            <Card style={s.demo}>
-              <Icon name="info" size={22} />
-              <Text variant="small" style={s.grow}>
-                {t('demo')}
-              </Text>
-            </Card>
-          ) : null}
-
           <Section title={t('language.title')}>
             <SegmentedControl<Locale>
               accessibilityLabel={t('language.title')}

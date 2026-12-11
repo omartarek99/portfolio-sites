@@ -13,7 +13,7 @@ const WebView = RNWebView<object>;
 type WebView = RNWebView<object>;
 
 // The app already has its own header and tab bar, so the site's (and its WhatsApp button) are hidden inside the tab.
-const HIDE_SITE_CHROME = `(function(){var s=document.createElement('style');s.textContent='header,footer,a.fixed{display:none!important}';document.documentElement.appendChild(s)})();true;`;
+const HIDE_SITE_CHROME = `(function(){function a(){try{var r=document.head||document.documentElement;if(!r||document.getElementById('vz-app'))return;var s=document.createElement('style');s.id='vz-app';s.textContent='header,footer,a.fixed{display:none!important}';r.appendChild(s)}catch(e){}}setInterval(a,200)})();true;`;
 
 /**
  * The Projects tab is the live client portal (login, milestones, messages), so the app and the website always show the

@@ -8,7 +8,7 @@ import { btn, EMAIL, SectionHead, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
-const APK_URL = 'https://github.com/omartarek99/portfolio-sites/releases/download/android-v0.2.0/vizo-arm64.apk'
+const APK_URL = 'https://github.com/omartarek99/portfolio-sites/releases/download/android-v0.2.1/vizo-arm64.apk'
 
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('marketing')])

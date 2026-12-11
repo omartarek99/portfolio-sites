@@ -5,7 +5,7 @@ import { plan, rollOver } from '../features/planner/schedule';
 import { detectLang, localeFor } from '../lib/i18n';
 import { localeWeekStart, nextOccurrence, nextWorkDay, nowIn, weekday } from '../lib/dates';
 import { storage } from '../lib/storage';
-import type { ISODate, Minutes, ParsedTask, ScheduleMode, Settings, Task, Weekday } from '../types';
+import type { ISODate, Minutes, ParsedTask, Priority, ScheduleMode, Settings, Task, Weekday } from '../types';
 
 export const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -70,8 +70,33 @@ function seed(): Data {
     dayEnd: 1080,
     blocks: [{ id: uid(), name: names.lunch, start: 750, duration: 60, days: workDays }],
   };
+  // First visit only: a sample day so the planner isn't empty. persist() replaces it once saved.
+  const created = new Date().toISOString();
+  const sample: [string, string, Minutes, Minutes, Priority, string][] = [
+    ['Check email and plan the day', 'راجع البريد وخطط ليومك', 540, 20, 1, 'work'],
+    ['Write the project update', 'اكتب تحديث المشروع', 600, 60, 2, 'work'],
+    ['Team call', 'مكالمة الفريق', 690, 30, 1, 'work'],
+    ['Gym', 'النادي الرياضي', 1020, 45, 0, 'health'],
+    ['Buy groceries', 'اشترِ البقالة', 1080, 30, 0, 'home'],
+  ];
   return {
-    tasks: [],
+    tasks: sample.map(([en, ar, time, duration, priority, tag], i): Task => ({
+      id: uid(),
+      title: lang === 'ar' ? ar : en,
+      date: today,
+      time,
+      duration,
+      tags: [tag],
+      priority,
+      recurrence: null,
+      steps: [],
+      rollovers: 0,
+      start: time,
+      order: i + 1,
+      done: i === 0,
+      doneAt: i === 0 ? today : null,
+      createdAt: created,
+    })),
     settings: {
       lang,
       timeZone: null,

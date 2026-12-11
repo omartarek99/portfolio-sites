@@ -90,10 +90,19 @@ export async function setStatus(form: FormData) {
   const status = text(form, 'status', 10) as Status
   if (!STATUSES.includes(status)) return
   const sql = await db()
+  // A real move also posts an update card in the chat; its body is the project's progress after the move.
   await sql`
-    update milestones m set status = ${status}, updated = now() from projects p
-    where m.id = ${text(form, 'milestoneId', 40)} and p.id = m.project_id
-      and (${user.role === 'admin'} or (p.client_id = ${user.id} and m.status = 'review' and ${status} in ('doing', 'done')))`
+    with moved as (
+      update milestones m set status = ${status}, updated = now() from projects p
+      where m.id = ${text(form, 'milestoneId', 40)} and p.id = m.project_id and m.status <> ${status}
+        and (${user.role === 'admin'} or (p.client_id = ${user.id} and m.status = 'review' and ${status} in ('doing', 'done')))
+      returning m.id, m.project_id
+    )
+    insert into messages (id, project_id, milestone_id, author_id, body, event)
+    select ${nanoid()}, moved.project_id, moved.id, ${user.id},
+      (select (count(*) filter (where status = 'done' and id <> moved.id) + ${status === 'done' ? 1 : 0}) || '/' || count(*)
+        from milestones where project_id = moved.project_id), ${status}
+    from moved`
   refresh()
 }
 

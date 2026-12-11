@@ -38,7 +38,7 @@
   "project": {
     "back": "All projects",
     "milestones": "Milestones",
-    "chat": "Updates",
+    "chat": "Messages",
     "status": {
       "todo": "To do",
       "doing": "In progress",
@@ -56,13 +56,22 @@
       "due": "Due date",
       "submit": "Add"
     },
-    "write": "Write an update",
+    "write": "Write a message",
     "about": "About",
     "general": "General",
     "send": "Send",
-    "noMessages": "No updates yet.",
+    "noMessages": "No messages yet. Say hello.",
     "team": "{app}",
     "client": "Client",
-    "assign": "Assign"
+    "assign": "Assign",
+    "you": "You",
+    "progress": "{done} of {total} milestones done",
+    "event": {
+      "todo": "Moved back to To do",
+      "doing": "Work started",
+      "review": "Ready for your review",
+      "done": "Milestone completed"
+    },
+    "eventProgress": "{done} of {total} done"
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
+import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { field } from '@/components/portal/ui'
 import { addMilestone, assignClient, postMessage, setStatus } from '@/lib/portal/actions'
@@ -22,6 +23,8 @@ type Message = {
   body: string
   author: string
   role: string
+  author_id: string
+  event: Milestone['status'] | null
   milestone: string | null
   created: Date
 }
@@ -46,11 +49,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   if (!project) notFound()
   const [milestones, messages] = (await Promise.all([
     sql`select id, title, detail, status, due::text as due from milestones where project_id = ${id} order by created`,
-    sql`select m.id, m.body, u.name as author, u.role, ms.title as milestone, m.created
+    sql`select m.id, m.body, m.event, m.author_id, u.name as author, u.role, ms.title as milestone, m.created
         from messages m join users u on u.id = m.author_id left join milestones ms on ms.id = m.milestone_id
         where m.project_id = ${id} order by m.created desc limit 100`,
   ])) as [Milestone[], Message[]]
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
+  const done = milestones.filter((m) => m.status === 'done').length
+  const progress = (body: string) => {
+    const [d, total] = body.split('/')
+    return t('project.eventProgress', { done: d, total })
+  }
 
   return (
     <Wrap>
@@ -68,6 +76,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           />
           <button className={btn.ghost + ' !px-3 !py-1.5'}>{t('project.assign')}</button>
         </form>
+      )}
+
+      <AutoRefresh />
+      {milestones.length > 0 && (
+        <div className="mt-8 max-w-xl">
+          <p className="text-fg/70 text-sm">{t('project.progress', { done, total: milestones.length })}</p>
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={milestones.length}
+            aria-valuenow={done}
+            className="bg-fg/10 mt-2 h-2 overflow-hidden rounded-full"
+          >
+            <div className="bg-vz-accent h-full rounded-full" style={{ width: `${(done / milestones.length) * 100}%` }} />
+          </div>
+        </div>
       )}
 
       <h2 className="mt-12 mb-4 text-xl font-semibold">{t('project.milestones')}</h2>
@@ -155,23 +179,57 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       )}
 
       <h2 className="mt-14 mb-4 text-xl font-semibold">{t('project.chat')}</h2>
-      <form action={postMessage} className="border-fg/10 mb-6 space-y-3 rounded-2xl border p-4">
-        <input type="hidden" name="projectId" value={id} />
-        <textarea
-          name="body"
-          required
-          maxLength={2000}
-          rows={3}
-          placeholder={t('project.write')}
-          aria-label={t('project.write')}
-          className={field + ' !mt-0'}
-        />
-        <div className="flex flex-wrap gap-3">
-          <select
-            name="milestoneId"
-            aria-label={t('project.about')}
-            className={field + ' !mt-0 !w-auto flex-1'}
-          >
+      <div className="border-fg/10 max-w-3xl overflow-hidden rounded-2xl border">
+        {/* Newest first in the DOM with column-reverse, so the list opens scrolled to the latest message. */}
+        <ul aria-live="polite" className="flex max-h-[32rem] flex-col-reverse gap-3 overflow-y-auto p-4">
+          {messages.length === 0 && <li className="text-fg/65 text-sm">{t('project.noMessages')}</li>}
+          {messages.map((m) =>
+            m.event ? (
+              <li
+                key={m.id}
+                className={`mx-auto max-w-sm rounded-xl border px-4 py-2 text-center text-sm ${m.event === 'done' ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-fg/10 bg-fg/[0.04]'}`}
+              >
+                <p className="font-medium">
+                  {m.event === 'done' ? '✓ ' : ''}
+                  {t(`project.event.${m.event}`)}
+                  {m.milestone && <>: {m.milestone}</>}
+                </p>
+                <p className="text-fg/65 mt-0.5 text-xs">
+                  {progress(m.body)} · {when.format(m.created)}
+                </p>
+              </li>
+            ) : (
+              <li
+                key={m.id}
+                className={`flex max-w-[85%] flex-col ${m.author_id === user.id ? 'items-end self-end' : 'items-start self-start'}`}
+              >
+                <p className="text-fg/60 mb-1 flex flex-wrap gap-x-1.5 text-xs">
+                  <span className="text-fg/80 font-medium">{m.author_id === user.id ? t('project.you') : m.author}</span>
+                  {m.role === 'admin' && m.author_id !== user.id && <span>· {t('project.team')}</span>}
+                  {m.milestone && <span>· {m.milestone}</span>}
+                  <span>· {when.format(m.created)}</span>
+                </p>
+                <p
+                  className={`rounded-2xl px-4 py-2 whitespace-pre-wrap ${m.author_id === user.id ? 'bg-fg text-vz-bg' : 'bg-fg/[0.07]'}`}
+                >
+                  {m.body}
+                </p>
+              </li>
+            ),
+          )}
+        </ul>
+        <form action={postMessage} className="border-fg/10 flex flex-wrap items-end gap-2 border-t p-3">
+          <input type="hidden" name="projectId" value={id} />
+          <textarea
+            name="body"
+            required
+            maxLength={2000}
+            rows={2}
+            placeholder={t('project.write')}
+            aria-label={t('project.write')}
+            className={field + ' !mt-0 min-w-0 flex-[1_1_16rem]'}
+          />
+          <select name="milestoneId" aria-label={t('project.about')} className={field + ' !mt-0 !w-auto'}>
             <option value="">{t('project.general')}</option>
             {milestones.map((m) => (
               <option key={m.id} value={m.id}>
@@ -180,24 +238,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             ))}
           </select>
           <button className={btn.primary}>{t('project.send')}</button>
-        </div>
-      </form>
-      <ul className="space-y-4">
-        {messages.length === 0 && <li className="text-fg/65 text-sm">{t('project.noMessages')}</li>}
-        {messages.map((m) => (
-          <li key={m.id} className="border-fg/10 rounded-2xl border p-4">
-            <p className="text-fg/65 flex flex-wrap items-baseline gap-x-2 text-xs">
-              <span className="text-fg text-sm font-medium">{m.author}</span>
-              {m.role === 'admin' && (
-                <span className="bg-fg/10 rounded px-1.5 py-0.5">{t('project.team')}</span>
-              )}
-              {m.milestone && <span>· {m.milestone}</span>}
-              <span>· {when.format(m.created)}</span>
-            </p>
-            <p className="mt-2 whitespace-pre-wrap">{m.body}</p>
-          </li>
-        ))}
-      </ul>
+        </form>
+      </div>
     </Wrap>
   )
 }

@@ -27,6 +27,7 @@ export async function db() {
     await sql`create table if not exists projects (id text primary key, name text not null, blurb text not null default '', client_id text references users(id), created timestamptz not null default now())`
     await sql`create table if not exists milestones (id text primary key, project_id text not null references projects(id) on delete cascade, title text not null, detail text not null default '', status text not null default 'todo', due date, created timestamptz not null default now(), updated timestamptz not null default now())`
     await sql`create table if not exists messages (id text primary key, project_id text not null references projects(id) on delete cascade, milestone_id text references milestones(id) on delete set null, author_id text not null references users(id), body text not null, created timestamptz not null default now())`
+    await sql`alter table messages add column if not exists event text`
   })().catch((error) => {
     ready = undefined
     throw error

@@ -135,19 +135,20 @@ export async function SiteFooter() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${t('whatsapp')}: ${t('footer.name')}`}
+            aria-label={`${t('whatsapp')}: ${APP_NAME}`}
             className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <WhatsAppIcon className="text-[#25D366]" />
-            {t('footer.name')}
+            {APP_NAME}
             <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${EMAIL}`}
+            aria-label={`Email ${APP_NAME}`}
             className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <Mail className="text-vz-accent size-4" aria-hidden="true" />
-            {EMAIL}
+            {APP_NAME}
           </a>
         </div>
       </div>

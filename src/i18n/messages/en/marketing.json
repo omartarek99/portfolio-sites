@@ -45,7 +45,7 @@
     ]
   },
   "about": {
-    "title": "We're the Vizo team",
+    "title": "We're the {app} team",
     "body1": "We’re the team behind {app}. We build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
     "body2": "Every project is made to look polished, load fast and stay simple to run. We also create animated explainers and short videos."
   },

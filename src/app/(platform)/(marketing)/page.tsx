@@ -31,7 +31,6 @@ export default async function HomePage() {
     telephone: `+${WHATSAPP}`,
     knowsLanguage: ['en', 'ar'],
     serviceType: ['Website design', 'Web app development', 'Explainer videos', 'Presentations'],
-    founder: { '@type': 'Person', name: 'Omar Tarek' },
   }
 
   return (
@@ -79,7 +78,7 @@ export default async function HomePage() {
         </div>
       </Wrap>
 
-      {/* Intro terminal: who Omar is and what Vizo makes */}
+      {/* Intro terminal: who the team is and what it makes */}
       <Wrap>
         <IntroTerminal />
       </Wrap>

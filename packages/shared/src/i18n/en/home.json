@@ -20,7 +20,7 @@
     "run": "Run command {{cmd}}"
   },
   "services": {
-    "title": "What I make",
+    "title": "What we make",
     "subtitle": "Four ways Vizo can help.",
     "all": "All services"
   },

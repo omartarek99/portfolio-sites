@@ -52,9 +52,8 @@
   "cta": {
     "android": "Download for Android",
     "title": "Have a project in mind?",
-    "subtitle": "Request it online and follow its progress in your client portal. You'll get ideas and a quote.",
+    "subtitle": "Tell us what you need and we'll reply with ideas and a quote. No account needed.",
     "button": "Message on WhatsApp",
-    "email": "Email us",
     "request": "Request a project"
   },
   "showcase": {
@@ -169,5 +168,22 @@
       "seo": "SEO"
     },
     "link": "See the full report"
+  },
+  "lead": {
+    "title": "Request a project",
+    "subtitle": "Tell us what you need. No account needed.",
+    "name": "Your name",
+    "contact": "Email or WhatsApp number",
+    "details": "What do you need?",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "sent": "Thank you. We got your request and will reply soon.",
+    "errors": {
+      "invalid": "Please fill in all three fields.",
+      "busy": "We can't take more requests right now. Please message us on WhatsApp."
+    },
+    "account": "To message us and follow your project's milestones, use the client portal:",
+    "register": "Create an account",
+    "login": "Log in"
   }
 }

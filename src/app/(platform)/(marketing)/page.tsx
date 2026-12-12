@@ -1,9 +1,9 @@
-import { ArrowRight, Mail, Smartphone } from 'lucide-react'
+import { ArrowRight, Smartphone } from 'lucide-react'
 import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { IntroTerminal } from '@/components/marketing/IntroTerminal'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
-import { btn, EMAIL, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
+import { btn, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
@@ -42,7 +42,7 @@ export default async function HomePage() {
       />
       {/* Page title */}
       <div className="mx-auto flex max-w-6xl justify-center px-5 pt-20 text-center md:pt-28">
-        <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-fg to-fg/55 bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="max-w-4xl font-semibold tracking-tight bg-linear-to-b from-fg to-fg/55 bg-clip-text text-4xl text-balance text-transparent sm:text-5xl md:text-6xl">
           {t('hero.title')}
         </h1>
       </div>
@@ -57,8 +57,8 @@ export default async function HomePage() {
           <h2 className="relative text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t('cta.title')}</h2>
           <p className="relative mx-auto mt-4 max-w-md text-fg/60">{t('cta.subtitle')}</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            {/* Signed-in clients are sent straight on to their portal. */}
-            <a href={localePath(locale, '/register')} className={btn.primary}>
+            {/* No account needed; signed-in clients are sent on to their portal. */}
+            <a href={localePath(locale, '/request')} className={btn.primary}>
               {t('cta.request')}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </a>
@@ -66,15 +66,15 @@ export default async function HomePage() {
               <WhatsAppIcon />
               {t('cta.button')}
             </a>
-            <a href={`mailto:${EMAIL}`} className={btn.ghost}>
-              <Mail className="size-4" aria-hidden="true" />
-              {t('cta.email')}
-            </a>
-            <a href={APK_URL} download className={btn.ghost}>
-              <Smartphone className="size-4" aria-hidden="true" />
-              {t('cta.android')}
-            </a>
           </div>
+          <a
+            href={APK_URL}
+            download
+            className="text-fg/65 hover:text-fg relative mt-6 inline-flex items-center gap-2 py-2 text-sm underline underline-offset-4"
+          >
+            <Smartphone className="size-4" aria-hidden="true" />
+            {t('cta.android')}
+          </a>
         </div>
       </Wrap>
 

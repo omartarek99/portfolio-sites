@@ -174,3 +174,28 @@ export async function postMessage(form: FormData) {
     from projects p where p.id = ${projectId} and (${user.role === 'admin'} or p.client_id = ${user.id})`
   refresh()
 }
+
+export type LeadState = { error?: 'invalid' | 'busy'; sent?: boolean } | undefined
+
+/** An enquiry from a visitor without an account. The admin reads it in the portal. */
+export async function sendLead(_: LeadState, form: FormData): Promise<LeadState> {
+  // Honeypot: people never see this field, so only bots fill it.
+  if (text(form, 'website', 100)) return { sent: true }
+  const [name, contact, details] = [text(form, 'name', 80), text(form, 'contact', 120), text(form, 'details', 1200)]
+  if (!name || contact.length < 5 || !details) return { error: 'invalid' }
+  const sql = await db()
+  // ponytail: one global hourly cap against flooding; per-visitor limits if real traffic ever hits it.
+  const [row] = await sql`
+    insert into leads (id, name, contact, details)
+    select ${nanoid()}, ${name}, ${contact}, ${details}
+    where (select count(*) from leads where created > now() - interval '1 hour') < 20
+    returning id`
+  return row ? { sent: true } : { error: 'busy' }
+}
+
+export async function deleteLead(form: FormData) {
+  await admin()
+  const sql = await db()
+  await sql`delete from leads where id = ${text(form, 'leadId', 40)}`
+  refresh()
+}

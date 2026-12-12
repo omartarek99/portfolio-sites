@@ -98,9 +98,13 @@ export async function SiteHeader() {
           <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-14 text-base md:flex rtl:translate-x-1/2">
             <NavLinks links={links} variant="bar" />
           </ul>
-          <div className="ms-auto flex shrink-0 items-center gap-2">
+          <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm md:flex">
+            <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
+            <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
+          </div>
+          <div className="ms-auto flex shrink-0 items-center gap-2 md:hidden">
             <HeaderMenu label={t('options')}>
-              <ul className="border-fg/10 mb-2 border-b pb-2 md:hidden">
+              <ul className="border-fg/10 mb-2 border-b pb-2">
                 <NavLinks links={links} variant="menu" />
               </ul>
               <div className="space-y-2 p-2">
@@ -135,20 +139,18 @@ export async function SiteFooter() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${t('whatsapp')}: ${APP_NAME}`}
             className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <WhatsAppIcon className="text-[#25D366]" />
-            {APP_NAME}
+            WhatsApp
             <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${EMAIL}`}
-            aria-label={`Email ${APP_NAME}`}
             className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
           >
             <Mail className="text-vz-accent size-4" aria-hidden="true" />
-            {APP_NAME}
+            {t('email')}
           </a>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
 import { field } from '@/components/portal/ui'
-import { createProject, logout } from '@/lib/portal/actions'
+import { createProject, deleteLead, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
 
@@ -34,6 +34,15 @@ export default async function PortalPage() {
     from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
     where ${isAdmin} or p.client_id = ${user.id}
     group by p.id, u.name order by p.status = 'requested' desc, p.created desc`) as Row[]
+  const leads = isAdmin
+    ? ((await sql`select id, name, contact, details, created from leads order by created desc limit 50`) as {
+        id: string
+        name: string
+        contact: string
+        details: string
+        created: Date
+      }[])
+    : []
   const marketing = isAdmin ? null : await getTranslations('marketing')
 
   return (
@@ -47,6 +56,29 @@ export default async function PortalPage() {
           <button className={btn.ghost}>{t('home.logout')}</button>
         </form>
       </div>
+
+      {leads.length > 0 && (
+        <section className="mb-10">
+          <h2 className="mb-3 font-medium">{t('home.leads.title')}</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {leads.map((lead) => (
+              <li key={lead.id} className="border-fg/10 rounded-2xl border p-5 text-sm">
+                <p className="font-medium">{lead.name}</p>
+                <p className="text-fg/65" dir="auto">
+                  {lead.contact} · {new Date(lead.created).toLocaleDateString(locale)}
+                </p>
+                <p className="mt-2 whitespace-pre-wrap" dir="auto">
+                  {lead.details}
+                </p>
+                <form action={deleteLead} className="mt-3">
+                  <input type="hidden" name="leadId" value={lead.id} />
+                  <button className={btn.ghost}>{t('home.leads.remove')}</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
         <ul className="grid content-start gap-4 sm:grid-cols-2">

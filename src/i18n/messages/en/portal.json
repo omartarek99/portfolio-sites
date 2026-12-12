@@ -33,6 +33,10 @@
       "blurb": "Short description",
       "noClient": "No client yet",
       "create": "Create project"
+    },
+    "leads": {
+      "title": "Enquiries",
+      "remove": "Delete"
     }
   },
   "project": {

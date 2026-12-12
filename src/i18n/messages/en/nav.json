@@ -19,5 +19,6 @@
     "label": "Theme",
     "light": "Switch to light mode",
     "dark": "Switch to dark mode"
-  }
+  },
+  "email": "Email"
 }

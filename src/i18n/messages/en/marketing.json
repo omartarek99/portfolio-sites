@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{app} — websites, videos and presentations",
-    "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Message on WhatsApp to start.",
+    "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Request your project online.",
     "pages": {
       "services": "See {app}'s recent work, from websites and web apps to videos and presentations, plus how fast the sites load and how a project runs.",
       "about": "Meet Omar, the software engineer behind {app}: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast."
@@ -28,11 +28,11 @@
     "soonBody": "Work in this category is on its way."
   },
   "steps": {
-    "title": "From a message to finished work",
+    "title": "From a request to finished work",
     "items": [
       {
         "title": "Tell me what you need",
-        "body": "Send a WhatsApp message with your idea, your goal and any examples you like."
+        "body": "Request your project in the client portal with your idea, your goal and any examples you like."
       },
       {
         "title": "I create it",
@@ -52,9 +52,10 @@
   "cta": {
     "android": "Download for Android",
     "title": "Have a project in mind?",
-    "subtitle": "Send a message on WhatsApp or by email — you'll get ideas and a quote.",
+    "subtitle": "Request it online and follow its progress in your client portal. You'll get ideas and a quote.",
     "button": "Message on WhatsApp",
-    "email": "Email me"
+    "email": "Email me",
+    "request": "Request a project"
   },
   "showcase": {
     "decks": {
@@ -98,10 +99,10 @@
     "privacy": {
       "title": "Privacy",
       "body": [
-        "{app} only collects what you choose to share — usually your name, phone number and project details when you message on WhatsApp.",
-        "We use this information to reply to you and deliver your project, and for nothing else. We do not sell personal data, and this website uses no advertising trackers or third-party cookies.",
+        "{app} only collects what you choose to share: your name and email when you create an account, and the project details, files and messages you send through the portal or by WhatsApp or email.",
+        "We use this information to reply to you and deliver your project, and for nothing else. We do not sell personal data, and this website uses no advertising trackers or third-party cookies. Signing in to the client portal sets one cookie that keeps you signed in. Passwords are stored only in scrambled (hashed) form.",
         "We count visits (pages viewed, country and device type) with privacy-friendly analytics. It uses no cookies and does not identify you.",
-        "To have your information deleted, send a message on WhatsApp."
+        "To have your account and information deleted, send a message on WhatsApp."
       ]
     },
     "terms": {
@@ -124,12 +125,10 @@
       "services": "websites/  videos/  presentations/",
       "work": "websites · web apps · explainer videos · presentations",
       "contact": "WhatsApp: Omar Tarek · omartarekesmat@gmail.com",
-      "hire": "Send a message on WhatsApp or by email and you will get ideas and a quote."
+      "hire": "Press “Request a project” above, and you will get ideas and a quote."
     }
   },
   "enquiry": {
-    "title": "Tell me what you need",
-    "link": "Quick brief",
     "form": {
       "service": "Service",
       "services": {
@@ -151,19 +150,13 @@
         "Within 2 weeks",
         "As soon as possible"
       ],
-      "name": "Your name",
       "details": "Project details",
       "detailsPlaceholder": "What is it for, and what do you already have (logo, text, examples)?",
       "optional": "optional",
-      "submit": "Send on WhatsApp",
-      "intro": "Hi {app}! I'd like to start a project.",
       "files": "Files",
       "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
-      "addFiles": "Add files",
-      "remove": "Remove",
       "filesLimit": "Up to 3 files, each under 10 MB.",
-      "uploading": "Uploading files…",
-      "uploadError": "The files couldn't be uploaded. Try again, or send without them and attach them in WhatsApp."
+      "uploadError": "The files couldn't be uploaded. Try again, or send the request without them."
     }
   },
   "perf": {

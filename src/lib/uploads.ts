@@ -13,7 +13,7 @@ const IMAGE_TYPES = [
   'image/heif',
 ]
 
-/** What the enquiry form accepts (shared by the form and /api/upload). Isomorphic. */
+/** What a project request accepts (shared by the portal form and /api/upload). Isomorphic. */
 export const UPLOAD_TYPES = [
   ...IMAGE_TYPES,
   'application/pdf',

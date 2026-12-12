@@ -17,7 +17,7 @@ The public website of **Vizo**: website design and AI video creation. Contact is
 - Copy: next-intl, `src/i18n/messages/{en,ar}/{common,nav,marketing,portal}.json`. Both languages, same keys (a test checks). Write `{app}` for the product name. Only video copy says "AI".
 - Theme: light/dark tokens in `src/app/globals.css` (`bg-vz-bg`, `text-fg`, `text-vz-accent`). Never hard-code white or black text outside image overlays.
 - Website demos (Recent work on Services): `/demo/<template>` (Arabic: `/demo/<template>/ar`) renders `src/templates/<id>/template.json` with the block library in `src/blocks`. The proxy rewrites it to `src/app/(sites)/s/[host]/[locale]`; `/s/` itself is a 404 in production. Demos listed in `src/templates/hidden.ts` return 404. Validate with `npx tsx scripts/check-template.ts`.
-- Enquiry form: sends to WhatsApp; file uploads go to Vercel Blob through `/api/upload` (needs `BLOB_READ_WRITE_TOKEN`).
+- Project requests: made in the portal (`RequestForm`); the home page button leads to `/register`. File uploads go to Vercel Blob through `/api/upload`, signed-in users only (needs `BLOB_READ_WRITE_TOKEN`).
 - RTL: logical properties only (ms/me/ps/pe/start/end).
 - Next 16.4 with Cache Components: no `dynamic`/`revalidate` exports; no `new Date()` or random values in server components.
 - Checks: `npx tsc --noEmit`, `npx eslint src tests scripts`, `npm test`. Keep machine load low: no parallel heavy jobs.

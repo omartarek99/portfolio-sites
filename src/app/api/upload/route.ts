@@ -1,13 +1,14 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { NextResponse } from 'next/server'
+import { currentUser } from '@/lib/portal/auth'
 import { UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
 /** A refusal whose reason is safe, and useful, to show the caller. */
 class UploadRejected extends Error {}
 
 /**
- * Issues short-lived tokens so the browser uploads enquiry files straight to
- * Vercel Blob (BLOB_READ_WRITE_TOKEN). The limits are enforced by Blob itself.
+ * Issues short-lived tokens so a signed-in client's browser uploads request files
+ * straight to Vercel Blob (BLOB_READ_WRITE_TOKEN). The limits are enforced by Blob itself.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -16,6 +17,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
+        if (!(await currentUser())) throw new UploadRejected('Sign in to upload files.')
         if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Uploads go to enquiries/ only.')
         return { allowedContentTypes: UPLOAD_TYPES, maximumSizeInBytes: UPLOAD_MAX_BYTES, addRandomSuffix: true }
       },

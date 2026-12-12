@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
-import type { EnquiryLabels } from '@/components/marketing/EnquiryForm'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { ClientSelect } from '@/components/portal/ClientSelect'
-import { RequestForm, type RequestLabels } from '@/components/portal/RequestForm'
+import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
 import { field } from '@/components/portal/ui'
 import { createProject, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
@@ -110,7 +109,7 @@ export default async function PortalPage() {
         ) : (
           <RequestForm
             labels={t.raw('request.form') as RequestLabels}
-            brief={marketing!.raw('enquiry.form') as EnquiryLabels}
+            brief={marketing!.raw('enquiry.form') as BriefLabels}
             uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
           />
         )}

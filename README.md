@@ -1,6 +1,6 @@
 # Vizo
 
-The public website of **Vizo**: website design and AI video creation. English and Arabic (RTL), light and dark mode. Clients reach Vizo by WhatsApp or email (no payments or plans), and signed-in clients follow their projects in a portal.
+The public website of **Vizo**: website design and AI video creation. English and Arabic (RTL), light and dark mode. Visitors create an account and request a project in the client portal; WhatsApp and email are there for questions (no payments or plans).
 
 Built with Next.js 16 (Cache Components), React 19, Tailwind CSS 4, next-intl and GSAP.
 
@@ -44,9 +44,9 @@ Clients register and log in at `/register` and `/login`. Each project has a mile
 | `DATABASE_URL` | The client portal (Postgres connection string) |
 | `NEXT_PUBLIC_APP_URL` | Canonical and Open Graph links (e.g. `https://your-domain.com`) |
 | `APP_NAME` | Product name everywhere (default `Vizo`) |
-| `BLOB_READ_WRITE_TOKEN` | File uploads in the enquiry form (Vercel Blob). Without it, the form offers no uploads. |
+| `BLOB_READ_WRITE_TOKEN` | File uploads in the portal's project request (Vercel Blob). Without it, the form offers no uploads. |
 
-The enquiry form sends everything to WhatsApp. Uploaded files go from the browser straight to Vercel Blob under `enquiries/`, and their links are added to the message. Page visits are counted with Vercel Analytics.
+Files attached to a project request go from the signed-in client's browser straight to Vercel Blob under `enquiries/`, and their links open the request's message thread. Page visits are counted with Vercel Analytics.
 
 ## Edit content
 
@@ -80,7 +80,7 @@ Deploy on Vercel. Set the environment variables above in the project settings. H
 src/
   app/(platform)/   the Vizo site: marketing pages, login/register, portal
   app/(sites)/      renders the demo websites (reached through /demo/...)
-  app/api/upload/   issues Vercel Blob upload tokens for the enquiry form
+  app/api/upload/   issues Vercel Blob upload tokens to signed-in clients
   blocks/           section library the demos are built from
   templates/        demo websites (one template.json each)
   components/       marketing and portal components

@@ -6,6 +6,8 @@ import { UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 // and returns whatever that guard allows.
 const handleUpload = vi.fn()
 vi.mock('@vercel/blob/client', () => ({ handleUpload: (options: unknown) => handleUpload(options) }))
+const currentUser = vi.fn()
+vi.mock('@/lib/portal/auth', () => ({ currentUser: () => currentUser() }))
 
 import { POST } from '@/app/api/upload/route'
 
@@ -23,6 +25,7 @@ const post = (body: string) =>
 describe('POST /api/upload', () => {
   beforeEach(() => {
     handleUpload.mockReset()
+    currentUser.mockResolvedValue({ id: 'u1', role: 'client' })
     handleUpload.mockImplementation(async ({ body, onBeforeGenerateToken }: Options) => ({
       type: 'blob.generate-client-token',
       token: await onBeforeGenerateToken(body.pathname),
@@ -38,6 +41,13 @@ describe('POST /api/upload', () => {
     expect(token.allowedContentTypes).toEqual(UPLOAD_TYPES)
     expect(token.maximumSizeInBytes).toBe(UPLOAD_MAX_BYTES)
     expect(token.addRandomSuffix).toBe(true)
+  })
+
+  it('refuses a visitor who is not signed in', async () => {
+    currentUser.mockResolvedValue(null)
+    const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Sign in to upload files.' })
   })
 
   it('refuses any other folder, and says why', async () => {

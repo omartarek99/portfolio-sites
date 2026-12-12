@@ -1,10 +1,9 @@
-import { Mail, Smartphone } from 'lucide-react'
+import { ArrowRight, Mail, Smartphone } from 'lucide-react'
 import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { EnquiryForm, type EnquiryLabels } from '@/components/marketing/EnquiryForm'
 import { IntroTerminal } from '@/components/marketing/IntroTerminal'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
-import { btn, EMAIL, SectionHead, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
+import { btn, EMAIL, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
@@ -21,7 +20,7 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 }
 
 export default async function HomePage() {
-  const [t, wa] = await Promise.all([getTranslations('marketing'), waHref()])
+  const [t, wa, locale] = await Promise.all([getTranslations('marketing'), waHref(), getLocale()])
   // What search engines may show about the business. Only facts the page already shows publicly.
   const businessData = {
     '@context': 'https://schema.org',
@@ -59,16 +58,18 @@ export default async function HomePage() {
           <h2 className="relative text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t('cta.title')}</h2>
           <p className="relative mx-auto mt-4 max-w-md text-fg/60">{t('cta.subtitle')}</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={btn.primary}>
+            {/* Signed-in clients are sent straight on to their portal. */}
+            <a href={localePath(locale, '/register')} className={btn.primary}>
+              {t('cta.request')}
+              <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            </a>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className={btn.ghost}>
               <WhatsAppIcon />
               {t('cta.button')}
             </a>
             <a href={`mailto:${EMAIL}`} className={btn.ghost}>
               <Mail className="size-4" aria-hidden="true" />
               {t('cta.email')}
-            </a>
-            <a href="#start" className={btn.ghost}>
-              {t('enquiry.link')}
             </a>
             <a href={APK_URL} download className={btn.ghost}>
               <Smartphone className="size-4" aria-hidden="true" />
@@ -81,17 +82,6 @@ export default async function HomePage() {
       {/* Intro terminal: who Omar is and what Vizo makes */}
       <Wrap>
         <IntroTerminal />
-      </Wrap>
-
-      {/* Start a project: a quick brief sent on WhatsApp */}
-      <Wrap id="start" className="max-w-3xl">
-        <SectionHead title={t('enquiry.title')} />
-        <EnquiryForm
-          phone={WHATSAPP}
-          labels={t.raw('enquiry.form') as EnquiryLabels}
-          buttonClass={btn.primary}
-          uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
-        />
       </Wrap>
     </>
   )

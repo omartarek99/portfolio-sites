@@ -2,12 +2,28 @@
 
 import { upload } from '@vercel/blob/client'
 import { useActionState, useState, useTransition, type FormEvent } from 'react'
-import type { EnquiryLabels } from '@/components/marketing/EnquiryForm'
 import { btn } from '@/components/marketing/site'
 import { requestProject, type RequestState } from '@/lib/portal/actions'
 import { SERVICES } from '@/lib/portal/request'
 import { UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, UPLOAD_MAX_FILES } from '@/lib/uploads'
 import { field } from './ui'
+
+/** The questions about the work itself (`marketing.enquiry.form`). */
+export type BriefLabels = {
+  service: string
+  services: Record<(typeof SERVICES)[number], string>
+  budget: string
+  budgets: string[]
+  deadline: string
+  deadlines: string[]
+  details: string
+  detailsPlaceholder: string
+  optional: string
+  files: string
+  filesHint: string
+  filesLimit: string
+  uploadError: string
+}
 
 export type RequestLabels = {
   title: string
@@ -17,14 +33,14 @@ export type RequestLabels = {
   errors: { invalid: string; limit: string }
 }
 
-/** A client's "request a project" form: the same questions as the public brief, sent to the portal. */
+/** A client's "request a project" form. */
 export function RequestForm({
   labels,
   brief,
   uploads,
 }: {
   labels: RequestLabels
-  brief: EnquiryLabels
+  brief: BriefLabels
   /** File uploads are offered only once Blob storage is configured. */
   uploads: boolean
 }) {

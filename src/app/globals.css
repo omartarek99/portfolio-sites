@@ -436,6 +436,15 @@
   html[lang='ar'] .vz :is(h1, h2, h3, h4) {
     font-family: var(--font-vz-ar-heading), var(--font-vz), sans-serif;
   }
+  /* The category names in Recent work. */
+  .vz .vz-category {
+    font-family: var(--font-vz-category), sans-serif;
+    font-weight: 700;
+  }
+  html[lang='ar'] .vz .vz-category {
+    font-family: var(--font-vz-category-ar), sans-serif;
+    font-weight: 700;
+  }
   body:has(.vz) {
     background-color: var(--vz-bg);
   }

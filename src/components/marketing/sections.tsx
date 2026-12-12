@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { dirOf, type Locale } from '@/schemas/fields'
+import { categoryFonts } from './category-fonts'
 import { Deck } from './deck'
 import { websiteProjects } from './featured'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
@@ -66,7 +67,9 @@ export async function WorkSection() {
   return (
     <Wrap id="work">
       <SectionHead display as="h1" title={t('work.title')} subtitle={t('work.subtitle')} />
-      <WorkCategories categories={categories} />
+      <div className={categoryFonts}>
+        <WorkCategories categories={categories} />
+      </div>
     </Wrap>
   )
 }

@@ -33,7 +33,7 @@ export function WorkCategories({ categories }: { categories: WorkCategory[] }) {
               onClick={() => setOpen(key)}
               className="border-fg/10 bg-fg/[0.03] hover:border-fg/30 aria-pressed:border-vz-accent aria-pressed:bg-fg/[0.07] flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border p-5 text-center transition md:p-8"
             >
-              <span className="font-semibold md:text-lg">{title}</span>
+              <span className="vz-category text-lg md:text-2xl">{title}</span>
               <span className="text-fg/65 text-xs">{note}</span>
             </button>
           </li>

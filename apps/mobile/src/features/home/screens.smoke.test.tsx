@@ -40,6 +40,9 @@ const Wrap = ({ children }: { children: ReactNode }) => (
   </SafeAreaProvider>
 );
 
+// The first render compiles every screen, which can pass Jest's 5 s default on a CI runner.
+jest.setTimeout(30_000);
+
 const missing: string[] = [];
 beforeAll(() => {
   usePrefs.setState({ lang: 'en', mode: 'dark', onboarded: true });

@@ -36,7 +36,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
       - run: pnpm install --frozen-lockfile
       # app.config.ts pins this CMake for long paths on Windows; the runner needs it too.
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.31.6" > /dev/null

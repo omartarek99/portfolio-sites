@@ -31,12 +31,12 @@
     "title": "From a request to finished work",
     "items": [
       {
-        "title": "Tell me what you need",
+        "title": "Tell us what you need",
         "body": "Request your project in the client portal with your idea, your goal and any examples you like."
       },
       {
-        "title": "I create it",
-        "body": "I design and build a polished first version for you, quickly."
+        "title": "We create it",
+        "body": "We design and build a polished first version for you, quickly."
       },
       {
         "title": "Refine and receive",
@@ -54,7 +54,7 @@
     "title": "Have a project in mind?",
     "subtitle": "Request it online and follow its progress in your client portal. You'll get ideas and a quote.",
     "button": "Message on WhatsApp",
-    "email": "Email me",
+    "email": "Email us",
     "request": "Request a project"
   },
   "showcase": {

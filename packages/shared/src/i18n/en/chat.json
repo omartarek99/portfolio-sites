@@ -1,6 +1,6 @@
 {
   "you": "You",
-  "typing": "Omar is typing…",
+  "typing": "The Vizo team is typing…",
   "loadingOlder": "Loading earlier messages…",
   "start": "This is the start of the conversation",
   "jumpLatest": "Jump to the latest message",
@@ -57,8 +57,8 @@
     "label": "Message",
     "placeholder": "Write a message…",
     "attach": "Attach files",
-    "mention": "Mention Omar",
-    "mentionToken": "@Omar",
+    "mention": "Mention the Vizo team",
+    "mentionToken": "@Vizo",
     "remove": "Remove {{name}}",
     "uploading": "Uploading {{name}}, {{pct}}",
     "uploadFailed": "Couldn't upload {{name}}. Please try again."
@@ -71,10 +71,10 @@
   },
   "channel": {
     "title": "#general",
-    "emptyTitle": "Say hello to Omar",
+    "emptyTitle": "Say hello to the Vizo team",
     "emptyBody": "Questions, feedback and quick updates about your project all live here.",
     "noProjectTitle": "No project linked yet",
-    "noProjectBody": "Enter your project code in Projects to chat with Omar.",
+    "noProjectBody": "Enter your project code in Projects to chat with the Vizo team.",
     "toProjects": "Go to Projects"
   },
   "thread": {
@@ -88,7 +88,7 @@
     "summary_one": "{{resolved}}/{{n}} feedback item resolved",
     "summary_other": "{{resolved}}/{{n}} feedback items resolved",
     "emptyTitle": "No comments yet",
-    "emptyBody": "Start the thread. Omar gets notified.",
+    "emptyBody": "Start the thread. The Vizo team gets notified.",
     "invalidTitle": "This conversation can't be opened",
     "invalidBody": "The link is broken, or this project isn't linked on this phone.",
     "openTask": "Open task",
@@ -116,7 +116,7 @@
     "send": "Send comment",
     "toRequest": "Convert to request",
     "converting": "Creating the request…",
-    "converted": "Request created. Omar will review it.",
+    "converted": "Request created. The Vizo team will review it.",
     "requestTitle": "{{pin}} on {{name}}",
     "requestBody": "{{body}}\n\nFile: {{name}} ({{pin}})",
     "pinA11y": "Pin {{n}}: {{text}}",

@@ -85,7 +85,7 @@ describe('Home terminal', () => {
   it('a showcase chip types its answer out', async () => {
     await render(<HomeScreen />, { wrapper: Wrap });
     await fireEvent.press(screen.getByRole('button', { name: 'Run command whoami' }));
-    expect(await screen.findByText('Omar, a software engineer and the person behind Vizo.')).toBeOnTheScreen();
+    expect(await screen.findByText('The Vizo team: we build websites, web apps, videos and presentations.')).toBeOnTheScreen();
   });
 
   it('contact opens the Contact tab, hire opens the portal, unknown is "command not found"', async () => {

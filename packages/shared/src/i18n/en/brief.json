@@ -9,7 +9,7 @@
   },
   "sub": {
     "service": "What would you like Vizo to make?",
-    "budget": "A rough range helps Omar plan. You can change it later.",
+    "budget": "A rough range helps the Vizo team plan. You can change it later.",
     "deadline": "When do you need it?",
     "details": "Everything on this step is optional.",
     "review": "Check your answers, then send."
@@ -70,14 +70,14 @@
   },
   "sent": {
     "title": "Brief sent",
-    "body": "Thank you! Omar has your brief.",
+    "body": "Thank you! The Vizo team has your brief.",
     "ref": "Your reference code",
     "refHint": "Keep it handy if you get in touch.",
     "copyLabel": "Copy reference code"
   },
   "next": {
     "title": "What happens next",
-    "1": "Omar reads your brief and replies with ideas and a quote.",
+    "1": "The Vizo team reads your brief and replies with ideas and a quote.",
     "2": "Keep your reference code. It identifies your brief.",
     "3": "Once you agree, you get a project code to follow every step in this app."
   },
@@ -87,7 +87,7 @@
     "ref": "Reference"
   },
   "push": {
-    "title": "We'll tell you when Omar replies.",
+    "title": "We'll tell you when the Vizo team replies.",
     "body": "Turn on notifications so you don't miss the reply.",
     "enable": "Turn on notifications",
     "later": "Not now",

@@ -34,7 +34,7 @@
   },
   "entry": {
     "title": "Enter project code",
-    "body": "Omar shares a 6-character code when your project starts. Enter it to follow your project here.",
+    "body": "The Vizo team shares a 6-character code when your project starts. Enter it to follow your project here.",
     "label": "Project code",
     "placeholder": "AB12CD",
     "hint": "Letters and numbers. Spaces and dashes are fine.",
@@ -48,7 +48,7 @@
       "title": "In your project space",
       "track": "See every milestone and what's done so far",
       "approve": "Approve work or ask for changes in one tap",
-      "chat": "Message Omar and share files",
+      "chat": "Message the Vizo team and share files",
       "notify": "Get a notification when something needs you"
     }
   },
@@ -70,7 +70,7 @@
     "due": "Due {{date}}",
     "approvedOn": "Approved {{date}}",
     "rated": "Rated {{n}} of 5",
-    "paused": "This project is paused. Omar will let you know when work resumes.",
+    "paused": "This project is paused. The Vizo team will let you know when work resumes.",
     "approve": "Approve",
     "changes": "Request changes",
     "done": {
@@ -98,28 +98,28 @@
   },
   "approve": {
     "title": "Approve {{milestone}}?",
-    "body": "Omar will start {{next}} next. Approval can't be undone, but you can always message him.",
+    "body": "The Vizo team will start {{next}} next. Approval can't be undone, but you can always message the team.",
     "bodyLast": "This is the final step. Approving it marks your project as delivered.",
     "rate": "How did this step go? (optional)",
     "rating": "Rating",
     "star_one": "{{count}} star",
     "star_other": "{{count}} stars",
     "comment": "Comment",
-    "commentPlaceholder": "Anything you'd like Omar to know?",
+    "commentPlaceholder": "Anything you'd like the Vizo team to know?",
     "confirm": "Approve",
     "success": "{{milestone}} approved. Thank you!",
     "conflict": "This step was already updated. We've refreshed your project."
   },
   "changes": {
     "title": "Request changes",
-    "body": "Tell Omar what to change in {{milestone}}.",
+    "body": "Tell the Vizo team what to change in {{milestone}}.",
     "label": "What should change?",
     "placeholder": "Describe the changes you'd like…",
     "attach": "Attach files",
     "remove": "Remove {{name}}",
-    "send": "Send to Omar",
+    "send": "Send to the Vizo team",
     "sending": "Sending…",
-    "success": "Sent to Omar. He'll get back to you.",
+    "success": "Sent to the Vizo team. We'll get back to you.",
     "noteRequired": "Please describe what should change."
   },
   "files": {
@@ -134,14 +134,14 @@
     "mine": "Your uploads",
     "other": "Other files",
     "from": {
-      "omar": "From Omar",
+      "omar": "From Vizo",
       "client": "From you"
     },
     "version": "v{{n}}",
     "row": "{{name}}. {{from}}. {{size}}. {{date}}.",
     "empty": {
       "title": "No files yet",
-      "body": "Deliverables from Omar and anything you upload will show up here."
+      "body": "Deliverables from the Vizo team and anything you upload will show up here."
     },
     "loadFailed": "We couldn't load your files",
     "openFailed": "Couldn't open this file.",
@@ -162,7 +162,7 @@
       "digest": "Digests"
     },
     "actor": {
-      "omar": "Omar",
+      "omar": "Vizo team",
       "client": "You",
       "system": "Vizo"
     },
@@ -217,13 +217,13 @@
   },
   "push": {
     "channelUpdates": "Project updates",
-    "channelUpdatesDesc": "Messages, tasks and files from Omar.",
+    "channelUpdatesDesc": "Messages, tasks and files from the Vizo team.",
     "channelDigest": "Weekly digest",
     "channelDigestDesc": "A short summary every Thursday."
   },
   "notify": {
     "title": "Don't miss an update",
-    "body": "Turn on notifications and we'll tell you when Omar replies or something needs your review.",
+    "body": "Turn on notifications and we'll tell you when the Vizo team replies or something needs your review.",
     "enable": "Turn on notifications",
     "later": "Not now",
     "denied": "Notifications are blocked. You can turn them on in your phone's settings."

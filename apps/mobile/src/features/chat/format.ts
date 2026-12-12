@@ -18,7 +18,7 @@ const RE = new RegExp(
     `(?<![${W}*])\\*(?=\\S)([^*\\n]*?\\S)\\*(?![${W}*])`, // 2 bold: not inside words (2*3*4), no spaces hugging the marks
     `(?<![${W}])_(?=\\S)([^_\\n]*?\\S)_(?![${W}])`, // 3 italic: snake_case stays as is
     '(https:\\/\\/[^\\s<>]+)', // 4 link
-    `(?<![${W}@])(@(?:omar|client|عمر))(?![${W}])`, // 5 mention (a@omar.com is an email, not a mention)
+    `(?<![${W}@])(@(?:vizo|omar|client|عمر))(?![${W}])`, // 5 mention (a@omar.com is an email, not a mention)
   ].join('|'),
   'giu',
 );

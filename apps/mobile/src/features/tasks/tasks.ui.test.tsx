@@ -66,7 +66,7 @@ describe('Task card', () => {
     const card = screen.getByRole('button', { name: /Blocked: Waiting for client content/ });
     expect(card.props.accessibilityLabel).toContain('WhatsApp order button');
     expect(card.props.accessibilityLabel).toContain('Medium priority');
-    expect(card.props.accessibilityLabel).toContain('Assigned to Omar');
+    expect(card.props.accessibilityLabel).toContain('Assigned to Vizo team');
   });
 });
 
@@ -82,7 +82,7 @@ describe('Task detail checklist', () => {
     const omars = screen.getByRole('checkbox', { name: 'Categories' });
     expect(omars).toBeChecked();
     expect(omars).toBeDisabled();
-    expect(screen.getAllByText("Omar's step").length).toBeGreaterThan(0); // visible reason, not only a hint
+    expect(screen.getAllByText("Vizo's step").length).toBeGreaterThan(0); // visible reason, not only a hint
     await fireEvent.press(mine);
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
@@ -90,7 +90,7 @@ describe('Task detail checklist', () => {
   it('shows the thread preview, history and a way into the thread', async () => {
     await render(<TaskDetailBody task={task('VZ-2')} projectId={pid} kind="website" ticking={new Set()} sent={[]} onToggle={onToggle} />, { wrapper: Wrap });
     expect(await screen.findByText('Good catch — I will raise it from 28 to 34 px.')).toBeOnTheScreen();
-    expect(await screen.findByText(`Omar moved ${ltr('VZ-2')} to Client review · 3 hours ago`)).toBeOnTheScreen();
+    expect(await screen.findByText(`Vizo team moved ${ltr('VZ-2')} to Client review · 3 hours ago`)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Open thread' }));
     expect(mockPush).toHaveBeenCalledWith(routes.thread(pid, 'task', 'tsk_2'));
   });

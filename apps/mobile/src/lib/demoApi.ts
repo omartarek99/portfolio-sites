@@ -80,7 +80,7 @@ export function createDemoApi(lang: Locale = 'en', now: Date = new Date()): Vizo
   };
   const addMessage = (m: Pick<Message, 'body' | 'threadParent'> & Partial<Message>, author: Message['author'] = 'client') => {
     const msg: Message = {
-      id: `msg_${seq(messages, 'msg_')}`, projectId: project.id, authorName: author === 'omar' ? 'Omar' : project.clientName,
+      id: `msg_${seq(messages, 'msg_')}`, projectId: project.id, authorName: author === 'omar' ? 'Vizo team' : project.clientName,
       attachments: [], mentions: [], reactions: [], resolved: false, pinned: false, seenByOther: false,
       clientMsgId: `demo-${Date.now().toString(36)}-${rnd(1e9).toString(36)}`, ...m, author, createdAt: stamp(),
     };

@@ -1,6 +1,6 @@
 {
   "you": "أنت",
-  "typing": "عمر يكتب الآن…",
+  "typing": "فريق Vizo يكتب الآن…",
   "loadingOlder": "جارٍ تحميل الرسائل السابقة…",
   "start": "هنا بدأت المحادثة",
   "jumpLatest": "الانتقال إلى أحدث رسالة",
@@ -73,8 +73,8 @@
     "label": "الرسالة",
     "placeholder": "اكتب رسالة…",
     "attach": "إرفاق ملفات",
-    "mention": "الإشارة إلى عمر",
-    "mentionToken": "@عمر",
+    "mention": "الإشارة إلى فريق Vizo",
+    "mentionToken": "@Vizo",
     "remove": "إزالة {{name}}",
     "uploading": "جارٍ رفع {{name}}، {{pct}}",
     "uploadFailed": "تعذّر رفع {{name}}. حاول مرة أخرى."
@@ -87,10 +87,10 @@
   },
   "channel": {
     "title": "#عام",
-    "emptyTitle": "ألقِ التحية على عمر",
+    "emptyTitle": "ألقِ التحية على فريق Vizo",
     "emptyBody": "أسئلتك وملاحظاتك وآخر المستجدات عن مشروعك، كلها هنا.",
     "noProjectTitle": "لم تربط أي مشروع بعد",
-    "noProjectBody": "أدخل رمز مشروعك في تبويب المشاريع لتتحدث مع عمر.",
+    "noProjectBody": "أدخل رمز مشروعك في تبويب المشاريع لتتحدث مع فريق Vizo.",
     "toProjects": "الذهاب إلى المشاريع"
   },
   "thread": {
@@ -108,7 +108,7 @@
     "summary_many": "{{resolved}}/{{n}} ملاحظة تمت معالجتها",
     "summary_other": "{{resolved}}/{{n}} ملاحظة تمت معالجتها",
     "emptyTitle": "لا تعليقات بعد",
-    "emptyBody": "ابدأ النقاش، وسيصل إشعار إلى عمر.",
+    "emptyBody": "ابدأ النقاش، وسيصل إشعار إلى فريق Vizo.",
     "invalidTitle": "تعذّر فتح هذه المحادثة",
     "invalidBody": "الرابط غير صالح، أو أن هذا المشروع غير مربوط على هذا الهاتف.",
     "openTask": "فتح المهمة",
@@ -136,7 +136,7 @@
     "send": "إرسال التعليق",
     "toRequest": "تحويل إلى طلب",
     "converting": "جارٍ إنشاء الطلب…",
-    "converted": "تم إنشاء الطلب، وسيراجعه عمر.",
+    "converted": "تم إنشاء الطلب، وسيراجعه فريق Vizo.",
     "requestTitle": "{{pin}} في {{name}}",
     "requestBody": "{{body}}\n\nالملف: {{name}} ({{pin}})",
     "pinA11y": "الدبوس {{n}}: {{text}}",

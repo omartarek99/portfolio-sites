@@ -15,8 +15,8 @@
     "delivered": "Delivered",
     "none": "General"
   },
-  "who": { "omar": "Omar", "client": "You", "system": "Vizo" },
-  "assignee": { "omar": "Omar", "client": "Client (you)", "a11y": "Assigned to {{who}}" },
+  "who": { "omar": "Vizo team", "client": "You", "system": "Vizo" },
+  "assignee": { "omar": "Vizo team", "client": "Client (you)", "a11y": "Assigned to {{who}}" },
   "due": {
     "overdue": "Overdue · {{date}}",
     "overdueA11y": "Overdue, was due {{date}}",
@@ -34,18 +34,18 @@
   "empty": {
     "all": {
       "title": "No tasks yet",
-      "body": "Omar will add tasks here as your project moves forward. Need something changed? Send a request."
+      "body": "The Vizo team will add tasks here as your project moves forward. Need something changed? Send a request."
     },
     "status": {
       "todo": { "title": "Nothing waiting to start", "body": "Tasks that haven't started yet show up here." },
-      "in_progress": { "title": "Nothing in progress", "body": "Tasks Omar is working on show up here." },
-      "client_review": { "title": "Nothing to review", "body": "When Omar needs your approval, the task appears here." },
+      "in_progress": { "title": "Nothing in progress", "body": "Tasks the Vizo team is working on show up here." },
+      "client_review": { "title": "Nothing to review", "body": "When the Vizo team needs your approval, the task appears here." },
       "done": { "title": "Nothing done yet", "body": "Finished tasks collect here." }
     },
     "filtered": { "title": "No matching tasks", "body": "Try removing a filter.", "clear": "Clear filters" },
     "requests": {
       "title": "No requests yet",
-      "body": "Want something changed? Ask Omar. He'll schedule it, or explain why not."
+      "body": "Want something changed? Ask the Vizo team. We'll schedule it, or explain why not."
     }
   },
   "board": { "segment": "{{label}}\n{{count}}", "group": "Task status", "requests": "Requests · {{count}}" },
@@ -60,7 +60,7 @@
   "checklist": {
     "progress": "{{done}} of {{total}} done",
     "progressA11y": "Checklist, {{done}} of {{total}} done",
-    "omar": "Omar's step",
+    "omar": "Vizo's step",
     "doneTask": "Task is finished",
     "locked": "Only steps assigned to you can be ticked."
   },
@@ -123,24 +123,24 @@
     "upload": "Upload content",
     "uploading": "Uploading…",
     "approveTitle": "Approve {{key}}?",
-    "approveBody": "This marks the task as done and lets Omar know.",
+    "approveBody": "This marks the task as done and lets the Vizo team know.",
     "approveConfirm": "Yes, approve",
     "changesTitle": "What should change?",
-    "changesLabel": "Your notes for Omar",
+    "changesLabel": "Your notes for the Vizo team",
     "changesHint": "Be as specific as you can. He'll see this in the task discussion.",
-    "changesSend": "Send to Omar",
+    "changesSend": "Send to the Vizo team",
     "changesRequired": "Please describe what should change.",
     "approved": "{{key}} approved",
-    "changesSent": "Sent to Omar. {{key}} is back in progress.",
-    "uploaded_one": "{{n}} file uploaded. Omar can see it in Files.",
-    "uploaded_other": "{{n}} files uploaded. Omar can see them in Files.",
+    "changesSent": "Sent to the Vizo team. {{key}} is back in progress.",
+    "uploaded_one": "{{n}} file uploaded. The Vizo team can see it in Files.",
+    "uploaded_other": "{{n}} files uploaded. The Vizo team can see them in Files.",
     "uploadFailed": "Couldn't upload {{name}}.",
     "stepApprove": "This task is waiting for your review",
-    "stepUpload": "Omar is waiting for your content"
+    "stepUpload": "The Vizo team is waiting for your content"
   },
   "request": {
     "new": "New request",
-    "intro": "Ask Omar for a change. He'll review it and either schedule it or explain why not.",
+    "intro": "Ask the Vizo team for a change. We'll review it and either schedule it or explain why not.",
     "fieldTitle": "What would you like?",
     "titlePlaceholder": "e.g. Make the hero background warmer",
     "fieldDetails": "More details",
@@ -148,24 +148,24 @@
     "errTitle": "Please enter at least 3 characters.",
     "errDetails": "That's too long. Please shorten it.",
     "offline": "You're offline. We'll send it as soon as you're back online.",
-    "saved": "Request sent to Omar",
+    "saved": "Request sent to the Vizo team",
     "savedOffline": "Saved. It will send when you're back online.",
     "retry": "Try again",
     "dismiss": "Dismiss",
     "state": {
       "sending": "Pending",
-      "pending": "Waiting for Omar",
+      "pending": "Waiting for the Vizo team",
       "accepted": "Accepted",
       "declined": "Declined",
       "failed": "Couldn't send"
     },
     "help": {
       "sending": "We'll send this as soon as you're connected.",
-      "pending": "Omar will schedule it or explain why not.",
-      "accepted": "Omar added this to the plan.",
+      "pending": "The Vizo team will schedule it or explain why not.",
+      "accepted": "The Vizo team added this to the plan.",
       "failed": "Something went wrong sending this request."
     },
-    "reason": "Omar's reason: {{reason}}"
+    "reason": "Vizo's reason: {{reason}}"
   },
   "errors": {
     "offline": "You're offline. Try again when you're back online.",

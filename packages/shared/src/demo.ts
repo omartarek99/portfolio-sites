@@ -130,13 +130,13 @@ export function demoData(locale: Locale = 'en', now: Date = new Date()): DemoDat
   /* ── messages (oldest → newest here; the API serves newest-first) ── */
   const msg = (n: number, o: Partial<Message> & Pick<Message, 'author' | 'body' | 'createdAt'>): Message => ({
     id: `msg_${n}`, projectId: pid, threadParent: null,
-    authorName: o.author === 'omar' ? 'Omar' : clientName,
+    authorName: o.author === 'omar' ? 'Vizo team' : clientName,
     attachments: [], mentions: [], reactions: [], resolved: false, pinned: false, seenByOther: true,
     clientMsgId: `demo-msg-${String(n).padStart(3, '0')}`, ...o,
   });
   const messages: Message[] = [
     msg(1, { author: 'omar', createdAt: ago(9 * DAY / MIN), body: T('Welcome to your project space, Fatima! Everything about the bakery website lives here — tasks, files and feedback.', 'أهلًا بكِ في مساحة مشروعك يا فاطمة! كل ما يخص موقع المخبز هنا: المهام والملفات والملاحظات.') }),
-    msg(2, { author: 'client', createdAt: ago(9 * DAY / MIN - 30), body: T('Thanks Omar! Excited to see the first design.', 'شكرًا عمر! متحمسة لرؤية التصميم الأول.') }),
+    msg(2, { author: 'client', createdAt: ago(9 * DAY / MIN - 30), body: T('Thanks! Excited to see the first design.', 'شكرًا! متحمسة لرؤية التصميم الأول.') }),
     msg(3, { author: 'omar', createdAt: ago(6 * DAY / MIN), pinned: true, body: T('Brand colours: warm cream #F6E9D2 and deep brown #3B2314. Final site address will be alfanar.qa', 'ألوان الهوية: كريمي دافئ #F6E9D2 وبني داكن #3B2314. عنوان الموقع النهائي سيكون alfanar.qa') }),
     msg(4, { author: 'omar', createdAt: ago(180), mentions: ['client'], body: T('@client the hero design is ready for your review — see VZ-2.', '@client تصميم القسم الرئيسي جاهز لمراجعتك — راجعي VZ-2.'), seenByOther: false }),
     msg(5, { author: 'client', createdAt: ago(120), body: T('Looks great ✅ Can we try a warmer background?', 'يبدو رائعًا ✅ هل نجرّب خلفية أدفأ؟'), reactions: [{ emoji: '👍', by: ['omar'] }] }),

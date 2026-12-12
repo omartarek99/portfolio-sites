@@ -21,7 +21,7 @@
     "inputLabel": "Type a command",
     "prompt": "vizo ~ $",
     "hint": "Try: help · contact · hire",
-    "whoami": "Omar, a software engineer and the person behind Vizo.",
+    "whoami": "The Vizo team: we build websites, web apps, videos and presentations.",
     "ls": "websites/  videos/  presentations/",
     "cat": "websites · web apps · explainer videos · presentations"
   },
@@ -111,9 +111,9 @@
     }
   },
   "about": {
-    "title": "Hi, I'm Omar",
-    "p1": "I’m a software engineer and the person behind Vizo. I build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
-    "p2": "Every project is made to look polished, load fast and stay simple to run. I also create animated explainers and short videos."
+    "title": "We're the Vizo team",
+    "p1": "We’re the team behind Vizo. We build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
+    "p2": "Every project is made to look polished, load fast and stay simple to run. We also create animated explainers and short videos."
   },
   "footer": {
     "rights": "© Vizo. All rights reserved.",

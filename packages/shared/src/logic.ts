@@ -50,7 +50,7 @@ export const currentStep = (p: Pick<Project, 'milestones'>) => {
 /** Which roles an @-mention in `body` addresses. `@omar` / `@client` (case-insensitive; also `@عمر`). */
 export function parseMentions(body: string): Role[] {
   const out = new Set<Role>();
-  if (/(^|\s)@(omar|عمر)\b/iu.test(body)) out.add('omar');
+  if (/(^|\s)@(vizo|omar|عمر)\b/iu.test(body)) out.add('omar');
   if (/(^|\s)@client\b/i.test(body)) out.add('client');
   return [...out];
 }

@@ -45,7 +45,7 @@ export function SiteFooter() {
           {t('tagline')}
         </Text>
       </View>
-      <ContactRow icon="whatsapp" label="Omar Tarek" onPress={open.whatsapp} />
+      <ContactRow icon="whatsapp" label="WhatsApp" onPress={open.whatsapp} />
       <ContactRow icon="mail" label={CONTACT.email} onPress={open.mail} />
       <Text variant="xs" muted>
         {t('footer.rights')}

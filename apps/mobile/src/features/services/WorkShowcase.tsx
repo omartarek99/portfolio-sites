@@ -22,6 +22,10 @@ const makeStyles = ({ c }: Theme) =>
     play: { position: 'absolute', top: '50%', start: '50%', width: 64, height: 64, marginTop: -32, marginStart: -32, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: c.fg },
     failed: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 },
     center: { textAlign: 'center' },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+    tile: { flexBasis: '47%', flexGrow: 1, minHeight: 104, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+    tileOn: { borderColor: c.highlight, backgroundColor: c.surfaceRaised },
+    soon: { padding: 32, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: c.border },
   });
 
 /* ───────────────────────── websites ───────────────────────── */
@@ -171,25 +175,56 @@ function Deck() {
   );
 }
 
-/** The website's "Recent work" page: websites, the explainer video and the 10-slide deck. */
+/* ───────────────────────── categories ───────────────────────── */
+
+const CATEGORIES = ['websites', 'presentations', 'videos', 'invitations', 'games', 'menus'] as const;
+type Category = (typeof CATEGORIES)[number];
+/** How many pieces each category holds; an empty one says "Coming soon". */
+const COUNT: Record<Category, number> = { websites: WEBSITES.length, presentations: 1, videos: 1, invitations: 0, games: 0, menus: 0 };
+const TITLE_FONT = { en: 'BricolageGrotesque_700Bold', ar: 'ElMessiri_700Bold' } as const;
+
+/** The website's "Recent work": a grid of six categories; picking one shows its work. */
 export function WorkShowcase() {
   const { t } = useTranslation('site');
   const s = useStyles(makeStyles);
+  const { lang } = useTheme();
+  const [open, setOpen] = useState<Category | null>(null);
   return (
     <View style={s.section}>
       <SectionHeader center title={t('work.title')} subtitle={t('work.subtitle')} />
-      <View style={s.block}>
-        <SectionHeader level={3} title={t('work.websites')} />
-        <Websites />
+      <View style={s.grid}>
+        {CATEGORIES.map((key) => (
+          <Touchable
+            key={key}
+            accessibilityRole="button"
+            accessibilityState={{ selected: open === key }}
+            onPress={() => setOpen(key)}
+            style={[s.tile, open === key && s.tileOn]}
+          >
+            <Text variant="h3" style={[s.center, { fontFamily: TITLE_FONT[lang] }]}>
+              {t(`work.categories.${key}`)}
+            </Text>
+            <Text variant="xs" muted style={s.center}>
+              {COUNT[key] ? t('work.count', { count: COUNT[key] }) : t('work.soon')}
+            </Text>
+          </Touchable>
+        ))}
       </View>
-      <View style={s.block}>
-        <SectionHeader level={3} title={t('work.videos')} subtitle={t('work.explainer')} />
-        <Explainer />
-      </View>
-      <View style={s.block}>
-        <SectionHeader level={3} title={t('work.presentations')} />
-        <Deck />
-      </View>
+      {open === 'websites' ? <Websites /> : null}
+      {open === 'presentations' ? <Deck /> : null}
+      {open === 'videos' ? (
+        <View style={s.block}>
+          <Text variant="label">{t('work.explainer')}</Text>
+          <Explainer />
+        </View>
+      ) : null}
+      {open && !COUNT[open] ? (
+        <View style={s.soon}>
+          <Text variant="body" muted style={s.center}>
+            {t('work.soonBody')}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }

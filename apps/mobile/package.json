@@ -15,6 +15,8 @@
   "dependencies": {
     "@expo-google-fonts/almarai": "^0.4.1",
     "@expo-google-fonts/anton": "^0.4.2",
+    "@expo-google-fonts/bricolage-grotesque": "^0.4.2",
+    "@expo-google-fonts/el-messiri": "^0.4.2",
     "@expo-google-fonts/noto-sans-arabic": "^0.4.3",
     "@expo-google-fonts/poppins": "^0.4.1",
     "@hookform/resolvers": "^7.0.12",

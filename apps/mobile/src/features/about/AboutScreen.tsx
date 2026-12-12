@@ -47,8 +47,8 @@ export default function AboutScreen() {
             <Button variant="secondary" icon="mail" fullWidth onPress={open.mail}>
               {t('cta.email')}
             </Button>
-            <Button variant="secondary" icon="send" fullWidth onPress={() => router.push(routes.brief())}>
-              {t('cta.brief')}
+            <Button variant="secondary" icon="send" fullWidth onPress={() => router.navigate(routes.projects())}>
+              {t('cta.request')}
             </Button>
           </Reveal>
           <SiteFooter />

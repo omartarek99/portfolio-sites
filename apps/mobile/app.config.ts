@@ -17,20 +17,20 @@ const UPDATES_URL = process.env.EXPO_PUBLIC_UPDATES_URL; // set only for EAS Upd
 const GOOGLE_SERVICES = process.env.GOOGLE_SERVICES_JSON; // FCM config file path (EAS file secret); unset locally
 
 // Android pathPrefix is a plain string prefix, so '/p/' (not '/p') keeps /privacy and /portfolio in the browser.
-const APP_LINK_PATHS = ['/p/', '/services', '/brief', '/ar/p/', '/ar/services', '/ar/brief'];
+const APP_LINK_PATHS = ['/p/', '/services', '/ar/p/', '/ar/services'];
 
 const config: ExpoConfig = {
   name: 'Vizo',
   slug: 'vizo',
   scheme: 'vizo',
-  version: '0.1.0',
+  version: '0.3.0',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
   // New Architecture and edge-to-edge are always on in SDK 58 (no flags).
   android: {
     package: 'qa.vizo.app',
-    versionCode: 1,
+    versionCode: 2,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       monochromeImage: './assets/adaptive-icon.png',

@@ -254,6 +254,12 @@ importers:
       '@expo-google-fonts/anton':
         specifier: ^0.4.2
         version: 0.4.2
+      '@expo-google-fonts/bricolage-grotesque':
+        specifier: ^0.4.2
+        version: 0.4.2
+      '@expo-google-fonts/el-messiri':
+        specifier: ^0.4.2
+        version: 0.4.2
       '@expo-google-fonts/noto-sans-arabic':
         specifier: ^0.4.3
         version: 0.4.3
@@ -1197,6 +1203,12 @@ packages:
 
   '@expo-google-fonts/anton@0.4.2':
     resolution: {integrity: sha512-VXxS6ZppH1W/0ch06c52iVpZhVwHX9sXEctyFy/NiF/gb3i697R4va+qpiDQHB71NI8pLyecdBjNrc5FA9qKrw==}
+
+  '@expo-google-fonts/bricolage-grotesque@0.4.2':
+    resolution: {integrity: sha512-3GubQsba64icub09CnJJgpgMGjHKRfUuGNzeGZfX9TNLDJMiMXxt6FpeqkbRq5PuizFUHDBwKgsnRp4zxff4iA==}
+
+  '@expo-google-fonts/el-messiri@0.4.2':
+    resolution: {integrity: sha512-T6Vd8G8GfqxRq1Anth7KWOXAAzJ4Aq47JhAm4i62OhfSK9LZr49WzSHbA/jtjHPyyTp2EFmJ75Yovz9FVASXiw==}
 
   '@expo-google-fonts/noto-sans-arabic@0.4.3':
     resolution: {integrity: sha512-YvtxyuegxPegu2g5urXJ+gQxRp8i798nQswTmEjwXOWR/fqy0Gvey6h5IoNRBrc43SxRxPezqCiR9ivpfPAXSg==}
@@ -7233,6 +7245,10 @@ snapshots:
   '@expo-google-fonts/almarai@0.4.1': {}
 
   '@expo-google-fonts/anton@0.4.2': {}
+
+  '@expo-google-fonts/bricolage-grotesque@0.4.2': {}
+
+  '@expo-google-fonts/el-messiri@0.4.2': {}
 
   '@expo-google-fonts/noto-sans-arabic@0.4.3': {}
 

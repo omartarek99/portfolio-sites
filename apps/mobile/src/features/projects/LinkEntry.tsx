@@ -107,7 +107,7 @@ export function LinkEntry({ defaultCode = '', initialError = null, notice, compa
           {t('entry.submit')}
         </Button>
         {compact ? null : (
-          <Button fullWidth variant="secondary" icon="edit" onPress={() => router.push(routes.brief())}>
+          <Button fullWidth variant="secondary" icon="edit" onPress={() => router.navigate(routes.projects())}>
             {t('entry.brief')}
           </Button>
         )}

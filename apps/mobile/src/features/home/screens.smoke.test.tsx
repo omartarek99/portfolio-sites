@@ -85,12 +85,12 @@ describe('Home terminal', () => {
     expect(await screen.findByText('Omar, a software engineer and the person behind Vizo.')).toBeOnTheScreen();
   });
 
-  it('contact opens the Contact tab, hire opens the brief, unknown is "command not found"', async () => {
+  it('contact opens the Contact tab, hire opens the portal, unknown is "command not found"', async () => {
     await render(<HomeScreen />, { wrapper: Wrap });
     await fireEvent.press(screen.getByRole('button', { name: 'Run command contact' }));
     expect(mockRouter.navigate).toHaveBeenCalledWith('/(tabs)/contact');
     await fireEvent.press(screen.getByRole('button', { name: 'Run command hire' }));
-    expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/brief', params: {} });
+    expect(mockRouter.navigate).toHaveBeenCalledWith('/(tabs)/projects');
     const input = screen.getByLabelText('Type a command');
     await fireEvent.changeText(input, 'sudo');
     await fireEvent(input, 'submitEditing');

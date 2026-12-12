@@ -1,10 +1,10 @@
 /**
  * Typed href builders — the only place route strings live, so screens never hand-build paths.
  * Dynamic ids are passed as params (the router encodes them); nothing is interpolated into a path.
- *   router.push(routes.task(id, taskId))      <Link href={routes.brief({ service: 'video' })} />
+ *   router.push(routes.task(id, taskId))      <Link href={routes.service('website')} />
  */
 import type { Href } from 'expo-router';
-import type { Service, ThreadRef } from '@vizo/shared';
+import type { ThreadRef } from '@vizo/shared';
 
 export const routes = {
   // tabs & top level
@@ -15,8 +15,6 @@ export const routes = {
   onboarding: (): Href => '/onboarding',
   settings: (): Href => '/settings',
   about: (): Href => '/about',
-  /** modal flow, openable from anywhere; `service` pre-selects step 1 */
-  brief: (q: { service?: Service } = {}): Href => ({ pathname: '/brief', params: q.service ? { service: q.service } : {} }),
   service: (slug: string): Href => ({ pathname: '/services/[slug]', params: { slug } }),
   /** in-app viewer for one of the showcase websites (by id, never a raw URL) */
   site: (id: string): Href => ({ pathname: '/site/[id]', params: { id } }),

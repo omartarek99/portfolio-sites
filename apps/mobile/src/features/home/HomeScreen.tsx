@@ -41,7 +41,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const open = useOpen();
   const project = useActiveProject();
-  const brief = () => router.push(routes.brief());
+  const request = () => router.navigate(routes.projects());
 
   return (
     <Screen>
@@ -56,7 +56,7 @@ export default function HomeScreen() {
             </Text>
           </Reveal>
           <Reveal index={2}>
-            <Button icon="send" onPress={brief}>
+            <Button icon="send" onPress={request}>
               {t('home:hero.cta')}
             </Button>
           </Reveal>
@@ -77,14 +77,14 @@ export default function HomeScreen() {
               {t('site:cta.body')}
             </Text>
             <View style={s.buttons}>
+              <Button icon="send" fullWidth onPress={request}>
+                {t('site:cta.request')}
+              </Button>
               <Button variant="whatsapp" icon="whatsapp" fullWidth onPress={open.whatsapp}>
                 {t('site:cta.whatsapp')}
               </Button>
               <Button variant="secondary" icon="mail" fullWidth onPress={open.mail}>
                 {t('site:cta.email')}
-              </Button>
-              <Button variant="secondary" icon="send" fullWidth onPress={brief}>
-                {t('site:cta.brief')}
               </Button>
             </View>
           </Card>

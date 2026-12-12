@@ -1,14 +1,20 @@
 {
   "brand": "Vizo",
   "tagline": "Professional websites, videos and presentations.",
-  "nav": { "home": "Home", "services": "Services", "about": "About" },
-  "hero": { "title": "Your brand, built beautifully" },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About"
+  },
+  "hero": {
+    "title": "Your brand, built beautifully"
+  },
   "cta": {
     "title": "Have a project in mind?",
-    "body": "Send a message on WhatsApp or by email — you'll get ideas and a quote.",
+    "body": "Request it online and follow its progress in your client portal. You'll get ideas and a quote.",
     "whatsapp": "Message on WhatsApp",
     "email": "Email me",
-    "brief": "Quick brief"
+    "request": "Request a project"
   },
   "terminal": {
     "title": "Terminal — meet Vizo",
@@ -22,11 +28,25 @@
   "form": {
     "title": "Tell me what you need",
     "service": "Service",
-    "services": { "website": "Website", "video": "Video", "presentation": "Presentation" },
+    "services": {
+      "website": "Website",
+      "video": "Video",
+      "presentation": "Presentation"
+    },
     "budget": "Budget",
-    "budgets": { "unsure": "Not sure yet", "lt500": "Under 500 QAR", "500-1000": "500–1,000 QAR", "1000-2000": "1,000–2,000 QAR" },
+    "budgets": {
+      "unsure": "Not sure yet",
+      "lt500": "Under 500 QAR",
+      "500-1000": "500–1,000 QAR",
+      "1000-2000": "1,000–2,000 QAR"
+    },
     "deadline": "Deadline",
-    "deadlines": { "flexible": "Flexible", "month": "Within a month", "2weeks": "Within 2 weeks", "asap": "As soon as possible" },
+    "deadlines": {
+      "flexible": "Flexible",
+      "month": "Within a month",
+      "2weeks": "Within 2 weeks",
+      "asap": "As soon as possible"
+    },
     "name": "Your name",
     "optional": "(optional)",
     "details": "Project details",
@@ -38,9 +58,6 @@
   "work": {
     "title": "Recent work",
     "subtitle": "A taste of what Vizo makes.",
-    "websites": "Websites",
-    "videos": "Videos",
-    "presentations": "Presentations",
     "explainer": "Explainer video",
     "visit": "Visit",
     "items": {
@@ -50,7 +67,19 @@
       "dayslip": "A day planner that plans for you. Write everything on your mind in one brain dump and it becomes a schedule, reading days, times, lengths, #tags and ! for important. Finish your tasks and it prints a day receipt — tasks done, focus time and your streak — ready to style and print.",
       "skillsignal": "A searchable radar of 1,000 AI agent skills published on GitHub. Browse by topic or ecosystem, sort by date or stars, follow new releases on a live activity chart, and bookmark the tools you use.",
       "bozo": "A tiny pixel-art robot that lives on your desktop. He wanders, naps, chats with you, reads replies aloud and dances to your music. The website introduces him with animated sprites and a one-click Windows download."
-    }
+    },
+    "categories": {
+      "websites": "Websites",
+      "presentations": "Presentations",
+      "videos": "Explainer videos",
+      "invitations": "Event invitations",
+      "games": "Mini games",
+      "menus": "Menu pages"
+    },
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "soon": "Coming soon",
+    "soonBody": "Work in this category is on its way."
   },
   "deck": {
     "title": "Improving Campus Emergency Response",
@@ -67,10 +96,19 @@
     "report": "See the full report"
   },
   "steps": {
-    "title": "From a message to finished work",
-    "1": { "title": "Tell me what you need", "body": "Send a WhatsApp message with your idea, your goal and any examples you like." },
-    "2": { "title": "I create it", "body": "I design and build a polished first version for you, quickly." },
-    "3": { "title": "Refine and receive", "body": "We adjust it together, then you get your live website or the final video." }
+    "title": "From a request to finished work",
+    "1": {
+      "title": "Tell me what you need",
+      "body": "Request your project in the client portal with your idea, your goal and any examples you like."
+    },
+    "2": {
+      "title": "I create it",
+      "body": "I design and build a polished first version for you, quickly."
+    },
+    "3": {
+      "title": "Refine and receive",
+      "body": "We adjust it together, then you get your live website or the final video."
+    }
   },
   "about": {
     "title": "Hi, I'm Omar",

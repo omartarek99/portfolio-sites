@@ -60,7 +60,7 @@ describe('redirectSystemPath (App Links)', () => {
   it('strips host and the /ar mirror', () => {
     expect(r('https://vizo.qa/ar/p/AB12CD')).toBe('/p/AB12CD');
     expect(r('https://vizo.qa/p/AB12CD?x=1')).toBe('/p/AB12CD?x=1');
-    expect(r('https://vizo.qa/ar/brief')).toBe('/brief');
+    expect(r('https://vizo.qa/ar/about')).toBe('/about');
     expect(r('https://vizo.qa/ar')).toBe('/');
     expect(r('https://vizo.qa/')).toBe('/');
     expect(r('https://vizo.qa/arabic')).toBe('/arabic'); // only the exact /ar segment is stripped

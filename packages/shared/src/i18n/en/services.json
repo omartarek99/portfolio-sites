@@ -58,10 +58,24 @@
     "timeline": "Typical timeline",
     "timelineNote": "It depends on the scope and how quickly we agree on the details.",
     "process": "How it works",
-    "price": { "title": "Price on brief", "body": "Every project is different, so there is no fixed price list. Send a quick brief and you'll get a quote." },
-    "cta": "Start a brief",
-    "notFound": { "title": "Service not found", "body": "That service doesn't exist. Pick one from the list.", "action": "All services" }
+    "price": {
+      "title": "Price on brief",
+      "body": "Every project is different, so there is no fixed price list. Request your project and you'll get a quote."
+    },
+    "cta": "Request a project",
+    "notFound": {
+      "title": "Service not found",
+      "body": "That service doesn't exist. Pick one from the list.",
+      "action": "All services"
+    }
   },
-  "carousel": { "prev": "Previous", "next": "Next" },
-  "video": { "play": "Play explainer video", "failed": "The video couldn't be played.", "open": "Open in browser" }
+  "carousel": {
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "video": {
+    "play": "Play explainer video",
+    "failed": "The video couldn't be played.",
+    "open": "Open in browser"
+  }
 }

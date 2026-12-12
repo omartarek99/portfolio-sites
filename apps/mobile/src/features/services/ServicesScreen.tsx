@@ -22,7 +22,7 @@ const s = StyleSheet.create({
   cta: { gap: 12, alignItems: 'center' },
 });
 
-/** Services tab: the four services, the real work, PageSpeed, the process and a nudge to the brief. */
+/** Services tab: the four services, the real work, PageSpeed, the process and a nudge to request a project. */
 export default function ServicesScreen() {
   const { t } = useTranslation(['services', 'site']);
   const router = useRouter();
@@ -88,8 +88,8 @@ export default function ServicesScreen() {
           <Text variant="body" muted style={s.center}>
             {t('site:cta.body')}
           </Text>
-          <Button icon="send" fullWidth onPress={() => router.push(routes.brief())}>
-            {t('site:cta.brief')}
+          <Button icon="send" fullWidth onPress={() => router.navigate(routes.projects())}>
+            {t('site:cta.request')}
           </Button>
         </Card>
 

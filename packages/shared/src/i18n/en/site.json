@@ -11,7 +11,7 @@
   },
   "cta": {
     "title": "Have a project in mind?",
-    "body": "Request it online and follow its progress in your client portal. You'll get ideas and a quote.",
+    "body": "Tell us what you need and we'll reply with ideas and a quote. No account needed.",
     "whatsapp": "Message on WhatsApp",
     "email": "Email us",
     "request": "Request a project"
@@ -116,6 +116,7 @@
     "p2": "Every project is made to look polished, load fast and stay simple to run. We also create animated explainers and short videos."
   },
   "footer": {
+    "email": "Email",
     "rights": "© Vizo. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms"

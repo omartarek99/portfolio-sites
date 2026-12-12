@@ -23,7 +23,8 @@ const WHY: readonly { key: 'owner' | 'bilingual' | 'fast'; icon: IconName }[] = 
 const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
     page: { gap: 48 },
-    hero: { gap: 16 },
+    hero: { paddingVertical: 24 },
+    heroTitle: { textAlign: 'center', fontSize: 36, lineHeight: 48 },
     section: { gap: 16 },
     center: { textAlign: 'center' },
     cta: { gap: 12 },
@@ -41,24 +42,16 @@ export default function HomeScreen() {
   const router = useRouter();
   const open = useOpen();
   const project = useActiveProject();
-  const request = () => router.navigate(routes.projects());
+  const request = () => router.push(routes.request());
 
   return (
     <Screen>
       <View style={s.page}>
         <View style={s.hero}>
           <Reveal>
-            <GradientTitle>{t('site:hero.title')}</GradientTitle>
-          </Reveal>
-          <Reveal index={1}>
-            <Text variant="body" muted>
-              {t('site:tagline')}
-            </Text>
-          </Reveal>
-          <Reveal index={2}>
-            <Button icon="send" onPress={request}>
-              {t('home:hero.cta')}
-            </Button>
+            <GradientTitle variant="h2" style={s.heroTitle}>
+              {t('site:hero.title')}
+            </GradientTitle>
           </Reveal>
         </View>
 
@@ -82,9 +75,6 @@ export default function HomeScreen() {
               </Button>
               <Button variant="whatsapp" icon="whatsapp" fullWidth onPress={open.whatsapp}>
                 {t('site:cta.whatsapp')}
-              </Button>
-              <Button variant="secondary" icon="mail" fullWidth onPress={open.mail}>
-                {t('site:cta.email')}
               </Button>
             </View>
           </Card>

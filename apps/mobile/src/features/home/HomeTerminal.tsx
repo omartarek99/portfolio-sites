@@ -57,7 +57,7 @@ export function HomeTerminal() {
       const { cmd, out, action } = runCommand(input, text);
       setEntries((prev) => (action === 'clear' ? [] : appendEntry(prev, { cmd, out })));
       if (action === 'contact') router.navigate(routes.contact());
-      else if (action === 'hire') router.navigate(routes.projects());
+      else if (action === 'hire') router.push(routes.request());
     },
     [text, router],
   );

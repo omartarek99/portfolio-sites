@@ -88,7 +88,7 @@ export default function ServicesScreen() {
           <Text variant="body" muted style={s.center}>
             {t('site:cta.body')}
           </Text>
-          <Button icon="send" fullWidth onPress={() => router.navigate(routes.projects())}>
+          <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
             {t('site:cta.request')}
           </Button>
         </Card>

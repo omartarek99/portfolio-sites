@@ -32,7 +32,8 @@ const getMasked = (): MaskedViewType | null => {
 
 export interface GradientTitleProps extends Omit<TextProps, 'variant' | 'children' | 'color' | 'flat'> {
   children: string;
-  variant?: 'hero' | 'title';
+  /** 'h2' is the site's plain title: heading font, no skew. */
+  variant?: 'hero' | 'title' | 'h2';
 }
 
 /**
@@ -74,7 +75,7 @@ export function GradientTitle({ children, variant = 'hero', style, ...p }: Gradi
       // texture makes scrolling a static title a plain bitmap translate.
       androidRenderingMode="hardware"
       renderToHardwareTextureAndroid
-      style={rtl ? undefined : { transform: [{ skewX: `${TITLE_SKEW_DEG}deg` }] }}
+      style={rtl || variant === 'h2' ? undefined : { transform: [{ skewX: `${TITLE_SKEW_DEG}deg` }] }}
       maskElement={
         <View>
           <Text variant={variant} flat color="#000" importantForAccessibility="no" {...p} style={style}>

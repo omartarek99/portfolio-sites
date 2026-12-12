@@ -131,7 +131,7 @@ export default function ContactScreen() {
         </Reveal>
 
         <View style={s.rows}>
-          <Button variant="secondary" icon="send" fullWidth onPress={() => router.navigate(routes.projects())}>
+          <Button variant="secondary" icon="send" fullWidth onPress={() => router.push(routes.request())}>
             {t('request')}
           </Button>
           <Touchable accessibilityRole="link" accessibilityLabel={t('about')} onPress={() => router.push(routes.about())} style={s.about}>

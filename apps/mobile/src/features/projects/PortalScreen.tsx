@@ -20,13 +20,13 @@ const HIDE_SITE_CHROME = `(function(){function a(){try{var r=document.head||docu
  * same data and features. Navigation stays on the site; anything else (WhatsApp, mail, other domains) goes to the OS.
  * The session cookie persists in the WebView, so clients stay logged in between launches.
  */
-export function PortalScreen() {
+export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/request' }) {
   const { t } = useTranslation('common');
   const { c, lang } = useTheme();
   const web = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [failed, setFailed] = useState(false);
-  const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}/portal`;
+  const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}${path}`;
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {

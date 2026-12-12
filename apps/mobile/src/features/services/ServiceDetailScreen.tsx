@@ -39,7 +39,7 @@ function Detail({ card }: { card: ServiceCardData }) {
       <Screen
         edges={['bottom']}
         footer={
-          <Button fullWidth icon="send" onPress={() => router.navigate(routes.projects())}>
+          <Button fullWidth icon="send" onPress={() => router.push(routes.request())}>
             {t('detail.cta')}
           </Button>
         }

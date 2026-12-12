@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CONTACT, SITE_URL } from '@vizo/shared';
+import { SITE_URL } from '@vizo/shared';
 import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Divider, Icon, Logo, Text, Touchable, type IconName } from '@/ui';
@@ -46,7 +46,7 @@ export function SiteFooter() {
         </Text>
       </View>
       <ContactRow icon="whatsapp" label="WhatsApp" onPress={open.whatsapp} />
-      <ContactRow icon="mail" label={CONTACT.email} onPress={open.mail} />
+      <ContactRow icon="mail" label={t('footer.email')} onPress={open.mail} />
       <Text variant="xs" muted>
         {t('footer.rights')}
       </Text>

@@ -4,7 +4,7 @@
     "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Request your project online.",
     "pages": {
       "services": "See {app}'s recent work, from websites and web apps to videos and presentations, plus how fast the sites load and how a project runs.",
-      "about": "Meet Omar, the software engineer behind {app}: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast."
+      "about": "Meet the {app} team: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast."
     }
   },
   "whatsappMessage": "Hi {app}! I'd like to talk about a project.",
@@ -45,9 +45,9 @@
     ]
   },
   "about": {
-    "title": "Hi, I'm Omar",
-    "body1": "I’m a software engineer and the person behind {app}. I build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
-    "body2": "Every project is made to look polished, load fast and stay simple to run. I also create animated explainers and short videos."
+    "title": "We're the Vizo team",
+    "body1": "We’re the team behind {app}. We build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
+    "body2": "Every project is made to look polished, load fast and stay simple to run. We also create animated explainers and short videos."
   },
   "cta": {
     "android": "Download for Android",

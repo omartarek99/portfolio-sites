@@ -52,6 +52,7 @@ The enquiry form sends everything to WhatsApp. Uploaded files go from the browse
 
 - **Text:** `src/i18n/messages/{en,ar}/{common,nav,marketing,portal}.json`. Keep both languages on the same keys (a test checks). Write `{app}` for the product name.
 - **Contact details:** `src/components/marketing/site.tsx` (`WHATSAPP`, `EMAIL`).
+- **Recent work:** six categories in `src/components/marketing/sections.tsx` (websites, presentations, explainer videos, event invitations, mini games, menu pages). Add a piece of work to its list there; an empty category shows "Coming soon". Websites are listed in `featured.tsx`.
 - **Showcase video:** `public/showcase-explainer.webm`.
 - **Theme colours:** light and dark tokens in `src/app/globals.css`.
 - **Website demos:** `src/templates/<id>/template.json`, built from the section library in `src/blocks`.

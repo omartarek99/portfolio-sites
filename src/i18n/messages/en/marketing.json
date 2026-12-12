@@ -8,24 +8,24 @@
     }
   },
   "whatsappMessage": "Hi {app}! I'd like to talk about a project.",
-  "services": {
-    "websites": {
-      "title": "Websites"
-    },
-    "videos": {
-      "title": "Videos"
-    },
-    "presentations": {
-      "title": "Presentations"
-    }
-  },
   "hero": {
     "title": "Your brand, built beautifully"
   },
   "work": {
     "title": "Recent work",
     "subtitle": "A taste of what {app} makes.",
-    "videoTitle": "Explainer video"
+    "videoTitle": "Explainer video",
+    "categories": {
+      "websites": "Websites",
+      "presentations": "Presentations",
+      "videos": "Explainer videos",
+      "invitations": "Event invitations",
+      "games": "Mini games",
+      "menus": "Menu pages"
+    },
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "soon": "Coming soon",
+    "soonBody": "Work in this category is on its way."
   },
   "steps": {
     "title": "From a message to finished work",

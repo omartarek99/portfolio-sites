@@ -8,24 +8,24 @@
     }
   },
   "whatsappMessage": "مرحبًا {app}! أودّ التحدث عن مشروع.",
-  "services": {
-    "websites": {
-      "title": "مواقع إلكترونية"
-    },
-    "videos": {
-      "title": "فيديوهات"
-    },
-    "presentations": {
-      "title": "العروض التقديمية"
-    }
-  },
   "hero": {
     "title": "علامتك التجارية، بأجمل صورة"
   },
   "work": {
     "title": "أحدث الأعمال",
     "subtitle": "لمحة مما تصنعه {app}.",
-    "videoTitle": "فيديو شرح"
+    "videoTitle": "فيديو شرح",
+    "categories": {
+      "websites": "المواقع الإلكترونية",
+      "presentations": "العروض التقديمية",
+      "videos": "الفيديوهات التوضيحية",
+      "invitations": "دعوات المناسبات",
+      "games": "الألعاب المصغرة",
+      "menus": "صفحات قوائم الطعام"
+    },
+    "count": "{count, plural, one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}",
+    "soon": "قريبًا",
+    "soonBody": "أعمال هذه الفئة قادمة قريبًا."
   },
   "steps": {
     "title": "من رسالة إلى عمل جاهز",

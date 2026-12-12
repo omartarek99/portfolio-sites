@@ -1,34 +1,72 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { dirOf, type Locale } from '@/schemas/fields'
 import { Deck } from './deck'
-import { FeaturedProjects } from './featured'
+import { websiteProjects } from './featured'
+import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
 import { SectionHead, Wrap } from './site'
+import { WorkCategories, type WorkCategory } from './WorkCategories'
 
 /** Sections shared by the Vizo pages (home, services, about). */
 
-/** A centred service title heading one group of Recent work. */
-function WorkGroup({ title, className }: { title: string; className?: string }) {
-  return <h2 className={`mb-6 text-center text-2xl font-semibold tracking-tight md:text-3xl ${className ?? ''}`}>{title}</h2>
-}
-
-/** Recent work, grouped by service: websites, videos, presentations. */
+/** Recent work: six categories; picking one shows its work as a carousel. */
 export async function WorkSection() {
-  const t = await getTranslations('marketing')
+  const [t, a11y, locale, websites] = await Promise.all([
+    getTranslations('marketing'),
+    getTranslations('common.a11y'),
+    getLocale() as Promise<Locale>,
+    websiteProjects(),
+  ])
+  // Add a piece of work to its category here; an empty category says "Coming soon".
+  const work: Record<WorkCategory['key'], Project[]> = {
+    websites,
+    presentations: [
+      { key: 'deck', name: t('showcase.decks.name'), body: t('showcase.decks.caption'), media: <Deck /> },
+    ],
+    videos: [
+      {
+        key: 'explainer',
+        name: t('work.videoTitle'),
+        media: (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster="/showcase/explainer-poster.webp"
+            className="block aspect-video w-full bg-black"
+          >
+            <source src="/showcase-explainer.webm" type={'video/webm; codecs="vp9, opus"'} />
+            <source src="/showcase-explainer.mp4" type="video/mp4" />
+          </video>
+        ),
+      },
+    ],
+    invitations: [],
+    games: [],
+    menus: [],
+  }
+  const categories = (Object.keys(work) as WorkCategory['key'][]).map((key) => ({
+    key,
+    title: t(`work.categories.${key}`),
+    note: work[key].length > 0 ? t('work.count', { count: work[key].length }) : t('work.soon'),
+    content:
+      work[key].length > 0 ? (
+        <FeaturedCarousel
+          dir={dirOf(locale)}
+          labels={{ previous: a11y('previous'), next: a11y('next') }}
+          projects={work[key]}
+        />
+      ) : (
+        <p className="border-fg/15 text-fg/70 rounded-2xl border border-dashed p-10 text-center">
+          {t('work.soonBody')}
+        </p>
+      ),
+  }))
+
   return (
     <Wrap id="work">
       <SectionHead display as="h1" title={t('work.title')} subtitle={t('work.subtitle')} />
-      <WorkGroup title={t('services.websites.title')} />
-      <FeaturedProjects />
-      <WorkGroup title={t('services.videos.title')} className="mt-14" />
-      <figure className="border-fg/10 overflow-hidden rounded-2xl border bg-black">
-        <video controls playsInline preload="metadata" poster="/showcase/explainer-poster.webp" className="block aspect-video w-full">
-          <source src="/showcase-explainer.webm" type={'video/webm; codecs="vp9, opus"'} />
-          <source src="/showcase-explainer.mp4" type="video/mp4" />
-        </video>
-        <figcaption className="bg-vz-bg border-fg/10 border-t p-5 font-semibold">{t('work.videoTitle')}</figcaption>
-      </figure>
-      <WorkGroup title={t('services.presentations.title')} className="mt-14" />
-      <Deck className="w-full" />
+      <WorkCategories categories={categories} />
     </Wrap>
   )
 }
@@ -42,10 +80,10 @@ export async function StepsSection() {
       <SectionHead title={t('steps.title')} />
       <ol className="grid gap-4 md:grid-cols-3">
         {steps.map((step, i) => (
-          <li key={step.title} className="rounded-2xl border border-fg/10 p-6">
+          <li key={step.title} className="border-fg/10 rounded-2xl border p-6">
             <span className="text-vz-accent font-mono text-sm">0{i + 1}</span>
             <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
-            <p className="mt-2 text-sm text-pretty text-fg/60">{step.body}</p>
+            <p className="text-fg/60 mt-2 text-sm text-pretty">{step.body}</p>
           </li>
         ))}
       </ol>
@@ -58,7 +96,7 @@ export async function AboutSection() {
   const t = await getTranslations('marketing')
   return (
     <Wrap id="about">
-      <div className="rounded-3xl border border-fg/10 bg-fg/[0.03] p-8 md:p-12">
+      <div className="border-fg/10 bg-fg/[0.03] rounded-3xl border p-8 md:p-12">
         <h1 className="vz-title text-4xl md:text-5xl">{t('about.title')}</h1>
         <OmarBio text={t('about.body1')} />
         <OmarBio text={t('about.body2')} className="mt-3" />

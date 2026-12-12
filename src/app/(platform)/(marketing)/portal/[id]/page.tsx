@@ -5,9 +5,10 @@ import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { field } from '@/components/portal/ui'
-import { addMilestone, assignClient, postMessage, setStatus } from '@/lib/portal/actions'
+import { addMilestone, assignClient, postMessage, reviewRequest, setStatus } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db, STATUSES } from '@/lib/portal/db'
+import { splitLinks } from '@/lib/portal/request'
 
 export const metadata: Metadata = { robots: { index: false } }
 
@@ -40,11 +41,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const isAdmin = user.role === 'admin'
   const sql = await db()
   const [project] = (await sql`
-    select id, name, blurb, client_id from projects where id = ${id} and (${isAdmin} or client_id = ${user.id})`) as {
+    select id, name, blurb, client_id, status from projects where id = ${id} and (${isAdmin} or client_id = ${user.id})`) as {
     id: string
     name: string
     blurb: string
     client_id: string | null
+    status: 'requested' | 'active' | 'declined'
   }[]
   if (!project) notFound()
   const [milestones, messages] = (await Promise.all([
@@ -78,6 +80,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         </form>
       )}
 
+      {project.status !== 'active' && (
+        <div className="border-fg/10 bg-fg/[0.04] mt-6 max-w-2xl rounded-2xl border p-4">
+          <p className="font-medium">{t(`request.status.${project.status}`)}</p>
+          <p className="text-fg/70 mt-1 text-sm">{t(`request.note.${isAdmin ? 'admin' : project.status}`)}</p>
+          {isAdmin && (
+            <form action={reviewRequest} className="mt-3 flex flex-wrap gap-2">
+              <input type="hidden" name="projectId" value={id} />
+              <button name="decision" value="active" className={btn.primary + ' !px-3 !py-1.5'}>
+                {t('request.accept')}
+              </button>
+              {project.status === 'requested' && (
+                <button name="decision" value="declined" className={btn.ghost + ' !px-3 !py-1.5'}>
+                  {t('request.decline')}
+                </button>
+              )}
+            </form>
+          )}
+        </div>
+      )}
+
       <AutoRefresh />
       {milestones.length > 0 && (
         <div className="mt-8 max-w-xl">
@@ -89,93 +111,102 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             aria-valuenow={done}
             className="bg-fg/10 mt-2 h-2 overflow-hidden rounded-full"
           >
-            <div className="bg-vz-accent h-full rounded-full" style={{ width: `${(done / milestones.length) * 100}%` }} />
+            <div
+              className="bg-vz-accent h-full rounded-full"
+              style={{ width: `${(done / milestones.length) * 100}%` }}
+            />
           </div>
         </div>
       )}
 
-      <h2 className="mt-12 mb-4 text-xl font-semibold">{t('project.milestones')}</h2>
-      <div className="grid gap-4 md:grid-cols-4">
-        {STATUSES.map((status) => (
-          <section
-            key={status}
-            aria-label={t(`project.status.${status}`)}
-            className="bg-fg/[0.03] rounded-2xl p-3"
-          >
-            <h3 className="text-fg/70 mb-3 px-1 text-sm font-medium">
-              {t(`project.status.${status}`)} · {milestones.filter((m) => m.status === status).length}
-            </h3>
-            <ul className="space-y-3">
-              {milestones
-                .filter((m) => m.status === status)
-                .map((m) => (
-                  <li key={m.id} className="border-fg/10 bg-vz-bg rounded-xl border p-3 text-sm">
-                    <p className="font-medium">{m.title}</p>
-                    {m.detail && <p className="text-fg/70 mt-1">{m.detail}</p>}
-                    {m.due && <p className="text-fg/60 mt-2 text-xs">{t('project.due', { date: m.due })}</p>}
-                    {(isAdmin || status === 'review') && (
-                      <form action={setStatus} className="mt-3 flex flex-wrap gap-2">
-                        <input type="hidden" name="milestoneId" value={m.id} />
-                        {isAdmin ? (
-                          <>
-                            <select
-                              name="status"
-                              defaultValue={status}
-                              aria-label={t('project.move')}
-                              className="border-fg/15 min-w-0 flex-1 rounded-lg border bg-transparent px-2 py-1"
-                            >
-                              {STATUSES.map((s) => (
-                                <option key={s} value={s}>
-                                  {t(`project.status.${s}`)}
-                                </option>
-                              ))}
-                            </select>
-                            <button className={btn.ghost + ' !px-3 !py-1'}>{t('project.move')}</button>
-                          </>
-                        ) : (
-                          <>
-                            <button name="status" value="done" className={btn.primary + ' !px-3 !py-1'}>
-                              {t('project.approve')}
-                            </button>
-                            <button name="status" value="doing" className={btn.ghost + ' !px-3 !py-1'}>
-                              {t('project.changes')}
-                            </button>
-                          </>
+      {project.status === 'active' && (
+        <>
+          <h2 className="mt-12 mb-4 text-xl font-semibold">{t('project.milestones')}</h2>
+          <div className="grid gap-4 md:grid-cols-4">
+            {STATUSES.map((status) => (
+              <section
+                key={status}
+                aria-label={t(`project.status.${status}`)}
+                className="bg-fg/[0.03] rounded-2xl p-3"
+              >
+                <h3 className="text-fg/70 mb-3 px-1 text-sm font-medium">
+                  {t(`project.status.${status}`)} · {milestones.filter((m) => m.status === status).length}
+                </h3>
+                <ul className="space-y-3">
+                  {milestones
+                    .filter((m) => m.status === status)
+                    .map((m) => (
+                      <li key={m.id} className="border-fg/10 bg-vz-bg rounded-xl border p-3 text-sm">
+                        <p className="font-medium">{m.title}</p>
+                        {m.detail && <p className="text-fg/70 mt-1">{m.detail}</p>}
+                        {m.due && (
+                          <p className="text-fg/60 mt-2 text-xs">{t('project.due', { date: m.due })}</p>
                         )}
-                      </form>
-                    )}
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-      {milestones.length === 0 && <p className="text-fg/65 mt-4 text-sm">{t('project.none')}</p>}
+                        {(isAdmin || status === 'review') && (
+                          <form action={setStatus} className="mt-3 flex flex-wrap gap-2">
+                            <input type="hidden" name="milestoneId" value={m.id} />
+                            {isAdmin ? (
+                              <>
+                                <select
+                                  name="status"
+                                  defaultValue={status}
+                                  aria-label={t('project.move')}
+                                  className="border-fg/15 min-w-0 flex-1 rounded-lg border bg-transparent px-2 py-1"
+                                >
+                                  {STATUSES.map((s) => (
+                                    <option key={s} value={s}>
+                                      {t(`project.status.${s}`)}
+                                    </option>
+                                  ))}
+                                </select>
+                                <button className={btn.ghost + ' !px-3 !py-1'}>{t('project.move')}</button>
+                              </>
+                            ) : (
+                              <>
+                                <button name="status" value="done" className={btn.primary + ' !px-3 !py-1'}>
+                                  {t('project.approve')}
+                                </button>
+                                <button name="status" value="doing" className={btn.ghost + ' !px-3 !py-1'}>
+                                  {t('project.changes')}
+                                </button>
+                              </>
+                            )}
+                          </form>
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+          {milestones.length === 0 && <p className="text-fg/65 mt-4 text-sm">{t('project.none')}</p>}
 
-      {isAdmin && (
-        <form
-          action={addMilestone}
-          className="border-fg/10 mt-6 grid gap-3 rounded-2xl border p-4 md:grid-cols-[1fr_2fr_auto_auto]"
-        >
-          <input type="hidden" name="projectId" value={id} />
-          <input
-            name="title"
-            required
-            maxLength={120}
-            placeholder={t('project.add.title')}
-            aria-label={t('project.add.title')}
-            className={field + ' !mt-0'}
-          />
-          <input
-            name="detail"
-            maxLength={600}
-            placeholder={t('project.add.detail')}
-            aria-label={t('project.add.detail')}
-            className={field + ' !mt-0'}
-          />
-          <input name="due" type="date" aria-label={t('project.add.due')} className={field + ' !mt-0'} />
-          <button className={btn.primary}>{t('project.add.submit')}</button>
-        </form>
+          {isAdmin && (
+            <form
+              action={addMilestone}
+              className="border-fg/10 mt-6 grid gap-3 rounded-2xl border p-4 md:grid-cols-[1fr_2fr_auto_auto]"
+            >
+              <input type="hidden" name="projectId" value={id} />
+              <input
+                name="title"
+                required
+                maxLength={120}
+                placeholder={t('project.add.title')}
+                aria-label={t('project.add.title')}
+                className={field + ' !mt-0'}
+              />
+              <input
+                name="detail"
+                maxLength={600}
+                placeholder={t('project.add.detail')}
+                aria-label={t('project.add.detail')}
+                className={field + ' !mt-0'}
+              />
+              <input name="due" type="date" aria-label={t('project.add.due')} className={field + ' !mt-0'} />
+              <button className={btn.primary}>{t('project.add.submit')}</button>
+            </form>
+          )}
+        </>
       )}
 
       <h2 className="mt-14 mb-4 text-xl font-semibold">{t('project.chat')}</h2>
@@ -204,7 +235,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 className={`flex max-w-[85%] flex-col ${m.author_id === user.id ? 'items-end self-end' : 'items-start self-start'}`}
               >
                 <p className="text-fg/60 mb-1 flex flex-wrap gap-x-1.5 text-xs">
-                  <span className="text-fg/80 font-medium">{m.author_id === user.id ? t('project.you') : m.author}</span>
+                  <span className="text-fg/80 font-medium">
+                    {m.author_id === user.id ? t('project.you') : m.author}
+                  </span>
                   {m.role === 'admin' && m.author_id !== user.id && <span>· {t('project.team')}</span>}
                   {m.milestone && <span>· {m.milestone}</span>}
                   <span>· {when.format(m.created)}</span>
@@ -212,7 +245,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 <p
                   className={`rounded-2xl px-4 py-2 whitespace-pre-wrap ${m.author_id === user.id ? 'bg-fg text-vz-bg' : 'bg-fg/[0.07]'}`}
                 >
-                  {m.body}
+                  {splitLinks(m.body).map((part, i) =>
+                    i % 2 ? (
+                      <a
+                        key={i}
+                        href={part}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all underline"
+                      >
+                        {part.split('/').pop()}
+                      </a>
+                    ) : (
+                      part
+                    ),
+                  )}
                 </p>
               </li>
             ),

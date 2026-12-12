@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
+import type { EnquiryLabels } from '@/components/marketing/EnquiryForm'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { ClientSelect } from '@/components/portal/ClientSelect'
+import { RequestForm, type RequestLabels } from '@/components/portal/RequestForm'
 import { field } from '@/components/portal/ui'
 import { createProject, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
@@ -12,7 +14,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('home.title'), robots: { index: false } }
 }
 
-type Row = { id: string; name: string; blurb: string; client: string | null; done: number; total: number }
+type Row = {
+  id: string
+  name: string
+  blurb: string
+  status: 'requested' | 'active' | 'declined'
+  client: string | null
+  done: number
+  total: number
+}
 
 export default async function PortalPage() {
   const [t, locale, user] = await Promise.all([getTranslations('portal'), getLocale(), currentUser()])
@@ -20,11 +30,12 @@ export default async function PortalPage() {
   const isAdmin = user.role === 'admin'
   const sql = await db()
   const projects = (await sql`
-    select p.id, p.name, p.blurb, u.name as client,
+    select p.id, p.name, p.blurb, p.status, u.name as client,
       count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
     from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
     where ${isAdmin} or p.client_id = ${user.id}
-    group by p.id, u.name order by p.created desc`) as Row[]
+    group by p.id, u.name order by p.status = 'requested' desc, p.created desc`) as Row[]
+  const marketing = isAdmin ? null : await getTranslations('marketing')
 
   return (
     <Wrap>
@@ -38,7 +49,7 @@ export default async function PortalPage() {
         </form>
       </div>
 
-      <div className={isAdmin ? 'grid gap-10 lg:grid-cols-[1fr_20rem]' : ''}>
+      <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
         <ul className="grid content-start gap-4 sm:grid-cols-2">
           {projects.length === 0 && (
             <li className="text-fg/65">{t(isAdmin ? 'home.emptyAdmin' : 'home.empty')}</li>
@@ -52,21 +63,29 @@ export default async function PortalPage() {
                 <span className="block text-lg font-medium">{p.name}</span>
                 {p.client && isAdmin && <span className="text-fg/65 block text-sm">{p.client}</span>}
                 {p.blurb && <span className="text-fg/70 mt-2 block text-sm">{p.blurb}</span>}
-                <span className="bg-fg/10 mt-4 block h-1.5 overflow-hidden rounded-full">
-                  <span
-                    className="bg-fg block h-full"
-                    style={{ width: `${p.total ? (p.done / p.total) * 100 : 0}%` }}
-                  />
-                </span>
-                <span className="text-fg/65 mt-2 block text-xs">
-                  {t('home.progress', { done: p.done, total: p.total })}
-                </span>
+                {p.status === 'active' ? (
+                  <>
+                    <span className="bg-fg/10 mt-4 block h-1.5 overflow-hidden rounded-full">
+                      <span
+                        className="bg-fg block h-full"
+                        style={{ width: `${p.total ? (p.done / p.total) * 100 : 0}%` }}
+                      />
+                    </span>
+                    <span className="text-fg/65 mt-2 block text-xs">
+                      {t('home.progress', { done: p.done, total: p.total })}
+                    </span>
+                  </>
+                ) : (
+                  <span className="border-fg/15 mt-4 inline-block rounded-full border px-3 py-1 text-xs font-medium">
+                    {t(`request.status.${p.status}`)}
+                  </span>
+                )}
               </a>
             </li>
           ))}
         </ul>
 
-        {isAdmin && (
+        {isAdmin ? (
           <form action={createProject} className="border-fg/10 space-y-3 self-start rounded-2xl border p-5">
             <h2 className="font-medium">{t('home.new.title')}</h2>
             <input
@@ -88,6 +107,12 @@ export default async function PortalPage() {
             <ClientSelect className={field} />
             <button className={`${btn.primary} w-full`}>{t('home.new.create')}</button>
           </form>
+        ) : (
+          <RequestForm
+            labels={t.raw('request.form') as RequestLabels}
+            brief={marketing!.raw('enquiry.form') as EnquiryLabels}
+            uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
+          />
         )}
       </div>
     </Wrap>

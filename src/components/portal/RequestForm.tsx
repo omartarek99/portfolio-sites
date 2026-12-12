@@ -1,0 +1,120 @@
+'use client'
+
+import { upload } from '@vercel/blob/client'
+import { useActionState, useState, useTransition, type FormEvent } from 'react'
+import type { EnquiryLabels } from '@/components/marketing/EnquiryForm'
+import { btn } from '@/components/marketing/site'
+import { requestProject, type RequestState } from '@/lib/portal/actions'
+import { SERVICES } from '@/lib/portal/request'
+import { UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, UPLOAD_MAX_FILES } from '@/lib/uploads'
+import { field } from './ui'
+
+export type RequestLabels = {
+  title: string
+  name: string
+  submit: string
+  sending: string
+  errors: { invalid: string; limit: string }
+}
+
+/** A client's "request a project" form: the same questions as the public brief, sent to the portal. */
+export function RequestForm({
+  labels,
+  brief,
+  uploads,
+}: {
+  labels: RequestLabels
+  brief: EnquiryLabels
+  /** File uploads are offered only once Blob storage is configured. */
+  uploads: boolean
+}) {
+  const [problem, setProblem] = useState('')
+  const [sending, start] = useTransition()
+  const [state, send] = useActionState(async (previous: RequestState, data: FormData) => {
+    const files = data.getAll('files').filter((f): f is File => f instanceof File && f.size > 0)
+    data.delete('files')
+    try {
+      for (const file of files) {
+        const blob = await upload(`enquiries/${file.name}`, file, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
+        })
+        data.append('fileName', file.name)
+        data.append('fileUrl', blob.url)
+      }
+    } catch {
+      setProblem(brief.uploadError)
+      return previous
+    }
+    return requestProject(previous, data)
+  }, undefined)
+
+  // Submitted by hand rather than through `action`, which would empty the form after an error.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const files = data.getAll('files').filter((f): f is File => f instanceof File && f.size > 0)
+    if (files.length > UPLOAD_MAX_FILES || files.some((f) => f.size > UPLOAD_MAX_BYTES))
+      return setProblem(brief.filesLimit)
+    setProblem('')
+    start(() => send(data))
+  }
+
+  const error = problem || (state?.error && labels.errors[state.error])
+
+  return (
+    <form onSubmit={submit} className="border-fg/10 space-y-3 self-start rounded-2xl border p-5">
+      <h2 className="font-medium">{labels.title}</h2>
+      <label className="block text-sm">
+        {labels.name}
+        <input name="name" required maxLength={100} className={field} />
+      </label>
+      <label className="block text-sm">
+        {brief.service}
+        <select name="service" className={field}>
+          {SERVICES.map((key) => (
+            <option key={key} value={key}>
+              {brief.services[key]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {(['budget', 'deadline'] as const).map((key) => (
+        <label key={key} className="block text-sm">
+          {brief[key]}
+          <select name={key} className={field}>
+            {brief[`${key}s`].map((option, i) => (
+              <option key={option} value={i}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <label className="block text-sm">
+        {brief.details} <span className="text-fg/65">({brief.optional})</span>
+        <textarea
+          name="details"
+          rows={4}
+          maxLength={1200}
+          placeholder={brief.detailsPlaceholder}
+          className={field}
+        />
+      </label>
+      {uploads && (
+        <label className="block text-sm">
+          {brief.files} <span className="text-fg/65">({brief.filesHint})</span>
+          <input name="files" type="file" multiple accept={UPLOAD_ACCEPT} className={`${field} text-sm`} />
+        </label>
+      )}
+      {error && (
+        <p role="alert" className="text-vz-danger text-sm">
+          {error}
+        </p>
+      )}
+      <button disabled={sending} className={`${btn.primary} w-full disabled:opacity-60`}>
+        {sending ? labels.sending : labels.submit}
+      </button>
+    </form>
+  )
+}

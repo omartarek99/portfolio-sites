@@ -30,7 +30,7 @@ Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path witho
 
 ## Client portal
 
-Clients register and log in at `/register` and `/login`. Each project has a milestone board (To do, Doing, Review, Done) and an updates thread. A client can move a milestone that is in Review to Doing or Done. Everything else is the admin's job.
+Clients register and log in at `/register` and `/login`. Each project has a milestone board (To do, Doing, Review, Done) and an updates thread. A client can move a milestone that is in Review to Doing or Done. Everything else is the admin's job. A client can also request a project from `/portal` (service, budget, deadline, details and files); it waits as "Waiting for review" until the admin accepts or declines it. One client can have 3 requests waiting at most.
 
 - **The first account registered becomes the admin.** Everyone after that is a client. Register your own account first on a fresh database.
 - Data is in Postgres (Neon) through `DATABASE_URL`. The tables are created on first use, so there's nothing to migrate.

@@ -3,10 +3,11 @@
 import { nanoid } from 'nanoid'
 import { revalidatePath } from 'next/cache'
 import { notFound, redirect } from 'next/navigation'
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from './auth'
 import { db, STATUSES, type Status, type User } from './db'
+import { isUploadUrl, MAX_PENDING, SERVICES } from './request'
 
 export type AuthState = { error?: string } | undefined
 
@@ -66,6 +67,61 @@ export async function createProject(form: FormData) {
   const id = nanoid()
   await sql`insert into projects (id, name, blurb, client_id) values (${id}, ${text(form, 'name', 100)}, ${text(form, 'blurb', 400)}, ${text(form, 'clientId', 40) || null})`
   return go(`/portal/${id}`)
+}
+
+export type RequestState = { error?: 'invalid' | 'limit' } | undefined
+
+/** A signed-in client asks for a project; it waits as 'requested' until the admin answers. */
+export async function requestProject(_: RequestState, form: FormData): Promise<RequestState> {
+  const user = await member()
+  const brief = await getTranslations('marketing.enquiry.form')
+  const name = text(form, 'name', 100)
+  const service = SERVICES.find((s) => s === text(form, 'service', 20))
+  const budget = (brief.raw('budgets') as string[])[Number(text(form, 'budget', 2))]
+  const deadline = (brief.raw('deadlines') as string[])[Number(text(form, 'deadline', 2))]
+  if (!name || !service || !budget || !deadline) return { error: 'invalid' }
+  const blurb = [
+    brief(`services.${service}`),
+    `${brief('budget')}: ${budget}`,
+    `${brief('deadline')}: ${deadline}`,
+  ].join(' · ')
+
+  const names = form.getAll('fileName').map(String)
+  const files = form
+    .getAll('fileUrl')
+    .map(String)
+    .slice(0, 3)
+    .flatMap((url, i) =>
+      url.length < 500 && isUploadUrl(url) ? [`- ${(names[i] ?? '').slice(0, 80)}: ${url}`] : [],
+    )
+  const first = [
+    text(form, 'details', 1200),
+    files.length > 0 ? `${brief('files')}:\n${files.join('\n')}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+
+  const sql = await db()
+  const id = nanoid()
+  const [row] = await sql`
+    insert into projects (id, name, blurb, client_id, status)
+    select ${id}, ${name}, ${blurb}, ${user.id}, 'requested'
+    where (select count(*) from projects where client_id = ${user.id} and status = 'requested') < ${MAX_PENDING}
+    returning id`
+  if (!row) return { error: 'limit' }
+  if (first)
+    await sql`insert into messages (id, project_id, author_id, body) values (${nanoid()}, ${id}, ${user.id}, ${first})`
+  return go(`/portal/${id}`)
+}
+
+/** The admin accepts or declines a request. A declined one can still be accepted later. */
+export async function reviewRequest(form: FormData) {
+  await admin()
+  const decision = text(form, 'decision', 10)
+  if (decision !== 'active' && decision !== 'declined') return
+  const sql = await db()
+  await sql`update projects set status = ${decision} where id = ${text(form, 'projectId', 40)} and status <> 'active'`
+  refresh()
 }
 
 export async function assignClient(form: FormData) {

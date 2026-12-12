@@ -24,7 +24,7 @@
     "title": "Projects",
     "hello": "Signed in as {name}",
     "logout": "Log out",
-    "empty": "No projects yet. Your project will appear here once {app} adds you to it.",
+    "empty": "No projects yet. Send your first request with the form.",
     "emptyAdmin": "No projects yet. Create the first one.",
     "progress": "{done} of {total} milestones done",
     "new": {
@@ -73,5 +73,28 @@
       "done": "Milestone completed"
     },
     "eventProgress": "{done} of {total} done"
+  },
+  "request": {
+    "status": {
+      "requested": "Waiting for review",
+      "declined": "Declined"
+    },
+    "note": {
+      "requested": "Your request was sent. {app} will reply here, so you can already add details in the messages.",
+      "declined": "{app} can't take this one on. The messages below are still open.",
+      "admin": "A client requested this project. Accept it to start adding milestones."
+    },
+    "accept": "Accept request",
+    "decline": "Decline",
+    "form": {
+      "title": "Request a project",
+      "name": "Project name",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "errors": {
+        "invalid": "Fill in the project name and try again.",
+        "limit": "You already have 3 requests waiting. Send a message on one of them instead."
+      }
+    }
   }
 }

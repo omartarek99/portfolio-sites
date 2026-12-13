@@ -1,6 +1,6 @@
 # Lusail Marina Twin Towers · Explore
 
-A bilingual waterfront tour built with Next.js 15, React Three Fiber and Three.js. Scroll from the live 3D waterfront through the glass lobby doors and explore the furnished rooms at eye level. The supplied configuration covers towers A and B, each from B2 through G to 34, with 51 types of rooms and service spaces across ten layouts. Everything required by the base experience is local.
+A bilingual architectural tour built with Next.js 15, React Three Fiber and Three.js. Scroll from a street in Lusail Marina through the glass lobby doors and explore the furnished rooms at eye level. The supplied configuration covers towers A and B, each from B2 through G to 34, with 51 types of rooms and service spaces across ten layouts. Everything required by the base experience is local.
 
 ![The opening view](docs/arrival.webp)
 
@@ -15,8 +15,8 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). For production, run `npm run build` and `npm start`. There is no account, database, external asset purchase or API key requirement.
 
-* Scroll, swipe up or choose **Enter the towers** to enter the lobby. Keep scrolling to walk through the room, pull back through the glass and rise along the façade to the next window. Scroll up to retrace the route. The arrow keys and timeline jump to a specific room. **Play tour** advances automatically, and a wheel gesture or touch pauses it.
-* Tower A goes from reception to the VIP office, business lounge, boardroom, Plan B Cafe and 212 Cafe. Tower B visits the lobby, shop, office suite and VIP office. **Overview** returns to the waterfront.
+* Scroll, swipe up or choose **Enter the towers** to enter the lobby. Keep scrolling to walk through the room, pull back through the glass and rise along the façade to the next window. Scroll up to retrace the route. On the approach, see the selected tower’s upper floors, basements and tour stops. The arrow keys move between rooms. **Play tour** advances automatically. Use the header button to pause or resume, or scroll to take over. The tour is silent.
+* Tower A goes from reception to the VIP office, business lounge, boardroom, Plan B Cafe and 212 Cafe. Tower B visits the lobby, shop, office suite and VIP office. **Overview** returns to the street.
 * **Explore floor** opens the plan for your current room. **All floors** opens the 3D floor stack. Select **Show exterior** to orbit the towers. Scroll down or swipe up over the model to fly into the selected tower from your current angle. You can also pick a level on the stack or use the elevator rail. Scroll to the bottom of the rail to show B1 and B2.
 * In a floor or room view, drag to orbit, right-drag to pan and scroll to zoom. On touch screens use two fingers to zoom and pan. Tap a room, use the room list, or press Ctrl+K or ⌘K to search both towers.
 * On a floor, press ↑ or ↓ to move between levels, ← or → to cycle rooms, Enter to focus, Esc to go back, T to change towers, P for the plan, L for labels and ? for shortcuts. The language control switches English and Arabic. Settings contains the quality and reduced motion controls.

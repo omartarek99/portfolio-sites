@@ -82,7 +82,9 @@ function Group({ items, shape, shadow }: { items: Instance[]; shape: Shape; shad
       castShadow={shadow && shape !== 'glass' && shape !== 'shade'}
       receiveShadow={shadow}
     >
-      {shape === 'round' ? (
+      {shape === 'leaf' ? (
+        <sphereGeometry args={[0.5, 7, 5]} />
+      ) : shape === 'round' ? (
         <cylinderGeometry args={[0.5, 0.5, 1, 16]} />
       ) : shape === 'cone' ? (
         <cylinderGeometry args={[0.03, 0.5, 1, 7]} />

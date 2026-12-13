@@ -25,8 +25,8 @@ export function flight(
   const roomFov = MathUtils.clamp(MathUtils.radToDeg(2 * Math.atan(0.89 / aspect)), 49, 83)
   const wide = MathUtils.clamp(aspect, 1, 1.9)
   const dx = compact ? 0 : (rtl ? 1 : -1) * Math.min(0.213, 0.09 + 0.072 * wide)
-  const dy = compact ? 0.139 : -0.012
-  const openingFov = compact ? Math.max(52, MathUtils.radToDeg(2 * Math.atan(0.16 / aspect))) : 33
+  const dy = compact ? 0.1 : -0.051
+  const openingFov = compact ? Math.max(71.5, MathUtils.radToDeg(2 * Math.atan(0.27 / aspect))) : 60.5
   const first = rooms[0]
   const x = first.x
   if (departure) {
@@ -51,11 +51,14 @@ export function flight(
         departure[8] * (1 - u),
       )
     }
+    key(0.126, x - 27, 27, 126, x - 1.5, 26, 15, compact ? 64 : 50, dx * 0.19, dy * 0.27)
   } else {
-    key(0, -118, 24, compact ? 337 : 352, 0, compact ? 73 : 78, 0, openingFov, dx, dy)
-    key(0.058, -83, 22, 241, x * 0.43, 55, 5, openingFov + 2, dx * 0.72, dy * 0.72)
+    // Stand in the boulevard and follow its centre toward the junction.
+    key(0, compact ? -119 : -90, 5.4, compact ? 201 : 157, 0, compact ? 62 : 60, 0, openingFov, dx, dy)
+    key(0.068, -72, 6.8, 125, x * 0.51, 47, 5, compact ? 70 : 58, dx * 0.71, dy * 0.62)
+    key(0.126, -45.2, 7.9, 81, x - 3.5, 19, 15, compact ? 66 : 52, dx * 0.22, dy * 0.23)
+    if (tower === 'B') key(0.168, -1.5, 6.38, 59, x, 7.22, 20, compact ? 64 : 49, 0, 0)
   }
-  key(0.126, x - 27, 12.6, 126, x - 1.5, 17, 15, compact ? 55 : 39, dx * 0.19, dy * 0.27)
   key(0.202, x - 3.9, 4.62, 52, x, 3.19, 21, compact ? 62 : 43, 0, 0)
   key(0.25, x - 0.68, 2.65, 33.6, x, 2.44, 19, compact ? 68 : 46, 0, 0)
   const eye = new Vector3(),

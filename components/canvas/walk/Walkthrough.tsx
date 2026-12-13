@@ -15,7 +15,8 @@ import { random } from '@/lib/procedural/rng'
 import { flight } from '../camera/flight'
 import { visits, nearVisit, type Visit } from '@/lib/visits'
 import Exterior from '../tower/Exterior'
-import World from '../world/World'
+import { envelope } from '../tower/terraces'
+import Streetside from '../world/Street'
 import { fitOut, type Sign } from './fitOut'
 import { Finishes } from './Finishes'
 import { ignore } from '../Batch'
@@ -255,7 +256,7 @@ export default function Walkthrough() {
     const progress = reduced ? (chapter ? chapter - 1 + 0.51 : 0) : frame.progress * route.length
     const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
     const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
-    cam.position.set(x + frame.parallax[0] * 11 * pan, y - frame.parallax[1] * 5 * pan, z)
+    cam.position.set(x + frame.parallax[0] * 4 * pan, y - frame.parallax[1] * 1.6 * pan, z)
     cam.fov = fov
     cam.setViewOffset(
       size.width,
@@ -272,7 +273,7 @@ export default function Walkthrough() {
         const pin = document.querySelector<HTMLElement>('.beacon.' + t.id)
         if (pin) {
           projected
-            .set(t.position[0], height(t) * (t.id === 'A' ? 0.686 : 0.588), t.position[2] + 4)
+            .set(envelope(t).x, height(t) * (t.id === 'A' ? 0.686 : 0.588), envelope(t).z + 4)
             .project(cam)
           pin.style.left = (projected.x + 1) * 50 + '%'
           pin.style.top = (1 - projected.y) * 50 + '%'
@@ -283,7 +284,7 @@ export default function Walkthrough() {
     <>
       <hemisphereLight args={['#c0d9ff', '#d79778', 1.32]} />
       <directionalLight position={[55, 37, 20]} intensity={1.64} color="#ffcea3" />
-      <World />
+      <Streetside tour />
       <Exterior guided={tower} />
       {route.map(
         (room) => nearVisit(room, chapter) && <FurnishedRoom key={tower + room.space} room={room} />,

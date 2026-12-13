@@ -1,4 +1,4 @@
-# Social preview and fallback image
+# Original concept and fallback image
 
 The built-in imagegen tool created [the original PNG](../public/og/marina.png). [The fallback image](../public/marina.webp) is a WebP encoding. This is a concept rendering based on the brief.
 

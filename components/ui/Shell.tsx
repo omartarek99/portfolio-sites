@@ -17,7 +17,7 @@ import { prefetch, loadFloor } from '@/lib/floorLoader'
 import { useText } from '@/lib/i18n'
 
 import assets from '@/data/assets.json'
-import { Header, Story, Transport } from './Story'
+import { Header, Story } from './Story'
 import Explorer from './Explorer'
 import Dialogs from './Dialogs'
 
@@ -185,7 +185,6 @@ export default function Shell() {
         <Header />
         {cinema && <Story />}
         {!cinema && <Explorer />}
-        {cinema && <Transport />}
         {(s.render === 'loading' || s.render === 'standby') && !cinema && (
           <div className="loader" role="status">
             <i />

@@ -15,6 +15,7 @@ import { ACESFilmicToneMapping, NoToneMapping } from 'three'
 import { isInside, patch, state, useTour } from '@/lib/store'
 import { detect, lower } from '@/lib/quality'
 import World, { Lighting } from './world/World'
+import Streetside from './world/Street'
 import TwinTowers from './tower/TwinTowers'
 import CameraRig from './camera/CameraRig'
 import Floor from './floor/Floor'
@@ -72,7 +73,7 @@ function Scene() {
         <>
           <CameraRig />
           <Lighting inside={floor} />
-          {s.exterior && !floor && <World />}
+          {s.exterior && !floor && <Streetside />}
           {s.view && (
             <group position-y={-Math.max(30, s.level * 4)}>
               <World />

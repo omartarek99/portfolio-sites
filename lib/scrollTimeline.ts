@@ -34,11 +34,10 @@ export function timeline(reduced: boolean) {
     if (s.departure && (p === 0 || p * count >= 0.202)) patch({ departure: null })
     const approach = enterAt(chapter - 1)
     const atWindow = u >= approach && (chapter === count || u <= leaveAt)
-    const mix = instant || (u >= 0.08 && (chapter === count || u <= 0.95)) ? 1 : 0
+    const mix = instant || ((chapter === 1 || u >= 0.08) && (chapter === count || u <= 0.95)) ? 1 : 0
     root.style.setProperty('--caption', String(mix))
     root.style.setProperty('--controls', instant || atWindow ? 'visible' : 'hidden')
     root.style.setProperty('--scrim', String(0.62 + 0.38 * mix))
-    root.style.setProperty('--walk', (100 * u).toFixed(2) + '%')
     root.dataset.flight =
       chapter === 0 ? 'overview' : instant || atWindow ? 'inside' : u < approach ? 'approach' : 'leaving'
   }

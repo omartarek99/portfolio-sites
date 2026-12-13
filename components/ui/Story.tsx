@@ -1,22 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   Layers3,
   Map as PlanIcon,
-  ChevronLeft,
-  ChevronRight,
   Globe2,
   MapPin,
   Maximize,
   Minimize,
-  Mouse,
   Pause,
   Play,
   Search,
   SlidersHorizontal,
-  RotateCcw,
 } from 'lucide-react'
 import { findTower, roomTypes, levelName, towers } from '@/lib/building'
 import { useText } from '@/lib/i18n'
@@ -27,7 +22,6 @@ import {
   goToFloor,
   goToTower,
   home,
-  jumpTo,
   patch,
   sceneFloor,
   switchTower,
@@ -65,7 +59,44 @@ export function TowerSwitch() {
     </nav>
   )
 }
+function TourTools() {
+  const { t } = useText()
+  const { chapter, playing } = useTour()
+  const [full, setFull] = useState(false)
+  useEffect(() => {
+    const change = () => setFull(!!document.fullscreenElement)
+    change()
+    document.addEventListener('fullscreenchange', change)
+    return () => document.removeEventListener('fullscreenchange', change)
+  }, [])
+  return (
+    <>
+      {chapter > 0 && (
+        <button
+          className="tourToggle"
+          aria-label={t(playing ? 'pause' : 'play')}
+          title={t(playing ? 'pause' : 'play')}
+          onClick={() => patch({ playing: !playing })}
+        >
+          {playing ? <Pause /> : <Play />}
+        </button>
+      )}
+      <button
+        className="fullscreen"
+        aria-label={t(full ? 'exitFull' : 'fullscreen')}
+        title={t(full ? 'exitFull' : 'fullscreen')}
+        onClick={() => {
+          if (full) void document.exitFullscreen()
+          else void document.documentElement.requestFullscreen?.()
+        }}
+      >
+        {full ? <Minimize /> : <Maximize />}
+      </button>
+    </>
+  )
+}
 export function Header() {
+  const cinema = useTour((s) => s.mode === 'cinematic')
   const { lang, t } = useText()
   return (
     <header className="top">
@@ -77,6 +108,7 @@ export function Header() {
       </button>
       <TowerSwitch />
       <div className="tools">
+        {cinema && <TourTools />}
         <button
           aria-label={t('search')}
           title={t('search') + '  Ctrl K'}
@@ -106,6 +138,27 @@ export function Header() {
         </button>
       </div>
     </header>
+  )
+}
+function TowerFacts() {
+  const { t } = useText()
+  const tower = useTour((s) => s.tower)
+  const config = findTower(tower)
+  return (
+    <dl className="towerFacts">
+      <div>
+        <dt>{t('upperFloors')}</dt>
+        <dd>{config.aboveGroundFloors}</dd>
+      </div>
+      <div>
+        <dt>{t('basements')}</dt>
+        <dd>{config.basementLevels}</dd>
+      </div>
+      <div>
+        <dt>{t('tourStops')}</dt>
+        <dd>{itinerary(tower).length}</dd>
+      </div>
+    </dl>
   )
 }
 export function Story() {
@@ -161,11 +214,22 @@ export function Story() {
   const stop = currentSpace(s)
   return (
     <section className="roomCaption">
-      <div key={s.tower + stop.space} aria-live="polite" aria-atomic="true">
+      {c === 1 && (
+        <div className="towerArrival">
+          <div className="eyebrow">
+            <MapPin size={15} />
+            {t('marina')}
+          </div>
+          <h2>{tower.label[lang]}</h2>
+          <TowerFacts />
+        </div>
+      )}
+      <div className="roomName" key={s.tower + stop.space} aria-live="polite" aria-atomic="true">
         <div className="eyebrow">
           {tower.label[lang]} <i /> {t('floor')} {levelName(a.level)}
         </div>
         <h2>{roomTypes[stop.space].name[lang]}</h2>
+        {c === 1 && (s.reduced || s.render === 'fallback') && <TowerFacts />}
       </div>
       <div className="roomActions">
         <button onClick={() => goToFloor(s.tower, a.level)}>
@@ -178,136 +242,6 @@ export function Story() {
         </button>
       </div>
     </section>
-  )
-}
-function AudioButton() {
-  const [on, set] = useState(false),
-    context = useRef<AudioContext | null>(null),
-    { t } = useText()
-  useEffect(
-    () => () => {
-      void context.current?.close()
-    },
-    [],
-  )
-  function change() {
-    if (!context.current) {
-      const ctx = (context.current = new AudioContext())
-      const master = ctx.createGain()
-      master.gain.value = 0.045
-      master.connect(ctx.destination)
-      for (const [i, hz] of [73.416, 110, 146.83, 184.99, 220, 277.18, 329.63].entries()) {
-        const tone = ctx.createOscillator(),
-          volume = ctx.createGain(),
-          lfo = ctx.createOscillator(),
-          depth = ctx.createGain()
-        tone.frequency.value = hz
-        volume.gain.value = 0.21 / (i + 1)
-        lfo.frequency.value = 0.038 + i * 0.021
-        depth.gain.value = volume.gain.value * 0.9
-        lfo.connect(depth).connect(volume.gain)
-        tone.connect(volume).connect(master)
-        tone.start()
-        lfo.start()
-      }
-    }
-    if (on) void context.current.suspend()
-    else void context.current.resume()
-    set(!on)
-  }
-  return (
-    <button
-      aria-label={t(on ? 'soundOn' : 'soundOff')}
-      aria-pressed={on}
-      onClick={change}
-      className="sound"
-    >
-      <i>
-        {[7, 14, 21, 11, 17, 7].map((h, i) => (
-          <b key={i} style={{ height: h, animationDelay: i * 0.13 + 's' }} />
-        ))}
-      </i>
-      <span>{t(on ? 'soundOn' : 'soundOff')}</span>
-    </button>
-  )
-}
-export function Transport() {
-  const s = useTour(),
-    { t, lang } = useText()
-  const [full, set] = useState(false)
-  useEffect(() => {
-    const change = () => set(!!document.fullscreenElement)
-    document.addEventListener('fullscreenchange', change)
-    return () => document.removeEventListener('fullscreenchange', change)
-  }, [])
-  const steps = [
-    t('arrival'),
-    ...itinerary(s.tower).map(
-      ({ space, level }) => levelName(level) + ' · ' + roomTypes[space].name[lang],
-    ),
-  ]
-  const c = s.chapter,
-    last = c === steps.length - 1,
-    chevron = last ? 0 : c + 1
-  const scrollLabel = t(last ? 'restart' : c ? 'onward' : 'scroll')
-  return (
-    <div className="transport">
-      <button className="scroll" aria-label={scrollLabel} onClick={() => jumpTo(chevron)}>
-        {last ? <RotateCcw size={20} /> : <Mouse size={21} />} <span>{scrollLabel}</span>
-        {!last && <ArrowDown className="bob" size={14} />}
-      </button>
-      <nav className="progressNav" aria-label={t('journey')} dir="ltr">
-        <button
-          aria-label={t('prev')}
-          className="chapterArrow"
-          onClick={() => jumpTo(c === 0 ? steps.length - 1 : c - 1)}
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <span className="chapterNumber">0{c + 1}</span>
-        <div className="segments">
-          {steps.map((key, i) => (
-            <button
-              className={i <= c ? 'filled' : ''}
-              title={key}
-              key={key}
-              aria-label={key}
-              aria-current={i === c ? 'step' : undefined}
-              onClick={() => jumpTo(i)}
-            >
-              <i />
-            </button>
-          ))}
-        </div>
-        <span className="endNumber">0{steps.length}</span>
-        <button aria-label={t('next')} className="chapterArrow" onClick={() => jumpTo(chevron)}>
-          <ChevronRight size={18} />
-        </button>
-      </nav>
-      <div className="audioTools">
-        {c !== 0 && (
-          <button
-            className="circle"
-            aria-label={t(s.playing ? 'pause' : 'play')}
-            onClick={() => patch({ playing: !s.playing })}
-          >
-            {s.playing ? <Pause size={14} /> : <Play size={14} />}
-          </button>
-        )}
-        <AudioButton />
-        <b />
-        <button
-          className="fullscreen"
-          aria-label={t(full ? 'exitFull' : 'fullscreen')}
-          onClick={() => {
-            if (full) void document.exitFullscreen()
-            else void document.documentElement.requestFullscreen?.()
-          }}
-        >
-          {full ? <Minimize size={19} /> : <Maximize size={19} />}
-        </button>
-      </div>
-    </div>
   )
 }
 export function ReturnIcon() {

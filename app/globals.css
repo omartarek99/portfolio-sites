@@ -163,8 +163,7 @@ b {
 .vista .veil {
   background: linear-gradient(180deg, #04101f99, transparent 25%, transparent 74%, #04101f8a);
 }
-.top,
-.transport {
+.top {
   position: absolute;
   z-index: 20;
   inset-inline: var(--gutter);
@@ -177,7 +176,6 @@ b {
   top: clamp(22px, 3.7vh, 61px);
 }
 .top > *,
-.transport > *,
 .actions > * {
   pointer-events: auto;
 }
@@ -233,22 +231,18 @@ b {
   color: #fff;
   box-shadow: inset 0 0 0 1px #ffffff20;
 }
-.tools,
-.audioTools {
+.tools {
   display: flex;
   align-items: center;
   gap: clamp(10px, 1.45vw, 27px);
 }
-:is(.tools, .audioTools) > b {
+.tools > b {
   display: block;
   width: 1px;
   height: 19px;
   background: #ffffff54;
 }
-.tools button,
-.audioTools button,
-.scroll,
-.chapterArrow {
+.tools button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -280,8 +274,6 @@ b {
   opacity: var(--cover);
 }
 .eyebrow,
-.scroll,
-.sound,
 .sectionLabel {
   display: flex;
   align-items: center;
@@ -394,8 +386,7 @@ h1 em {
   min-height: 48px;
 }
 .tour i,
-.circle,
-.chapterArrow {
+.circle {
   display: grid;
   place-items: center;
   width: 41px;
@@ -409,8 +400,7 @@ h1 em {
   margin-inline-start: 2px;
 }
 .tour:hover i,
-.circle:hover,
-.chapterArrow:hover {
+.circle:hover {
   background: #ffffff1f;
   border-color: #f5d3a2;
 }
@@ -478,99 +468,6 @@ h1 em {
 .beacon:focus-visible span {
   background: var(--gold);
   color: var(--navy);
-}
-.transport {
-  bottom: clamp(21px, 4vh, 52px);
-}
-.scroll,
-.sound {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.17em;
-}
-.scroll svg:first-child,
-.sound i,
-.bob {
-  color: var(--gold);
-}
-.scroll {
-  gap: 12px;
-}
-.sound i {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-.sound b {
-  background: currentColor;
-  width: 1.5px;
-  border-radius: 3px;
-}
-.sound[aria-pressed='true'] b {
-  animation: sound 0.6s infinite alternate;
-}
-@keyframes sound {
-  to {
-    transform: scaleY(0.32);
-  }
-}
-.bob {
-  animation: down 2.15s ease infinite;
-}
-@keyframes down {
-  50% {
-    transform: translateY(4px);
-  }
-}
-.progressNav,
-.segments {
-  display: flex;
-  align-items: center;
-}
-.progressNav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 18px;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-}
-.chapterNumber {
-  color: #efd1a3;
-}
-.endNumber {
-  color: #d0d4db;
-}
-.chapterArrow {
-  width: 33px;
-  height: 33px;
-  min-height: 33px;
-  background: none;
-  border-color: #ffffff4d;
-}
-.segments {
-  gap: 5px;
-}
-.segments button {
-  width: clamp(20px, 2.4vw, 47px);
-  height: 38px;
-}
-.segments i {
-  display: block;
-  width: 100%;
-  background: #ffffff57;
-  height: 2px;
-  border-radius: 3px;
-  transition: 0.2s;
-}
-.segments .filled i,
-.segments button:hover i {
-  background: var(--gold);
-  box-shadow: 0 0 8px #ffd88988;
-}
-.segments button:hover i {
-  transform: scaleY(2);
 }
 .loader,
 .notice {
@@ -643,7 +540,7 @@ h1 em {
 [dir='rtl'] body {
   font-family: var(--arabic), var(--sans), sans-serif;
 }
-[dir='rtl'] :is(.eyebrow, .scroll, .sound, .sectionLabel, h1, h2, h3, h1 em) {
+[dir='rtl'] :is(.eyebrow, .sectionLabel, h1, h2, h3, h1 em) {
   letter-spacing: 0;
 }
 [dir='rtl'] :is(.flip, .cinemaCover, .veil) {
@@ -687,12 +584,13 @@ h1 em {
   }
 }
 @media (max-width: 1050px) {
+  .tools .fullscreen {
+    display: none;
+  }
+
   .switch button {
     padding: 0 14px;
     min-width: 78px;
-  }
-  .progressNav {
-    gap: 10px;
   }
   .copy {
     inset-inline-start: 5.5vw;
@@ -802,7 +700,7 @@ h1 em {
     );
   }
   .copy.hero {
-    inset: auto 0 11%;
+    inset: auto 0 max(7.7%, calc(env(safe-area-inset-bottom) + 25px));
     padding: 0 var(--gutter);
     text-align: center;
     transform: none;
@@ -854,52 +752,13 @@ h1 em {
     width: 35px;
     height: 35px;
   }
-  .transport {
-    bottom: max(13px, env(safe-area-inset-bottom));
-  }
-  .progressNav {
-    gap: 8px;
-    font-size: 10px;
-  }
-  .segments {
-    gap: 3px;
-  }
-  .segments button {
-    width: 3.5vw;
-  }
-  .chapterArrow {
-    min-width: 28px;
-    width: 28px;
-    height: 28px;
-    min-height: 28px;
-  }
-  .scroll span,
-  .scroll .lucide-mouse,
-  .audioTools > b,
-  .fullscreen,
-  .sound span,
-  .audioTools .fullscreen {
-    display: none;
-  }
-  .scroll svg {
-    width: 19px;
-    height: 19px;
-  }
-  .audioTools {
-    gap: 4px;
-  }
-  .audioTools .circle {
-    position: absolute;
-    bottom: 55px;
-    right: 0;
-  }
 }
 @media (max-height: 700px) and (max-width: 760px) {
   .hero p {
     display: none;
   }
   .copy.hero {
-    bottom: 12%;
+    bottom: 7%;
   }
   .hero .actions {
     margin-top: 16px;
@@ -927,9 +786,6 @@ h1 em {
   }
   .top {
     top: 12px;
-  }
-  .transport {
-    bottom: 12px;
   }
 }
 
@@ -972,7 +828,7 @@ h1 em {
   position: absolute;
   z-index: 12;
   inset-inline-start: var(--gutter);
-  bottom: clamp(94px, 14vh, 168px);
+  bottom: clamp(38px, 7.5vh, 98px);
   pointer-events: none;
   text-shadow: 0 2px 12px #02091a9c;
 }
@@ -1023,9 +879,6 @@ h1 em {
   background: var(--gold);
   color: #061222;
 }
-.walking .segments [aria-current] i {
-  background: linear-gradient(to right, var(--gold) var(--walk), #ffffff66 var(--walk));
-}
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   .walking .veil {
     background: linear-gradient(
@@ -1037,7 +890,7 @@ h1 em {
     );
   }
   .roomCaption {
-    bottom: max(91px, 12dvh);
+    bottom: max(calc(24px + env(safe-area-inset-bottom)), 6dvh);
     inset-inline: var(--gutter);
     text-align: start;
   }
@@ -1059,15 +912,6 @@ h1 em {
   .roomActions {
     gap: 7px;
   }
-  .walking .audioTools .circle {
-    inset: auto 0 49px auto;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-  }
-  [dir='rtl'] .walking .audioTools .circle {
-    inset: auto auto 49px 0;
-  }
 }
 @media (max-width: 374px) {
   .roomActions button {
@@ -1080,7 +924,7 @@ h1 em {
 }
 @media (max-height: 534px) {
   .roomCaption {
-    bottom: 63px;
+    bottom: max(17px, env(safe-area-inset-bottom));
   }
   .roomCaption h2 {
     font-size: 34px;
@@ -1093,7 +937,7 @@ h1 em {
 
 /* The first frame is also the loading image. Crop around the camera's
    optical centre to keep the towers still as the canvas is attached. */
-.viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+.viewport[data-mode='cinematic'] .cinemaCover {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1101,13 +945,13 @@ h1 em {
   background: url('/rooms/overview.webp') 71.3% center / cover no-repeat;
 }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
-  .viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+  .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-small.webp');
     background-position: center;
   }
 }
 @media (max-aspect-ratio: 73/100) {
-  .viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+  .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-phone.webp');
   }
 }
@@ -1137,4 +981,95 @@ h1 em {
 }
 .walking .roomCaption .roomActions {
   visibility: var(--controls, visible);
+}
+
+/* The first approach gives way to the room caption at the doorway. */
+.towerArrival {
+  display: none;
+}
+html[data-flight='approach'] .walking[data-chapter='1'] .towerArrival {
+  display: block;
+}
+html[data-flight='approach'] .walking[data-chapter='1'] .roomName,
+html[data-flight='approach'] .walking[data-chapter='1'] .roomActions {
+  display: none;
+}
+.towerArrival,
+.roomName {
+  animation: captionIn 0.24s ease-out;
+}
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.towerFacts {
+  display: flex;
+  margin: 0;
+  gap: clamp(16px, 2.1vw, 38px);
+}
+.towerFacts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.towerFacts > div + div {
+  border-inline-start: 1px solid #f8dbac61;
+  padding-inline-start: clamp(16px, 2.1vw, 38px);
+}
+.towerFacts dd {
+  font-family: var(--heading);
+  color: #ffdda6;
+  font-size: clamp(30px, 2.75vw, 52px);
+  font-weight: 500;
+  line-height: 0.93;
+  margin: 0;
+  font-variant-numeric: lining-nums;
+}
+.towerFacts dt {
+  font-size: clamp(12px, 0.95vw, 16px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.roomName .towerFacts {
+  margin: 0 0 23px;
+}
+[dir='rtl'] .towerFacts dd {
+  font-family: var(--serif), serif;
+}
+@media (max-width: 480px) {
+  .towerFacts {
+    gap: 3.65vw;
+  }
+  .towerFacts > div + div {
+    padding-inline-start: 3.65vw;
+  }
+  .towerFacts dt {
+    font-size: clamp(10px, 3.1vw, 13px);
+  }
+}
+@media (max-width: 365px) {
+  .tools {
+    gap: 3px;
+  }
+  .tools .lang svg {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .towerFacts > div {
+    gap: 3px;
+  }
+  .towerFacts dd {
+    font-size: 24px;
+  }
+  .roomName .towerFacts {
+    margin-bottom: 12px;
+  }
 }

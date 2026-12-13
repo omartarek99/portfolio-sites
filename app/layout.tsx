@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: name,
   description,
-  openGraph: { title: name, description, images: ['/og/marina.png'] },
-  twitter: { card: 'summary_large_image', title: name, description, images: ['/og/marina.png'] },
+  openGraph: { title: name, description, images: ['/rooms/overview.webp'] },
+  twitter: { card: 'summary_large_image', title: name, description, images: ['/rooms/overview.webp'] },
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

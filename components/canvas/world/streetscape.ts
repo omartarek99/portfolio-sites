@@ -1,0 +1,295 @@
+import { BufferGeometry, Color, Float32BufferAttribute, Vector3 } from 'three'
+import { random } from '@/lib/procedural/rng'
+import { Batch } from '../Batch'
+
+export const turn = -0.55,
+  baseX = -28,
+  baseZ = 56
+const cos = Math.cos(turn),
+  sin = Math.sin(turn)
+export const avenue = (x: number, z: number) =>
+  [baseX + x * cos + z * sin, baseZ + z * cos - x * sin] as const
+type Placement = [number, number, number, number, number, number, number]
+export type Fleet = ReturnType<typeof streetscape>
+
+// A reusable crown of curved fronds with individual leaflets. The trunk,
+// pavement fixtures and vehicles use separate instance batches.
+export function palmGeometry() {
+  const pos: number[] = [],
+    colors: number[] = []
+  const rnd = random('date-palm')
+  const leaf = (a: Vector3, b: Vector3, c: Vector3, color: Color) => {
+    pos.push(...a.toArray(), ...b.toArray(), ...c.toArray())
+    for (let j = 0; j < 3; j++) colors.push(color.r, color.g, color.b)
+  }
+  for (let j = 0; j < 23; j++) {
+    const angle = j * 2.39996,
+      s = Math.sin(angle),
+      c = Math.cos(angle)
+    const lift = 0.22 + (j / 22) * 1.42,
+      length = (2.62 + rnd() * 0.92) * (1.16 - j * 0.023)
+    const bend = 1.2 + rnd() * 0.67
+    const v = (t: number) =>
+      new Vector3(length * s * t, length * t * (lift - t * bend * 0.53), length * c * t)
+    const col = new Color(j % 3 ? '#3d6432' : '#627d35').multiplyScalar(0.62 + rnd() * 0.7)
+    for (let i = 0; i < 19; i++) {
+      const u = i / 19,
+        k = (i + 1) / 19,
+        w = 0.37 * Math.pow(Math.sin(Math.PI * k), 0.52) + 0.063
+      const a = v(u),
+        b = v(k)
+      for (const side of [-1, 1]) {
+        const end = v(Math.min(1.045, k + 0.097)).add(
+          new Vector3(c * w * side, -w * (0.59 + rnd() * 0.54), -s * w * side),
+        )
+        const next = v(Math.min(1.056, k + 0.144)).add(
+          new Vector3(c * w * side * 0.92, -w * 0.82, -s * w * side * 0.92),
+        )
+        leaf(a, b, end, col)
+        leaf(end, b, next, col)
+      }
+    }
+  }
+  const geom = new BufferGeometry()
+  geom.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  geom.setAttribute('color', new Float32BufferAttribute(colors, 3))
+  geom.computeVertexNormals()
+  return geom
+}
+
+// Loft a saloon body along its length. The roof tapers into two windscreens.
+export function coachwork() {
+  const vertices: number[] = [],
+    colors: number[] = []
+  const profile = [
+    [-2.31, 0.782, 0.65, 0.67],
+    [-2.15, 0.91, 0.85, 0.87],
+    [-1.48, 0.954, 0.9, 0.92],
+    [-1.16, 0.97, 0.923, 0.96],
+    [-0.57, 0.95, 0.94, 1.442],
+    [-0.36, 0.94, 0.95, 1.493],
+    [0.67, 0.956, 0.962, 1.47],
+    [0.93, 0.954, 0.965, 1.411],
+    [1.55, 0.95, 0.975, 1.018],
+    [2.08, 0.921, 0.94, 0.965],
+    [2.29, 0.8, 0.8, 0.82],
+  ]
+  const sections = profile.map(([z, w, b, h]) => [
+    [-w * 0.86, 0.227, z],
+    [-w, 0.419, z],
+    [-w, 0.71, z],
+    [-w * 0.948, b, z],
+    [-w * 0.91, b + 0.024, z],
+    [-w * 0.752, h - 0.037, z],
+    [-w * 0.62, h, z],
+    [0, h + 0.024, z],
+    [w * 0.62, h, z],
+    [w * 0.752, h - 0.037, z],
+    [w * 0.91, b + 0.024, z],
+    [w * 0.948, b, z],
+    [w, 0.71, z],
+    [w, 0.419, z],
+    [w * 0.86, 0.227, z],
+  ])
+  const surface = (points: number[][], glass = false, trim = false) => {
+    const color = new Color(glass ? '#405365' : trim ? '#4a4540' : '#fbfbfa')
+    for (const m of [0, 1, 2, 0, 2, 3]) {
+      vertices.push(...points[m])
+      colors.push(color.r, color.g, color.b)
+    }
+  }
+  for (let j = 1; j < sections.length; j++) {
+    const a = sections[j - 1],
+      b = sections[j]
+    for (let r = 0; r < a.length - 1; r++) {
+      const window = j >= 4 && j <= 8 && (r === 4 || r === 9 || ((j === 4 || j === 8) && r > 4 && r < 9))
+      surface([a[r], a[r + 1], b[r + 1], b[r]], window, r === 0 || r === 13)
+    }
+  }
+  for (const end of [sections[0], sections.at(-1)!])
+    for (let j = 0; j < 7; j++) surface([end[j], end[j + 1], end[13 - j], end[14 - j]])
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(vertices, 3))
+  g.setAttribute('color', new Float32BufferAttribute(colors, 3))
+  g.computeVertexNormals()
+  return g
+}
+
+export function streetscape() {
+  const structures: Placement[] = [],
+    palms: Placement[] = [],
+    shadows: Placement[] = [],
+    cars: Placement[] = [],
+    colors: string[] = []
+  const b = new Batch(),
+    planting = new Batch(),
+    rng = random('lusail-avenue'),
+    plant = random('street-gardens')
+  const shadow = (x: number, z: number, width: number, depth: number, yaw = 0) =>
+    shadows.push([x, -0.073, z, width, depth, 1, yaw])
+  function palm(x: number, z: number, scale: number, yaw = 0) {
+    b.at(x, 0, z, yaw, scale)
+    b.add('round', '#b6aa94', 0, 0.17, 0, 2.13, 0.49, 2.13)
+    b.add('round', '#524838', 0, 0.43, 0, 1.99, 0.08, 1.99)
+    b.add('round', '#7d5b40', 0, 3.92, 0, 0.342, 7, 0.342)
+    for (let j = 0; j < 12; j++) b.add('round', '#604633', 0, 1 + j * 0.515, 0, 0.365, 0.082, 0.364)
+    b.add('round', '#584a2e', 0, 7.18, 0, 0.51, 0.38, 0.51)
+    for (let j = 0; j < 11; j++)
+      b.add(
+        'cone',
+        j % 2 ? '#527132' : '#3b5728',
+        Math.cos(j * 2.4) * 0.61,
+        0.61,
+        Math.sin(j * 2.4) * 0.61,
+        0.32,
+        0.78,
+        0.33,
+        [(rng() - 0.5) * 1.3, 0, (rng() - 0.5) * 1.3],
+      )
+    palms.push([x, 7.27 * scale, z, scale, scale, scale, rng() * 6])
+    shadow(x, z, 4, 3)
+    shadow(x - 2.04 * scale, z + 1.55 * scale, 0.61, 8.58, -0.926)
+  }
+  function lamp(x: number, z: number, yaw: number) {
+    b.at(x, 0, z, yaw)
+    b.add('round', '#555457', 0, 0.37, 0, 0.31, 0.95, 0.31)
+    b.add('round', '#656a6c', 0, 4.55, 0, 0.135, 9.14, 0.135)
+    b.box('#666966', 0.51, 9.49, 0, 1.42, 0.118, 0.108, [0, 0, 0.68])
+    b.box('#70716f', 1.74, 9.94, 0, 1.53, 0.119, 0.24)
+    b.add('glow', '#ffe2b4', 1.97, 9.86, 0, 1.08, 0.052, 0.21)
+    shadow(x, z, 0.93, 0.94)
+  }
+  function car(x: number, z: number, yaw: number, index: number) {
+    const tint = [
+      '#ebebea',
+      '#595d62',
+      '#edefee',
+      '#f7f7f6',
+      '#8f2d21',
+      '#343b4b',
+      '#e8d8bf',
+      '#8a939d',
+    ][index % 8]
+    const scale = 0.92 + rng() * 0.13
+    b.at(x, -0.06, z, yaw, scale)
+    cars.push([x, -0.06, z, scale, scale * (index % 3 === 0 ? 1.115 : 1), scale, yaw])
+    colors.push(tint)
+    shadow(x, z, 3.6 * scale, 6.94 * scale, yaw)
+    shadow(x, z, 2.84 * scale, 5.76 * scale, yaw)
+    b.box('#101316', 0, 0.476, -2.304, 1.04, 0.325, 0.067)
+    for (const end of [-1, 1]) {
+      b.box('#ded6bd', 0, 0.474, end * 2.348, 0.426, 0.122, 0.023)
+      for (const side of [-1, 1]) {
+        const rot: [number, number, number] = [0, 0, Math.PI / 2]
+        b.add('round', '#141518', side * 0.898, 0.349, end * 1.465, 0.738, 0.23, 0.738, rot)
+        b.add('round', '#a8acaf', side * 1.02, 0.349, end * 1.465, 0.478, 0.049, 0.478, rot)
+        b.add('round', '#46464b', side * 1.05, 0.349, end * 1.465, 0.295, 0.022, 0.295, rot)
+        b.add('round', '#bdc1c5', side * 1.061, 0.349, end * 1.465, 0.114, 0.024, 0.114, rot)
+        b.add(
+          'glow',
+          end > 0 ? '#ad1009' : '#fff0c9',
+          side * 0.642,
+          0.696,
+          end * 2.288,
+          0.382,
+          0.1,
+          0.067,
+        )
+      }
+    }
+    for (const side of [-1, 1]) {
+      b.box('#293035', side * 0.875, 1.16, 0.05, 0.046, 0.552, 0.103, [0, 0, side * 0.34])
+      b.box(tint, side * 0.979, 1.046, -0.924, 0.21, 0.133, 0.23)
+      b.box('#ede5db', side * 0.956, 0.813, 0.724, 0.022, 0.039, 0.228)
+    }
+  }
+  // Two lanes per direction, a marked pedestrian crossing and taxi lay-bys.
+  for (const side of [-1, 1]) {
+    b.at(0, 0, 0)
+    for (const [a, d] of [
+      [-158, side < 0 ? 310 : 235],
+      [62, 146],
+    ]) {
+      b.box('#c9c1b4', a, 0.001, 48 + side * 8.49, d, 0.158, 0.31)
+    }
+    for (let j = 0; j < 15; j++) {
+      const [x, z] = avenue(side * 8.49, 19 + 12 * j)
+      b.at(x, 0, z, turn)
+      b.box('#d0c7b8', 0, 0.01, 0, 0.33, 0.195, 11.99)
+      if (j % 2 === 0 && j < 11) {
+        const [px, pz] = avenue(side * 10.61, 19 + 12 * j)
+        palm(px, pz, 0.89 + rng() * 0.44)
+        const [lx, lz] = avenue(side * 9.18, 25 + 12 * j)
+        lamp(lx, lz, side < 0 ? turn : turn + Math.PI)
+      }
+    }
+    for (let j = 0; j < 6; j++) {
+      const [x, z] = avenue(side * 6.24, [18, 37, 52, 76, 94, 129][j] + (side > 0 ? 7 : 0))
+      car(x, z, side < 0 ? turn : turn + Math.PI, j + (side < 0 ? 0 : 2))
+    }
+    for (let j = 0; j < 9; j++) {
+      const [x, z] = avenue(side * (32 + rng() * 8), 30 + j * 19)
+      const h = 4.8 + Math.floor(rng() * 2.61) * 3.68
+      structures.push([x, h / 2 - 0.07, z, 18 + rng() * 7, h, 15.4, turn])
+    }
+  }
+  for (const [x, z, i] of [
+    [-69, 44, 0],
+    [-51, 46, 2],
+    [-14, 45, 3],
+    [10, 42, 4],
+    [46, 51, 5],
+    [62, 54, 6],
+    [83, 43, 7],
+  ]) {
+    car(x, z, z < 48 ? -Math.PI / 2 : Math.PI / 2, i)
+  }
+  for (let i = -8; i <= 8; i++) {
+    const x = i * 11
+    if (Math.abs(Math.abs(x) - 28) > 4.8) palm(x, 34, 0.78 + rng() * 0.31)
+    if (i % 2 === 0 && Math.abs(Math.abs(x) - 28) > 6) lamp(x, 38.7, -Math.PI / 2)
+  }
+  for (let i = 0; i < 93; i++) {
+    const a = i * 2.39996,
+      r = 137 + rng() * 130
+    const h = 13 + Math.pow(rng(), 2) * 64,
+      x = Math.sin(a) * r,
+      z = Math.cos(a) * r
+    if (z > 20 && Math.abs((x + 28) * cos - (z - 56) * sin) < 57) continue
+    const w = 13 + rng() * 17
+    structures.push([x, h * 0.5, z, w, h, 18, a], [x, h + 1.49, z, w * 0.64, 3, 14, a])
+  }
+  function bed(x: number, z: number, yaw: number, length: number) {
+    planting.at(x, 0, z, yaw)
+    planting.box('#b8a690', 0, 0.178, 0, 1.36, 0.54, length)
+    planting.box('#635a4c', 0, 0.451, 0, 1.2, 0.05, length - 0.18)
+    planting.box('#756757', 0, 0.131, 0, 1.387, 0.07, length + 0.02)
+    for (let i = 0; i < length * 6; i++) {
+      const d = plant() * 0.32 + 0.44
+      planting.add(
+        'leaf',
+        ['#3f6024', '#668543', '#708545', '#4e702d'][i % 4],
+        plant() * 0.96 - 0.48,
+        0.82,
+        plant() * (length - 0.34) - length / 2 + 0.17,
+        d,
+        0.55 + plant() * 0.75,
+        d,
+        [(plant() - 0.5) * 1.1, plant() * 3, (plant() - 0.5) * 1.1],
+      )
+    }
+    shadow(x, z, 3.15, length * 1.65, yaw)
+  }
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 6; k++) {
+      const [x, z] = avenue(side * 10.22, 32 + k * 24)
+      bed(x, z, turn, 12.8)
+    }
+    for (const x of [7.5, 15.8, 41.59, 51.8]) bed(side * x, 33.5, Math.PI / 2, 6.5)
+    for (let i = 0; i < 7; i++) {
+      const [x, z] = avenue(side * 17.5, 15 + i * 21)
+      palm(x, z, 0.64 + rng() * 0.4)
+    }
+  }
+  return { b, planting, palms, structures, shadows, cars, colors }
+}

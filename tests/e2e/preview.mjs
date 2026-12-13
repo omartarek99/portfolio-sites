@@ -45,7 +45,15 @@ const shot = async (name, delay = 500) => {
 }
 for (const part of process.argv.slice(2)) {
   if (part === 'hero') await shot('hero')
-  else if (part === 'view') {
+  else if (part === 'towerA' || part === 'towerB') {
+    await page
+      .locator('.switch')
+      .getByText('Tower ' + part.slice(-1))
+      .click()
+  } else if (part === 'arabic') {
+    await page.locator('.lang').click()
+    await shot('arabic')
+  } else if (part === 'view') {
     await page.locator('.panel .secondaryBtn').click()
     await shot('view', 2200)
   } else if (part === 'mobile') {

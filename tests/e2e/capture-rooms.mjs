@@ -1,0 +1,62 @@
+import { chromium } from '@playwright/test'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import sharp from 'sharp'
+const journey = JSON.parse(readFileSync('data/building.json', 'utf8')).journey
+mkdirSync('public/rooms', { recursive: true })
+const browser = await chromium.launch({
+  channel: existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'chrome' : undefined,
+  args: [
+    '--enable-unsafe-swiftshader',
+    '--use-angle=swiftshader',
+    '--ignore-gpu-blocklist',
+    '--use-gl=angle',
+  ],
+})
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+  page.on('pageerror', (e) => console.error(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !m.text().includes('Failed to load resource'))
+      console.error(m.text().substring(0, 1100))
+  })
+  await page.addInitScript(() => localStorage.setItem('marina.quality', 'low'))
+  await page.goto(process.env.TEST_URL || 'http://127.0.0.1:3187', {
+    waitUntil: 'domcontentloaded',
+    timeout: 120000,
+  })
+  await page.locator('main[data-tour-ready=true]').waitFor({ timeout: 85000 })
+  await page.addStyleTag({
+    content:
+      '.veil,.cut,.roomCaption,.transport,.top, nextjs-portal{visibility:hidden!important}.top .switch{visibility:visible!important}',
+  })
+  for (const tower of ['A', 'B']) {
+    await page.locator('.switch').getByText('Overview').click()
+    await page
+      .locator('.switch')
+      .getByText('Tower ' + tower)
+      .click()
+    await page.locator('main[data-render=webgl]').waitFor({ timeout: 65000 })
+    for (const [index, { space }] of journey[tower].entries()) {
+      const file = tower + '-' + space
+      if (process.argv.length > 2 && !process.argv.includes(file)) continue
+      await page.evaluate(
+        (p) => window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)),
+        (index + 0.28) / journey[tower].length,
+      )
+      await page.locator('main[data-space="' + space + '"][data-tower="' + tower + '"]').waitFor()
+      await page.waitForTimeout(890)
+      const raw = await page.screenshot({
+        style: '.viewport > header.top{display:none!important}',
+        timeout: 30000,
+      })
+      const { channels } = await sharp(raw).stats()
+      if (channels.every((c) => c.stdev < 12)) throw Error('Empty render ' + file)
+      await sharp(raw)
+        .webp({ quality: 86 })
+        .toFile('public/rooms/' + file + '.webp')
+      console.log('Captured', file)
+    }
+  }
+} finally {
+  await browser.close()
+}

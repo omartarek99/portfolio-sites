@@ -1,0 +1,1175 @@
+{
+  "office-standard": {
+    "name": {
+      "en": "Office suite",
+      "ar": "جناح مكتبي"
+    },
+    "category": "office",
+    "categoryName": {
+      "en": "Offices",
+      "ar": "المكاتب"
+    },
+    "color": "#C9A86A",
+    "icon": "building",
+    "capacity": 14,
+    "furnitureSet": "work",
+    "areaRange": [
+      120,
+      180
+    ],
+    "description": {
+      "en": "Open workstations share a bright perimeter with a manager’s desk and a small meeting table.",
+      "ar": "مساحة مفتوحة بمكاتب عمل ومكتب للمدير وطاولة اجتماعات صغيرة."
+    }
+  },
+  "office-vip": {
+    "name": {
+      "en": "VIP office",
+      "ar": "مكتب كبار الشخصيات"
+    },
+    "category": "office",
+    "categoryName": {
+      "en": "Offices",
+      "ar": "المكاتب"
+    },
+    "color": "#C9A86A",
+    "icon": "building",
+    "capacity": 3,
+    "furnitureSet": "executive",
+    "areaRange": [
+      60,
+      90
+    ],
+    "description": {
+      "en": "A quiet corner suite pairs an executive desk with a sofa and a private meeting table.",
+      "ar": "جناح هادئ يضم مكتباً تنفيذياً وأريكة وطاولة اجتماعات خاصة."
+    }
+  },
+  "office-reception": {
+    "name": {
+      "en": "Suite reception",
+      "ar": "استقبال الجناح"
+    },
+    "category": "office",
+    "categoryName": {
+      "en": "Offices",
+      "ar": "المكاتب"
+    },
+    "color": "#C9A86A",
+    "icon": "building",
+    "capacity": 2,
+    "furnitureSet": "welcome",
+    "areaRange": [
+      10,
+      24
+    ],
+    "description": {
+      "en": "A reception desk and waiting area serve the adjoining suites.",
+      "ar": "يخدم مكتب الاستقبال ومنطقة الانتظار الأجنحة المجاورة."
+    }
+  },
+  "private-office-individual": {
+    "name": {
+      "en": "Individual office",
+      "ar": "مكتب فردي"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 1,
+    "furnitureSet": "single",
+    "areaRange": [
+      8,
+      12
+    ],
+    "description": {
+      "en": "A quiet desk for focused work behind glazed partitions.",
+      "ar": "مكتب هادئ للعمل الفردي خلف فواصل زجاجية."
+    }
+  },
+  "private-office-small-team": {
+    "name": {
+      "en": "Small team office",
+      "ar": "مكتب فريق صغير"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 4,
+    "furnitureSet": "team",
+    "areaRange": [
+      15,
+      26
+    ],
+    "description": {
+      "en": "Four workstations keep a small team together with space for individual calls.",
+      "ar": "أربع محطات عمل لفريق صغير مع مساحة للمكالمات الفردية."
+    }
+  },
+  "private-office-large-team": {
+    "name": {
+      "en": "Large team office",
+      "ar": "مكتب فريق كبير"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 10,
+    "furnitureSet": "teamLarge",
+    "areaRange": [
+      35,
+      70
+    ],
+    "description": {
+      "en": "Shared desk banks and a meeting corner accommodate a growing team.",
+      "ar": "مجموعات من المكاتب وركن للاجتماعات لفريق متنامٍ."
+    }
+  },
+  "office-specialist": {
+    "name": {
+      "en": "Specialist office",
+      "ar": "مكتب متخصص"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 3,
+    "furnitureSet": "special",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Flexible fittings allow the suite to be arranged for consultations or wellness services.",
+      "ar": "يمكن ترتيب الجناح للاستشارات أو خدمات العناية."
+    }
+  },
+  "office-medical": {
+    "name": {
+      "en": "Medical office",
+      "ar": "مكتب طبي"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 2,
+    "furnitureSet": "medical",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A consult desk, sink and screened exam bed illustrate a private practice layout.",
+      "ar": "مكتب للاستشارة ومغسلة وسرير فحص مع ستارة للخصوصية."
+    }
+  },
+  "suite-beauty-wellness": {
+    "name": {
+      "en": "Beauty & wellness suite",
+      "ar": "جناح التجميل والعناية"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 2,
+    "furnitureSet": "beauty",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A treatment chair faces a mirror station beside the wash area.",
+      "ar": "كرسي عناية أمام مرآة بجوار منطقة الغسيل."
+    }
+  },
+  "office-full-floor": {
+    "name": {
+      "en": "Full floor office",
+      "ar": "مكتب بطابق كامل"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 36,
+    "furnitureSet": "work",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "One organisation occupies the whole floor with shared meeting rooms and quiet offices.",
+      "ar": "تشغل مؤسسة واحدة الطابق مع قاعات اجتماعات ومكاتب هادئة."
+    }
+  },
+  "day-office": {
+    "name": {
+      "en": "Day office",
+      "ar": "مكتب يومي"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 2,
+    "furnitureSet": "day",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A furnished office for a day of independent work or a client visit.",
+      "ar": "مكتب مؤثث ليوم عمل أو لقاء مع عميل."
+    }
+  },
+  "business-lounge": {
+    "name": {
+      "en": "Business lounge",
+      "ar": "صالة الأعمال"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 14,
+    "furnitureSet": "lounge",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Sofas and a coffee counter create a relaxed space for informal conversations near reception.",
+      "ar": "أرائك وركن قهوة للقاءات غير الرسمية قرب الاستقبال."
+    }
+  },
+  "reception-regus": {
+    "name": {
+      "en": "Reception",
+      "ar": "الاستقبال"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 4,
+    "furnitureSet": "welcome",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Visitors can check in here before meeting their host in the business centre.",
+      "ar": "يستقبل موظفو المركز الزوار هنا قبل لقاء مضيفيهم."
+    }
+  },
+  "phone-booth": {
+    "name": {
+      "en": "Phone booth",
+      "ar": "كابينة اتصال"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 1,
+    "furnitureSet": "booth",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A compact acoustic booth offers privacy for calls between meetings.",
+      "ar": "كابينة عازلة للصوت توفر الخصوصية للمكالمات بين الاجتماعات."
+    }
+  },
+  "pantry-kitchen": {
+    "name": {
+      "en": "Kitchen & pantry",
+      "ar": "المطبخ"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 6,
+    "furnitureSet": "pantry",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A shared coffee station, refrigerator and high tables are arranged for a short break.",
+      "ar": "ركن قهوة وثلاجة وطاولات مرتفعة للاستراحة."
+    }
+  },
+  "virtual-office-mailroom": {
+    "name": {
+      "en": "Virtual office mailroom",
+      "ar": "بريد المكتب الافتراضي"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 2,
+    "furnitureSet": "mail",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Letter boxes and a call desk represent business address, mail handling and call answering services.",
+      "ar": "خزائن بريد ومكتب اتصالات تمثل خدمات عنوان الأعمال والبريد والرد على المكالمات."
+    }
+  },
+  "enterprise-it-room": {
+    "name": {
+      "en": "Enterprise IT room",
+      "ar": "تقنية معلومات المؤسسات"
+    },
+    "category": "serviced",
+    "categoryName": {
+      "en": "Serviced offices",
+      "ar": "المكاتب المخدومة"
+    },
+    "color": "#5FA8D3",
+    "icon": "briefcase",
+    "capacity": 2,
+    "furnitureSet": "it",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "The server racks represent enterprise access plans, workplace recovery, the workplace portal and workplace technology.",
+      "ar": "خوادم تمثل خطط دخول المؤسسات واستعادة بيئة العمل وبوابة مكان العمل وتقنياته."
+    }
+  },
+  "coworking-day": {
+    "name": {
+      "en": "Day coworking",
+      "ar": "عمل مشترك يومي"
+    },
+    "category": "coworking",
+    "categoryName": {
+      "en": "Coworking",
+      "ar": "العمل المشترك"
+    },
+    "color": "#4FBF9F",
+    "icon": "laptop",
+    "capacity": 12,
+    "furnitureSet": "bench",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Choose an open seat at a shared workbench for the day.",
+      "ar": "مقاعد متاحة ليوم واحد على طاولات عمل مشتركة."
+    }
+  },
+  "coworking-dedicated": {
+    "name": {
+      "en": "Dedicated desks",
+      "ar": "مكاتب ثابتة"
+    },
+    "category": "coworking",
+    "categoryName": {
+      "en": "Coworking",
+      "ar": "العمل المشترك"
+    },
+    "color": "#4FBF9F",
+    "icon": "laptop",
+    "capacity": 8,
+    "furnitureSet": "dedicated",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Assigned desks include individual storage and nameplates.",
+      "ar": "مكاتب مخصصة مزودة بوحدات تخزين ولوحات أسماء."
+    }
+  },
+  "coworking-access-zone": {
+    "name": {
+      "en": "Coworking access lounge",
+      "ar": "صالة العمل المشترك"
+    },
+    "category": "coworking",
+    "categoryName": {
+      "en": "Coworking",
+      "ar": "العمل المشترك"
+    },
+    "color": "#4FBF9F",
+    "icon": "laptop",
+    "capacity": 8,
+    "furnitureSet": "lounge",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Soft seating offers a place to work between appointments with a coworking access plan.",
+      "ar": "مقاعد مريحة للعمل بين المواعيد ضمن خطة دخول مساحات العمل المشترك."
+    }
+  },
+  "office-access-zone": {
+    "name": {
+      "en": "Office access zone",
+      "ar": "منطقة المكاتب المرنة"
+    },
+    "category": "coworking",
+    "categoryName": {
+      "en": "Coworking",
+      "ar": "العمل المشترك"
+    },
+    "color": "#4FBF9F",
+    "icon": "laptop",
+    "capacity": 6,
+    "furnitureSet": "team",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A group of private desks illustrates a flexible office access plan.",
+      "ar": "مكاتب خاصة ضمن خطة دخول مرنة."
+    }
+  },
+  "collaboration-space": {
+    "name": {
+      "en": "Collaboration space",
+      "ar": "مساحة تعاون"
+    },
+    "category": "coworking",
+    "categoryName": {
+      "en": "Coworking",
+      "ar": "العمل المشترك"
+    },
+    "color": "#4FBF9F",
+    "icon": "laptop",
+    "capacity": 6,
+    "furnitureSet": "collab",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Moveable seating, a writable wall and a display support workshops.",
+      "ar": "مقاعد قابلة للتحريك وجدار للكتابة وشاشة لورش العمل."
+    }
+  },
+  "meeting-room": {
+    "name": {
+      "en": "Meeting room",
+      "ar": "غرفة اجتماعات"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 6,
+    "furnitureSet": "meeting",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A six-seat table faces a shared presentation display.",
+      "ar": "طاولة لستة أشخاص أمام شاشة عرض مشتركة."
+    }
+  },
+  "training-room": {
+    "name": {
+      "en": "Training room",
+      "ar": "قاعة تدريب"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 16,
+    "furnitureSet": "training",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Classroom seating faces a large screen for courses and demonstrations.",
+      "ar": "صفوف من المقاعد أمام شاشة كبيرة للدورات والعروض."
+    }
+  },
+  "interview-room": {
+    "name": {
+      "en": "Interview room",
+      "ar": "غرفة مقابلات"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 3,
+    "furnitureSet": "interview",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A small table and three seats keep interviews private.",
+      "ar": "طاولة صغيرة وثلاثة مقاعد للمقابلات الخاصة."
+    }
+  },
+  "conference-room": {
+    "name": {
+      "en": "Conference room",
+      "ar": "قاعة مؤتمرات"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 12,
+    "furnitureSet": "conference",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A long table, wide display and video bar support hybrid meetings.",
+      "ar": "طاولة طويلة وشاشة واسعة وكاميرا للاجتماعات عن بعد."
+    }
+  },
+  "boardroom": {
+    "name": {
+      "en": "Boardroom",
+      "ar": "قاعة مجلس الإدارة"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 16,
+    "furnitureSet": "board",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A long oak table sits beside the corner glazing with an uninterrupted view over the marina.",
+      "ar": "طاولة بلوط طويلة بجوار النوافذ الركنية المطلة على المارينا."
+    }
+  },
+  "event-space": {
+    "name": {
+      "en": "Event space",
+      "ar": "قاعة فعاليات"
+    },
+    "category": "meeting",
+    "categoryName": {
+      "en": "Meetings & events",
+      "ar": "الاجتماعات والفعاليات"
+    },
+    "color": "#8E7CC3",
+    "icon": "users",
+    "capacity": 32,
+    "furnitureSet": "event",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A low stage overlooks flexible seating for talks and events.",
+      "ar": "منصة تطل على صفوف مقاعد مرنة للمحاضرات والفعاليات."
+    }
+  },
+  "cafe-planb": {
+    "name": {
+      "en": "Plan B Cafe",
+      "ar": "مقهى بلان بي"
+    },
+    "category": "cafe",
+    "categoryName": {
+      "en": "Cafés & dining",
+      "ar": "المقاهي والمطاعم"
+    },
+    "color": "#E08E5B",
+    "icon": "coffee",
+    "capacity": 48,
+    "furnitureSet": "cafe",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A coffee counter and pastry case open onto clusters of tables overlooking the city and the marina.",
+      "ar": "ركن للقهوة والمعجنات وطاولات تطل على المدينة والمارينا."
+    }
+  },
+  "cafe-212": {
+    "name": {
+      "en": "212 Cafe",
+      "ar": "مقهى 212"
+    },
+    "category": "cafe",
+    "categoryName": {
+      "en": "Cafés & dining",
+      "ar": "المقاهي والمطاعم"
+    },
+    "color": "#E08E5B",
+    "icon": "coffee",
+    "capacity": 54,
+    "furnitureSet": "panorama",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Lounge chairs and softly lit window tables look out over the waterfront from the upper floors.",
+      "ar": "مقاعد مريحة وطاولات بإضاءة هادئة تطل على الواجهة البحرية من الطوابق العليا."
+    }
+  },
+  "cafe-seating-window": {
+    "name": {
+      "en": "Window bar",
+      "ar": "مقاعد النافذة"
+    },
+    "category": "cafe",
+    "categoryName": {
+      "en": "Cafés & dining",
+      "ar": "المقاهي والمطاعم"
+    },
+    "color": "#E08E5B",
+    "icon": "coffee",
+    "capacity": 6,
+    "furnitureSet": "bar",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "High stools line a continuous counter along the panoramic windows.",
+      "ar": "مقاعد مرتفعة على طول النوافذ البانورامية."
+    }
+  },
+  "cafe-kitchen": {
+    "name": {
+      "en": "Café kitchen",
+      "ar": "مطبخ المقهى"
+    },
+    "category": "cafe",
+    "categoryName": {
+      "en": "Cafés & dining",
+      "ar": "المقاهي والمطاعم"
+    },
+    "color": "#E08E5B",
+    "icon": "coffee",
+    "capacity": 4,
+    "furnitureSet": "kitchen",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Preparation benches and storage occupy this staff area behind the café.",
+      "ar": "مساحة للموظفين تضم طاولات تحضير وخزائن خلف المقهى."
+    }
+  },
+  "fnb-unit": {
+    "name": {
+      "en": "Dining space",
+      "ar": "مطعم"
+    },
+    "category": "cafe",
+    "categoryName": {
+      "en": "Cafés & dining",
+      "ar": "المقاهي والمطاعم"
+    },
+    "color": "#E08E5B",
+    "icon": "coffee",
+    "capacity": 20,
+    "furnitureSet": "cafe",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A casual dining area faces the promenade with a service counter at the rear.",
+      "ar": "منطقة طعام تطل على الممشى مع ركن للخدمة في الخلف."
+    }
+  },
+  "lobby-main": {
+    "name": {
+      "en": "Main lobby",
+      "ar": "الردهة الرئيسية"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 32,
+    "furnitureSet": "lobby",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "The double-height hall connects the entrance, reception and security gates.",
+      "ar": "قاعة بارتفاع طابقين تصل المدخل بالاستقبال والبوابات."
+    }
+  },
+  "lobby-elevator": {
+    "name": {
+      "en": "Elevator lobby",
+      "ar": "ردهة المصاعد"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 14,
+    "furnitureSet": "waiting",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A waiting area connects the main hall to the lifts.",
+      "ar": "منطقة انتظار تربط الصالة الرئيسية بالمصاعد."
+    }
+  },
+  "retail-unit": {
+    "name": {
+      "en": "Retail unit",
+      "ar": "متجر"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 12,
+    "furnitureSet": "shop",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A glazed shopfront with display shelves and a sales counter illustrates a possible retail layout.",
+      "ar": "واجهة زجاجية ورفوف عرض ومنضدة بيع توضح توزيعاً مقترحاً لمتجر."
+    }
+  },
+  "security-desk": {
+    "name": {
+      "en": "Concierge",
+      "ar": "مكتب الاستعلامات"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 3,
+    "furnitureSet": "welcome",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A staffed desk beside the entry gates helps arriving visitors.",
+      "ar": "مكتب لمساعدة الزوار بجوار بوابات الدخول."
+    }
+  },
+  "drop-off": {
+    "name": {
+      "en": "Arrival canopy",
+      "ar": "مظلة الوصول"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 8,
+    "furnitureSet": "entrance",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A sheltered approach leads from the waterfront to the main lobby.",
+      "ar": "مدخل مظلل يصل الواجهة البحرية بالردهة الرئيسية."
+    }
+  },
+  "podium-link": {
+    "name": {
+      "en": "Podium connection",
+      "ar": "ممر المنصة"
+    },
+    "category": "retail",
+    "categoryName": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "color": "#D9D4C7",
+    "icon": "bag",
+    "capacity": 18,
+    "furnitureSet": "waiting",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A shared passage links the two towers above the main entrances.",
+      "ar": "ممر مشترك يربط البرجين فوق المداخل الرئيسية."
+    }
+  },
+  "elevator-bank": {
+    "name": {
+      "en": "Elevators",
+      "ar": "المصاعد"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 12,
+    "furnitureSet": "lifts",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "The central lift bank connects the lobby with the office floors.",
+      "ar": "تربط مجموعة المصاعد المركزية الردهة بطوابق المكاتب."
+    }
+  },
+  "stairwell": {
+    "name": {
+      "en": "Stairwell",
+      "ar": "الدرج"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 0,
+    "furnitureSet": "stairs",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "An enclosed staircase connects adjoining levels.",
+      "ar": "درج داخلي يربط الطوابق المتجاورة."
+    }
+  },
+  "washroom-m": {
+    "name": {
+      "en": "Men’s washroom",
+      "ar": "دورة مياه الرجال"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 3,
+    "furnitureSet": "bath",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Shared facilities off the central corridor.",
+      "ar": "مرافق مشتركة على الممر المركزي."
+    }
+  },
+  "washroom-f": {
+    "name": {
+      "en": "Women’s washroom",
+      "ar": "دورة مياه النساء"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 3,
+    "furnitureSet": "bath",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Shared facilities off the central corridor.",
+      "ar": "مرافق مشتركة على الممر المركزي."
+    }
+  },
+  "washroom-accessible": {
+    "name": {
+      "en": "Accessible washroom",
+      "ar": "دورة مياه مهيأة"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 1,
+    "furnitureSet": "accessible",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A wider entrance and clear turning space accommodate wheelchair users.",
+      "ar": "مدخل واسع ومساحة حركة لمستخدمي الكراسي المتحركة."
+    }
+  },
+  "prayer-room": {
+    "name": {
+      "en": "Prayer room",
+      "ar": "مصلى"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 6,
+    "furnitureSet": "prayer",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A quiet space for prayer beside the main circulation area.",
+      "ar": "مساحة هادئة للصلاة بجوار الممر الرئيسي."
+    }
+  },
+  "pantry-shared": {
+    "name": {
+      "en": "Shared pantry",
+      "ar": "مطبخ مشترك"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 3,
+    "furnitureSet": "pantry",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "A small kitchen serves the offices on this level.",
+      "ar": "مطبخ صغير لخدمة مكاتب الطابق."
+    }
+  },
+  "parking": {
+    "name": {
+      "en": "Parking",
+      "ar": "مواقف السيارات"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 8,
+    "furnitureSet": "parking",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Marked parking bays near the central lifts.",
+      "ar": "مواقف محددة قرب المصاعد المركزية."
+    }
+  },
+  "plant-room": {
+    "name": {
+      "en": "Mechanical plant",
+      "ar": "غرفة المعدات"
+    },
+    "category": "core",
+    "categoryName": {
+      "en": "Amenities",
+      "ar": "المرافق"
+    },
+    "color": "#7A8494",
+    "icon": "lift",
+    "capacity": 0,
+    "furnitureSet": "plant",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Equipment serving the tower occupies the rooftop level.",
+      "ar": "معدات خدمة البرج في الطابق العلوي."
+    }
+  },
+  "riser": {
+    "name": {
+      "en": "Riser",
+      "ar": "منور الخدمات"
+    },
+    "category": "service",
+    "categoryName": {
+      "en": "Services",
+      "ar": "الخدمات"
+    },
+    "color": "#3C4250",
+    "icon": "settings",
+    "capacity": 0,
+    "furnitureSet": "plant",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Vertical services connect the floors.",
+      "ar": "تمديدات رأسية بين الطوابق."
+    }
+  },
+  "electrical": {
+    "name": {
+      "en": "Electrical room",
+      "ar": "غرفة الكهرباء"
+    },
+    "category": "service",
+    "categoryName": {
+      "en": "Services",
+      "ar": "الخدمات"
+    },
+    "color": "#3C4250",
+    "icon": "settings",
+    "capacity": 0,
+    "furnitureSet": "it",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Electrical distribution for the floor.",
+      "ar": "توزيع الكهرباء للطابق."
+    }
+  },
+  "janitor": {
+    "name": {
+      "en": "Service closet",
+      "ar": "خزانة الخدمات"
+    },
+    "category": "service",
+    "categoryName": {
+      "en": "Services",
+      "ar": "الخدمات"
+    },
+    "color": "#3C4250",
+    "icon": "settings",
+    "capacity": 0,
+    "furnitureSet": "shop",
+    "areaRange": [
+      1,
+      320
+    ],
+    "description": {
+      "en": "Storage for maintenance supplies.",
+      "ar": "مخزن لمواد الصيانة."
+    }
+  }
+}

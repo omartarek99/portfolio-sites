@@ -4,21 +4,22 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { Batch, ignore, type Shape } from '../Batch'
 
 const vertex = `
-varying vec3 pos, norm, paint;
+varying vec3 pos, norm, paint, localEye;
 void main(){
   mat4 transform = modelMatrix*instanceMatrix;
   vec4 p = transform * vec4(position,1.);
   mat3 basis = mat3(transform);
   norm = normalize(basis * (normal / vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]))));
   paint = instanceColor;
-  pos = p.xyz;
+  pos = p.xyz-modelMatrix[3].xyz;
+  localEye=cameraPosition-modelMatrix[3].xyz;
   gl_Position = projectionMatrix * viewMatrix * p;
 }`
 
-// Compact interior lighting pass. World coordinates keep the grain continuous
+// Compact interior lighting pass. Room coordinates keep the grain continuous
 // over neighbouring slabs. The window wall and the cove are the light sources.
 const fragment = `
-varying vec3 pos, norm, paint;
+varying vec3 pos, norm, paint, localEye;
 uniform vec3 bounds;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){
@@ -27,7 +28,7 @@ float noise(vec2 p){
   return mix(mix(hash(p),hash(p+vec2(1.,0.)),u.x),mix(hash(p+vec2(0.,1.)),hash(p+1.),u.x),u.y);
 }
 void main(){
-  vec3 n=normalize(norm), eye=normalize(cameraPosition-pos);
+  vec3 n=normalize(norm), eye=normalize(localEye-pos);
   vec3 v=reflect(-eye,n);
   float up=max(n.y,0.),f=pow(1.-clamp(dot(eye,n),0.,1.),4.);
   vec2 uv = vec2(pos.x+pos.z, pos.y+pos.z*.13);
@@ -97,12 +98,7 @@ function Pieces({ batch, shape, dimensions }: { batch: Batch; shape: Shape; dime
     mesh.computeBoundingSphere()
   }, [items])
   return (
-    <instancedMesh
-      ref={ref}
-      args={[rounded, undefined, items.length]}
-      raycast={ignore}
-      frustumCulled={false}
-    >
+    <instancedMesh ref={ref} args={[rounded, undefined, items.length]} raycast={ignore} frustumCulled>
       {rounded ? null : shape === 'round' ? (
         <cylinderGeometry args={[0.5, 0.5, 1, 32]} />
       ) : shape === 'leaf' || shape === 'bulb' ? (

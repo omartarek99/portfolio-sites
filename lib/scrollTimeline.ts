@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { enterAt, leaveAt } from './visits'
 import { chapterAt, enterTour, frame, itinerary, patch, state, useTour } from './store'
 
 export function timeline(reduced: boolean) {
@@ -15,6 +16,7 @@ export function timeline(reduced: boolean) {
       })
   const clock = (time: number) => lenis?.raf(time * 1000)
   gsap.ticker.add(clock)
+  const root = document.documentElement
   const render = () => {
     const s = state()
     if (s.mode !== 'cinematic') return
@@ -27,7 +29,18 @@ export function timeline(reduced: boolean) {
     const chapter = chapterAt(s.tower, p)
     frame.inRoom = chapter === 0 ? 0 : p * count - chapter + 1
     if (chapter !== s.chapter) patch({ chapter, hover: null, planRooms: null })
-    document.documentElement.style.setProperty('--walk', (100 * frame.inRoom).toFixed(2) + '%')
+    const u = frame.inRoom
+    const instant = reduced || s.render === 'fallback'
+    if (s.departure && (p === 0 || p * count >= 0.202)) patch({ departure: null })
+    const approach = enterAt(chapter - 1)
+    const atWindow = u >= approach && (chapter === count || u <= leaveAt)
+    const mix = instant || (u >= 0.08 && (chapter === count || u <= 0.95)) ? 1 : 0
+    root.style.setProperty('--caption', String(mix))
+    root.style.setProperty('--controls', instant || atWindow ? 'visible' : 'hidden')
+    root.style.setProperty('--scrim', String(0.62 + 0.38 * mix))
+    root.style.setProperty('--walk', (100 * u).toFixed(2) + '%')
+    root.dataset.flight =
+      chapter === 0 ? 'overview' : instant || atWindow ? 'inside' : u < approach ? 'approach' : 'leaving'
   }
   const trigger = ScrollTrigger.create({
     trigger: '#travel',
@@ -38,6 +51,7 @@ export function timeline(reduced: boolean) {
   })
   lenis?.on('scroll', ScrollTrigger.update)
   let auto: gsap.core.Tween | undefined
+  let flight: gsap.core.Tween | undefined
   const jump = (p: number) => {
     const top = p * ScrollTrigger.maxScroll(window)
     if (lenis) lenis.scrollTo(top, { force: true, immediate: true })
@@ -45,15 +59,27 @@ export function timeline(reduced: boolean) {
     render()
   }
   const stopAuto = () => {
+    flight?.kill()
     if (state().playing) patch({ playing: false })
   }
-  frame.go = (p) => {
+  frame.go = (p, seconds = 0) => {
     stopAuto()
-    jump(p)
+    if (reduced || state().render === 'fallback' || !seconds) {
+      jump(p)
+      return
+    }
+    const cursor = { p: frame.progress }
+    flight = gsap.to(cursor, {
+      p,
+      duration: seconds,
+      ease: 'sine.inOut',
+      onUpdate: () => jump(cursor.p),
+    })
   }
   function play(on: boolean) {
     auto?.kill()
     if (!on) return
+    flight?.kill()
     const playback = { p: frame.progress >= 0.999 ? 0 : frame.progress }
     auto = gsap.to(playback, {
       p: 1,
@@ -64,10 +90,15 @@ export function timeline(reduced: boolean) {
     })
   }
   const playback = useTour.subscribe((s) => s.playing, play)
+  // A GPU failure can switch to stills while the camera is on the approach.
+  // Update the caption and floor actions even if the visitor has stopped.
+  const renderer = useTour.subscribe((s) => s.render, render)
   const lock = (locked: boolean) => {
     document.body.classList.toggle('locked', locked)
-    if (locked) lenis?.stop()
-    else lenis?.start()
+    if (locked) {
+      flight?.kill()
+      lenis?.stop()
+    } else lenis?.start()
   }
   const locked = (s: ReturnType<typeof state>) => s.mode !== 'cinematic' || !!s.modal
   const unsubscribe = useTour.subscribe(locked, lock)
@@ -90,8 +121,45 @@ export function timeline(reduced: boolean) {
       enterTour(s.tower)
     }
   }
+  // A deliberate one-finger upward swipe on the orbit model starts the same
+  // flight. Keep lateral orbits, pinch gestures and the directory independent.
+  let start: Touch | null = null
+  const touchStart = (event: TouchEvent) => {
+    stopAuto()
+    const s = state()
+    start =
+      s.mode === 'explore' &&
+      !s.modal &&
+      !s.indexOpen &&
+      event.touches.length === 1 &&
+      (event.target as Element)?.closest('.world.interactive')
+        ? event.touches[0]
+        : null
+  }
+  const touchEnd = (event: TouchEvent) => {
+    const first = start
+    start = null
+    const end = event.changedTouches[0],
+      s = state()
+    if (
+      !first ||
+      !end ||
+      first.identifier !== end.identifier ||
+      s.mode !== 'explore' ||
+      s.modal ||
+      s.indexOpen
+    )
+      return
+    const dy = first.clientY - end.clientY
+    if (dy > 72 && Math.abs(first.clientX - end.clientX) < dy * 0.45) enterTour(s.tower)
+  }
+  const cancelTouch = () => {
+    start = null
+  }
   window.addEventListener('wheel', wheel, { capture: true, passive: false })
-  window.addEventListener('touchstart', stopAuto, { passive: true })
+  window.addEventListener('touchstart', touchStart, { passive: true, capture: true })
+  window.addEventListener('touchend', touchEnd, { passive: true, capture: true })
+  window.addEventListener('touchcancel', cancelTouch, { passive: true, capture: true })
   window.addEventListener('scroll', render, { passive: true })
   ScrollTrigger.refresh()
   if (state().chapter && !scrollY && state().mode === 'cinematic') jump(0.01)
@@ -99,10 +167,14 @@ export function timeline(reduced: boolean) {
   play(state().playing)
   return () => {
     window.removeEventListener('wheel', wheel, true)
-    window.removeEventListener('touchstart', stopAuto)
+    window.removeEventListener('touchstart', touchStart, true)
+    window.removeEventListener('touchend', touchEnd, true)
+    window.removeEventListener('touchcancel', cancelTouch, true)
     window.removeEventListener('scroll', render)
     auto?.kill()
+    flight?.kill()
     playback()
+    renderer()
     unsubscribe()
     lock(false)
     trigger.kill()

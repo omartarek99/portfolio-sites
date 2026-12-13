@@ -5,14 +5,19 @@ import { defaults, readRoute, urlFor, type Route, type Layer } from './urlSync'
 import { building, floorDetails, levels, getLevel, opposite, roomTypes } from './building'
 import { loadFloor } from './floorLoader'
 import { canEnter } from './procedural/floorLayouts'
+import type { Pose } from './visits'
 export const frame = {
+  orbit: null as Pose | null,
   inRoom: 0,
   progress: 0,
   parallax: [0, 0],
   heading: 0,
   pan: null as null | [number, number],
   reset: 0,
-  go: (p: number) => window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)),
+  go: (p: number, _seconds = 0) => {
+    void _seconds
+    window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight))
+  },
 }
 export type Tier = 'low' | 'medium' | 'high'
 type State = Route & {
@@ -22,6 +27,7 @@ type State = Route & {
   auto: boolean
   reduced: boolean
   chapter: number
+  departure: Pose | null
   playing: boolean
   modal: 'search' | 'settings' | 'help' | 'layers' | 'rooms' | 'notes' | null
   filter: Category | null
@@ -41,6 +47,7 @@ export const useTour = create<State>()(
     auto: true,
     reduced: false,
     chapter: 0,
+    departure: null,
     playing: false,
     modal: null,
     filter: null,
@@ -66,13 +73,26 @@ export function sceneFloor(s: State) {
   const level = s.mode === 'cinematic' ? (currentSpace(s)?.level ?? 0) : s.level
   return floorDetails(s.tower, level, s.full)
 }
-export function jumpTo(chapter: number) {
-  const count = itinerary(state().tower).length
-  frame.go(chapter <= 0 ? 0 : (Math.min(chapter, count) - 0.92) / count)
+export function jumpTo(chapter: number, fromTower = false) {
+  const s = state(),
+    count = itinerary(s.tower).length
+  const destination = chapter <= 0 ? 0 : (Math.min(chapter, count) - 0.49) / count
+  const distance = Math.abs(destination - frame.progress) * count
+  const animateEntrance = chapter === 1 && frame.progress === 0
+  const seconds =
+    fromTower || animateEntrance ? 2.65 : distance <= 1.4 && chapter > 0 && s.chapter > 0 ? 1.94 : 0
+  frame.go(destination, seconds)
 }
 export function enterTour(tower: Tower, chapter = 1) {
-  void navigate({ mode: 'cinematic', tower, chapter, planRooms: null }, false)
-  jumpTo(chapter)
+  const s = state()
+  const fly = chapter === 1 && (s.mode === 'explore' || (s.mode === 'cinematic' && s.chapter === 0))
+  const departure = fly && s.mode === 'explore' && !s.reduced ? frame.orbit : null
+  void navigate(
+    { mode: 'cinematic', tower, chapter: fly ? 0 : chapter, planRooms: null, departure },
+    false,
+  )
+  if (fly) frame.go(departure ? 0.00035 : 0)
+  jumpTo(chapter, fly)
 }
 export const roomsOf = (s: State) => s.planRooms ?? loadFloor(sceneFloor(s))
 export function roomList(s: State) {
@@ -99,6 +119,7 @@ function navigate(next: Partial<State>, push = true) {
     filter: null,
     full: false,
     exterior: false,
+    departure: null,
     indexOpen: false,
     planRooms:
       (next.level !== undefined && next.level !== s.level) ||
@@ -177,6 +198,7 @@ export function restore() {
   const route = readRoute(location.search)
   patch({
     ...route,
+    departure: null,
     exterior: false,
     chapter: chapterAt(route.tower, frame.progress),
     modal: null,

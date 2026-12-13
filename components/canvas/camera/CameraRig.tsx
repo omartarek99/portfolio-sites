@@ -19,6 +19,7 @@ export default function CameraRig() {
     free = mode === 'explore'
   const small = size.width < 760,
     ratio = size.width / size.height
+  const focus = useRef(new Vector3())
   const fov = useRef(35),
     offset = useRef(0),
     vertical = useRef(0),
@@ -155,6 +156,22 @@ export default function CameraRig() {
       size.width,
       size.height,
     )
+    if (free) {
+      // Save the actual damped camera, including any orbit or pan.
+      const p = camera.position
+      const target = ctrl.getTarget(focus.current, false)
+      frame.orbit = [
+        p.x,
+        p.y,
+        p.z,
+        target.x,
+        target.y,
+        target.z,
+        camera.fov,
+        offset.current,
+        vertical.current,
+      ]
+    }
     frame.heading = ctrl.azimuthAngle
     const needle = document.getElementById('direction')
     if (needle) needle.style.transform = 'rotate(' + -frame.heading + 'rad)'

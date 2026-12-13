@@ -15,22 +15,19 @@ import {
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { Water } from 'three/examples/jsm/objects/Water.js'
 import { building } from '@/lib/building'
-import { currentSpace, state, useTour } from '@/lib/store'
+import { frame, state, useTour } from '@/lib/store'
 import { random } from '@/lib/procedural/rng'
 import { Batch, Instances, ignore } from '../Batch'
 
 export function night() {
   const s = state()
   if (s.layers.includes('night')) return 1
-  return s.mode === 'cinematic' ? (currentSpace(s)?.level ?? 0) / 38 : 0.08
+  return s.mode === 'cinematic' ? 0.16 + 0.58 * frame.progress : 0.16
 }
 export function Lighting({ inside }: { inside: boolean }) {
   const { scene, invalidate } = useThree()
   const tier = useTour((s) => s.tier),
-    dark = useTour(
-      (s) =>
-        s.layers.includes('night') || (s.mode === 'cinematic' && currentSpace(s)?.space === 'cafe-212'),
-    )
+    dark = useTour((s) => s.layers.includes('night'))
   useEffect(() => {
     let stopped = false
     const hdr = new HDRLoader().load(
@@ -88,12 +85,13 @@ void main(){
  vec3 d=normalize(wp-cameraPosition);
  float h=max(0.,d.y);
  float glow=pow(max(0.,dot(d,normalize(vec3(.55,.055,-1.)))),6.);
- vec3 low=mix(vec3(.78,.32,.23),vec3(1.7,.75,.27),glow);
- vec3 col=mix(low,vec3(.19,.20,.38),smoothstep(-.03,.29,h));
- col=mix(col,vec3(.014,.046,.135),smoothstep(.18,.65,h));
+ vec3 low=mix(vec3(.88,.29,.20),vec3(2.14,.66,.18),glow);
+ vec3 col=mix(low,vec3(.085,.124,.275),smoothstep(-.025,.32,h));
+ col=mix(col,vec3(.008,.032,.106),smoothstep(.15,.55,h));
  vec2 p=d.xz/(.065+h)*2.;
  float cloud=noise(p*2.)*.5+noise(p*6.)*.29+noise(p*14.)*.14+noise(p*25.)*.07;
- col+=smoothstep(.52,.8,cloud)*(.26+glow*.3)*vec3(1.,.56,.42)*smoothstep(0.,.16,h);
+ col+=smoothstep(.51,.82,cloud)*(.12+glow*.29)*vec3(1.,.49,.37)*smoothstep(0.,.12,h);
+ col+=vec3(1.,.53,.19)*.44*pow(max(0.,dot(d,normalize(vec3(.76,.04,-1.)))),68.);
  col=mix(col,mix(vec3(.04,.077,.163),vec3(.002,.008,.037),smoothstep(0.,.38,h)),dusk);
  col+=dusk*step(.9987,hash(floor(d.xy*730.)))*smoothstep(.1,.3,h)*.45;
  gl_FragColor=vec4(col,1.);
@@ -111,8 +109,16 @@ void main(){
  vec2 ray=normalize(d.xz);
  float band=pow(max(0.,dot(ray,normalize(vec2(.55,-1.)))),36.);
  float reflection=noise(ray*vec2(36.,32.)+.13*n);
- vec3 color=mix(vec3(.012,.064,.102),vec3(.276,.259,.318),horizon);
- color*= (.88+.20*n)*(1.-dusk*.56);
+ vec3 color=mix(vec3(.012,.064,.102),vec3(.136,.165,.236),horizon);
+ color*= (.74+.33*n)*(1.-dusk*.56);
+ if(d.z<-.12 && wp.z>0.) {
+   float x=wp.x-wp.z*d.x/d.z+(n-.75)*21.;
+   float tower=1.-smoothstep(10.,26.,abs(abs(x)-28.));
+   float pier=1.-smoothstep(54.,84.,abs(x));
+   float lights=pow(noise(vec2(floor(x*.53),3.12)),2.);
+   color*=1.-.62*tower;
+   color+=vec3(1.,.49,.15)*(.38*tower+1.43*pier*lights)*smoothstep(.55,1.26,n);
+ }
  color+=vec3(1.,.58,.235)*band*(.14+.47*horizon)*smoothstep(.35,1.27,n);
  color+=vec3(.84,.55,.24)*smoothstep(.66,.88,reflection)*smoothstep(.29,1.23,n)*(.17+dusk*.25);
  gl_FragColor=vec4(color,1.);
@@ -175,28 +181,39 @@ function harbour() {
       const x = i * 11
       batch.add('round', '#c4b49a', x, 0.16, z, 2.3, 0.46, 2.3)
       batch.add('round', '#4d4138', x, 3, z, 0.29, 5.6, 0.29)
-      batch.add('glow', '#ffbf66', x + 4.4, 3.7, z + 1, 0.29, 0.66, 0.29)
-      batch.box('#302f32', x + 4.4, 1.8, z + 1, 0.1, 3.6, 0.1)
+      // Leave the two approaches unobstructed, even at eye level.
+      if (z < 0 || Math.abs(Math.abs(x + 4.4) - 28) > 5) {
+        batch.add('glow', '#ffbf66', x + 4.4, 3.7, z + 1, 0.29, 0.66, 0.29)
+        batch.box('#302f32', x + 4.4, 1.8, z + 1, 0.1, 3.6, 0.1)
+      }
       for (let k = 0; k < 10; k++) {
-        const a = k * 2.399
-        batch.add(
-          'cone',
-          k % 2 ? '#1d4233' : '#396045',
-          x + Math.sin(a) * 1.2,
-          5.65 + rng() * 0.68,
-          z + Math.cos(a) * 1.2,
-          1.11,
-          3.55,
-          0.35,
-          [1.28 + rng() * 0.84, a, 0],
-        )
+        const a = k * 2.399,
+          base = 5.68 + rng() * 0.27,
+          incline = 0.18 + rng() * 0.61
+        const leaves = k % 2 ? '#24503a' : '#47764a'
+        // Thin, arching fronds carry the silhouette down below the crown.
+        for (let f = 0; f < 5; f++) {
+          const radius = (f + 0.5) * 0.56,
+            tilt = incline - 0.39 * radius
+          batch.add(
+            'cone',
+            leaves,
+            x + Math.sin(a) * radius,
+            base + incline * radius - 0.195 * radius * radius,
+            z + Math.cos(a) * radius,
+            0.49 - 0.067 * f,
+            0.92,
+            0.086,
+            [Math.PI / 2 - tilt, a, 0],
+          )
+        }
       }
     }
   }
   for (let j = 0; j < 122; j++) {
     const theta = (j / 122) * 6.283,
       r = 451 + rng() * 109,
-      h = 17 + Math.pow(rng(), 2) * 138,
+      h = 10 + Math.pow(rng(), 2) * 68,
       w = 11 + rng() * 16
     city.at(Math.sin(theta) * r, -2, Math.cos(theta) * r, theta)
     city.box('#324057', 0, 1.3, 0, 130, 4.2, 168)
@@ -254,7 +271,7 @@ export default function World() {
   })
   return (
     <>
-      <fogExp2 attach="fog" args={['#e9a579', 0.00205]} />
+      <fogExp2 attach="fog" args={['#e9a579', walking ? 0.00089 : 0.00205]} />
       <mesh raycast={ignore}>
         <sphereGeometry args={[1900, 48, 24]} />
         <shaderMaterial

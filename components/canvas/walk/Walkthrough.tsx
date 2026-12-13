@@ -1,10 +1,20 @@
-import { useMemo, useEffect, useLayoutEffect } from 'react'
+import { useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CanvasTexture, SRGBColorSpace, Vector3, PerspectiveCamera } from 'three'
-import { currentSpace, frame, useTour } from '@/lib/store'
-import { findTower, elevation } from '@/lib/building'
+import {
+  CanvasTexture,
+  SRGBColorSpace,
+  Vector3,
+  PerspectiveCamera,
+  Group,
+  MathUtils,
+  MeshStandardMaterial,
+} from 'three'
+import { frame, useTour } from '@/lib/store'
+import { towers, height } from '@/lib/building'
 import { random } from '@/lib/procedural/rng'
-import { walkPath } from '../camera/paths'
+import { flight } from '../camera/flight'
+import { visits, nearVisit, type Visit } from '@/lib/visits'
+import Exterior from '../tower/Exterior'
 import World from '../world/World'
 import { fitOut, type Sign } from './fitOut'
 import { Finishes } from './Finishes'
@@ -127,41 +137,91 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean) {
     }
   })
 }
-export default function Walkthrough() {
-  const s = useTour()
-  const { level, space } = currentSpace(s)
-  const { tower, reduced } = s
+
+// Frosted bronze and glass bays open towards their jambs on approach.
+// The cabin and window share one transform, including at the podium.
+function Entrance({ room }: { room: Visit }) {
+  const { w, h, d } = room
+  const left = useRef<Group>(null!),
+    right = useRef<Group>(null!)
+  const glass = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        color: '#658ca2',
+        metalness: 0.36,
+        roughness: 0.21,
+        transparent: true,
+        opacity: 0.25,
+        depthWrite: false,
+      }),
+    [],
+  )
+  useEffect(() => () => glass.dispose(), [glass])
+  useFrame(({ camera }) => {
+    const distance = Math.hypot(camera.position.z - room.front, camera.position.y - room.y - 1.68)
+    const open = 1 - MathUtils.smoothstep(distance, 1.5, 10)
+    glass.opacity = 0.07 + 0.55 * (1 - open)
+    left.current.position.x = -w * (0.499 + open * 0.96)
+    right.current.position.x = -left.current.position.x
+  })
+  return (
+    <group position={[0, h / 2, d + 0.086]}>
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * w, 0, 0]}>
+            <boxGeometry args={[0.163, h + 0.1, 0.4]} />
+            <meshStandardMaterial color="#9a734b" />
+          </mesh>
+          <mesh position={[side * w, 0, 0.219]}>
+            <boxGeometry args={[0.032, h, 0.04]} />
+            <meshBasicMaterial color={[2.8, 1.54, 0.62]} />
+          </mesh>
+          <group ref={side < 0 ? left : right}>
+            <mesh material={glass}>
+              <planeGeometry args={[w, h]} />
+            </mesh>
+            <mesh position={[-side * (w / 2 - 0.025), 0, 0.021]}>
+              <boxGeometry args={[0.055, h, 0.068]} />
+              <meshStandardMaterial color="#19232b" />
+            </mesh>
+            <mesh position={[0, h * 0.267, 0.029]}>
+              <boxGeometry args={[w, 0.035, 0.053]} />
+              <meshStandardMaterial color="#22364a" />
+            </mesh>
+          </group>
+        </group>
+      ))}
+      <mesh position={[0, h * 0.5, 0.12]}>
+        <boxGeometry args={[w * 2 + 0.21, 0.11, 0.28]} />
+        <meshStandardMaterial color="#b98a56" />
+      </mesh>
+      <mesh position={[0, h * 0.5 - 0.065, 0.145]}>
+        <boxGeometry args={[w * 2, 0.029, 0.19]} />
+        <meshBasicMaterial color={[3.5, 1.88, 0.62]} />
+      </mesh>
+      <mesh position={[0, -h * 0.5, 0.014]}>
+        <boxGeometry args={[w * 2 + 0.1, 0.086, 0.27]} />
+        <meshStandardMaterial color="#947654" />
+      </mesh>
+    </group>
+  )
+}
+
+function FurnishedRoom({ room }: { room: Visit }) {
+  const { space, tower, x, y, center, w, d } = room
   const fit = useMemo(() => fitOut(space, tower), [space, tower])
   const carpet = space === 'boardroom' || space === 'business-lounge' || space === 'office-standard'
   const map = useMemo(() => stone(fit, carpet), [fit, carpet])
-  const { camera, size, invalidate } = useThree()
-  const [eye, target] = useMemo(() => [new Vector3(), new Vector3()], [])
   useEffect(() => () => map.dispose(), [map])
-  useLayoutEffect(() => {
-    const cam = camera as PerspectiveCamera
-    cam.clearViewOffset()
-    cam.fov = Math.max(
-      49,
-      Math.min(83, (2 * Math.atan((0.89 * size.height) / size.width) * 180) / Math.PI),
-    )
-    cam.updateProjectionMatrix()
-    invalidate()
-  }, [camera, size, invalidate, fit])
-  useFrame(() => {
-    walkPath(space, reduced ? 0.28 : frame.inRoom, eye, target)
-    camera.position.copy(eye)
-    camera.lookAt(target)
-    camera.updateMatrixWorld()
-  }, -1)
-  const [w, , d] = fit.dimensions
+  const ref = useRef<Group>(null!)
+  useFrame(({ camera }) => {
+    const p = camera.position
+    // Only the occupied level should be visible from inside its windows.
+    ref.current.visible =
+      (p.y > y - 0.1 && p.y < y + room.h + 0.1) || (p.z > room.front + 2 && (p.z > 27 || p.y > 11.5))
+  })
   return (
-    <>
-      <hemisphereLight args={['#c0d9ff', '#d79778', 1.36]} />
-      <directionalLight position={[25, 42, -50]} intensity={1.85} color="#ffcea3" />
-      <fogExp2 attach="fog" args={['#e9ad9a', 0.00114]} />
-      <group rotation-y={-Math.PI / 2} position={[44, -elevation(findTower(tower), level) - 0.13, 0]}>
-        <World />
-      </group>
+    <group ref={ref} position={[x, y, center]}>
       <Finishes batch={fit.batch} dimensions={fit.dimensions} />
       <mesh rotation-x={-Math.PI / 2} raycast={ignore}>
         <planeGeometry args={[2 * w, 2 * d]} />
@@ -170,6 +230,64 @@ export default function Walkthrough() {
       {fit.signs.map((sign, i) => (
         <Inlay sign={sign} key={space + i} />
       ))}
+      <Entrance room={room} />
+    </group>
+  )
+}
+
+export default function Walkthrough() {
+  const { tower, chapter, reduced, lang, departure } = useTour()
+  const { camera, size, invalidate } = useThree()
+  const cam = camera as PerspectiveCamera
+  const route = visits[tower]
+  const sample = useMemo(
+    () => flight(tower, size.width, size.height, lang === 'ar', departure),
+    [tower, size.width, size.height, lang, departure],
+  )
+  const projected = useMemo(() => new Vector3(), [])
+  useLayoutEffect(() => {
+    invalidate()
+    return () => {
+      cam.clearViewOffset()
+    }
+  }, [cam, invalidate, sample])
+  useFrame(() => {
+    const progress = reduced ? (chapter ? chapter - 1 + 0.51 : 0) : frame.progress * route.length
+    const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
+    const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
+    cam.position.set(x + frame.parallax[0] * 11 * pan, y - frame.parallax[1] * 5 * pan, z)
+    cam.fov = fov
+    cam.setViewOffset(
+      size.width,
+      size.height,
+      ox * size.width,
+      oy * size.height,
+      size.width,
+      size.height,
+    )
+    cam.lookAt(tx, ty, tz)
+    cam.updateMatrixWorld()
+    if (chapter === 0)
+      for (const t of towers) {
+        const pin = document.querySelector<HTMLElement>('.beacon.' + t.id)
+        if (pin) {
+          projected
+            .set(t.position[0], height(t) * (t.id === 'A' ? 0.686 : 0.588), t.position[2] + 4)
+            .project(cam)
+          pin.style.left = (projected.x + 1) * 50 + '%'
+          pin.style.top = (1 - projected.y) * 50 + '%'
+        }
+      }
+  }, -2)
+  return (
+    <>
+      <hemisphereLight args={['#c0d9ff', '#d79778', 1.32]} />
+      <directionalLight position={[55, 37, 20]} intensity={1.64} color="#ffcea3" />
+      <World />
+      <Exterior guided={tower} />
+      {route.map(
+        (room) => nearVisit(room, chapter) && <FurnishedRoom key={tower + room.space} room={room} />,
+      )}
     </>
   )
 }

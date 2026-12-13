@@ -75,7 +75,7 @@ b {
   font-weight: 500;
 }
 #travel {
-  height: calc(100dvh + clamp(3300px, 552svh, 6600px));
+  height: calc(100dvh + clamp(4300px, 810svh, 9500px));
   pointer-events: none;
 }
 .viewport {
@@ -155,7 +155,7 @@ b {
 .heroMode .veil {
   background:
     linear-gradient(180deg, #03122786 0%, transparent 22%, transparent 77%, #031022de 101%),
-    linear-gradient(90deg, #031126b8 0%, #0919316b 24%, #0c1a3021 47%, transparent 63%);
+    linear-gradient(90deg, #031126da 0%, #07172c91 26%, #0c1a3040 45%, transparent 62%);
 }
 .studio .veil {
   background: linear-gradient(180deg, #04101f96, transparent 17%, transparent 79%, #04101faf);
@@ -1089,4 +1089,52 @@ h1 em {
   .roomActions button {
     min-height: 35px;
   }
+}
+
+/* The first frame is also the loading image. Crop around the camera's
+   optical centre to keep the towers still as the canvas is attached. */
+.viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  background: url('/rooms/overview.webp') 71.3% center / cover no-repeat;
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+    background-image: url('/rooms/overview-small.webp');
+    background-position: center;
+  }
+}
+@media (max-aspect-ratio: 73/100) {
+  .viewport[data-mode='cinematic']:not(.fallback) .cinemaCover {
+    background-image: url('/rooms/overview-phone.webp');
+  }
+}
+.heroMode:is([data-render='standby'], [data-render='loading']) .beacons {
+  visibility: hidden;
+}
+
+/* Project the tower controls onto the current camera instead of anchoring
+   them to the loading artwork. */
+.heroMode[data-render='webgl'] .cinemaCover {
+  opacity: 0;
+  transition: opacity 0.32s ease-out;
+}
+.heroMode[data-render='webgl'] .beacons {
+  inset: 0;
+  transform: none;
+  width: 100%;
+  height: 100%;
+}
+.walking .roomCaption {
+  opacity: var(--caption, 1);
+  transition: opacity 0.21s;
+}
+.walking .veil {
+  opacity: var(--scrim, 1);
+  transition: opacity 0.21s;
+}
+.walking .roomCaption .roomActions {
+  visibility: var(--controls, visible);
 }

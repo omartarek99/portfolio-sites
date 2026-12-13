@@ -66,9 +66,9 @@ function Scene() {
     <>
       <PerformanceMonitor flipflops={2} onDecline={lower} bounds={() => [25, 55]} />
       <AdaptiveDpr pixelated={false} />
-      {cinema && s.chapter > 0 ? (
+      {cinema ? (
         <Walkthrough />
-      ) : !cinema ? (
+      ) : (
         <>
           <CameraRig />
           <Lighting inside={floor} />
@@ -80,7 +80,7 @@ function Scene() {
           )}
           {floor ? <Floor /> : <TwinTowers xray={xray} split={false} />}
         </>
-      ) : null}
+      )}
       {s.tier !== 'low' && (
         <EffectComposer multisampling={0} key={s.view ? 'view' : 'normal'}>
           <SMAA />

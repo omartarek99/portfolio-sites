@@ -10,7 +10,7 @@ There are 1,285 generated room and service records across the default schedules.
 
 ## Presentation
 
-The first scroll takes the viewer from the opening artwork into a furnished lobby. Each room has a path for the camera and a second path for the point it faces. The browser scroll position determines both. Short fades separate different levels. The renderer runs on demand, and a pre-rendered still covers initial loading. Reduced motion uses a fixed viewpoint for each space. The interior finishes and window views are design studies, independent of the simplified miniature furniture on the floor plans.
+The opening view, entrances, rooms and waterfront share a scene and a camera. Room dimensions determine the openings in the curtain wall. A cubic path takes the camera from the waterfront through those openings. It follows the interior eye and target paths, then pulls back and rises along the façade. Browser scroll position drives the path in both directions. The renderer runs on demand. Only the current and adjacent rooms are furnished at once. A still of the opening frame covers initial loading. Reduced motion uses a fixed viewpoint for each space. The interior finishes and window views are design studies, independent of the simplified miniature furniture on the floor plans.
 
 We use an isolated floor against a dark studio background to keep its walls, furniture and entrances legible. Three translucent lower plates indicate depth. Upper geometry is removed. A scene dissolve covers changes between outside, X-ray and studio views. The café view restores a procedural skyline and water. With reduced motion, movement between views is immediate, and a window view persists until dismissed.
 

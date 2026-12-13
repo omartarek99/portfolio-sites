@@ -14,8 +14,27 @@ export default function Page() {
   }
   return (
     <>
-      <link rel="preload" href="/marina.webp" as="image" fetchPriority="high" />
-      <link rel="preload" href="/rooms/A-lobby-main.webp" as="image" fetchPriority="low" />
+      <link
+        rel="preload"
+        href="/rooms/overview.webp"
+        as="image"
+        media="(min-width: 761px) and (aspect-ratio > 9/10)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        href="/rooms/overview-phone.webp"
+        as="image"
+        media="(max-aspect-ratio: 73/100)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        href="/rooms/overview-small.webp"
+        as="image"
+        media="(max-width: 760px) and (aspect-ratio > 73/100), (73/100 < aspect-ratio <= 9/10)"
+        fetchPriority="high"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(place).replaceAll('<', '\\u003c') }}

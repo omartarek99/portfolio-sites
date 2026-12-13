@@ -45,7 +45,6 @@ export default function Shell() {
     fallback = s.render === 'fallback'
   const hero = cinema && s.chapter === 0
   const walk = cinema && !hero
-  const sceneKey = walk ? s.tower + currentSpace(s).space : s.mode
   useEffect(() => {
     history.scrollRestoration = 'manual'
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -61,33 +60,24 @@ export default function Shell() {
       media.removeEventListener('change', changed)
     }
   }, [])
-  // Keep the initial frame entirely in HTML until a visitor requests the 3D scene.
+  // Build the actual exterior on arrival. The cover only bridges the initial
+  // WebGL load, or supplies the static experience on unsupported devices.
   useEffect(() => {
     if (!s.ready || s.render !== 'standby') return
-    const request = () => {
-      if (state().render !== 'standby') return
-      patch({ render: 'loading' })
-      const test = document.createElement('canvas')
-      try {
-        const context = test.getContext('webgl2')
-        if (!context) return patch({ render: 'fallback' })
-        context.getExtension('WEBGL_lose_context')?.loseContext()
-        setGpu(true)
-      } catch {
+    patch({ render: 'loading' })
+    const test = document.createElement('canvas')
+    try {
+      const ctx = test.getContext('webgl2')
+      if (!ctx) {
         patch({ render: 'fallback' })
+        return
       }
+      ctx.getExtension('WEBGL_lose_context')?.loseContext()
+      setGpu(true)
+    } catch {
+      patch({ render: 'fallback' })
     }
-    if (!hero || s.playing || scrollY > 0) {
-      request()
-      return
-    }
-    const warm = setTimeout(() => void import('../canvas/Experience'), 600)
-    window.addEventListener('scroll', request, { passive: true, once: true })
-    return () => {
-      clearTimeout(warm)
-      window.removeEventListener('scroll', request)
-    }
-  }, [hero, s.playing, s.ready, s.render])
+  }, [s.ready, s.render])
   useEffect(() => {
     if (!s.ready) return
     let live = true,
@@ -120,6 +110,7 @@ export default function Shell() {
       frame.parallax = [e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5]
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
+        window.dispatchEvent(new Event('marina-pan'))
         document.documentElement.style.setProperty('--dx', frame.parallax[0] * 9 + 'px')
         document.documentElement.style.setProperty('--dy', frame.parallax[1] * 7 + 'px')
       })
@@ -180,8 +171,9 @@ export default function Shell() {
             <Experience />
           </Boundary>
         )}
-        {(hero || (s.view && fallback)) && <div className="cinemaCover" aria-hidden />}
-        {walk && s.render !== 'webgl' && (
+        {((cinema && (hero || s.render === 'loading' || s.render === 'standby')) ||
+          (s.view && fallback)) && <div className="cinemaCover" aria-hidden />}
+        {walk && fallback && (
           <div
             className="roomStill"
             style={{ backgroundImage: 'url(/rooms/' + s.tower + '-' + currentSpace(s).space + '.webp)' }}
@@ -189,7 +181,7 @@ export default function Shell() {
           />
         )}
         <div className="veil" aria-hidden />
-        {!hero && <div key={sceneKey} className="cut" aria-hidden />}
+        {(!cinema || (walk && fallback)) && <div key={s.mode} className="cut" aria-hidden />}
         <Header />
         {cinema && <Story />}
         {!cinema && <Explorer />}

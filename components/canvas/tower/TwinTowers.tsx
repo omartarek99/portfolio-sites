@@ -1,186 +1,17 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { Anchor } from '../Anchor'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import {
-  Color,
-  ExtrudeGeometry,
-  Group,
-  InstancedMesh,
-  Matrix4,
-  MeshPhysicalMaterial,
-  Shape,
-} from 'three'
-import {
-  building,
-  elevation,
-  height,
-  levelName,
-  levels,
-  roomTypes,
-  towers,
-  categories,
-} from '@/lib/building'
+import { Color, Group, InstancedMesh, Matrix4 } from 'three'
+import { elevation, height, levelName, levels, roomTypes, towers, categories } from '@/lib/building'
 import { goToFloor, patch, state, useTour } from '@/lib/store'
 import type { Config, Level } from '@/lib/schemas'
-import { Batch, ignore, Instances } from '../Batch'
-import { night } from '../world/World'
+import { ignore } from '../Batch'
+import { slab } from './slab'
+import Exterior from './Exterior'
+export { slab } from './slab'
 import assets from '@/data/assets.json'
 import { Model } from '../Model'
 
-export function slab(w: number, d: number, r: number, h = 0.3) {
-  const s = new Shape(),
-    x = w / 2,
-    z = d / 2
-  s.moveTo(-x + r, -z)
-  s.lineTo(x - r, -z)
-  s.quadraticCurveTo(x, -z, x, -z + r)
-  s.lineTo(x, z - r)
-  s.quadraticCurveTo(x, z, x - r, z)
-  s.lineTo(-x + r, z)
-  s.quadraticCurveTo(-x, z, -x, z - r)
-  s.lineTo(-x, -z + r)
-  s.quadraticCurveTo(-x, -z, -x + r, -z)
-  return new ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 5 }).rotateX(
-    -Math.PI / 2,
-  )
-}
-function trimming(t: Config) {
-  const b = new Batch(),
-    { width: w, depth: d, cornerRadius: r } = t.footprint,
-    H = height(t),
-    top = t.crown.height
-  for (let i = 0; i < 4; i++) {
-    const span = i % 2 ? d : w,
-      z = (i % 2 ? w : d) / 2,
-      a = (i * Math.PI) / 2
-    b.at(0, 0, 0, a)
-    for (let x = -span / 2 + r; x <= span / 2 - r + 0.001; x += 1.5) {
-      b.box('#273b4f', x, H / 2, z, 0.124, H, 0.23)
-      b.add('glow', '#f4ac51', x, H + top / 2, z - 0.7, 0.21, top, 0.38)
-      b.box('#735634', x - 0.3, H + top / 2, z - 0.7, 0.35, top, 0.5)
-    }
-    for (let k = 0; k < 6; k++) {
-      const angle = (k * Math.PI) / 12
-      const x = span / 2 - r + Math.sin(angle) * r,
-        y = z - r + Math.cos(angle) * r
-      b.box('#304258', x, H / 2, y, 0.18, H, 0.22, angle)
-      b.add('glow', '#ffb855', x, H + top / 2, y, 0.28, top, 0.34, angle)
-      if (k === 3 || k === 0) b.add('glow', '#bb824b', x, H / 2, y, 0.24, H, 0.27, angle)
-    }
-  }
-  return b
-}
-function Shell({ t }: { t: Config }) {
-  const { width, depth, cornerRadius } = t.footprint
-  const H = height(t)
-  const geo = useMemo(() => slab(width, depth, cornerRadius, H), [width, depth, cornerRadius, H])
-  const crown = useMemo(
-    () => slab(width - 2, depth - 2, cornerRadius - 1, t.crown.height),
-    [width, depth, cornerRadius, t],
-  )
-  const trim = useMemo(() => trimming(t), [t])
-  const material = useMemo(() => {
-    const mat = new MeshPhysicalMaterial({
-      color: '#36617b',
-      metalness: 0.1,
-      roughness: 0.055,
-      envMapIntensity: 1.5,
-      clearcoat: 0.48,
-    })
-    const dusk = { value: 0 }
-    mat.userData.time = dusk
-    mat.onBeforeCompile = (shader) => {
-      shader.uniforms.uTime = dusk
-      shader.vertexShader =
-        'varying vec3 coord;\n' +
-        shader.vertexShader.replace(
-          '#include <begin_vertex>',
-          '#include <begin_vertex>\ncoord=position;',
-        )
-      shader.fragmentShader =
-        'uniform float uTime;varying vec3 coord;\n' +
-        shader.fragmentShader.replace(
-          '#include <opaque_fragment>',
-          `
-     float floorY=(coord.y-${t.groundFloorHeight.toFixed(2)})/${t.floorToFloor.toFixed(3)};
-     float win=(coord.x+coord.z)*.33;
-     vec2 cell=vec2(floor(win),floor(floorY)+${t.id === 'A' ? '1.' : '52.'});
-     float key=fract(sin(dot(cell,vec2(36.7,93.4)))*43758.54);
-     float lit=step(.77-uTime*.34,key);
-     float frame=step(.78,fract(floorY))+step(.95,fract(win*2.));
-     float strip=step(.65,fract(floorY));
-     vec3 tint=mix(vec3(.016,.049,.088),vec3(.064,.18,.27),coord.y/${H.toFixed(2)});
-     float variation=fract(sin(dot(floor(vec2(win*4.,floorY*6.)),vec2(42.3,78.1)))*28629.24);
-     vec3 light=vec3(1.,.44,.105)*lit*(.02+.47*key+.44*strip)*(.37+uTime)*(.4+variation*.65);
-     light+=lit*vec3(.91,.58,.25)*step(.68,fract(floorY))*step(.31,variation);
-     outgoingLight=mix(outgoingLight*(.54-uTime*.23)+tint*.61+light,vec3(.012,.024,.036),min(1.,frame)*.92);
-     #include <opaque_fragment>
-   `,
-        )
-    }
-    return mat
-  }, [t, H])
-  useEffect(
-    () => () => {
-      geo.dispose()
-      crown.dispose()
-      material.dispose()
-    },
-    [geo, crown, material],
-  )
-  useFrame(() => {
-    material.userData.time.value = night()
-  })
-  return (
-    <>
-      <mesh geometry={geo} raycast={ignore} material={material} />
-      <mesh position-y={H} geometry={crown} raycast={ignore}>
-        <meshStandardMaterial
-          color="#937555"
-          metalness={0.68}
-          emissive="#9d5821"
-          emissiveIntensity={1.4}
-        />
-      </mesh>
-      <Instances batch={trim} />
-    </>
-  )
-}
-function podium() {
-  const b = new Batch(),
-    { width, depth } = building.podium.footprint
-  const h = elevation(towers[0], building.podium.levels)
-  b.box('#2c485c', 0, h / 2, 0, width, h, depth)
-  for (const y of [0.2, h * 0.56, h]) {
-    b.box('#cbbdaf', 0, y, 0, width + 1.4, 0.6, depth + 1.4)
-    b.add('glow', '#ffba69', 0, y - 0.36, 0, width + 1, 0.13, depth + 1)
-  }
-  for (const i of [-1, 1]) {
-    for (let x = -width / 2; x <= width / 2; x += 2.5) {
-      b.box('#938370', x, h / 2, (i * depth) / 2, 0.33, h, 0.8)
-      b.add('glow', '#e8a964', x, h * 0.45, i * (depth / 2 + 0.43), 0.055, h * 0.88, 0.052)
-      b.add('glow', '#e79a4c', x + 0.6, h / 2, (i * depth) / 2, 0.09, h, 0.16)
-      for (const y of [h * 0.23, h * 0.78]) {
-        b.add(
-          'glow',
-          Math.sin(x * 23) > 0.35 ? '#af763e' : '#755a3e',
-          x + 1.45,
-          y,
-          i * (depth / 2 + 0.02),
-          1.5,
-          3,
-          0.05,
-        )
-      }
-    }
-    for (let z = -depth / 2; z <= depth / 2; z += 2.5)
-      b.box('#cab997', (i * width) / 2, h / 2, z, 0.8, h, 0.29)
-    b.box('#aa8960', 0, 5, i * (depth / 2 + 3), 23, 0.43, 6)
-    b.add('glow', '#fec68a', 0, 4.74, i * (depth / 2 + 3), 22, 0.08, 6)
-    for (const x of [-9, 9]) b.box('#b29b83', x, 2.5, i * (depth / 2 + 5), 0.4, 5, 0.4)
-  }
-  return b
-}
 function label(f: Level) {
   return f.tenantId ? f.label.en.split(' ·')[0] : levelName(f.level)
 }
@@ -332,15 +163,13 @@ function Stack({ t, split }: { t: Config; split: boolean }) {
   )
 }
 export default function TwinTowers({ xray, split }: { xray: boolean; split: boolean }) {
-  const base = useMemo(podium, [])
   const model = (assets as string[]).find((a) => a === '/models/exterior/twin-towers.glb')
-  if (!xray && model) return <Model url={model} tower />
+  if (!xray) return model ? <Model url={model} tower /> : <Exterior />
   return (
     <>
-      {!xray && <Instances batch={base} />}
       {towers.map((t) => (
         <group key={t.id} position={t.position} rotation-y={t.rotationY}>
-          {xray ? <Stack t={t} split={split} /> : <Shell t={t} />}
+          <Stack t={t} split={split} />
         </group>
       ))}
     </>

@@ -1,3 +1,4 @@
+import { roomDimensions } from '@/lib/visits'
 import type { Space, Tower } from '@/lib/schemas'
 import { random } from '@/lib/procedural/rng'
 import { Batch } from '../Batch'
@@ -12,16 +13,6 @@ const ivory = '#f3e4cf',
   walnut = '#543325',
   blue = '#244a51',
   white = '#fff4d8'
-const specs: Record<Space, [number, number, number]> = {
-  'lobby-main': [4, 5.5, 10.4],
-  'office-vip': [2.73, 3.25, 8.1],
-  'business-lounge': [4, 3.3, 7.3],
-  boardroom: [4, 3.22, 5.86],
-  'cafe-planb': [4, 3.4, 14],
-  'cafe-212': [4, 3.55, 14],
-  'retail-unit': [4, 3.4, 5.86],
-  'office-standard': [4, 3.2, 8.8],
-}
 export type Sign = {
   x: number
   y: number
@@ -33,7 +24,7 @@ export type Sign = {
 }
 export type Shadow = [number, number, number, number, number]
 export function fitOut(space: Space, tower: Tower) {
-  const dimensions = specs[space],
+  const dimensions = roomDimensions[space],
     [w, h, d] = dimensions
   const b = new Batch(),
     rand = random(space + tower),

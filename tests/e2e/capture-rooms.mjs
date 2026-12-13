@@ -25,11 +25,31 @@ try {
     timeout: 120000,
   })
   await page.locator('main[data-tour-ready=true]').waitFor({ timeout: 85000 })
-  await page.addStyleTag({
-    content:
-      '.veil,.cut,.roomCaption,.transport,.top, nextjs-portal{visibility:hidden!important}.top .switch{visibility:visible!important}',
-  })
+  await page.addStyleTag({ content: 'nextjs-portal{display:none!important}' })
+  await page.locator('main[data-render=webgl]').waitFor({ timeout: 65000 })
+  for (const [file, width, height] of [
+    ['overview', 2112, 960],
+    ['overview-small', 760, 568],
+    ['overview-phone', 820, 1120],
+  ]) {
+    if (process.argv.length > 2 && !process.argv.includes(file)) continue
+    await page.setViewportSize({ width, height })
+    await page.waitForTimeout(1200)
+    const shot = await page.screenshot({
+      style: '.viewport > :not(.world),.viewport > header.top{display:none!important}',
+      timeout: 35000,
+    })
+    const { channels } = await sharp(shot).stats()
+    if (channels.every((c) => c.stdev < 12)) throw Error('Empty render ' + file)
+    await sharp(shot)
+      .webp({ quality: 91 })
+      .toFile('public/rooms/' + file + '.webp')
+    console.log('Captured', file)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
   for (const tower of ['A', 'B']) {
+    if (process.argv.length > 2 && !process.argv.slice(2).some((f) => f.startsWith(tower + '-')))
+      continue
     await page.locator('.switch').getByText('Overview').click()
     await page
       .locator('.switch')
@@ -46,7 +66,7 @@ try {
       await page.locator('main[data-space="' + space + '"][data-tower="' + tower + '"]').waitFor()
       await page.waitForTimeout(890)
       const raw = await page.screenshot({
-        style: '.viewport > header.top{display:none!important}',
+        style: '.viewport > :not(.world){display:none!important}',
         timeout: 30000,
       })
       const { channels } = await sharp(raw).stats()

@@ -1,6 +1,6 @@
 # Lusail Marina Twin Towers · Explore
 
-A bilingual waterfront tour built with Next.js 15, React Three Fiber and Three.js. Scroll once to step inside the lobby, then move through a series of furnished rooms at eye level. The supplied configuration covers towers A and B, each from B2 through G to 34, with 51 types of rooms and service spaces across ten layouts. Everything required by the base experience is local.
+A bilingual waterfront tour built with Next.js 15, React Three Fiber and Three.js. Scroll from the live 3D waterfront through the glass lobby doors and explore the furnished rooms at eye level. The supplied configuration covers towers A and B, each from B2 through G to 34, with 51 types of rooms and service spaces across ten layouts. Everything required by the base experience is local.
 
 ![The opening view](docs/arrival.webp)
 
@@ -15,13 +15,13 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). For production, run `npm run build` and `npm start`. There is no account, database, external asset purchase or API key requirement.
 
-* Scroll, swipe up or choose **Enter the towers** to enter the lobby. Continued scrolling moves the camera through the room and advances to the next floor. Scroll back to reverse. The arrow keys and timeline jump to a specific room. **Play tour** advances automatically, and a wheel gesture or touch pauses it.
+* Scroll, swipe up or choose **Enter the towers** to enter the lobby. Keep scrolling to walk through the room, pull back through the glass and rise along the façade to the next window. Scroll up to retrace the route. The arrow keys and timeline jump to a specific room. **Play tour** advances automatically, and a wheel gesture or touch pauses it.
 * Tower A goes from reception to the VIP office, business lounge, boardroom, Plan B Cafe and 212 Cafe. Tower B visits the lobby, shop, office suite and VIP office. **Overview** returns to the waterfront.
-* **Explore floor** opens the plan for your current room. **All floors** opens the 3D floor stack. Select **Show exterior** to orbit the towers or pick a level using the model or the elevator rail. Scroll to the bottom of the rail to show B1 and B2.
+* **Explore floor** opens the plan for your current room. **All floors** opens the 3D floor stack. Select **Show exterior** to orbit the towers. Scroll down or swipe up over the model to fly into the selected tower from your current angle. You can also pick a level on the stack or use the elevator rail. Scroll to the bottom of the rail to show B1 and B2.
 * In a floor or room view, drag to orbit, right-drag to pan and scroll to zoom. On touch screens use two fingers to zoom and pan. Tap a room, use the room list, or press Ctrl+K or ⌘K to search both towers.
 * On a floor, press ↑ or ↓ to move between levels, ← or → to cycle rooms, Enter to focus, Esc to go back, T to change towers, P for the plan, L for labels and ? for shortcuts. The language control switches English and Arabic. Settings contains the quality and reduced motion controls.
 * Visitor notes start switched off. On a floor, select the comment icon, then a pin to read the dated summaries. On a phone use the layers button beside the title. The room sheet has three heights. Drag or tap its handle.
-* The opening image loads immediately. The live scene starts when you scroll, play the tour or open a tower. Direct links load their requested view immediately. WebGL 2 is required for 3D. Browsers without WebGL display a rendered view of each room with the same navigation, floor plans and search. Reduced motion keeps the camera still within each room.
+* The live scene starts on page load. A still of the opening frame covers the short wait for WebGL. Direct links load their requested view immediately. WebGL 2 is required for 3D. Browsers without WebGL display a rendered view of each room with the same navigation, floor plans and search. Reduced motion keeps the camera still within each room.
 
 ![Eye-level walkthrough](docs/walkthrough.webp)
 
@@ -52,7 +52,7 @@ All dimensions are metres. Data validation runs on startup and before the produc
 
 ## Interior walk
 
-Each entry in `journey.A` or `journey.B` specifies a floor and a room type present on that floor. The validator checks all stops and rejects repeated room types in a route. The walkthrough uses illustrative, furnished sets, built in metres in `components/canvas/walk/fitOut.ts`. The entry and target curves live in `components/canvas/camera/paths.ts`. After changing the sets, serve the site on port 3187 or set `TEST_URL` and run `node tests/e2e/capture-rooms.mjs` to regenerate the fallback WebP files in `public/rooms`.
+Each entry in `journey.A` or `journey.B` specifies a floor and a room type present on that floor. The validator checks all stops and rejects repeated room types in a route. The walkthrough uses illustrative, furnished sets, built in metres in `components/canvas/walk/fitOut.ts`. The façade openings and the rooms share dimensions and positions in `lib/visits.ts`. The continuous flight in `components/canvas/camera/flight.ts` follows the interior paths in `components/canvas/camera/paths.ts`. After changing the sets, serve the site on port 3187 or set `TEST_URL` and run `node tests/e2e/capture-rooms.mjs` to regenerate the fallback WebP files in `public/rooms`.
 
 ## Models and artwork
 

@@ -13,11 +13,11 @@
     },
     "track": {
       "title": "Track it",
-      "body": "See progress, files and tasks, and chat with the Vizo team, all in one place."
+      "body": "See your project's progress and message the Vizo team in your client portal."
     },
     "notify": {
-      "title": "Get notified",
-      "body": "We'll tell you when there's an update — and only then."
+      "title": "Stay up to date",
+      "body": "Project updates appear in your client portal as we work."
     }
   },
   "cta": "Get started"

@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, StyleSheet } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { ActivityIndicator, BackHandler, StyleSheet, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import RNWebView, { type WebViewNavigation } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { SITE_URL } from '@vizo/shared';
@@ -28,14 +29,17 @@ export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/reques
   const [failed, setFailed] = useState(false);
   const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}${path}`;
 
-  useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (!canGoBack) return false;
-      web.current?.goBack();
-      return true;
-    });
-    return () => sub.remove();
-  }, [canGoBack]);
+  // Only while this screen is in front: tabs stay mounted, and the portal must not eat Back on the other tabs.
+  useFocusEffect(
+    useCallback(() => {
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        if (!canGoBack) return false;
+        web.current?.goBack();
+        return true;
+      });
+      return () => sub.remove();
+    }, [canGoBack]),
+  );
 
   const onShouldStart = useCallback((r: ShouldStartLoadRequest) => {
     if (sameSite(r.url, SITE_URL) || r.url === 'about:blank') return true;
@@ -53,6 +57,13 @@ export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/reques
       onShouldStartLoadWithRequest={onShouldStart}
       onNavigationStateChange={(n: WebViewNavigation) => setCanGoBack(n.canGoBack)}
       onError={() => setFailed(true)}
+      onHttpError={({ nativeEvent }) => nativeEvent.statusCode >= 500 && setFailed(true)}
+      startInLoadingState
+      renderLoading={() => (
+        <View style={[styles.loading, { backgroundColor: c.bg }]}>
+          <ActivityIndicator size="large" color={c.fg} accessibilityLabel={t('browser.loading')} />
+        </View>
+      )}
       injectedJavaScriptBeforeContentLoaded={HIDE_SITE_CHROME}
       sharedCookiesEnabled
       thirdPartyCookiesEnabled={false}
@@ -64,4 +75,7 @@ export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/reques
   );
 }
 
-const styles = StyleSheet.create({ fill: { flex: 1 } });
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  loading: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+});

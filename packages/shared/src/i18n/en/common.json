@@ -69,6 +69,7 @@
   },
   "currency": "QAR",
   "browser": {
+    "loading": "Loading",
     "reload": "Reload",
     "openExternal": "Open in browser",
     "error": "This site couldn't be loaded. Check your connection and try again."

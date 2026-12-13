@@ -1,10 +1,18 @@
 import { FileItem, Message, PROJECT_CODE_RE, type ProjectKind } from '@vizo/shared';
 import { generate } from 'otplib';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ADMIN_PASSWORD, TOTP_SECRET, addTask, fixture, makeApp, routesOf, type H } from './helpers';
 
 let h: H;
-afterEach(() => h.app.close());
+// The clock is held mid-way through a 30 s code step, so a code cannot expire between being made and being checked.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(Math.floor(Date.now() / 30_000) * 30_000 + 15_000);
+});
+afterEach(async () => {
+  await h.app.close();
+  vi.useRealTimers();
+});
 
 const totp = (steps = 0) => generate({ secret: TOTP_SECRET, epoch: Math.floor(Date.now() / 1000) + steps * 30 });
 let n = 0;

@@ -147,50 +147,55 @@ export default function SettingsScreen() {
             </View>
           </Section>
 
-          <Section title={t('notifications.title')} subtitle={active ? t('notifications.forProject', { project: active.title }) : undefined}>
-            {active ? (
-              <NotificationSettings key={active.id} projectId={active.id} />
-            ) : (
-              <>
-                <Text variant="body" muted>
-                  {t('notifications.noProject')}
-                </Text>
-                <Button variant="secondary" onPress={() => router.navigate(routes.projects())}>
-                  {t('notifications.goToProjects')}
-                </Button>
-              </>
-            )}
-          </Section>
-
-          <Section title={t('projects.title')}>
-            {projects.length === 0 ? (
-              <Text variant="body" muted>
-                {t('projects.empty')}
-              </Text>
-            ) : (
-              projects.map((p, i) => (
-                <View key={p.id} style={s.project}>
-                  {i > 0 ? <Divider /> : null}
-                  <Text variant="label">{p.title}</Text>
-                  <Text variant="small" muted>
-                    {t('projects.code', { code: p.code })}
+          {/* Both are about projects linked by code; with none there is nothing to set or to list. */}
+          {projects.length > 0 ? (
+            <>
+            <Section title={t('notifications.title')} subtitle={active ? t('notifications.forProject', { project: active.title }) : undefined}>
+              {active ? (
+                <NotificationSettings key={active.id} projectId={active.id} />
+              ) : (
+                <>
+                  <Text variant="body" muted>
+                    {t('notifications.noProject')}
                   </Text>
-                  <View style={s.actions}>
-                    {p.id === active?.id ? (
-                      <StatusChip tone="info" icon="check" label={t('projects.active')} />
-                    ) : (
-                      <Button variant="secondary" onPress={() => session.setActive(p.id)}>
-                        {t('projects.makeActive')}
+                  <Button variant="secondary" onPress={() => router.navigate(routes.projects())}>
+                    {t('notifications.goToProjects')}
+                  </Button>
+                </>
+              )}
+            </Section>
+
+            <Section title={t('projects.title')}>
+              {projects.length === 0 ? (
+                <Text variant="body" muted>
+                  {t('projects.empty')}
+                </Text>
+              ) : (
+                projects.map((p, i) => (
+                  <View key={p.id} style={s.project}>
+                    {i > 0 ? <Divider /> : null}
+                    <Text variant="label">{p.title}</Text>
+                    <Text variant="small" muted>
+                      {t('projects.code', { code: p.code })}
+                    </Text>
+                    <View style={s.actions}>
+                      {p.id === active?.id ? (
+                        <StatusChip tone="info" icon="check" label={t('projects.active')} />
+                      ) : (
+                        <Button variant="secondary" onPress={() => session.setActive(p.id)}>
+                          {t('projects.makeActive')}
+                        </Button>
+                      )}
+                      <Button variant="ghost" icon="trash" onPress={() => setUnlinking(p)}>
+                        {t('projects.unlink')}
                       </Button>
-                    )}
-                    <Button variant="ghost" icon="trash" onPress={() => setUnlinking(p)}>
-                      {t('projects.unlink')}
-                    </Button>
+                    </View>
                   </View>
-                </View>
-              ))
-            )}
-          </Section>
+                ))
+              )}
+            </Section>
+            </>
+          ) : null}
 
           <Section title={t('privacy.title')}>
             <LinkRow external icon="shield" label={t('privacy.policy')} onPress={() => void open('/legal/privacy')} />

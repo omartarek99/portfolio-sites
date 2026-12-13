@@ -77,5 +77,5 @@ export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/reques
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  loading: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+  loading: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });

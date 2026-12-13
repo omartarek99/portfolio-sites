@@ -37,7 +37,8 @@
     },
     "leads": {
       "title": "Enquiries",
-      "remove": "Delete"
+      "remove": "Delete",
+      "confirm": "Delete this enquiry? This cannot be undone."
     }
   },
   "project": {
@@ -101,5 +102,10 @@
         "limit": "You already have 3 requests waiting. Send a message on one of them instead."
       }
     }
+  },
+  "failed": {
+    "title": "Something went wrong",
+    "body": "The page could not load. Check your connection and try again.",
+    "retry": "Try again"
   }
 }

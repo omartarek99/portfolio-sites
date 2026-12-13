@@ -4,10 +4,12 @@ import { redirect } from 'next/navigation'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
+import { SubmitButton } from '@/components/portal/SubmitButton'
 import { field } from '@/components/portal/ui'
 import { createProject, deleteLead, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
+import { contactHref } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('home.title'), robots: { index: false } }
@@ -53,7 +55,7 @@ export default async function PortalPage() {
           <p className="text-fg/65 mt-1 text-sm">{t('home.hello', { name: user.name })}</p>
         </div>
         <form action={logout}>
-          <button className={btn.ghost}>{t('home.logout')}</button>
+          <SubmitButton className={btn.ghost}>{t('home.logout')}</SubmitButton>
         </form>
       </div>
 
@@ -65,14 +67,21 @@ export default async function PortalPage() {
               <li key={lead.id} className="border-fg/10 rounded-2xl border p-5 text-sm">
                 <p className="font-medium">{lead.name}</p>
                 <p className="text-fg/65" dir="auto">
-                  {lead.contact} · {new Date(lead.created).toLocaleDateString(locale)}
+                  {contactHref(lead.contact) ? (
+                    <a href={contactHref(lead.contact)!} className="underline underline-offset-4">
+                      {lead.contact}
+                    </a>
+                  ) : (
+                    lead.contact
+                  )}{' '}
+                  · {new Date(lead.created).toLocaleDateString(locale)}
                 </p>
                 <p className="mt-2 whitespace-pre-wrap" dir="auto">
                   {lead.details}
                 </p>
                 <form action={deleteLead} className="mt-3">
                   <input type="hidden" name="leadId" value={lead.id} />
-                  <button className={btn.ghost}>{t('home.leads.remove')}</button>
+                  <SubmitButton className={btn.ghost} confirm={t('home.leads.confirm')}>{t('home.leads.remove')}</SubmitButton>
                 </form>
               </li>
             ))}
@@ -136,7 +145,7 @@ export default async function PortalPage() {
               className={field}
             />
             <ClientSelect className={field} />
-            <button className={`${btn.primary} w-full`}>{t('home.new.create')}</button>
+            <SubmitButton className={`${btn.primary} w-full`}>{t('home.new.create')}</SubmitButton>
           </form>
         ) : (
           <RequestForm

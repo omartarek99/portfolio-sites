@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { ClientSelect } from '@/components/portal/ClientSelect'
+import { SubmitButton } from '@/components/portal/SubmitButton'
 import { field } from '@/components/portal/ui'
 import { addMilestone, assignClient, postMessage, reviewRequest, setStatus } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
@@ -56,6 +57,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         where m.project_id = ${id} order by m.created desc limit 100`,
   ])) as [Milestone[], Message[]]
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
   const done = milestones.filter((m) => m.status === 'done').length
   const progress = (body: string) => {
     const [d, total] = body.split('/')
@@ -76,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             current={project.client_id}
             className="border-fg/15 rounded-lg border bg-transparent px-2 py-1.5 text-sm"
           />
-          <button className={btn.ghost + ' !px-3 !py-1.5'}>{t('project.assign')}</button>
+          <SubmitButton className={btn.ghost + ' !px-3 !py-1.5'}>{t('project.assign')}</SubmitButton>
         </form>
       )}
 
@@ -87,13 +89,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           {isAdmin && (
             <form action={reviewRequest} className="mt-3 flex flex-wrap gap-2">
               <input type="hidden" name="projectId" value={id} />
-              <button name="decision" value="active" className={btn.primary + ' !px-3 !py-1.5'}>
+              <SubmitButton name="decision" value="active" className={btn.primary + ' !px-3 !py-1.5'}>
                 {t('request.accept')}
-              </button>
+              </SubmitButton>
               {project.status === 'requested' && (
-                <button name="decision" value="declined" className={btn.ghost + ' !px-3 !py-1.5'}>
+                <SubmitButton name="decision" value="declined" className={btn.ghost + ' !px-3 !py-1.5'}>
                   {t('request.decline')}
-                </button>
+                </SubmitButton>
               )}
             </form>
           )}
@@ -140,7 +142,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                         <p className="font-medium">{m.title}</p>
                         {m.detail && <p className="text-fg/70 mt-1">{m.detail}</p>}
                         {m.due && (
-                          <p className="text-fg/60 mt-2 text-xs">{t('project.due', { date: m.due })}</p>
+                          <p className="text-fg/60 mt-2 text-xs">{t('project.due', { date: day.format(new Date(m.due)) })}</p>
                         )}
                         {(isAdmin || status === 'review') && (
                           <form action={setStatus} className="mt-3 flex flex-wrap gap-2">
@@ -159,16 +161,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                                     </option>
                                   ))}
                                 </select>
-                                <button className={btn.ghost + ' !px-3 !py-1'}>{t('project.move')}</button>
+                                <SubmitButton className={btn.ghost + ' !px-3 !py-1'}>{t('project.move')}</SubmitButton>
                               </>
                             ) : (
                               <>
-                                <button name="status" value="done" className={btn.primary + ' !px-3 !py-1'}>
+                                <SubmitButton name="status" value="done" className={btn.primary + ' !px-3 !py-1'}>
                                   {t('project.approve')}
-                                </button>
-                                <button name="status" value="doing" className={btn.ghost + ' !px-3 !py-1'}>
+                                </SubmitButton>
+                                <SubmitButton name="status" value="doing" className={btn.ghost + ' !px-3 !py-1'}>
                                   {t('project.changes')}
-                                </button>
+                                </SubmitButton>
                               </>
                             )}
                           </form>
@@ -203,7 +205,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 className={field + ' !mt-0'}
               />
               <input name="due" type="date" aria-label={t('project.add.due')} className={field + ' !mt-0'} />
-              <button className={btn.primary}>{t('project.add.submit')}</button>
+              <SubmitButton className={btn.primary}>{t('project.add.submit')}</SubmitButton>
             </form>
           )}
         </>
@@ -284,7 +286,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               </option>
             ))}
           </select>
-          <button className={btn.primary}>{t('project.send')}</button>
+          <SubmitButton className={btn.primary}>{t('project.send')}</SubmitButton>
         </form>
       </div>
     </Wrap>

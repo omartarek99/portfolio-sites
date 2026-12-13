@@ -18,7 +18,8 @@
     "invalid": "Check your name and email and try again.",
     "short": "The password needs at least 8 characters.",
     "taken": "That email is already registered.",
-    "login": "Wrong email or password."
+    "login": "Wrong email or password.",
+    "slow": "Too many attempts. Wait 15 minutes and try again."
   },
   "home": {
     "title": "Projects",

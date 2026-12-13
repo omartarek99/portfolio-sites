@@ -1,7 +1,9 @@
 'use server'
 
+import { createHash } from 'node:crypto'
 import { nanoid } from 'nanoid'
 import { revalidatePath } from 'next/cache'
+import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
@@ -10,6 +12,8 @@ import { db, STATUSES, type Status, type User } from './db'
 import { isUploadUrl, MAX_PENDING, SERVICES } from './request'
 
 export type AuthState = { error?: string } | undefined
+
+const MAX_LOGIN_TRIES = 10
 
 const text = (form: FormData, key: string, max: number) =>
   String(form.get(key) ?? '')
@@ -49,9 +53,19 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
 
 export async function login(_: AuthState, form: FormData): Promise<AuthState> {
   const sql = await db()
-  const [row] = await sql`select id, pass from users where email = ${text(form, 'email', 120).toLowerCase()}`
+  const email = text(form, 'email', 120).toLowerCase()
+  // Password guessing is capped per visitor and email. Only a hash is stored, so no addresses are kept.
+  const visitor = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
+  const key = createHash('sha256').update(`${visitor}|${email}`).digest('base64url')
+  // The attempt is recorded before the password is checked, so parallel guesses cannot slip past the cap.
+  await sql`delete from login_attempts where at < now() - interval '15 minutes'`
+  await sql`insert into login_attempts (key) values (${key})`
+  const [tries] = await sql`select count(*)::int as n from login_attempts where key = ${key}`
+  if ((tries?.n as number) > MAX_LOGIN_TRIES) return { error: 'slow' }
+  const [row] = await sql`select id, pass from users where email = ${email}`
   if (!row || !(await checkPassword(text(form, 'password', 200), row.pass as string)))
     return { error: 'login' }
+  await sql`delete from login_attempts where key = ${key}`
   await startSession(row.id as string)
   return go('/portal')
 }
@@ -136,7 +150,7 @@ export async function addMilestone(form: FormData) {
   const sql = await db()
   const title = text(form, 'title', 120)
   if (!title) return
-  await sql`insert into milestones (id, project_id, title, detail, due) values (${nanoid()}, ${text(form, 'projectId', 40)}, ${title}, ${text(form, 'detail', 600)}, ${text(form, 'due', 10) || null}::date)`
+  await sql`insert into milestones (id, project_id, title, detail, due) values (${nanoid()}, ${text(form, 'projectId', 40)}, ${title}, ${text(form, 'detail', 600)}, ${/^\d{4}-\d{2}-\d{2}$/.test(text(form, 'due', 10)) ? text(form, 'due', 10) : null}::date)`
   refresh()
 }
 

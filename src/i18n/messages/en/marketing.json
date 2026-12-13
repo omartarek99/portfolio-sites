@@ -98,7 +98,7 @@
     "privacy": {
       "title": "Privacy",
       "body": [
-        "{app} only collects what you choose to share: your name and email when you create an account, and the project details, files and messages you send through the portal or by WhatsApp or email.",
+        "{app} only collects what you choose to share: your name and email when you create an account, the name, contact and message you send with the request form, and the project details, files and messages you send through the portal or by WhatsApp or email.",
         "We use this information to reply to you and deliver your project, and for nothing else. We do not sell personal data, and this website uses no advertising trackers or third-party cookies. Signing in to the client portal sets one cookie that keeps you signed in. Passwords are stored only in scrambled (hashed) form.",
         "We count visits (pages viewed, country and device type) with privacy-friendly analytics. It uses no cookies and does not identify you.",
         "To have your account and information deleted, send a message on WhatsApp."

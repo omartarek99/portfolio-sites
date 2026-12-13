@@ -7,7 +7,7 @@ import { btn, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/compone
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
-const APK_URL = 'https://github.com/omartarek99/portfolio-sites/releases/download/android-v0.3.3/vizo-arm64.apk'
+const APK_URL = 'https://github.com/omartarek99/portfolio-sites/releases/download/android-v0.3.4/vizo-arm64.apk'
 
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('marketing')])
@@ -42,7 +42,7 @@ export default async function HomePage() {
       />
       {/* Page title */}
       <div className="mx-auto flex max-w-6xl justify-center px-5 pt-20 text-center md:pt-28">
-        <h1 className="max-w-4xl font-semibold tracking-tight bg-linear-to-b from-fg to-fg/55 bg-clip-text text-4xl text-balance text-transparent sm:text-5xl md:text-6xl">
+        <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-fg to-fg/55 bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
           {t('hero.title')}
         </h1>
       </div>

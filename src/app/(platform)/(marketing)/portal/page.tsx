@@ -25,27 +25,24 @@ type Row = {
   total: number
 }
 
+type Lead = { id: string; name: string; contact: string; details: string; created: Date }
+
 export default async function PortalPage() {
   const [t, locale, user] = await Promise.all([getTranslations('portal'), getLocale(), currentUser()])
   if (!user) redirect(localePath(locale, '/login'))
   const isAdmin = user.role === 'admin'
   const sql = await db()
-  const projects = (await sql`
-    select p.id, p.name, p.blurb, p.status, u.name as client,
-      count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
-    from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
-    where ${isAdmin} or p.client_id = ${user.id}
-    group by p.id, u.name order by p.status = 'requested' desc, p.created desc`) as Row[]
-  const leads = isAdmin
-    ? ((await sql`select id, name, contact, details, created from leads order by created desc limit 50`) as {
-        id: string
-        name: string
-        contact: string
-        details: string
-        created: Date
-      }[])
-    : []
-  const marketing = isAdmin ? null : await getTranslations('marketing')
+  // Read together: each query is its own round trip to the database.
+  const [projects, leads, marketing] = (await Promise.all([
+    sql`
+      select p.id, p.name, p.blurb, p.status, u.name as client,
+        count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
+      from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
+      where ${isAdmin} or p.client_id = ${user.id}
+      group by p.id, u.name order by p.status = 'requested' desc, p.created desc`,
+    isAdmin ? sql`select id, name, contact, details, created from leads order by created desc limit 50` : [],
+    isAdmin ? null : getTranslations('marketing'),
+  ])) as [Row[], Lead[], Awaited<ReturnType<typeof getTranslations<'marketing'>>> | null]
 
   return (
     <Wrap>

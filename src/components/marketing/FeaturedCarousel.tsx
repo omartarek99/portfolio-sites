@@ -3,6 +3,7 @@
 import useEmblaCarousel from 'embla-carousel-react'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { NewBadge } from './NewBadge'
 import { btn } from './site'
 
 /** A card: a website (image, link) or any other piece of work shown by `media` (a video, a deck). */
@@ -14,6 +15,8 @@ export type Project = {
   image?: string
   visit?: string
   media?: ReactNode
+  /** Set on the newest project: a glowing aura and this label on the card. */
+  badge?: string
 }
 
 /**
@@ -79,15 +82,17 @@ export function FeaturedCarousel({
                 inert={!front}
                 className={`min-w-0 shrink-0 grow-0 ${many ? 'basis-[82%] px-2 md:basis-[58%] md:px-4' : 'basis-full md:basis-[80%]'}`}
               >
-                <article
+                <div
                   style={{
                     transform: front ? 'none' : `rotateY(${side * -28}deg) scale(0.86)`,
                     transformOrigin: side > 0 ? 'left center' : 'right center',
                   }}
-                  className={`border-fg/10 bg-vz-bg overflow-hidden rounded-3xl border shadow-2xl shadow-black/20 transition duration-500 ease-out motion-reduce:transition-none ${
-                    front ? '' : 'opacity-45'
-                  }`}
+                  className={`relative rounded-3xl transition duration-500 ease-out motion-reduce:transition-none ${
+                    project.badge ? 'vz-aura' : ''
+                  } ${front ? '' : 'opacity-45'}`}
                 >
+                <article className="border-fg/10 bg-vz-bg relative overflow-hidden rounded-3xl border shadow-2xl shadow-black/20">
+                  {project.badge && <NewBadge label={project.badge} className="absolute start-4 top-4 z-10" />}
                   {project.media ?? (
                     <a
                       href={project.url}
@@ -125,6 +130,7 @@ export function FeaturedCarousel({
                     )}
                   </div>
                 </article>
+                </div>
               </div>
             )
           })}

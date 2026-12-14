@@ -2,6 +2,7 @@ import { ArrowRight, Smartphone } from 'lucide-react'
 import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { IntroTerminal } from '@/components/marketing/IntroTerminal'
+import { NewProjectSpotlight } from '@/components/marketing/NewProjectSpotlight'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
 import { btn, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
@@ -46,6 +47,11 @@ export default async function HomePage() {
           {t('hero.title')}
         </h1>
       </div>
+
+      {/* Our newest project, glowing */}
+      <Wrap className="pb-0 md:pb-0">
+        <NewProjectSpotlight />
+      </Wrap>
 
       {/* Project call to action */}
       <Wrap>

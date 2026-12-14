@@ -518,3 +518,61 @@ html[lang='ar'] .vz-hero-title {
     animation: none;
   }
 }
+
+/* The newest project's glowing aura: a turning gradient ring plus a soft blurred halo behind the card. */
+@property --vz-aura-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.vz-aura {
+  isolation: isolate;
+  --vz-aura-colors: #2e5bff, #8b5cf6, #f5c46b, #22d3ee, #2e5bff;
+}
+.vz-aura::before,
+.vz-aura::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--vz-aura-angle), var(--vz-aura-colors));
+  animation: vz-aura-turn 6s linear infinite;
+}
+/* A 2px ring drawn around the card. */
+.vz-aura::before {
+  inset: -2px;
+  padding: 2px;
+  z-index: 1;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* The halo. */
+.vz-aura::after {
+  inset: -10px;
+  z-index: -1;
+  filter: blur(26px);
+  opacity: 0.55;
+  animation:
+    vz-aura-turn 6s linear infinite,
+    vz-aura-breathe 3s ease-in-out infinite alternate;
+}
+@keyframes vz-aura-turn {
+  to {
+    --vz-aura-angle: 360deg;
+  }
+}
+@keyframes vz-aura-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vz-aura::before,
+  .vz-aura::after {
+    animation: none;
+  }
+}

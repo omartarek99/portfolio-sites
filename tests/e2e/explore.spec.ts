@@ -29,6 +29,21 @@ async function revealTitle(page: Page) {
   await expect(page.locator('main')).toHaveAttribute('data-intro', 'title')
   await expect(page.locator('.hero h1')).toBeVisible()
 }
+test('title controls stay on screen through phone rotation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await open(page)
+  await revealTitle(page)
+  for (const [width, height] of [
+    [320, 568],
+    [568, 320],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('.hero h1')).toBeInViewport({ ratio: 0.99 })
+    await expect(page.locator('.hero .actions')).toBeInViewport({ ratio: 0.99 })
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})
 test('first wheel reveals the title, then lobby, directory, floor and exact return', async ({
   page,
 }) => {

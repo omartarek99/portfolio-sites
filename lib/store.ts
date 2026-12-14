@@ -8,7 +8,7 @@ import { canEnter } from './procedural/floorLayouts'
 import type { Pose } from './visits'
 export const frame = {
   orbit: null as Pose | null,
-  inRoom: 0,
+  invalidate: () => {},
   progress: 0,
   reveal: 0,
   showTitle: () => {},
@@ -18,7 +18,8 @@ export const frame = {
   reset: 0,
   go: (p: number, _seconds = 0) => {
     void _seconds
-    window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight))
+    const track = document.getElementById('travel')
+    if (track) window.scrollTo(0, p * (track.offsetHeight - innerHeight))
   },
 }
 export type Tier = 'low' | 'medium' | 'high'
@@ -65,7 +66,7 @@ export const useTour = create<State>()(
 )
 export const state = useTour.getState
 export const patch = useTour.setState
-export const isInside = (s: State) => s.mode === 'floor' || s.mode === 'room'
+export const isInside = (s: Pick<State, 'mode'>) => s.mode === 'floor' || s.mode === 'room'
 // Chapter zero is the exterior. The other stops reference the floor data.
 export const itinerary = (tower: Tower) => building.journey[tower]
 export function chapterAt(tower: Tower, progress: number) {

@@ -99,33 +99,23 @@ export default function Shell() {
     document.documentElement.lang = lang
   }, [lang])
   useEffect(() => {
-    let raf = 0
+    if (!hero || s.reduced || s.render !== 'webgl') return
     const move = (e: PointerEvent) => {
-      if (
-        e.pointerType !== 'mouse' ||
-        state().reduced ||
-        state().chapter !== 0 ||
-        state().mode !== 'cinematic'
-      )
-        return
-      frame.parallax = [e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5]
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        window.dispatchEvent(new Event('marina-pan'))
-        document.documentElement.style.setProperty('--dx', frame.parallax[0] * 9 + 'px')
-        document.documentElement.style.setProperty('--dy', frame.parallax[1] * 7 + 'px')
-      })
+      if (e.pointerType !== 'mouse') return
+      frame.parallax[0] = e.clientX / innerWidth - 0.5
+      frame.parallax[1] = e.clientY / innerHeight - 0.5
+      frame.invalidate()
     }
     window.addEventListener('pointermove', move)
     return () => {
-      cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', move)
     }
-  }, [])
+  }, [hero, s.reduced, s.render])
   const level = floor.level,
     layoutId = floor.layoutId,
     tower = floor.tower
   useEffect(() => {
+    if (!inside) return
     const f = sceneFloor(state())
     prefetch(f)
     const url = f.plan ?? '/plans/' + tower + '-' + level + '.svg'
@@ -139,7 +129,7 @@ export default function Shell() {
         if (!abort.signal.aborted) console.warn('Unable to read the plan', e)
       })
     return () => abort.abort()
-  }, [level, tower, layoutId])
+  }, [level, tower, layoutId, inside])
   useEffect(() => {
     if (!s.view || s.reduced) return
     const timeout = setTimeout(() => patch({ view: false }), 5300)

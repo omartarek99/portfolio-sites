@@ -1,14 +1,13 @@
 import { useMemo, useRef, useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CanvasTexture, Group, SRGBColorSpace, ShaderMaterial, Plane, Vector3, DoubleSide } from 'three'
+import { CanvasTexture, Group, SRGBColorSpace, Plane, Vector3, DoubleSide } from 'three'
 import { building, elevation, towers } from '@/lib/building'
 import { visits, type Visit } from '@/lib/visits'
 import { state, useTour } from '@/lib/store'
 import type { Config, Tower } from '@/lib/schemas'
 import { Batch, Instances, ignore } from '../Batch'
-import { night } from '../world/World'
 import { buildSkin, envelope } from './terraces'
-import { Facade } from './Facade'
+import { Facade, fretwork } from './Facade'
 import { bandFragment, bandVertex } from './exteriorLight'
 
 const bronze = '#977758',
@@ -102,10 +101,20 @@ function Sign({ config }: { config: Config }) {
     </mesh>
   )
 }
-function Block({ t, openings, guided }: { t: Config; openings: Visit[]; guided?: Tower }) {
-  const ref = useRef<Group>(null!),
-    material = useRef<ShaderMaterial>(null!)
-  const uniforms = useMemo(() => ({ dusk: { value: night() } }), [])
+function Block({
+  t,
+  openings,
+  guided,
+  pattern,
+}: {
+  t: Config
+  openings: Visit[]
+  guided?: Tower
+  pattern: CanvasTexture
+}) {
+  const ref = useRef<Group>(null!)
+  const dark = useTour((s) => s.layers.includes('night'))
+  const uniforms = useMemo(() => ({ dusk: { value: Number(dark) } }), [dark])
   const skin = useMemo(() => buildSkin(t), [t])
   const planes = useMemo(() => [new Plane(new Vector3(0, 0, 1), 1000)], [])
   const front = t.position[2] + t.footprint.depth / 2
@@ -135,15 +144,13 @@ function Block({ t, openings, guided }: { t: Config; openings: Visit[]; guided?:
       !guided ||
       state().departure !== null ||
       !(atPodium || (guided === t.id && p.z < t.position[2] + t.footprint.depth / 2 + 0.28))
-    material.current.uniforms.dusk.value = night()
   })
   const { x, z } = envelope(t)
   return (
     <group ref={ref} position={[x, t.position[1], z]} rotation-y={t.rotationY}>
-      <Facade config={t} openings={openings} shell={skin.glass} planes={planes} />
+      <Facade config={t} openings={openings} shell={skin.glass} pattern={pattern} planes={planes} />
       <mesh geometry={skin.concrete} raycast={ignore}>
         <shaderMaterial
-          ref={material}
           uniforms={uniforms}
           clipping
           clippingPlanes={planes}
@@ -178,6 +185,8 @@ export default function Exterior({ guided }: { guided?: Tower }) {
       B: route.filter((r) => !r.podium && r.tower === 'B'),
     }
   }, [guided])
+  const pattern = useMemo(fretwork, [])
+  useEffect(() => () => pattern.dispose(), [pattern])
   const base = useMemo(() => plinth(openings.ground), [openings])
   useFrame(({ camera }) => {
     ref.current.visible =
@@ -196,7 +205,7 @@ export default function Exterior({ guided }: { guided?: Tower }) {
         ))}
       </group>
       {towers.map((t) => (
-        <Block t={t} key={t.id} openings={openings[t.id]} guided={guided} />
+        <Block t={t} pattern={pattern} key={t.id} openings={openings[t.id]} guided={guided} />
       ))}
     </>
   )

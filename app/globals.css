@@ -8,7 +8,6 @@
   --ink: #101a28;
   --soft: #e1e4ea;
   --gutter: clamp(26px, 4.25vw, 104px);
-  --cover: 1;
   --line: 1px solid #fff3;
   --heading: var(--serif), serif;
   color-scheme: dark;
@@ -131,21 +130,9 @@ b {
 .heroMode .world {
   pointer-events: none;
 }
-.cinemaCover,
-.beacons {
-  width: max(100vw, 151vh);
-  inset: 0 auto 0 50%;
-  transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) scale(1.016);
-  transition: transform 0.7s ease-out;
-  z-index: 6;
-  opacity: var(--cover);
-}
 .cinemaCover {
-  background: url('/marina.webp') center/100% 100% no-repeat;
-}
-.fallback .cinemaCover,
-.heroMode:not([data-render='webgl']) :is(.cinemaCover, .beacons, .hero) {
-  opacity: 1;
+  z-index: 6;
+  background: url('/marina.webp') center/cover no-repeat;
 }
 .veil {
   z-index: 7;
@@ -157,9 +144,6 @@ b {
   background:
     linear-gradient(180deg, #03122775 0%, transparent 17%, transparent 82%, #031022be 101%),
     linear-gradient(90deg, #031126e0 0%, #07172ca6 27%, #0c1a306b 40%, transparent 53%);
-}
-.viewport[data-mode='cinematic'] {
-  opacity: var(--scene-alpha, 1);
 }
 .heroMode::before {
   content: '';
@@ -374,7 +358,6 @@ b {
 }
 .hero {
   transform: translateY(-47%);
-  opacity: var(--cover);
 }
 .eyebrow,
 .sectionLabel {
@@ -649,15 +632,6 @@ h1 em {
 [dir='rtl'] :is(.flip, .cinemaCover, .veil) {
   scale: -1 1;
 }
-[dir='rtl'] .cinemaCover {
-  transform: translate(calc(50% - var(--dx, 0px)), var(--dy, 0px)) scale(1.016);
-}
-[dir='rtl'] .beacon.A {
-  left: 39.15%;
-}
-[dir='rtl'] .beacon.B {
-  left: 19.5%;
-}
 [dir='rtl'] .hero h1 {
   font-size: min(6.3vw, 10vh);
   line-height: 1.36;
@@ -678,13 +652,6 @@ h1 em {
 .reduced *:after {
   animation: none !important;
   transition-duration: 0s !important;
-}
-@media (min-aspect-ratio: 2/1) {
-  .cinemaCover,
-  .beacons {
-    top: -3%;
-    bottom: -5%;
-  }
 }
 @media (max-width: 1050px) {
   .tools .fullscreen {
@@ -719,11 +686,6 @@ h1 em {
   }
 }
 @media (max-aspect-ratio: 13/10) and (min-width: 761px) {
-  .cinemaCover,
-  .beacons {
-    width: 130vh;
-    left: 46%;
-  }
   .hero p {
     max-width: 36vw;
   }
@@ -775,18 +737,6 @@ h1 em {
   }
   .heroMode .switch {
     display: none;
-  }
-  .cinemaCover,
-  .beacons {
-    left: 0;
-    right: auto;
-    width: 100%;
-    height: 65%;
-    background-size: cover;
-    background-position: 82.5% center;
-    transform: none !important;
-    top: 0;
-    bottom: auto;
   }
   .beacons {
     display: none;
@@ -1037,13 +987,63 @@ h1 em {
   }
 }
 
+/* Keep the header, title and actions separate on short landscape screens. */
+@media (max-height: 440px) and (orientation: landscape) {
+  .top {
+    top: 8px;
+  }
+  .copy.hero {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    top: auto;
+    transform: none;
+  }
+  .hero h1,
+  [dir='rtl'] .hero h1 {
+    font-size: min(10.5vh, 8vw);
+    margin: 6px 0;
+  }
+  .hero .actions {
+    margin-top: 8px;
+  }
+  .hero .actions button {
+    min-height: 38px;
+  }
+  .hero p {
+    display: none;
+  }
+  .roomCaption {
+    bottom: 12px;
+  }
+  .roomCaption h2 {
+    font-size: clamp(24px, 9vh, 38px);
+    margin: 5px 0 8px;
+  }
+  .roomName .towerFacts {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .hero .actions {
+    gap: 11px;
+  }
+  .hero .primary {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .top .brand span {
+    font-size: 12px;
+  }
+  .top .brand small {
+    letter-spacing: 0.17em;
+  }
+  .roomActions button {
+    padding: 0 8px;
+  }
+}
+
 /* The first frame is also the loading image. Crop around the camera's
    optical centre to keep the towers still as the canvas is attached. */
 .viewport[data-mode='cinematic'] .cinemaCover {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: none;
   background: url('/rooms/overview.webp') center 12.5% / cover no-repeat;
   scale: none;
 }
@@ -1063,10 +1063,7 @@ h1 em {
     background-image: url('/rooms/overview-phone.webp');
   }
 }
-.heroMode:is([data-render='standby'], [data-render='loading']) .beacons {
-  visibility: hidden;
-}
-.heroMode[data-render='fallback'] .beacons {
+.heroMode:not([data-render='webgl']) .beacons {
   display: none;
 }
 .studio.inside[data-light='day'] .desk {
@@ -1081,12 +1078,6 @@ h1 em {
 }
 [dir='rtl'] .heroMode[data-render='webgl'] .cinemaCover {
   transition: none;
-}
-.heroMode[data-render='webgl'] .beacons {
-  inset: 0;
-  transform: none;
-  width: 100%;
-  height: 100%;
 }
 .walking .roomCaption {
   opacity: var(--caption, 1);

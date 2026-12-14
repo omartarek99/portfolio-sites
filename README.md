@@ -77,6 +77,19 @@ npm run test:e2e
 
 The browser tests use an installed Windows Chrome when present. Set `TEST_URL` to point them at an existing local server. `node tests/e2e/preview.mjs hero '#0.33' '#0.5' mobile` writes local screenshots to `test-results/previews`. The default for that script is port 3187. For a memory and geometry sample, build with `NEXT_PUBLIC_RENDER_STATS=1`, serve locally and run `node tests/e2e/budget.mjs`. See [the build notes](docs/DECISIONS.md) for scope and checks.
 
+### Exterior performance check
+
+After building, run `npm run start -- -H 127.0.0.1 -p 3187` and run `npm run test:performance` in a second terminal. Set `TEST_URL` for another local production server. The check expects the small reflection map, under 1.5 MB of opening resources, fewer than ten animation callbacks in an idle second, and no idle or gallery WebGL draws.
+
+| Production sample | f832d0c | Optimized |
+| --- | ---: | ---: |
+| Encoded resource bodies at startup | 7,683,187 B | 1,235,679 B |
+| JavaScript within that total | 816,673 B | 772,268 B |
+| Animation callbacks in one idle second | 75 | 0 |
+| WebGL draws during six gallery scrolls | 144 | 0 |
+
+Both samples used a fresh Chromium context at 900 × 700, Low quality, motion enabled and SwiftShader. Resource Timing counts completed resources and excludes the HTML document. These checks measure browser work. Frame rates and load times depend on the device and network.
+
 ## Deploy
 
 Point Vercel's root directory to this project, set `NEXT_PUBLIC_SITE_URL` to the final origin and build with Node 22 or 24. The App Router prerenders the main route, sitemap and robots file. Next.js supplies immutable headers for model, texture and HDR directories. Use versioned filenames or invalidate old caches when replacing assets. The workflow under `.github/workflows` applies when this directory is the repository root.

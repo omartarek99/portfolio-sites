@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
@@ -87,11 +88,28 @@ function Inlay({ sign }: { sign: Sign }) {
   )
 }
 
-function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean) {
+// Repeat one small, seeded grain tile. The lighting, joints and contact
+// shadows still use the individual room dimensions.
+let grain: HTMLCanvasElement | undefined
+function floorGrain() {
+  if (grain) return grain
+  const tile = document.createElement('canvas')
+  tile.width = tile.height = 256
+  const c = tile.getContext('2d')!
+  const rand = random('stone-grain')
+  for (let i = 0; i < 2800; i++) {
+    c.fillStyle = i % 2 ? '#3f2a1e16' : '#ffecd717'
+    c.fillRect(rand() * 256, rand() * 256, rand() * 6, 1)
+  }
+  grain = tile
+  return grain
+}
+function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean, low: boolean) {
   const [w, , d] = fit.dimensions
   const rand = random('stone')
-  return texture(768, 1536, (c) => {
-    c.scale(384 / w, 768 / d)
+  const width = low ? 512 : 768
+  return texture(width, width * 2, (c) => {
+    c.scale((width * 0.5) / w, width / d)
     c.translate(w, d)
     const light = c.createLinearGradient(-w, 0, w, 0)
     light.addColorStop(0, carpet ? '#353436' : '#645041')
@@ -101,10 +119,11 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean) {
     light.addColorStop(1, carpet ? '#797672' : '#beae9e')
     c.fillStyle = light
     c.fillRect(-w, -d, w * 2, d * 2)
-    for (let i = 0; i < 50000; i++) {
-      c.fillStyle = i % 2 ? '#3f2a1e16' : '#ffecd717'
-      c.fillRect(w * (2 * rand() - 1), d * (2 * rand() - 1), rand() * 0.064, 0.014)
-    }
+    c.save()
+    c.resetTransform()
+    c.fillStyle = c.createPattern(floorGrain(), 'repeat')!
+    c.fillRect(0, 0, width, width * 2)
+    c.restore()
     for (let x = -w; x < w; x += 1.34)
       for (let z = -d; z < d; z += 1.34) {
         c.lineWidth = 0.011
@@ -219,7 +238,8 @@ function FurnishedRoom({ room }: { room: Visit }) {
   const fit = useMemo(() => fitOut(space, tower), [space, tower])
   const carpet = space === 'boardroom' || space === 'business-lounge' || space === 'office-standard'
   const dark = useTour((s) => s.layers.includes('night'))
-  const map = useMemo(() => stone(fit, carpet, dark), [fit, carpet, dark])
+  const low = useTour((s) => s.tier === 'low')
+  const map = useMemo(() => stone(fit, carpet, dark, low), [fit, carpet, dark, low])
   useEffect(() => () => map.dispose(), [map])
   const ref = useRef<Group>(null!)
   useFrame(({ camera }) => {
@@ -244,7 +264,15 @@ function FurnishedRoom({ room }: { room: Visit }) {
 }
 
 export default function Walkthrough() {
-  const { tower, chapter, reduced, lang, departure } = useTour()
+  const { tower, chapter, reduced, lang, departure } = useTour(
+    useShallow(({ tower, chapter, reduced, lang, departure }) => ({
+      tower,
+      chapter,
+      reduced,
+      lang,
+      departure,
+    })),
+  )
   const { camera, size, invalidate } = useThree()
   const cam = camera as PerspectiveCamera
   const dark = useTour((s) => s.layers.includes('night'))
@@ -255,8 +283,10 @@ export default function Walkthrough() {
   )
   const projected = useMemo(() => new Vector3(), [])
   useLayoutEffect(() => {
+    frame.invalidate = invalidate
     invalidate()
     return () => {
+      frame.invalidate = () => {}
       cam.clearViewOffset()
     }
   }, [cam, invalidate, sample])
@@ -285,7 +315,7 @@ export default function Walkthrough() {
     )
     cam.lookAt(tx, ty, tz)
     cam.updateMatrixWorld()
-    if (chapter === 0)
+    if (chapter === 0 && frame.reveal > 0 && size.width > 760 && size.width / size.height > 0.9)
       for (const t of towers) {
         const pin = document.querySelector<HTMLElement>('.beacon.' + t.id)
         if (pin) {

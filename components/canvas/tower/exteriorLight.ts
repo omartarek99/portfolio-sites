@@ -103,7 +103,7 @@ vec3 wall(vec3 n, vec3 view, float row) {
  float yaw=atan(ray.x,-ray.z);
  vec2 sampleAt=vec2(fract(.541+yaw*.159155+.004*(a-.5)),
                     .514+asin(clamp(abs(ray.y),0.,1.))*.195+.009*(b-.5));
- vec3 sky=min(texture2D(skyMap,sampleAt).rgb,vec3(5.));
+ vec3 sky=min(3.*texture2D(skyMap,sampleAt).rgb,vec3(5.));
  vec3 env=mix(vec3(.055,.151,.193),min(sky,vec3(1.6))*vec3(.079,.157,.19),.38);
  float neighbour=seed(vec2(floor(yaw*21.),34.));
  float town=1.-smoothstep(.065,.085,ray.y-neighbour*.18);

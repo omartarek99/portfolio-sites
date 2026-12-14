@@ -3,6 +3,20 @@ import { arrive } from '@/lib/arrival'
 
 afterEach(() => vi.unstubAllGlobals())
 
+it('keeps autoplay linear and stops at its destination', () => {
+  let tick: FrameRequestCallback
+  vi.stubGlobal('requestAnimationFrame', (next: FrameRequestCallback) => {
+    tick = next
+    return 1
+  })
+  const move = vi.fn()
+  arrive(0.25, 0.75, 4, move, 'linear')
+  tick!(100)
+  tick!(1100)
+  tick!(4200)
+  expect(move.mock.calls).toEqual([[0.25], [0.375], [0.75]])
+})
+
 it('reaches the lobby in the same time even with long gaps between rendered frames', () => {
   let tick: FrameRequestCallback
   const request = vi.fn((next: FrameRequestCallback) => {

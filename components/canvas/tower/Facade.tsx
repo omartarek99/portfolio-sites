@@ -1,27 +1,26 @@
-import { useLoader, useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useLoader } from '@react-three/fiber'
+import { useEffect, useMemo } from 'react'
 import {
   CanvasTexture,
   RepeatWrapping,
-  ShaderMaterial,
+  TextureLoader,
+  type Texture,
   Vector4,
   type BufferGeometry,
   type Plane,
 } from 'three'
-import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { towers, building } from '@/lib/building'
 import { nearVisit, type Visit } from '@/lib/visits'
 import { useTour } from '@/lib/store'
 import type { Config } from '@/lib/schemas'
 import { ignore } from '../Batch'
-import { night } from '../world/World'
 import { slab } from './slab'
 import { envelope } from './terraces'
 import { upperLevels } from './exteriorLight'
 
 // One tile of interlocking eight-point rosettes. Mipmaps preserve the fine
 // outlines at a distance without thousands of separate screen meshes.
-function fretwork() {
+export function fretwork() {
   const c = document.createElement('canvas')
   c.width = c.height = 256
   const g = c.getContext('2d')!
@@ -112,7 +111,7 @@ void main(){
  ray.y+=.011*(b-.5);
  float fres=pow(1.-abs(dot(n,view)),3.);
  vec2 reflection=vec2(fract(.55+atan(ray.x,-ray.z)*.15915+.007*(a-.5)),.53+asin(clamp(abs(ray.y),0.,1.))*.29);
- vec3 env=texture2D(skyMap,reflection).rgb;
+ vec3 env=3.*texture2D(skyMap,reflection).rgb;
  env=min(vec3(1.6),env*.6)*vec3(.29,.33,.38);
  float town=seed(vec2(floor(atan(ray.z,ray.x)*39.),2.));
  env=mix(vec3(.062,.084,.108)*(.65+.46*town),env,smoothstep(.0,.02,ray.y+.19-town*.14));
@@ -152,11 +151,13 @@ export function Facade({
   openings,
   shell,
   planes,
+  pattern,
 }: {
   config?: Config
   openings: Visit[]
   shell?: BufferGeometry
   planes?: Plane[]
+  pattern?: Texture
 }) {
   const chapter = useTour((s) => s.chapter)
   const t = config ?? towers[0]
@@ -165,15 +166,13 @@ export function Facade({
     () => shell ?? slab(width, depth, 1.4, t.groundFloorHeight + t.floorToFloor),
     [shell, width, depth, t],
   )
-  const skyMap = useLoader(HDRLoader, '/hdri/wasteland_clouds_2k.hdr')
-  const pattern = useMemo(fretwork, [])
-  const ref = useRef<ShaderMaterial>(null!)
+  const skyMap = useLoader(TextureLoader, '/reflections.webp')
+  const dark = useTour((s) => s.layers.includes('night'))
   useEffect(
     () => () => {
-      pattern.dispose()
       if (!shell) geometry.dispose()
     },
-    [pattern, geometry, shell],
+    [geometry, shell],
   )
   const uniforms = useMemo(
     () => ({
@@ -184,7 +183,7 @@ export function Facade({
             )
           : [new Vector4()],
       },
-      dusk: { value: 0 },
+      dusk: { value: Number(dark) },
       base: { value: t.groundFloorHeight },
       storey: { value: t.floorToFloor },
       front: { value: (config?.position[2] ?? 0) + depth * 0.5 },
@@ -192,15 +191,11 @@ export function Facade({
       skyMap: { value: skyMap },
       screenMap: { value: pattern },
     }),
-    [chapter, openings, t, config, depth, skyMap, pattern],
+    [chapter, openings, t, config, depth, skyMap, pattern, dark],
   )
-  useFrame(() => {
-    ref.current.uniforms.dusk.value = night()
-  })
   return (
     <mesh geometry={geometry} raycast={ignore}>
       <shaderMaterial
-        ref={ref}
         clipping={!!planes}
         clippingPlanes={planes ?? null}
         key={(config?.id ?? 'base') + openings.length}

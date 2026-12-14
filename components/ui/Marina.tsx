@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react'
 import { home, useTour } from '@/lib/store'
@@ -17,13 +17,14 @@ const photos = [
 const wrap = (n: number) => (n + photos.length) % photos.length
 const number = (n: number) => String(n).padStart(2, '0')
 
-export default function Marina() {
+function Marina() {
   const { lang } = useText()
   const ar = lang === 'ar'
   const label = (en: string, arabic: string) => (ar ? arabic : en)
   const reduced = useTour((s) => s.reduced)
   const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [active, setActive] = useState(true)
   const [index, setIndex] = useState(0)
   const [full, setFull] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -38,13 +39,19 @@ export default function Marina() {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
     observer.observe(gallery.current!)
-    return () => observer.disconnect()
+    const update = () => setActive(!document.hidden)
+    update()
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
   }, [])
   useEffect(() => {
-    if (!visible || paused || reduced || full !== null) return
+    if (!active || !visible || paused || reduced || full !== null) return
     const id = setInterval(() => setIndex((i) => i + 1), 2000)
     return () => clearInterval(id)
-  }, [visible, paused, reduced, full])
+  }, [active, visible, paused, reduced, full])
   const controls = (
     <>
       <button aria-label={label('Previous photo', 'الصورة السابقة')} onClick={() => move(-1)}>
@@ -185,3 +192,4 @@ export default function Marina() {
     </article>
   )
 }
+export default memo(Marina)

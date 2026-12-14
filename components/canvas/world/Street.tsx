@@ -54,12 +54,7 @@ function Copies({
     [colors, poses, flat],
   )
   return (
-    <instancedMesh
-      ref={setup}
-      args={[geometry, undefined, poses.length]}
-      raycast={ignore}
-      frustumCulled={false}
-    >
+    <instancedMesh ref={setup} args={[geometry, undefined, poses.length]} raycast={ignore}>
       {children}
     </instancedMesh>
   )

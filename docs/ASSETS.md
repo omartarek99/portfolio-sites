@@ -8,7 +8,7 @@
 | Bodoni Moda and Nunito Sans | Fontsource, SIL Open Font License | Local alternatives to IvyMode and Omnes in the project section |
 | `public/marina.webp`, `public/og/marina.png` | [Original generated illustration and prompt](IMAGE.md) | Original concept and fallback for the marina view from the café |
 | `public/rooms/*.webp` | Local captures of the 3D scene from `tests/e2e/capture-rooms.mjs` | Opening street view, link preview and furnished rooms without WebGL |
-| `public/hdri/wasteland_clouds_2k.hdr` | Sergej Majboroda, [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds), CC0 | Outdoor sky and reflections on the windows |
+| `public/hdri/wasteland_clouds_2k.hdr` and `public/reflections.webp` | Sergej Majboroda, [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds), CC0 | Original for floor lighting. Rebuild the linear 1024 × 512 exterior reflection map with `node scripts/reflections.mjs`. |
 | `public/hdri/venice_sunset_*.hdr` | Greg Zaal, [Venice Sunset](https://polyhaven.com/a/venice_sunset) | Dusk reflections at 1K and 2K |
 | `public/hdri/shanghai_bund_*.hdr` | Greg Zaal, [Shanghai Bund](https://polyhaven.com/a/shanghai_bund) | Night reflections at 1K and 2K |
 | Glass, rounded floor bands, screens, podium, paving, cars, lighting, furniture, palms, boats and skyline | Procedural meshes, instancing, materials and GLSL in this project | All live 3D views |

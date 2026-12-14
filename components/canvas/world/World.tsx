@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   BackSide,
-  Color,
   DataTexture,
   EquirectangularReflectionMapping,
   Group,
@@ -20,9 +19,6 @@ import { daylight } from './streetShaders'
 import { random } from '@/lib/procedural/rng'
 import { Batch, Instances, ignore } from '../Batch'
 
-export function night() {
-  return state().layers.includes('night') ? 1 : 0
-}
 export function Lighting({ inside }: { inside: boolean }) {
   const { scene, invalidate } = useThree()
   const tier = useTour((s) => s.tier),
@@ -49,9 +45,13 @@ export function Lighting({ inside }: { inside: boolean }) {
       hdr.dispose()
     }
   }, [tier, dark, scene, invalidate])
-  useFrame(() => {
-    scene.environmentIntensity = state().mode === 'cinematic' ? 0.47 : inside ? 0.85 : 0.5
-  })
+  useEffect(() => {
+    const previous = scene.environmentIntensity
+    scene.environmentIntensity = inside ? 0.85 : 0.5
+    return () => {
+      scene.environmentIntensity = previous
+    }
+  }, [scene, inside])
   return (
     <>
       <directionalLight
@@ -260,30 +260,22 @@ export default function World() {
   const walking = useTour((s) => s.mode === 'cinematic')
   const dark = useTour((s) => s.layers.includes('night'))
   const { boat, batch, city } = useMemo(() => harbour(dark), [dark])
-  const uniforms = useMemo(() => ({ night: { value: 0 }, dusk: { value: 0 }, time: { value: 0 } }), [])
-  const skyMat = useRef<ShaderMaterial>(null),
-    waterMat = useRef<ShaderMaterial>(null)
-  const haze = useMemo(() => [new Color('#b8dce9'), new Color('#35476b')], [])
-  useFrame(({ clock, scene }) => {
-    uniforms.dusk.value = night()
-    if (skyMat.current) skyMat.current.uniforms.night.value = night()
-    if (waterMat.current) {
-      waterMat.current.uniforms.dusk.value = night()
-      waterMat.current.uniforms.time.value = uniforms.time.value
-    }
-    scene.fog?.color.copy(haze[0]).lerp(haze[1], night())
-    if (!state().reduced) {
-      uniforms.time.value = clock.elapsedTime * 0.42
-      ships.current.position.y = Math.sin(clock.elapsedTime * 0.86) * 0.09
-    }
+  const uniforms = useMemo(
+    () => ({ night: { value: Number(dark) }, dusk: { value: Number(dark) }, time: { value: 0 } }),
+    [dark],
+  )
+  const waterMat = useRef<ShaderMaterial>(null)
+  useFrame(({ clock }) => {
+    if (state().reduced || !ships.current.parent?.visible) return
+    if (waterMat.current) waterMat.current.uniforms.time.value = clock.elapsedTime * 0.42
+    ships.current.position.y = Math.sin(clock.elapsedTime * 0.86) * 0.09
   })
   return (
     <>
-      <fogExp2 attach="fog" args={['#b8dce9', walking ? 0.00145 : 0.00194]} />
-      <mesh raycast={ignore}>
+      <fogExp2 attach="fog" args={[dark ? '#35476b' : '#b8dce9', walking ? 0.00145 : 0.00194]} />
+      <mesh raycast={ignore} renderOrder={3}>
         <sphereGeometry args={[1900, 48, 24]} />
         <shaderMaterial
-          ref={skyMat}
           side={BackSide}
           uniforms={uniforms}
           vertexShader={vertex}

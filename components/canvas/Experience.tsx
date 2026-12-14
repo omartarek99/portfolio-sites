@@ -1,4 +1,5 @@
-import { Suspense, useEffect, useRef } from 'react'
+import { memo, Suspense, useEffect, useRef } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
 import {
@@ -20,8 +21,10 @@ import TwinTowers from './tower/TwinTowers'
 import CameraRig from './camera/CameraRig'
 import Floor from './floor/Floor'
 import Walkthrough from './walk/Walkthrough'
-function Scene() {
-  const s = useTour(),
+const Scene = memo(function Scene() {
+  const s = useTour(
+      useShallow(({ mode, exterior, tier, view, level }) => ({ mode, exterior, tier, view, level })),
+    ),
     cinema = s.mode === 'cinematic',
     floor = isInside(s),
     xray = s.mode === 'explore' && !s.exterior
@@ -32,17 +35,12 @@ function Scene() {
     const el = gl.domElement,
       onLoss = () => patch({ render: 'fallback' })
     el.addEventListener('webglcontextlost', onLoss)
-    const refresh = () => invalidate()
-    window.addEventListener('marina-pan', refresh)
-    window.addEventListener('scroll', refresh)
     return () => {
       cancelAnimationFrame(pending.current)
       pending.current = 0
       el.removeEventListener('webglcontextlost', onLoss)
-      window.removeEventListener('marina-pan', refresh)
-      window.removeEventListener('scroll', refresh)
     }
-  }, [gl, invalidate])
+  }, [gl])
   useEffect(() => {
     gl.toneMapping = s.tier === 'low' ? ACESFilmicToneMapping : NoToneMapping
     invalidate()
@@ -94,10 +92,19 @@ function Scene() {
       )}
     </>
   )
-}
+})
 
-export default function Experience() {
-  const { mode, tier, view, hover, reduced, layers } = useTour()
+export default memo(function Experience() {
+  const { mode, tier, view, hover, reduced, layers } = useTour(
+    useShallow(({ mode, tier, view, hover, reduced, layers }) => ({
+      mode,
+      tier,
+      view,
+      hover: !!hover,
+      reduced,
+      layers,
+    })),
+  )
   const moving = view || (layers.includes('amenities') && mode === 'floor')
   return (
     <div
@@ -118,4 +125,4 @@ export default function Experience() {
       </Canvas>
     </div>
   )
-}
+})

@@ -8,6 +8,7 @@ import { useActiveProject } from '@/lib/session';
 import { useStyles, type Theme } from '@/theme';
 import { Button, Card, GradientTitle, Icon, Reveal, Screen, SectionHeader, Text, type IconName } from '@/ui';
 import { HomeTerminal } from './HomeTerminal';
+import { NewestProject } from './NewestProject';
 import { ProjectCard } from './ProjectCard';
 import { RecentWork } from './RecentWork';
 import { SiteFooter } from './SiteFooter';
@@ -54,6 +55,10 @@ export default function HomeScreen() {
             </GradientTitle>
           </Reveal>
         </View>
+
+        <Reveal index={2}>
+          <NewestProject />
+        </Reveal>
 
         {project ? (
           <Reveal index={3}>

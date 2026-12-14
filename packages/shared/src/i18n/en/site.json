@@ -55,6 +55,11 @@
     "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
     "sendWhatsApp": "Send on WhatsApp"
   },
+  "newest": {
+    "label": "Our newest project",
+    "explore": "Explore the site",
+    "body": "A 3D tour of the twin towers in Lusail, Qatar. Scroll from the street through the lobby doors and walk the furnished rooms at eye level, open any floor plan, orbit the towers and search every room in both towers, then finish with the project details and a photo gallery. In English and Arabic."
+  },
   "work": {
     "title": "Recent work",
     "subtitle": "A taste of what Vizo makes.",
@@ -88,7 +93,7 @@
   },
   "speed": {
     "title": "Fast by design",
-    "body": "This site, tested with Google PageSpeed Insights on a mid-range phone over slow 4G.",
+    "body": "This site, tested with Google PageSpeed Insights on desktop: full marks in every category.",
     "performance": "Performance",
     "accessibility": "Accessibility",
     "bestPractices": "Best practices",

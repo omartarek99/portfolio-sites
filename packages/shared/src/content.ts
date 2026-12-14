@@ -48,14 +48,22 @@ export const DECK = {
   thumb: (n: number) => `${SITE_URL}/showcase/deck/thumb-${String(n).padStart(2, '0')}.webp`,
 } as const;
 
-/** "Fast by design" — PageSpeed Insights, mobile, slow 4G (verified on the site). */
+/** "Fast by design" — PageSpeed Insights, desktop (the site's Services page shows the same report). */
 export const PAGESPEED = {
   performance: 100,
-  accessibility: 93,
+  accessibility: 100,
   bestPractices: 100,
   seo: 100,
   reportUrl:
-    'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/bwxcp6grsiyt2rk6me0tdi?form_factor=mobile',
+    'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/y4y91iyotw6dqbzourvb69?form_factor=desktop',
+} as const;
+
+/** The newest project: shown only as the glowing card on Home, not in Recent work (as on the site). */
+export const NEWEST = {
+  id: 'lusail',
+  name: { en: 'Lusail Marina Twin Towers', ar: 'برجا مارينا لوسيل التوأم' },
+  url: 'https://lusail-twin-towers.vercel.app/',
+  image: `${SITE_URL}/showcase/lusail.jpg`,
 } as const;
 
 /** Service pages in the app (the plan's 4 cards). `brief` is the brief-form service each pre-selects. */

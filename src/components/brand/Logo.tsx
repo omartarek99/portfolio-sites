@@ -34,9 +34,9 @@ export function Logo({ tone = 'ink', size = 36, markOnly = false, className }: L
   )
 }
 
-export const V_PATH = 'M8 10h13l17 44H25zM50 10h5.5L34 54h-4z'
+const V_PATH = 'M8 10h13l17 44H25zM50 10h5.5L34 54h-4z'
 
-export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
+function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"

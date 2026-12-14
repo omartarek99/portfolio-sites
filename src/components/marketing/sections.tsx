@@ -4,7 +4,6 @@ import { categoryFonts } from './category-fonts'
 import { Deck } from './deck'
 import { websiteProjects } from './featured'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
-import { NewProjectSpotlight } from './NewProjectSpotlight'
 import { OmarBio } from './OmarBio'
 import { SectionHead, Wrap } from './site'
 import { WorkCategories, type WorkCategory } from './WorkCategories'
@@ -68,7 +67,6 @@ export async function WorkSection() {
   return (
     <Wrap id="work">
       <SectionHead display as="h1" title={t('work.title')} subtitle={t('work.subtitle')} />
-      <NewProjectSpotlight className="mb-12" />
       <div className={categoryFonts}>
         <WorkCategories categories={categories} />
       </div>

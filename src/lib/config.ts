@@ -8,7 +8,7 @@ export const APP_NAME: string = process.env.NEXT_PUBLIC_APP_NAME ?? 'Vizo'
 export const ROOT_DOMAIN: string = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000'
 
 /** `http` for localhost-style root domains, `https` otherwise. */
-export const ROOT_PROTOCOL: 'http' | 'https' = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost|.*\.test)(:\d+)?$/.test(
+const ROOT_PROTOCOL: 'http' | 'https' = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost|.*\.test)(:\d+)?$/.test(
   ROOT_DOMAIN,
 )
   ? 'http'

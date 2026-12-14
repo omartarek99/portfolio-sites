@@ -13,11 +13,11 @@
 /** Must match `images.deviceSizes` + `images.imageSizes` in next.config.ts. */
 export const IMAGE_WIDTHS = [64, 96, 128, 192, 256, 360, 480, 640, 828, 1080, 1280, 1600, 1920, 2400] as const
 /** Must match `images.qualities` in next.config.ts. */
-export const IMAGE_QUALITIES = [60, 75, 85] as const
+export type ImageQuality = 60 | 75 | 85
 
 export interface ImageUrlOptions {
   width?: number
-  quality?: (typeof IMAGE_QUALITIES)[number]
+  quality?: ImageQuality
 }
 
 function nearestWidth(width: number): number {

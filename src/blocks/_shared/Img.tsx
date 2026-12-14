@@ -73,6 +73,6 @@ export function Img({ ctx, value, className, sizes = '100vw', maxWidth = 1920, p
 }
 
 /** True when there is an image to show in this context (always true in the editor, which shows a placeholder). */
-export function hasImage(ctx: BlockContext, value: ImageRef | undefined): boolean {
+export function hasImage(_ctx: BlockContext, value: ImageRef | undefined): boolean {
   return Boolean(value?.url)
 }

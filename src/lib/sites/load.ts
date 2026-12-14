@@ -39,11 +39,11 @@ export interface LoadedSite {
   kind: 'site' | 'template'
 }
 
-export function siteHostTag(hostKey: string): string {
+function siteHostTag(hostKey: string): string {
   return `site-host:${hostKey}`
 }
 
-export function isTemplateHost(hostKey: string): boolean {
+function isTemplateHost(hostKey: string): boolean {
   return hostKey.startsWith(TEMPLATE_HOST_PREFIX)
 }
 

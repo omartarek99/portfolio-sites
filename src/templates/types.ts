@@ -59,12 +59,3 @@ export interface TemplateFile extends TemplateMeta {
 export interface TemplateDefinition extends TemplateMeta {
   content: SiteContent
 }
-
-/** Preview images written by `npm run screenshots` (served from /public). */
-export function templatePreview(id: string) {
-  return {
-    thumb: `/templates/${id}/thumb.jpg`,
-    desktop: `/templates/${id}/preview-desktop.jpg`,
-    mobile: `/templates/${id}/preview-mobile.jpg`,
-  }
-}

@@ -7,7 +7,7 @@ import { createSection } from '@/blocks/factory'
 import type { Locale, Localized } from '@/schemas/fields'
 import { CURRENT_SITE_VERSION, type SiteContent, type Theme } from '@/schemas/site'
 
-export const STARTER_THEME: Theme = {
+const STARTER_THEME: Theme = {
   templateId: 'starter',
   palette: {
     background: '#FFFFFF',

@@ -167,7 +167,7 @@
   },
   "perf": {
     "title": "سريع من الأساس",
-    "subtitle": "هذا الموقع، مختبَرًا بأداة Google PageSpeed Insights على هاتف متوسط وشبكة 4G بطيئة.",
+    "subtitle": "هذا الموقع، مختبَرًا بأداة Google PageSpeed Insights على الحاسوب: العلامة الكاملة في كل فئة.",
     "scores": {
       "performance": "الأداء",
       "accessibility": "سهولة الوصول",

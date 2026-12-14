@@ -167,7 +167,7 @@
   },
   "perf": {
     "title": "Fast by design",
-    "subtitle": "This site, tested with Google PageSpeed Insights on a mid-range phone over slow 4G.",
+    "subtitle": "This site, tested with Google PageSpeed Insights on desktop: full marks in every category.",
     "scores": {
       "performance": "Performance",
       "accessibility": "Accessibility",

@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/siteUrl'
 import localFont from 'next/font/local'
 import type { Metadata } from 'next'
 import './globals.css'
@@ -47,7 +48,7 @@ const name = 'Lusail Marina Twin Towers — Explore'
 const description =
   'Explore both towers on Lusail Marina in 3D. Tour office suites, meeting rooms and waterfront cafés with interactive floor plans in English and Arabic.'
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: name,
   description,
   openGraph: { title: name, description, images: ['/rooms/overview.webp'] },

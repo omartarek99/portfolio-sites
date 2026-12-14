@@ -1,0 +1,132 @@
+{
+  "name": {
+    "en": "Lusail Marina Twin Towers",
+    "ar": "برجا مارينا لوسيل التوأم"
+  },
+  "location": {
+    "lat": 25.38,
+    "lng": 51.53,
+    "district": "Lusail Marina"
+  },
+  "verified": false,
+  "units": "meters",
+  "towers": [
+    {
+      "id": "A",
+      "label": {
+        "en": "Tower A",
+        "ar": "البرج A"
+      },
+      "position": [
+        -28,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "aboveGroundFloors": 34,
+      "basementLevels": 2,
+      "floorToFloor": 4.32,
+      "groundFloorHeight": 7,
+      "footprint": {
+        "shape": "roundedRect",
+        "width": 36,
+        "depth": 36,
+        "cornerRadius": 6
+      },
+      "taper": 0,
+      "crown": {
+        "type": "lantern",
+        "height": 12
+      }
+    },
+    {
+      "id": "B",
+      "label": {
+        "en": "Tower B",
+        "ar": "البرج B"
+      },
+      "position": [
+        28,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "aboveGroundFloors": 34,
+      "basementLevels": 2,
+      "floorToFloor": 4,
+      "groundFloorHeight": 7,
+      "footprint": {
+        "shape": "roundedRect",
+        "width": 36,
+        "depth": 36,
+        "cornerRadius": 6
+      },
+      "taper": 0,
+      "crown": {
+        "type": "lantern",
+        "height": 12
+      }
+    }
+  ],
+  "podium": {
+    "levels": 2,
+    "connectsTowers": true,
+    "footprint": {
+      "width": 110,
+      "depth": 50
+    }
+  },
+  "calibration": [
+    0,
+    0,
+    0
+  ],
+  "elevators": 6,
+  "journey": {
+    "A": [
+      {
+        "level": 0,
+        "space": "lobby-main"
+      },
+      {
+        "level": 6,
+        "space": "office-vip"
+      },
+      {
+        "level": 11,
+        "space": "business-lounge"
+      },
+      {
+        "level": 12,
+        "space": "boardroom"
+      },
+      {
+        "level": 20,
+        "space": "cafe-planb"
+      },
+      {
+        "level": 30,
+        "space": "cafe-212"
+      }
+    ],
+    "B": [
+      {
+        "level": 0,
+        "space": "lobby-main"
+      },
+      {
+        "level": 1,
+        "space": "retail-unit"
+      },
+      {
+        "level": 8,
+        "space": "office-standard"
+      },
+      {
+        "level": 29,
+        "space": "office-vip"
+      }
+    ]
+  },
+  "westernDigits": true
+}

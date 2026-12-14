@@ -1,0 +1,61 @@
+[
+  {
+    "id": "n-views",
+    "sentiment": "positive",
+    "anchor": "cafe",
+    "text": {
+      "en": "Visitors frequently praise the upper-floor views and cafés.",
+      "ar": "كثيراً ما يشيد الزوار بإطلالات الطوابق العليا والمقاهي."
+    },
+    "scope": {
+      "tower": "A",
+      "floors": [
+        20,
+        30
+      ]
+    },
+    "lastReviewed": "2026-12-13"
+  },
+  {
+    "id": "n-elevators",
+    "sentiment": "mixed",
+    "anchor": "elevator-bank",
+    "text": {
+      "en": "Some past reviewers noted uneven elevator availability at peak times.",
+      "ar": "أشار بعض الزوار سابقاً إلى تفاوت توفر المصاعد في أوقات الذروة."
+    },
+    "scope": {
+      "tower": "*",
+      "floors": "*"
+    },
+    "lastReviewed": "2026-12-13"
+  },
+  {
+    "id": "n-washrooms",
+    "sentiment": "mixed",
+    "anchor": "washroom",
+    "text": {
+      "en": "Some past reviews mentioned inconsistent washroom upkeep.",
+      "ar": "ذكرت بعض التقييمات السابقة تفاوت العناية بدورات المياه."
+    },
+    "scope": {
+      "tower": "*",
+      "floors": "*"
+    },
+    "lastReviewed": "2026-12-13"
+  },
+  {
+    "id": "n-stairs",
+    "sentiment": "mixed",
+    "anchor": "stairwell",
+    "text": {
+      "en": "Some past reviews noted dim lighting in parts of the stairwells.",
+      "ar": "أشارت بعض المراجعات السابقة إلى ضعف الإضاءة في بعض مناطق الدرج."
+    },
+    "scope": {
+      "tower": "*",
+      "floors": "*"
+    },
+    "lastReviewed": "2026-12-13"
+  }
+]

@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`illustrative floor plates > covers all layouts and room types 1`] = `
+{
+  "basement-parking": 17,
+  "cafe-floor": 18,
+  "cafe-floor-premium": 18,
+  "full-floor": 16,
+  "lobby-retail": 20,
+  "mechanical-roof": 17,
+  "office-4plus-vip": 17,
+  "podium-retail": 18,
+  "regus-centre-lower": 25,
+  "regus-centre-upper": 26,
+}
+`;

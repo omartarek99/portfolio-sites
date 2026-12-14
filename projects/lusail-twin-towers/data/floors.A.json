@@ -1,0 +1,29 @@
+{
+  "tower": "A",
+  "ranges": [
+    {
+      "from": -2,
+      "to": -1,
+      "layoutId": "basement-parking"
+    },
+    {
+      "from": 2,
+      "to": 33,
+      "layoutId": "office-4plus-vip"
+    }
+  ],
+  "floors": [
+    {
+      "level": 0,
+      "layoutId": "lobby-retail"
+    },
+    {
+      "level": 1,
+      "layoutId": "podium-retail"
+    },
+    {
+      "level": 34,
+      "layoutId": "mechanical-roof"
+    }
+  ]
+}

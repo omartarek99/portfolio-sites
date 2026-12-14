@@ -1,0 +1,534 @@
+{
+  "office-4plus-vip": {
+    "label": {
+      "en": "Office suites",
+      "ar": "أجنحة المكاتب"
+    },
+    "category": "office",
+    "sides": [
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        },
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-vip",
+          "weight": 7
+        },
+        {
+          "typeId": "office-reception",
+          "weight": 1
+        },
+        {
+          "typeId": "office-vip",
+          "weight": 7
+        }
+      ],
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": false
+  },
+  "lobby-retail": {
+    "label": {
+      "en": "Lobby & retail",
+      "ar": "الردهة والمتاجر"
+    },
+    "category": "retail",
+    "sides": [
+      [
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "security-desk",
+          "weight": 1
+        },
+        {
+          "typeId": "lobby-elevator",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "typeId": "lobby-main",
+          "weight": 3
+        },
+        {
+          "typeId": "drop-off",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "typeId": "fnb-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": true
+  },
+  "podium-retail": {
+    "label": {
+      "en": "Retail mezzanine",
+      "ar": "ميزانين المتاجر"
+    },
+    "category": "retail",
+    "sides": [
+      [
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "fnb-unit",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "podium-link",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "fnb-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        },
+        {
+          "typeId": "retail-unit",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": false
+  },
+  "regus-centre-lower": {
+    "label": {
+      "en": "Regus · Workspaces",
+      "ar": "ريجس · مساحات العمل"
+    },
+    "category": "serviced",
+    "sides": [
+      [
+        {
+          "typeId": "office-access-zone",
+          "weight": 5
+        },
+        {
+          "typeId": "private-office-individual",
+          "weight": 1.7
+        },
+        {
+          "typeId": "private-office-small-team",
+          "weight": 3
+        },
+        {
+          "typeId": "private-office-large-team",
+          "weight": 7
+        },
+        {
+          "typeId": "day-office",
+          "weight": 3
+        }
+      ],
+      [
+        {
+          "typeId": "collaboration-space",
+          "weight": 2
+        },
+        {
+          "typeId": "phone-booth",
+          "weight": 1
+        },
+        {
+          "typeId": "virtual-office-mailroom",
+          "weight": 2
+        },
+        {
+          "typeId": "pantry-kitchen",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "typeId": "business-lounge",
+          "weight": 5
+        },
+        {
+          "typeId": "reception-regus",
+          "weight": 3
+        },
+        {
+          "typeId": "coworking-access-zone",
+          "weight": 4
+        }
+      ],
+      [
+        {
+          "typeId": "coworking-dedicated",
+          "weight": 1
+        },
+        {
+          "typeId": "coworking-day",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": true
+  },
+  "regus-centre-upper": {
+    "label": {
+      "en": "Regus · Meetings",
+      "ar": "ريجس · الاجتماعات"
+    },
+    "category": "meeting",
+    "sides": [
+      [
+        {
+          "typeId": "meeting-room",
+          "weight": 1
+        },
+        {
+          "typeId": "meeting-room",
+          "weight": 1
+        },
+        {
+          "typeId": "meeting-room",
+          "weight": 1
+        },
+        {
+          "typeId": "meeting-room",
+          "weight": 1
+        },
+        {
+          "typeId": "interview-room",
+          "weight": 0.65
+        },
+        {
+          "typeId": "interview-room",
+          "weight": 0.65
+        }
+      ],
+      [
+        {
+          "typeId": "office-specialist",
+          "weight": 1
+        },
+        {
+          "typeId": "office-medical",
+          "weight": 1
+        },
+        {
+          "typeId": "suite-beauty-wellness",
+          "weight": 1
+        },
+        {
+          "typeId": "enterprise-it-room",
+          "weight": 0.7
+        }
+      ],
+      [
+        {
+          "typeId": "boardroom",
+          "weight": 3
+        },
+        {
+          "typeId": "conference-room",
+          "weight": 2
+        },
+        {
+          "typeId": "event-space",
+          "weight": 4
+        }
+      ],
+      [
+        {
+          "typeId": "training-room",
+          "weight": 3
+        },
+        {
+          "typeId": "private-office-small-team",
+          "weight": 1
+        },
+        {
+          "typeId": "private-office-large-team",
+          "weight": 2
+        }
+      ]
+    ],
+    "prayer": false
+  },
+  "full-floor": {
+    "label": {
+      "en": "Private full floor",
+      "ar": "طابق خاص"
+    },
+    "category": "serviced",
+    "sides": [
+      [
+        {
+          "typeId": "office-full-floor",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-vip",
+          "weight": 1
+        },
+        {
+          "typeId": "office-full-floor",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "typeId": "meeting-room",
+          "weight": 1
+        },
+        {
+          "typeId": "collaboration-space",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": false
+  },
+  "cafe-floor": {
+    "label": {
+      "en": "Plan B Cafe",
+      "ar": "مقهى بلان بي"
+    },
+    "category": "cafe",
+    "sides": [
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        },
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "cafe-planb",
+          "weight": 4
+        },
+        {
+          "typeId": "cafe-seating-window",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "cafe-kitchen",
+          "weight": 1
+        },
+        {
+          "typeId": "office-vip",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": true
+  },
+  "cafe-floor-premium": {
+    "label": {
+      "en": "212 Cafe",
+      "ar": "مقهى 212"
+    },
+    "category": "cafe",
+    "sides": [
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        },
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "office-standard",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "cafe-212",
+          "weight": 4
+        },
+        {
+          "typeId": "cafe-seating-window",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "cafe-kitchen",
+          "weight": 1
+        },
+        {
+          "typeId": "office-vip",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": true
+  },
+  "basement-parking": {
+    "label": {
+      "en": "Parking & services",
+      "ar": "المواقف والخدمات"
+    },
+    "category": "core",
+    "sides": [
+      [
+        {
+          "typeId": "parking",
+          "weight": 1
+        },
+        {
+          "typeId": "parking",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "parking",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "parking",
+          "weight": 1
+        },
+        {
+          "typeId": "parking",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "electrical",
+          "weight": 1
+        },
+        {
+          "typeId": "riser",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": false
+  },
+  "mechanical-roof": {
+    "label": {
+      "en": "Mechanical roof",
+      "ar": "السطح الميكانيكي"
+    },
+    "category": "service",
+    "sides": [
+      [
+        {
+          "typeId": "electrical",
+          "weight": 1
+        },
+        {
+          "typeId": "riser",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "plant-room",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "plant-room",
+          "weight": 1
+        },
+        {
+          "typeId": "plant-room",
+          "weight": 1
+        }
+      ],
+      [
+        {
+          "typeId": "electrical",
+          "weight": 1
+        },
+        {
+          "typeId": "riser",
+          "weight": 1
+        }
+      ]
+    ],
+    "prayer": false
+  }
+}

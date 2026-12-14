@@ -1,0 +1,197 @@
+'use client'
+import { useEffect, useState, Component, type ReactNode } from 'react'
+import dynamic from 'next/dynamic'
+import { MotionConfig } from 'framer-motion'
+import {
+  currentSpace,
+  isInside,
+  onKey,
+  patch,
+  restore,
+  sceneFloor,
+  state,
+  useTour,
+  frame,
+} from '@/lib/store'
+import { prefetch, loadFloor } from '@/lib/floorLoader'
+import { useText } from '@/lib/i18n'
+
+import assets from '@/data/assets.json'
+import { Header, Story } from './Story'
+import Explorer from './Explorer'
+import Dialogs from './Dialogs'
+import Marina from './Marina'
+
+const Experience = dynamic(() => import('../canvas/Experience'), { ssr: false })
+class Boundary extends Component<{ children: ReactNode }, { error: boolean }> {
+  state = { error: false }
+  static getDerivedStateFromError() {
+    return { error: true }
+  }
+  componentDidCatch() {
+    patch({ render: 'fallback' })
+  }
+  render() {
+    return this.state.error ? null : this.props.children
+  }
+}
+export default function Shell() {
+  const s = useTour(),
+    { lang, t } = useText()
+  const [gpu, setGpu] = useState(false)
+  const [tourReady, setTourReady] = useState(false)
+  const floor = sceneFloor(s),
+    inside = isInside(s),
+    cinema = s.mode === 'cinematic',
+    fallback = s.render === 'fallback'
+  const hero = cinema && s.chapter === 0
+  const walk = cinema && !hero
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const changed = () => patch({ reduced: media.matches })
+    changed()
+    restore()
+    window.addEventListener('popstate', restore)
+    window.addEventListener('keydown', onKey)
+    media.addEventListener('change', changed)
+    return () => {
+      window.removeEventListener('popstate', restore)
+      window.removeEventListener('keydown', onKey)
+      media.removeEventListener('change', changed)
+    }
+  }, [])
+  // Build the actual exterior on arrival. The cover only bridges the initial
+  // WebGL load, or supplies the static experience on unsupported devices.
+  useEffect(() => {
+    if (!s.ready || s.render !== 'standby') return
+    patch({ render: 'loading' })
+    const test = document.createElement('canvas')
+    try {
+      const ctx = test.getContext('webgl2')
+      if (!ctx) {
+        patch({ render: 'fallback' })
+        return
+      }
+      ctx.getExtension('WEBGL_lose_context')?.loseContext()
+      setGpu(true)
+    } catch {
+      patch({ render: 'fallback' })
+    }
+  }, [s.ready, s.render])
+  useEffect(() => {
+    if (!s.ready) return
+    let live = true,
+      cleanup: (() => void) | undefined
+    import('@/lib/scrollTimeline').then(({ timeline }) => {
+      if (live) {
+        cleanup = timeline(s.reduced)
+        setTourReady(true)
+      }
+    })
+    return () => {
+      live = false
+      cleanup?.()
+    }
+  }, [s.ready, s.reduced])
+  useEffect(() => {
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = lang
+  }, [lang])
+  useEffect(() => {
+    if (!hero || s.reduced || s.render !== 'webgl') return
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      frame.parallax[0] = e.clientX / innerWidth - 0.5
+      frame.parallax[1] = e.clientY / innerHeight - 0.5
+      frame.invalidate()
+    }
+    window.addEventListener('pointermove', move)
+    return () => {
+      window.removeEventListener('pointermove', move)
+    }
+  }, [hero, s.reduced, s.render])
+  const level = floor.level,
+    layoutId = floor.layoutId,
+    tower = floor.tower
+  useEffect(() => {
+    if (!inside) return
+    const f = sceneFloor(state())
+    prefetch(f)
+    const url = f.plan ?? '/plans/' + tower + '-' + level + '.svg'
+    if (!(assets as string[]).includes(url)) return
+    const abort = new AbortController()
+    Promise.all([import('@/lib/planParser'), fetch(url, { signal: abort.signal }).then((r) => r.text())])
+      .then(([parser, xml]) => {
+        if (!abort.signal.aborted) patch({ planRooms: parser.overridePolygons(xml, loadFloor(f)) })
+      })
+      .catch((e) => {
+        if (!abort.signal.aborted) console.warn('Unable to read the plan', e)
+      })
+    return () => abort.abort()
+  }, [level, tower, layoutId, inside])
+  useEffect(() => {
+    if (!s.view || s.reduced) return
+    const timeout = setTimeout(() => patch({ view: false }), 5300)
+    return () => clearTimeout(timeout)
+  }, [s.view, s.room, s.reduced])
+  const studio = (inside && !s.view) || s.mode === 'explore'
+  return (
+    <MotionConfig reducedMotion={s.reduced ? 'always' : 'never'}>
+      <div id="travel" />
+      <main
+        className={[
+          'viewport',
+          hero ? 'heroMode' : walk ? 'walking' : '',
+          studio ? 'studio' : '',
+          inside ? 'inside' : '',
+          s.reduced ? 'reduced' : '',
+          fallback ? 'fallback' : '',
+          s.view ? 'vista' : '',
+        ].join(' ')}
+        data-mode={s.mode}
+        data-render={s.render}
+        data-tour-ready={tourReady}
+        data-chapter={s.chapter}
+        data-intro={hero ? (s.title ? 'title' : 'towers') : undefined}
+        data-light={s.layers.includes('night') ? 'night' : 'day'}
+        data-space={walk ? currentSpace(s).space : undefined}
+        data-tower={s.tower}
+      >
+        <div className="desk" aria-hidden />
+        {gpu && !fallback && (
+          <Boundary>
+            <Experience />
+          </Boundary>
+        )}
+        {((cinema && (hero || s.render === 'loading' || s.render === 'standby')) ||
+          (s.view && fallback)) && <div className="cinemaCover" aria-hidden />}
+        {walk && fallback && (
+          <div
+            className="roomStill"
+            style={{ backgroundImage: 'url(/rooms/' + s.tower + '-' + currentSpace(s).space + '.webp)' }}
+            aria-hidden
+          />
+        )}
+        <div className="veil" aria-hidden />
+        {(!cinema || (walk && fallback)) && <div key={s.mode} className="cut" aria-hidden />}
+        <Header />
+        {cinema && <Story />}
+        {!cinema && <Explorer />}
+        {(s.render === 'loading' || s.render === 'standby') && !cinema && (
+          <div className="loader" role="status">
+            <i />
+            {t('loading')}
+          </div>
+        )}
+        {s.notice && (
+          <div className="notice" role="status">
+            {s.notice === 'copied' ? t('copied') : t('qualityDown')}
+          </div>
+        )}
+        {s.modal && <Dialogs />}
+      </main>
+      {cinema && <Marina />}
+    </MotionConfig>
+  )
+}

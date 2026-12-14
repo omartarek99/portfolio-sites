@@ -1,0 +1,237 @@
+.marina {
+  position: relative;
+  z-index: 40;
+  background: #f7f5ef;
+  color: #102539;
+  --pad: clamp(25px, 7vw, 145px);
+  font-family: 'omnes-pro', 'Omnes', var(--gallery-text), var(--sans), sans-serif;
+}
+@media (max-width: 460px) {
+  .roomActions {
+    flex-wrap: wrap;
+  }
+  .roomActions .toGallery {
+    order: 1;
+  }
+}
+.marina:lang(ar) {
+  font-family: 'omnes-arabic', var(--arabic), sans-serif;
+}
+.marina h2:lang(en),
+.marina dd:lang(en) {
+  font-family: 'ivymode-variable', 'IvyMode', var(--gallery-display), var(--serif), serif;
+  font-weight: 400;
+}
+.marina h2 {
+  font-size: clamp(44px, 5.6vw, 112px);
+  line-height: 1.06;
+}
+.marinaLead {
+  position: relative;
+  min-height: 85svh;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--pad);
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+}
+.marina img {
+  object-fit: cover;
+}
+.marinaLead img {
+  z-index: -2;
+  transform: scale(var(--photo-scale, 1));
+}
+.marinaLead:after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#07152325, transparent 34%, #061426d9);
+}
+.marinaLead h2 {
+  margin-top: 22px;
+  font-size: clamp(42px, min(13.8vw, 11vh), 132px);
+}
+.marinaDetails {
+  display: grid;
+  grid-template-columns: 1fr 0.88fr;
+  align-items: center;
+  gap: 8vw;
+  padding: var(--pad);
+}
+.marinaDetails p {
+  margin: 30px 0 44px;
+  font-size: clamp(16px, 1.32vw, 24px);
+  line-height: 1.68;
+  color: #44515d;
+}
+.marinaDetails button {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.marinaDetails dl {
+  display: flex;
+  gap: 4vw;
+  border-top: 1px solid #10253942;
+  padding-top: 30px;
+}
+.marinaDetails dt {
+  font-size: 14px;
+  color: #665438;
+}
+.marinaDetails dd {
+  font-size: clamp(20px, 2.6vw, 54px);
+  letter-spacing: -0.03em;
+}
+.marinaPhotos {
+  padding: 0 var(--pad) var(--pad);
+}
+.marinaPhotos header,
+.marina footer,
+.marina footer > *,
+.photoTools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.marinaPhotos header {
+  padding: 40px 0 32px;
+  border-top: 1px solid #10253942;
+}
+.photoTools span {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-inline-end: 9px;
+}
+.photoTools button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #97785380;
+}
+.photoTools button:hover {
+  background: #122438;
+  color: white;
+}
+.photoTools svg {
+  width: 20px;
+}
+.photoStrip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.14;
+  touch-action: pan-y;
+  direction: inherit;
+}
+.photoStrip button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 50%;
+  overflow: hidden;
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: zoom-in;
+  border-inline-end: 10px solid #f7f5ef;
+}
+.photoStrip button:focus-visible {
+  outline-offset: -5px;
+}
+.marina button img {
+  transition: scale 0.9s;
+}
+.marina button:hover img {
+  scale: 1.04;
+}
+.marina footer {
+  padding: 42px var(--pad);
+  background: #071627;
+  color: #ead6b4;
+  font-size: 14px;
+  gap: 24px;
+}
+.photoViewer[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  background: #061425;
+  color: white;
+  padding: 0;
+  border: 0;
+}
+.photoViewer img {
+  object-fit: contain;
+}
+.photoViewer .photoTools {
+  position: absolute;
+  inset-inline-end: 4vw;
+  top: 4vh;
+  padding: 8px;
+  background: #071627db;
+  border-radius: 42px;
+}
+html:has(.photoViewer[open]) {
+  overflow: hidden;
+}
+@supports (animation-timeline: view()) {
+  .marinaDetails > *,
+  .marinaPhotos header,
+  .marinaLead > div {
+    animation: marinaRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes marinaRise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .marinaDetails {
+    grid-template-columns: 1fr;
+    padding-block: 65px 44px;
+  }
+  .marinaDetails button {
+    aspect-ratio: 1;
+  }
+  .marinaPhotos header {
+    gap: 23px;
+  }
+  .photoStrip {
+    aspect-ratio: 0.85;
+  }
+  .photoStrip button {
+    width: 100%;
+    border: none;
+  }
+  .marina footer {
+    font-size: 12px;
+  }
+  .marinaLead {
+    min-height: 74svh;
+    padding-bottom: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marina * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

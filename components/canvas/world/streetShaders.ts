@@ -83,12 +83,19 @@ void main(){
    float tracks=abs(fract((dist-.45)/3.62)-.5);
    vec3 asphalt=vec3(.084,.081,.082)*(.82+streak*.26);
    asphalt*=.88+.12*smoothstep(.06,.21,abs(tracks-.275));
+   float repair=noise(vec2(uv.x*1.7,uv.y*.23));
+   asphalt*=.94+.09*repair-.15*line(dist-3.88-.12*repair,.021);
+   float drain=line(dist-8.09,.13)*line(fract(uv.y/12.)-.5,.048);
+   asphalt=mix(asphalt,vec3(.022+.085*line(fract(uv.y*11.)-.5,.19)),drain);
    float paint=0.;
    if(!intersect){
       float division=line(dist-4.16,.078)*step(.54,fract(uv.y*.136));
       float rim=line(dist-7.79,.088);
       float zebra=0.;
-      if(!crossRoad){
+      if(crossRoad){
+        zebra=line(abs(p.x)-28.,1.72)*line(fract(p.y*.98)-.5,.26)*step(.53,dist)*step(dist,7.66);
+        division*=smoothstep(1.7,2.1,abs(abs(p.x)-28.));
+      }else{
         zebra=(1.-step(.52,fract(v.x*1.1)))*line(v.y-12.7,1.44)*step(.55,dist);
         zebra=max(zebra,line(v.y-15.5,.14)*step(.5,dist));
       }
@@ -114,34 +121,43 @@ void main(){
 export const neighbourhood = `
 varying vec3 wp;
 varying vec3 localNormal;
+varying vec2 frontage;
+varying float design;
 uniform float night;
 ${grain}
 void main(){
  vec3 N=normalize(localNormal);
- float s=abs(N.x)>.7?wp.z:wp.x;
- vec2 uv=vec2(s/2.68,wp.y/3.68);
+ vec2 uv=frontage/vec2(mix(2.05,3.32,design),3.86);
  vec2 q=fract(uv);
- float key=hash(floor(uv));
- float shade=max(.29,.74+dot(N,vec3(.46,.13,.38)));
- vec3 stone=vec3(.56,.48,.4)*(.86+.12*key);
- vec3 glass=mix(vec3(.031,.066,.088),vec3(.24,.315,.37),smoothstep(2.,65.,wp.y));
+ float key=hash(floor(uv)+design);
+ float shade=max(.36,.72+dot(N,vec3(.47,.18,.41)));
+ vec3 stone=mix(vec3(.62,.51,.38),vec3(.41,.46,.48),design);
  vec3 col=stone;
- float bay=step(.17,q.y)*step(q.y,.86)*step(.105,q.x)*step(q.x,.9);
+ float bay=0.;
  if(abs(N.y)<.8){
-   col=mix(stone,glass*(.83+.5*key),bay);
-   col=mix(col,vec3(.13,.135,.15),line(q.x-.13,.017)*bay);
-   col+=vec3(.19,.17,.13)*line(q.y-.154,.018);
-   col*=1.-.18*line(q.x-.89,.067);
-   col+=vec3(.66,.4,.16)*bay*step(.76,key)*(.17+.26*line(q.y-.72,.024));
-   col=mix(col,stone*.32,line(fract(uv.y+.5)-.5,.041));
-   col*=1.-.4*step(.8,q.y);
-   col+=vec3(.035,.03,.02)*line(q.x-.5,.029);
-   col=mix(col,stone*.58,line(fract(uv.y+.5)-.5,.044));
+   bool shop=wp.y<3.86;
+   float fin=shop?.028:design<.33?.14:design<.65?.062:.023;
+   float sill=shop?.02:design<.65?.19:.055;
+   bay=step(sill,q.y)*step(q.y,.906)*step(fin,min(q.x,1.-q.x));
+   vec3 ray=reflect(normalize(wp-cameraPosition),N);
+   float reflection=noise(vec2(atan(ray.x,ray.z)*13.,ray.y*3.));
+   float sky=smoothstep(-.08,.24,ray.y+.11*reflection);
+   vec3 glass=mix(vec3(.019,.044,.064),vec3(.18,.32,.41),sky);
+   glass*=.67+.22*key+.38*reflection;
+   glass=mix(glass,vec3(.36,.32,.25),step(.77,key)*step(1.-fract(key*11.)*.76,q.y)*.66);
+   glass+=vec3(.39,.23,.11)*step(.83,key)*line(q.y-.79,.018);
+   glass*=1.-.49*line(q.x-.5,.014);
+   col=mix(stone,glass,bay);
+   col*=1.-.24*line(q.x-fin,.048)-.29*smoothstep(.76,.94,q.y);
+   if(design>.33) col=mix(col,vec3(.11,.125,.14),line(q.y-.955,.044));
+   if(design>.65) col=mix(col,vec3(.079,.097,.12),line(q.x-.5,.022));
+   col+=vec3(.136,.119,.095)*line(q.y-sill,.017);
+   if(shop) col*=.53;
  }
  col*=shade*(1.-.88*night);
  col+=bay*vec3(.78,.41,.16)*step(.69,key)*night;
- float haze=smoothstep(34.,390.,distance(wp,cameraPosition));
- col=mix(col,vec3(.59,.79,.93)*(1.-.91*night),haze*.88);
+ float haze=smoothstep(50.,440.,distance(wp,cameraPosition));
+ col=mix(col,vec3(.59,.79,.93)*(1.-.91*night),haze*.69);
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>

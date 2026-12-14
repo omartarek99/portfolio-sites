@@ -282,6 +282,22 @@ test('room stills stay visible while scrolling without WebGL', async ({ page }) 
   await expect(page.locator('.plan svg')).toBeVisible()
 })
 
+test('street life continues while the camera rests on the approach', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  await expect(page.locator('main')).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
+  await page.locator('#travel').evaluate((el) => {
+    window.scrollTo(0, 160 + ((el.clientHeight - innerHeight - 160) * 0.15) / 6)
+  })
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
+  // Let the camera settle, then compare the carriageway on two frames.
+  await page.waitForTimeout(2200)
+  const road = () => page.screenshot({ clip: { x: 460, y: 635, width: 530, height: 195 } })
+  const before = await road()
+  await expect.poll(async () => (await road()).equals(before)).toBe(false)
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
+})
+
 test('the live exterior travels through the door and back on the same canvas', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)

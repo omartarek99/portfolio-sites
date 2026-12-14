@@ -6,7 +6,41 @@ import { flight } from '@/components/canvas/camera/flight'
 import { buildSkin, envelope, tierAt } from '@/components/canvas/tower/terraces'
 import { streetscape } from '@/components/canvas/world/streetscape'
 
+import { drive, traffic } from '@/components/canvas/world/traffic'
+import { promenade, stride } from '@/components/canvas/world/pedestrians'
+
 const street = streetscape()
+
+describe('traffic and pedestrians', () => {
+  it('moves at lane speed and leaves parked cars in place', () => {
+    const cars = traffic(street)
+    const moving = cars.filter((c) => c.path)
+    expect(moving.length).toBeGreaterThan(0)
+    for (const car of cars) {
+      drive(car, 0)
+      const before = car.pos.clone()
+      const angle = drive(car, 0.1)
+      expect(car.pos.distanceTo(before)).toBeCloseTo(0.1 * car.speed, 2)
+      expect(angle > 0).toBe(!!car.path)
+    }
+    for (const path of new Set(moving.map((c) => c.path!))) {
+      const onLane = moving.filter((c) => c.path === path)
+      const length = path.getLength()
+      const spacing = onLane.map((c) => c.offset % length).sort((a, b) => a - b)
+      spacing.push(spacing[0] + length)
+      for (let i = 1; i < spacing.length; i++) expect(spacing[i] - spacing[i - 1]).toBeGreaterThan(6)
+    }
+  })
+  it('plants each foot during support and raises it on the return stride', () => {
+    expect(promenade().some((person) => person.speed > 0)).toBe(true)
+    for (const u of [0, 0.1, 0.25, 0.45, 0.5]) {
+      expect(stride(u).lift).toBe(0)
+      expect(stride(u).z + 1.212 * u).toBeCloseTo(stride(0).z)
+    }
+    expect(stride(0.75).lift).toBeGreaterThan(0.1)
+    expect(stride(1)).toEqual(stride(0))
+  })
+})
 
 describe('street-level arrival', () => {
   it.each([

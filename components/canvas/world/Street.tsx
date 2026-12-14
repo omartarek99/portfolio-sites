@@ -18,7 +18,8 @@ import {
 } from 'three'
 import { Instances, ignore } from '../Batch'
 import { state, useTour } from '@/lib/store'
-import { streetscape, palmGeometry, coachwork, baseX, baseZ, turn, type Fleet } from './streetscape'
+import StreetLife from './StreetLife'
+import { streetscape, palmGeometry, baseX, baseZ, turn, type Fleet } from './streetscape'
 import { boulevard, daylight, streetVertex, neighbourhood } from './streetShaders'
 import World from './World'
 import { building, towers, elevation } from '@/lib/building'
@@ -76,16 +77,20 @@ function contact() {
 const buildingVertex = `
 varying vec3 wp;
 varying vec3 localNormal;
+varying vec2 frontage;
+varying float design;
 void main(){
  wp=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
  localNormal=mat3(instanceMatrix)*normal;
+ vec3 scaleM=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+ frontage=vec2(abs(normal.x)>.5 ? position.z*scaleM.z : position.x*scaleM.x,wp.y);
+ design=fract(dot(instanceMatrix[3].xz,vec2(.1344,.3167)));
  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`
 
-function Street() {
+function Street({ outdoor }: { outdoor: React.RefObject<Group> }) {
   const street = useMemo(streetscape, [])
   const trees = useMemo(palmGeometry, []),
-    body = useMemo(coachwork, []),
     shade = useMemo(contact, [])
   const evening = useTour((s) => s.layers.includes('night'))
   const atmosphere = useMemo(
@@ -105,10 +110,9 @@ function Street() {
   useEffect(
     () => () => {
       trees.dispose()
-      body.dispose()
       shade.dispose()
     },
-    [trees, body, shade],
+    [trees, shade],
   )
   return (
     <>
@@ -153,9 +157,7 @@ function Street() {
           fragmentShader={`void main(){gl_FragColor=vec4(.08,.097,.154,.29);}`}
         />
       </Copies>
-      <Copies poses={street.cars} colors={street.colors} geometry={body}>
-        <meshStandardMaterial vertexColors side={DoubleSide} roughness={0.26} metalness={0.28} />
-      </Copies>
+      <StreetLife street={street} shade={shade} outdoor={outdoor} />
       <Copies poses={street.shadows} flat>
         <planeGeometry />
         <meshBasicMaterial transparent depthWrite={false} map={shade} opacity={0.73} />
@@ -182,11 +184,11 @@ export default function Streetside({ tour = false }: { tour?: boolean }) {
     const indoors = state().departure === null && z < threshold
     outdoor.current.visible = !indoors
     marine.current.visible = indoors
-  })
+  }, -1)
   return (
     <>
       <group ref={outdoor}>
-        <Street />
+        <Street outdoor={outdoor} />
       </group>
       {tour && (
         <group ref={marine}>

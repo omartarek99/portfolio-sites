@@ -171,45 +171,18 @@ export function streetscape() {
       '#8a939d',
     ][index % 8]
     const scale = 0.92 + rng() * 0.13
-    b.at(x, -0.06, z, yaw, scale)
-    cars.push([x, -0.06, z, scale, scale * (index % 3 === 0 ? 1.115 : 1), scale, yaw])
+    cars.push([x, -0.092 + 0.007 * scale, z, scale, scale, scale, yaw])
     colors.push(tint)
-    shadow(x, z, 3.6 * scale, 6.94 * scale, yaw)
-    shadow(x, z, 2.84 * scale, 5.76 * scale, yaw)
-    b.box('#101316', 0, 0.476, -2.304, 1.04, 0.325, 0.067)
-    for (const end of [-1, 1]) {
-      b.box('#ded6bd', 0, 0.474, end * 2.348, 0.426, 0.122, 0.023)
-      for (const side of [-1, 1]) {
-        const rot: [number, number, number] = [0, 0, Math.PI / 2]
-        b.add('round', '#141518', side * 0.898, 0.349, end * 1.465, 0.738, 0.23, 0.738, rot)
-        b.add('round', '#a8acaf', side * 1.02, 0.349, end * 1.465, 0.478, 0.049, 0.478, rot)
-        b.add('round', '#46464b', side * 1.05, 0.349, end * 1.465, 0.295, 0.022, 0.295, rot)
-        b.add('round', '#bdc1c5', side * 1.061, 0.349, end * 1.465, 0.114, 0.024, 0.114, rot)
-        b.add(
-          'glow',
-          end > 0 ? '#ad1009' : '#fff0c9',
-          side * 0.642,
-          0.696,
-          end * 2.288,
-          0.382,
-          0.1,
-          0.067,
-        )
-      }
-    }
-    for (const side of [-1, 1]) {
-      b.box('#293035', side * 0.875, 1.16, 0.05, 0.046, 0.552, 0.103, [0, 0, side * 0.34])
-      b.box(tint, side * 0.979, 1.046, -0.924, 0.21, 0.133, 0.23)
-      b.box('#ede5db', side * 0.956, 0.813, 0.724, 0.022, 0.039, 0.228)
-    }
   }
   // Two lanes per direction, a marked pedestrian crossing and taxi lay-bys.
   for (const side of [-1, 1]) {
     b.at(0, 0, 0)
-    for (const [a, d] of [
-      [-135, side < 0 ? 412 : 356],
-      [140, 128],
-    ]) {
+    for (const [a, d] of side < 0
+      ? [[0, 660]]
+      : [
+          [-142, 370],
+          [201, 250],
+        ]) {
       b.box('#c9c1b4', a, 0.001, 48 + side * 8.49, d, 0.158, 0.31)
     }
     for (let j = 0; j < 15; j++) {
@@ -226,24 +199,13 @@ export function streetscape() {
     }
     for (let j = 0; j < 6; j++) {
       const [x, z] = avenue(side * 6.24, [18, 37, 52, 76, 94, 129][j] + (side > 0 ? 7 : 0))
-      car(x, z, side < 0 ? turn : turn + Math.PI, j + (side < 0 ? 0 : 2))
+      car(x, z, side > 0 ? turn : turn + Math.PI, j + (side < 0 ? 0 : 2))
     }
     for (let j = 0; j < 9; j++) {
       const [x, z] = avenue(side * (32 + rng() * 8), 30 + j * 19)
       const h = 4.8 + Math.floor(rng() * 2.61) * 3.68
       structures.push([x, h / 2 - 0.07, z, 18 + rng() * 7, h, 15.4, turn])
     }
-  }
-  for (const [x, z, i] of [
-    [-69, 44, 0],
-    [-51, 46, 2],
-    [-14, 45, 3],
-    [10, 42, 4],
-    [46, 51, 5],
-    [62, 54, 6],
-    [83, 43, 7],
-  ]) {
-    car(x, z, z < 48 ? -Math.PI / 2 : Math.PI / 2, i)
   }
   for (let i = -8; i <= 8; i++) {
     const x = i * 11
@@ -256,7 +218,8 @@ export function streetscape() {
     const h = 13 + Math.pow(rng(), 2) * 64,
       x = Math.sin(a) * r,
       z = Math.cos(a) * r
-    if (z > 20 && Math.abs((x - baseX) * cos - (z - baseZ) * sin) < 72) continue
+    if (Math.abs(z - 48) < 27 || (z > 20 && Math.abs((x - baseX) * cos - (z - baseZ) * sin) < 72))
+      continue
     const w = 13 + rng() * 17
     structures.push([x, h * 0.5, z, w, h, 18, a], [x, h + 1.49, z, w * 0.64, 3, 14, a])
   }
@@ -291,6 +254,109 @@ export function streetscape() {
       const [x, z] = avenue(side * 17.5, 15 + i * 21)
       palm(x, z, 0.64 + rng() * 0.4)
     }
+  }
+  // A retail arcade and shaded footpath opposite the entrance. Keep the
+  // avenue clear for the camera and the turning lanes at the junction.
+  for (let j = 0; j < 8; j++) {
+    const x = 12 - j * 24,
+      h = [12.8, 8.3, 17.6, 13, 14.8, 20, 8.25, 16.7][j]
+    structures.push([x, h * 0.5, 79, 22.6, h, 19, 0])
+    b.at(x, 0, 69.5)
+    b.box('#bdac93', 0, 3.9, -1.32, 22.8, 0.38, 3.2)
+    b.box('#685e51', 0, 3.68, -1.32, 22.7, 0.09, 3.12)
+    for (let n = -2; n <= 2; n++) {
+      const dx = 4.69 * n
+      b.box('#c6bda6', dx, 1.86, -2.49, 0.48, 3.82, 0.48)
+      b.box('#6c6354', dx, 0.18, -2.49, 0.63, 0.54, 0.66)
+      b.add('glow', '#ffecaf', dx, 3.58, -1.1, 2.48, 0.05, 0.07)
+    }
+    if (j % 2 === 0) structures.push([x, (h + 16) * 0.5, 84, 15.6, h + 16, 12, 0])
+    for (const offset of [-6, 6]) {
+      palm(x + offset, 61.2, 0.85 + plant() * 0.23)
+      bed(x + offset + 4, 61.2, Math.PI / 2, 4.8)
+    }
+    lamp(x - 1, 58.75, Math.PI / 2)
+    shadow(x, 68.63, 36, 10.3)
+  }
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 6; k++) {
+      const x = side * (98 + k * 14)
+      palm(x, 34.4, 0.89 + plant() * 0.23)
+      bed(x - 6, 34.5, Math.PI / 2, 6.8)
+      if (k % 2 === 1) lamp(x, 38.3, -Math.PI / 2)
+    }
+    // Fine groundcover and flowering sprays break up the hedges.
+    for (const cx of [7.5, 15.8, 41.59, 51.8]) {
+      planting.at(cx * side, 0, 34.02)
+      for (let k = 0; k < 80; k++) {
+        const x = plant() * 6.27 - 3.13,
+          y = 0.58 + plant() * 0.29
+        planting.add('cone', '#687331', x, y, 0.08, 0.14, 0.39, 0.153, [0.54, 0, (plant() - 0.5) * 1.37])
+        if (k % 3 === 0)
+          planting.add('leaf', k % 2 ? '#dc7279' : '#ffcab9', x, y + 0.14, 0.15, 0.136, 0.102, 0.144)
+      }
+    }
+  }
+  // Shaded timber benches, steel collars and low path lights on the plaza.
+  for (const side of [-1, 1]) {
+    for (const cx of [6.4, 16.1, 40.65, 50.9]) {
+      const x = side * cx
+      b.at(x, 0, 34.82, 0)
+      for (const offset of [-0.87, 0.87]) {
+        b.box('#323738', offset, 0.15, 0, 0.092, 0.49, 0.57)
+        b.box('#555856', offset, 0.56, -0.256, 0.068, 0.59, 0.074)
+        b.box('#343432', offset, 0.4, 0.04, 0.08, 0.06, 0.61)
+      }
+      for (let j = 0; j < 6; j++)
+        b.box(j % 2 ? '#a77041' : '#875534', 0, 0.422, j * 0.096 - 0.224, 2.32, 0.05, 0.082)
+      for (let j = 0; j < 3; j++) b.box('#91552f', 0, 0.546 + j * 0.122, -0.268, 2.32, 0.107, 0.052)
+      shadow(x, 34.8, 4.2, 1.46)
+    }
+    for (let j = 0; j < 23; j++) {
+      const x = side * (1.8 + j * 2.45)
+      if (Math.abs(x - 28) < 4.75 || Math.abs(x - 44) < 0.89) continue
+      b.at(x, 0, 39.08)
+      b.add('round', '#414140', 0, 0.292, 0, 0.178, 0.752, 0.178)
+      b.add('round', '#b79c68', 0, 0.658, 0, 0.184, 0.053, 0.184)
+      b.add('glow', '#fff4cf', 0, 0.583, 0, 0.18, 0.056, 0.18)
+      shadow(x, 39.08, 0.56, 0.55)
+    }
+    for (const edge of [20.8, 35.2]) {
+      b.at(side * edge, 0, 31.78)
+      b.box('#40372f', 0, 0.37, 0, 1.04, 0.91, 1.06)
+      b.box('#b29668', 0, 0.81, 0, 1.08, 0.064, 1.09)
+      for (let i = 0; i < 54; i++) {
+        const a = i * 2.4,
+          r = 0.45 * plant()
+        b.add(
+          'leaf',
+          i % 3 ? '#4c652c' : '#8b9846',
+          Math.cos(a) * r,
+          0.93 + plant() * 0.39,
+          Math.sin(a) * r,
+          0.149,
+          0.82,
+          0.134,
+          [Math.sin(a) * 0.85, 0, -Math.cos(a) * 0.85],
+        )
+      }
+      shadow(side * edge, 31.78, 2.33, 2.37)
+    }
+  }
+  // Keep the road clear beyond the junction. Step back the upper floors
+  // and cap the neighbouring buildings with parapets and roof equipment.
+  const skyline = random('marina-roofs')
+  for (const [x, y, z, w, h, d, yaw] of structures) {
+    if (h < 4) continue
+    b.at(x, y + h / 2, z, yaw)
+    const setback = skyline() * 0.23 + 0.43
+    b.box('#acb3b0', 0, 0.13, 0, w + 0.34, 0.36, d + 0.31)
+    b.box('#777f80', 0, 0.98, 0, w * setback, 1.5, d * 0.57)
+    for (const end of [-1, 1]) {
+      b.box('#a8a298', 0, 0.53, end * (d * 0.5 - 0.1), w, 0.69, 0.21)
+      b.box('#e0d3b8', end * (w * 0.5 - 0.1), 0.53, 0, 0.22, 0.68, d)
+    }
+    if (h > 21) b.add('round', '#b8b6b2', w * 0.21, 3.76, 0, 0.122, 6.6, 0.122)
   }
   return { b, planting, palms, structures, shadows, cars, colors }
 }

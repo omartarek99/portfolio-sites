@@ -1,0 +1,75 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    # The site renders the sprite atlas and docs/PRIVACY.md, so a change to
+    # either should redeploy it.
+    paths:
+      - 'apps/website/**'
+      - 'packages/sprites/**'
+      - 'docs/PRIVACY.md'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; never cancel one midway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the sprite atlas
+        # The site animates from the same atlas the app ships with.
+        run: node packages/sprites/tools/pack.ts
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Build the site
+        run: pnpm --filter @bozo/website build
+        env:
+          # The download button and the GitHub links resolve from this.
+          PUBLIC_BOZO_REPOSITORY: ${{ github.repository }}
+          BOZO_SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: Browser for the tests
+        run: pnpm --filter @bozo/website exec playwright install --with-deps chromium
+
+      - name: Site tests
+        # Download resolution, the sandbox, keyboard operation, no-JS, and an
+        # axe pass at 360px and 1920px (§8).
+        run: pnpm --filter @bozo/website test
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

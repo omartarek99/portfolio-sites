@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source not '../../projects';
 @import '../styles/site.css';
 @import '../styles/kits.css';
 @import '../styles/switch.css';

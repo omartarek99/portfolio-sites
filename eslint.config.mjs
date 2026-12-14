@@ -29,6 +29,8 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     '.next/**',
+    // Other apps with their own tooling.
+    'projects/**',
     '.next-e2e/**',
     'out/**',
     'build/**',

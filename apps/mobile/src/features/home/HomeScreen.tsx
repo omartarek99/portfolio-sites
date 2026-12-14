@@ -25,7 +25,7 @@ const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
     page: { gap: 48 },
     hero: { paddingVertical: 24 },
-    heroTitle: { textAlign: 'center', fontSize: 36, lineHeight: 48 },
+    heroTitle: { textAlign: 'center' },
     section: { gap: 16 },
     center: { textAlign: 'center' },
     cta: { gap: 12 },
@@ -50,7 +50,7 @@ export default function HomeScreen() {
       <View style={s.page}>
         <View style={s.hero}>
           <Reveal>
-            <GradientTitle variant="h2" style={s.heroTitle}>
+            <GradientTitle style={s.heroTitle}>
               {t('site:hero.title')}
             </GradientTitle>
           </Reveal>

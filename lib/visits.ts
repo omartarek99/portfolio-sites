@@ -16,8 +16,8 @@ export const roomDimensions: Record<Space, [number, number, number]> = {
 
 // Eye xyz, target xyz, vertical field of view, horizontal and vertical offsets.
 export type Pose = [number, number, number, number, number, number, number, number, number]
-export const enterAt = (index: number) => (index === 0 ? 0.3 : 0.16)
-export const leaveAt = 0.865
+export const enterAt = (index: number) => (index === 0 ? 0.3 : 0.205)
+export const leaveAt = 0.815
 
 export function roomsInTower(tower: Tower) {
   const t = findTower(tower)

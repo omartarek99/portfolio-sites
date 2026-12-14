@@ -85,7 +85,11 @@ export function jumpTo(chapter: number, fromTower = false) {
   const distance = Math.abs(destination - frame.progress) * count
   const animateEntrance = chapter === 1 && frame.progress === 0
   const seconds =
-    fromTower || animateEntrance ? 3.65 : distance <= 1.4 && chapter > 0 && s.chapter > 0 ? 1.94 : 0
+    fromTower || animateEntrance
+      ? 4.45
+      : distance <= 1.4 && chapter > 0 && s.chapter > 0
+        ? 4.2 * Math.sqrt(distance)
+        : 0
   frame.go(destination, seconds)
 }
 export function enterTour(tower: Tower, chapter = 1) {

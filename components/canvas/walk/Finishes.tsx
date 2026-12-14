@@ -6,9 +6,19 @@ import { Batch, ignore, type Shape } from '../Batch'
 
 const vertex = `
 varying vec3 pos, norm, paint, localEye;
+varying vec3 modelPoint;
 void main(){
   mat4 transform = modelMatrix*instanceMatrix;
-  vec4 p = transform * vec4(position,1.);
+  modelPoint=position;
+  vec3 shaped=position;
+  #ifdef LEAF
+    // Greenery and ceramic vessels share a sphere batch.
+    if(instanceColor.g>instanceColor.r){
+      shaped.x*=1.-1.42*position.y*position.y-.38*position.y;
+      shaped.z=position.z*.28+abs(position.x)*.58+position.y*position.y*1.06;
+    }
+  #endif
+  vec4 p = transform * vec4(shaped,1.);
   mat3 basis = mat3(transform);
   norm = normalize(basis * (normal / vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]))));
   paint = instanceColor;
@@ -21,6 +31,7 @@ void main(){
 // over neighbouring slabs. The window wall and the cove are the light sources.
 const fragment = `
 varying vec3 pos, norm, paint, localEye;
+varying vec3 modelPoint;
 uniform vec3 bounds;
 uniform float day;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
@@ -51,7 +62,10 @@ void main(){
     albedo *= .77+.15*cloud-.21*exp(-vein*13.)+.052*speck;
   #elif defined(SOFT)
     vec2 yarn=sin(uv*vec2(696.,819.));
-    albedo *= .9+.2*noise(uv*15.)+.13*detail*yarn.x*yarn.y+.18*speck;
+    vec3 cut=abs(modelPoint);
+    float seam=max(min(cut.x,cut.y),max(min(cut.y,cut.z),min(cut.z,cut.x)));
+    float piping=1.-smoothstep(.001,.011+fwidth(seam),abs(seam-.4));
+    albedo *= (.938+.124*noise(uv*15.)+.13*detail*yarn.x*yarn.y+.18*speck)*(1.-.26*piping);
   #else
     albedo *= 1.+speck*.09;
   #endif
@@ -67,7 +81,8 @@ void main(){
   float sourceZ = pos.z-distanceToPane*.56;
   float opening = 1.-smoothstep(bounds.y-.26,bounds.y+.1,sourceY);
   opening *= 1.-smoothstep(bounds.z-.35,bounds.z,abs(sourceZ));
-  float bar = abs(fract((sourceZ+bounds.z)/1.84)-.5);
+  float pitch=2.*bounds.z/floor(2.*bounds.z/1.84+.5);
+  float bar = abs(fract((sourceZ+bounds.z)/pitch+.5)-.5);
   float direct = opening*smoothstep(.016,.061+distanceToPane*.009,bar);
   float sun = max(dot(n,normalize(vec3(1.,.73,-.56))),0.);
   float cove = exp(-abs(soffit)*2.9)*(.18+exp(-abs(wall-.28)*2.));
@@ -78,6 +93,9 @@ void main(){
   vec3 lighting = mix(vec3(.27,.24,.24)+up*.25,vec3(.29,.25,.214)+lightFromGlass,day)
     +lamps*(1.22-.62*day);
   vec3 color=albedo*ao*lighting;
+  // Warm bounced light just above the baseboard and beneath the coves.
+  float bounce=exp(-abs(wall)*3.8)*(exp(-abs(pos.y-.12)*5.)+.75*exp(-abs(soffit-.22)*3.8));
+  color+=albedo*vec3(.78,.41,.16)*bounce;
   float gloss=pow(max(dot(v,normalize(vec3(.68,.24,-.54))),0.),22.);
   float shine=pow(max(0.,.5+.5*sin(v.x*9.+v.z*11.)),6.);
   #ifdef BRASS
@@ -91,7 +109,13 @@ void main(){
   #elif defined(SOFT)
     color += (f*.086+.045*shine)*vec3(1.,.83,.67);
   #elif defined(LEAF)
-    color+=paint*(.12+.54*max(0.,-n.x))+vec3(.10,.13,.045)*f;
+    if(paint.g>paint.r){
+      float ribs=abs(fract(16.*(modelPoint.y-.41*abs(modelPoint.x)))-.5);
+      float midrib=1.-smoothstep(.003,.024+fwidth(modelPoint.x),abs(modelPoint.x));
+      color*=.69+.41*(modelPoint.y+.5)+.33*ribs;
+      color+=paint*vec3(.95,1.,.45)*(.27*midrib+.65*day*max(0.,-n.x));
+      color+=vec3(.072,.10,.036)*f;
+    } else color+=vec3(.21,.17,.12)*gloss;
   #else
     color += vec3(.07,.052,.035)*(f+gloss);
   #endif

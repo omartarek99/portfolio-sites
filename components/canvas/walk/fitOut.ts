@@ -57,9 +57,11 @@ export function fitOut(space: Space, tower: Tower) {
   const rod = (x: number, z: number, base: number, top: number, r = 0.016, c = brass) =>
     add('round', c, x, (base + top) / 2, z, r, top - base, r)
   function lamp(x: number, z: number, y: number, r = 0.15) {
+    rod(x, z, h - 0.045, h, 0.115, ink)
     rod(x, z, y, h, 0.012, ink)
     rod(x, z, y + r * 0.63, y + r * 1.28, r * 0.68, brass)
     add('bulb', '#ffdb94', x, y, z, r * 2, r * 2, r * 2)
+    rod(x, z, y - 0.99 * r, y - 0.92 * r, r * 0.69, brass)
   }
   function line(x: number, z: number, y: number, length: number) {
     for (const i of [-1, 1]) rod(x, z + i * length * 0.4, y, h, 0.012, ink)
@@ -125,6 +127,12 @@ export function fitOut(space: Space, tower: Tower) {
     rod(0, 0, 0.02, 0.068, 0.48, dark)
     rod(0, 0, 0.055, 0.082, 0.46, brass)
     rod(0, 0, 0.065, a, 0.068, ink)
+    rod(0, 0, 0.067, 0.088, 0.158, brass)
+    if (tall) {
+      box(brass, 0, 0.305, -0.19, 0.408, 0.026, 0.026)
+      for (const side of [-1, 1]) box(brass, side * 0.19, 0.305, -0.08, 0.024, 0.026, 0.244)
+      box(brass, 0, 0.305, 0.027, 0.408, 0.026, 0.026)
+    }
     add('soft', finish, 0, a, 0, 0.55, 0.132, 0.52)
     add('soft', finish, 0, a + 0.25, 0.219, 0.554, 0.54, 0.106, [-0.13, 0, 0])
     for (const i of [-1, 1]) {
@@ -138,7 +146,9 @@ export function fitOut(space: Space, tower: Tower) {
     rod(x, z, y, y + 0.016, 0.169, ivory)
     rod(x, z, y + 0.015, y + 0.107, 0.108, ivory)
     rod(x, z, y + 0.107, y + 0.11, 0.083, walnut)
-    box(white, x + 0.059, y + 0.064, z, 0.045, 0.039, 0.02)
+    for (const edge of [-1, 1]) box(white, x + 0.067, y + 0.062 + edge * 0.024, z, 0.039, 0.011, 0.013)
+    box(white, x + 0.083, y + 0.062, z, 0.011, 0.053, 0.013)
+    rod(x, z, y + 0.11, y + 0.111, 0.048, '#b67c49')
   }
   function table(x: number, z: number, wide = 0.86, top = 0.752) {
     rod(x, z, 0.02, 0.077, wide * 0.56, ink)
@@ -153,6 +163,7 @@ export function fitOut(space: Space, tower: Tower) {
       const size = 0.16 + rand() * 0.16
       box([sand, ivory, accent, ink, walnut][i % 5], x + i * 0.055, y + size * 0.5, z, 0.05, size, 0.17)
       box(gold, x + i * 0.055, y + 0.04, z + 0.087, 0.042, 0.006, 0.004)
+      if (i % 2 === 0) box(sand, x + i * 0.055, y + size - 0.056, z + 0.087, 0.028, 0.028, 0.004)
     }
   }
   function shelves(x: number, z: number, cols: number, yaw = 0) {
@@ -170,6 +181,19 @@ export function fitOut(space: Space, tower: Tower) {
         if ((i + j) % 3 === 1) {
           add('leaf', sand, xx, y + 0.16, 0.24, 0.35, 0.32, 0.29)
           rod(xx, 0.24, y + 0.22, y + 0.36, 0.135, ivory)
+        } else if ((i * 2 + j) % 5 === 0) {
+          for (let k = 0; k < 4; k++)
+            box(
+              [accent, sand, walnut, ivory][k],
+              xx - 0.18 + k * 0.013,
+              y + 0.044 + k * 0.055,
+              0.25,
+              0.425,
+              0.052,
+              0.237,
+              0.07 * k,
+            )
+          rod(xx + 0.23, 0.22, y + 0.017, y + 0.295, 0.174, brass)
         } else {
           books(xx - 0.43, y + 0.019, 0.21, 5 + Math.floor(rand() * 6))
           if (j % 2) rod(xx + 0.32, 0.211, y + 0.02, y + 0.24, 0.16, brass)
@@ -306,6 +330,10 @@ export function fitOut(space: Space, tower: Tower) {
     chair(0, -6.45, Math.PI, ink)
     monitor(-0.53, -5.21, Math.PI)
     drink(0.84, 0.818, -5)
+    box('#302626', 0.34, 0.814, -5.31, 0.76, 0.008, 0.41)
+    box(sand, 0.49, 0.827, -5.27, 0.227, 0.018, 0.298, -0.09)
+    box('#fcf2dc', 0.49, 0.838, -5.27, 0.209, 0.007, 0.28, -0.09)
+    add('brass', gold, 0.295, 0.828, -5.254, 0.011, 0.011, 0.158, -0.22)
     line(0, -5.29, 2.53, 2.38)
     plant(2.02, -6.72)
     sign('LUSAIL', -w + 0.1, 1.76, -3.8, 2.27, Math.PI / 2, 'print')
@@ -363,6 +391,15 @@ export function fitOut(space: Space, tower: Tower) {
       if (i % 3 === 0) {
         box(ink, -2.09, 1.369, z, 0.431, 0.541, 0.648)
         add('brass', brass, -1.86, 1.503, z, 0.096, 0.178, 0.613)
+        box('#343235', -1.823, 1.158, z, 0.17, 0.05, 0.617)
+        for (const side of [-1, 1]) {
+          const head = z + side * 0.148
+          rod(-1.815, head, 1.364, 1.42, 0.093, brass)
+          box(ink, -1.715, 1.376, head, 0.175, 0.035, 0.035)
+          drink(-1.82, 1.184, head)
+          for (let k = 0; k < 3; k++)
+            rod(-2.081, head, 1.642 + k * 0.048, 1.714 + k * 0.048, 0.115, ivory)
+        }
       } else drink(-1.759, 1.117, z)
     }
     for (let i = 0; i < 7; i++) {

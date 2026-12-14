@@ -7,8 +7,8 @@ import { walkPath } from './paths'
 // Progress is expressed in rooms. Whole numbers after 0 are the midpoints
 // of the lifts between floors, where both openings can be seen together.
 type Key = { at: number; pose: Pose }
-export const insideAt = (i: number) => (i === 0 ? 0.41 : 0.26)
-export const walkEnd = 0.735
+export const insideAt = (i: number) => (i === 0 ? 0.415 : 0.335)
+export const walkEnd = 0.635
 export const titleAt = 0.036
 
 export function flight(
@@ -66,7 +66,7 @@ export function flight(
     if (tower === 'A') key(0.176, 11, 6.38, 55, x, 5.82, 20, compact ? 64 : 49, 0, 0)
   }
   key(0.202, x - 3.9, 4.62, 52, x, 3.19, 21, compact ? 62 : 43, 0, 0)
-  key(0.25, x - 0.68, 2.65, 33.6, x, 2.44, 19, compact ? 68 : 46, 0, 0)
+  key(0.243, x - 0.68, 2.65, 33.6, x, 2.44, 19, compact ? 68 : 46, 0, 0)
   const eye = new Vector3(),
     target = new Vector3()
   rooms.forEach((r, i) => {
@@ -89,30 +89,91 @@ export function flight(
         0,
       )
     }
+    const door = enterAt(i)
+    // Let the eye level out and the lens settle before crossing the glass.
+    // Use the same side of the facade for both halves of each rising arc.
+    const side = i % 2 ? 1 : -1
     if (i > 0) {
-      key(i + 0.091, x - 1.2, y + 2.23, front + 12.6, x, y + 1.87, front - 3, compact ? 68 : 46, 0, 0)
+      key(
+        i + 0.084,
+        x + side * 2.8,
+        y + 1.95,
+        front + 10.2,
+        x,
+        y + 1.69,
+        front - 3,
+        compact ? 72 : 48,
+        0,
+        0,
+      )
     }
-    key(i + enterAt(i), x, y + 1.67, front, x, y + 1.61, center - 1, roomFov, 0, 0)
-    for (let j = 0; j <= 8; j++) enter(at + ((end - at) * j) / 8, j / 8)
+    key(
+      i + door - (i ? 0.064 : 0.031),
+      x + side * 0.38,
+      y + 1.73,
+      front + 2.05,
+      x,
+      y + 1.61,
+      center - 1,
+      roomFov - 1,
+      0,
+      0,
+    )
+    key(i + door, x, y + 1.67, front, x, y + 1.61, center - 1, roomFov, 0, 0)
+    // A short, straight dolly through the threshold before the lateral
+    // pan. Shallow rooms such as the boardroom need less forward travel.
+    walkPath(r.space, 0, eye, target)
+    const step = Math.min(0.61, (r.d - eye.z) * 0.42)
+    key(
+      i + door + 0.041,
+      x + eye.x * 0.1,
+      y + 1.64,
+      front - step,
+      x + target.x * 0.13,
+      y + 1.57,
+      center - 1,
+      roomFov,
+      0,
+      0,
+    )
+    for (let j = 0; j <= 12; j++) {
+      const u = j / 12
+      // Match the incoming pace, then ease to a stop at the far end.
+      enter(at + (end - at) * u, u + u * u * (1 - u))
+    }
     if (last) return
     // Back out on the same clear aisle, looking into the room. Then swing
     // away from the wall before ascending and meeting the following window.
-    for (let j = 1; j <= 5; j++) enter(end + (0.084 * j) / 5, 1 - j / 5)
+    for (let j = 1; j <= 10; j++) {
+      const u = j / 10
+      enter(end + 0.124 * u, 1 - u * u * (2 - u))
+    }
     key(i + leaveAt, x + 0.22, y + 1.68, front, x, y + 1.58, center - 0.8, roomFov, 0, 0)
     const next = rooms[i + 1],
       lift = next.y - y
-    key(i + 0.911, x + 1.4, y + 2.3, front + 12.6, x, y + 1.97, front - 3, compact ? 68 : 46, 0, 0)
+    key(
+      i + 0.915,
+      x - side * 2.8,
+      y + 2.35,
+      front + 10.2,
+      x,
+      y + 1.92,
+      front - 3,
+      compact ? 72 : 48,
+      0,
+      0,
+    )
     const mid = (x + next.x) * 0.5,
       orbit = i % 2 === 0 ? 1 : -1
     key(
       i + 1,
-      mid + orbit * (7 + lift * 0.14),
-      y + lift * 0.5 + 3,
-      Math.max(front, next.front) + 16 + lift * 0.78,
+      mid + orbit * (5 + lift * 0.095),
+      y + lift * 0.5 + 1.85,
+      Math.max(front, next.front) + 15.5 + lift * 0.37,
       mid,
       y + lift * 0.5 + 1.7,
       (front + next.front) * 0.5,
-      compact ? 64 : 51,
+      compact ? 70 : 53,
       0,
       0,
     )

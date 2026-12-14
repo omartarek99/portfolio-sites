@@ -318,6 +318,41 @@ test('the live exterior travels through the door and back on the same canvas', a
   expect(await surface?.evaluate((node) => node === document.querySelector('.world canvas'))).toBe(true)
 })
 
+test('a fast scroll between floors shows the ascent and the approach in both directions', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  const main = page.locator('main')
+  await expect(main).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
+  const travel = async (position: number) =>
+    page.evaluate((pos) => {
+      const length = document.getElementById('travel')!.offsetHeight - innerHeight - 160
+      window.scrollTo(0, 160 + (length * pos) / 6)
+    }, position)
+  await travel(0.51)
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'inside')
+  await page.evaluate(() => {
+    const root = document.documentElement
+    const phases: string[] = []
+    const observer = new MutationObserver(() => {
+      phases.push(root.dataset.flight!)
+      root.dataset.testTrip = phases.join(' ')
+    })
+    observer.observe(root, { attributes: true, attributeFilter: ['data-flight'] })
+  })
+  await travel(1.51)
+  await expect(main).toHaveAttribute('data-space', 'office-vip')
+  await expect(page.locator('html')).toHaveAttribute('data-test-trip', 'leaving approach inside')
+  await travel(0.51)
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-test-trip',
+    'leaving approach inside approach leaving inside',
+  )
+  await expect(main).toHaveAttribute('data-space', 'lobby-main')
+  await expect(main).toHaveAttribute('data-render', 'webgl')
+})
+
 test('a fractional pixel beyond the title stays on the title until the next scroll', async ({
   page,
 }) => {

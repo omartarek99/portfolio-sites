@@ -32,10 +32,9 @@ export function timeline(reduced: boolean) {
   let caption = -1
   let controls: boolean | undefined
   const clamp = (x: number) => Math.max(0, Math.min(1, x))
-  const render = () => {
+  const render = (y = scrollPosition()) => {
     const s = state()
     if (s.mode !== 'cinematic') return
-    const y = scrollPosition()
     const after = clamp((y - endOfTour) / viewport)
     if (lastAfter !== after) {
       lastAfter = after
@@ -62,7 +61,10 @@ export function timeline(reduced: boolean) {
     const approach = enterAt(chapter - 1)
     const atWindow = u >= approach && (chapter === count || u <= leaveAt)
     const mix =
-      instant || (u >= (chapter === 1 ? 0.045 : 0.08) && (chapter === count || u <= 0.95)) ? 1 : 0
+      instant ||
+      (u >= (chapter === 1 ? 0.045 : approach - 0.045) && (chapter === count || u <= leaveAt + 0.026))
+        ? 1
+        : 0
     if (mix !== caption) {
       caption = mix
       main.style.setProperty('--caption', String(mix))
@@ -84,9 +86,54 @@ export function timeline(reduced: boolean) {
             : 'leaving'
     if (root.dataset.flight !== phase) root.dataset.flight = phase
   }
+  // Wheel bursts and touch inertia can span an entire doorway in a frame.
+  // Follow the scroll position on a bounded clock. The camera, captions
+  // and mounted rooms always advance together, even on the reverse trip.
+  let followId = 0
+  let lastTime = 0
+  let target = 0
+  const stopFollowing = () => {
+    cancelAnimationFrame(followId)
+    followId = 0
+  }
+  const follow = (now: number) => {
+    followId = 0
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000))
+    lastTime = now
+    const span = endOfTour - lead
+    const count = itinerary(state().tower).length
+    const current = frame.progress * span
+    const gap = target - lead - current
+    if (Math.abs(gap) < 0.35) {
+      render(target)
+      return
+    }
+    const room = frame.progress * count
+    const distance = Math.abs((room % 1) - enterAt(Math.floor(room)))
+    const speed = 0.32 + 0.38 * clamp(distance / 0.14)
+    // Keep large intentional skips responsive. A single small gesture
+    // travels at the slower threshold speed regardless of refresh rate.
+    const limit = Math.max((speed * span) / count, Math.abs(gap) * 1.8)
+    const step = Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 18)), limit * dt)
+    render(lead + current + Math.sign(gap) * step)
+    followId = requestAnimationFrame(follow)
+  }
+  const scrub = () => {
+    const s = state()
+    if (s.mode !== 'cinematic' || s.modal || s.playing) return
+    target = scrollPosition()
+    if (reduced || s.render !== 'webgl' || target <= lead || target >= endOfTour || lastAfter > 0) {
+      stopFollowing()
+      render(target)
+    } else if (!followId && Math.abs(target - lead - frame.progress * (endOfTour - lead)) > 0.5) {
+      lastTime = performance.now()
+      followId = requestAnimationFrame(follow)
+    }
+  }
   // Measure only when the scroll track or viewport changes. In particular,
   // the height of the photo gallery never changes a room's position.
   const measure = () => {
+    stopFollowing()
     viewport = innerHeight
     endOfTour = travel.offsetHeight - viewport
     render()
@@ -97,9 +144,11 @@ export function timeline(reduced: boolean) {
   let auto: ReturnType<typeof arrive> | undefined
   let flight: { kill(): void } | undefined
   const jumpToY = (top: number) => {
+    stopFollowing()
     if (lenis) lenis.scrollTo(top, { force: true, immediate: true })
     else window.scrollTo(0, top)
-    render()
+    // Preserve subpixel progress during slow programmed dolly shots.
+    render(top)
   }
   const jump = (p: number) => jumpToY(lead + p * (endOfTour - lead))
   let revealing = false
@@ -144,7 +193,7 @@ export function timeline(reduced: boolean) {
     auto = arrive(
       from,
       1,
-      (1 - from) * itinerary(state().tower).length * 8,
+      (1 - from) * itinerary(state().tower).length * 11.5,
       (p) => {
         jump(p)
         if (p === 1) {
@@ -159,10 +208,17 @@ export function timeline(reduced: boolean) {
   const playback = useTour.subscribe((s) => s.playing, play)
   // A GPU failure can switch to stills while the camera is on the approach.
   // Update the caption and floor actions even if the visitor has stopped.
-  const renderer = useTour.subscribe((s) => s.render, render)
+  const renderer = useTour.subscribe(
+    (s) => s.render,
+    () => {
+      stopFollowing()
+      render()
+    },
+  )
   const lock = (locked: boolean) => {
     document.body.classList.toggle('locked', locked)
     if (locked) {
+      stopFollowing()
       if (state().mode !== 'cinematic') {
         main.inert = false
         main.style.opacity = ''
@@ -286,10 +342,10 @@ export function timeline(reduced: boolean) {
   // Sample a smoothed wheel step on the frame that writes it. Native
   // touch, history and keyboard scrolling still come through scroll.
   const onStep = () => {
-    if (lenis?.isScrolling === 'smooth') render()
+    if (lenis?.isScrolling === 'smooth') scrub()
   }
   const onScroll = () => {
-    if (lenis?.isScrolling !== 'smooth') render()
+    if (lenis?.isScrolling !== 'smooth') scrub()
   }
   lenis?.on('scroll', onStep)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -303,6 +359,7 @@ export function timeline(reduced: boolean) {
     window.removeEventListener('touchend', touchEnd, true)
     window.removeEventListener('touchcancel', cancelTouch, true)
     lenis?.off('scroll', onStep)
+    stopFollowing()
     window.removeEventListener('scroll', onScroll)
     auto?.kill()
     flight?.kill()

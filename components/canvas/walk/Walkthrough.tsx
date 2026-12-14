@@ -20,6 +20,7 @@ import { envelope } from '../tower/terraces'
 import Streetside from '../world/Street'
 import { fitOut, type Sign } from './fitOut'
 import { Finishes } from './Finishes'
+import { FloorFinish, sunlight } from './FloorFinish'
 import { ignore } from '../Batch'
 
 function texture(width: number, height: number, draw: (c: CanvasRenderingContext2D) => void) {
@@ -154,20 +155,7 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean, l
     if (dark) {
       c.fillStyle = 'rgba(12,19,40,.36)'
       c.fillRect(-w, -d, w * 2, d * 2)
-    } else {
-      c.save()
-      // Match the direction of the projected mullion shadows on furniture.
-      c.transform(1, 0.56, 0, 1, 0, -w * 0.56)
-      const reach = fit.dimensions[1] / 0.73
-      const sun = c.createLinearGradient(w - reach, 0, w, 0)
-      sun.addColorStop(0, '#fffdfa00')
-      sun.addColorStop(0.08, '#fff9e283')
-      sun.addColorStop(0.9, '#fffbe7ac')
-      sun.addColorStop(1, '#e3f3fa66')
-      c.fillStyle = sun
-      for (let z = -d; z < d; z += 1.84) c.fillRect(w - reach, z - 0.84, reach, 1.68)
-      c.restore()
-    }
+    } else sunlight(c, fit)
     for (const [x, z, rx, rz, opacity] of fit.shadows) {
       c.save()
       c.translate(x, z)
@@ -253,7 +241,7 @@ function Entrance({ room }: { room: Visit }) {
 }
 
 const FurnishedRoom = memo(function FurnishedRoom({ room }: { room: Visit }) {
-  const { space, tower, x, y, center, w, d } = room
+  const { space, tower, x, y, center } = room
   const fit = useMemo(() => fitOut(space, tower), [space, tower])
   const carpet = space === 'boardroom' || space === 'business-lounge' || space === 'office-standard'
   const dark = useTour((s) => s.layers.includes('night'))
@@ -270,10 +258,7 @@ const FurnishedRoom = memo(function FurnishedRoom({ room }: { room: Visit }) {
   return (
     <group ref={ref} position={[x, y, center]}>
       <Finishes batch={fit.batch} dimensions={fit.dimensions} />
-      <mesh rotation-x={-Math.PI / 2} raycast={ignore}>
-        <planeGeometry args={[2 * w, 2 * d]} />
-        <meshBasicMaterial map={map} toneMapped={false} />
-      </mesh>
+      <FloorFinish room={room} map={map} dark={dark} carpet={carpet} />
       {fit.signs.map((sign, i) => (
         <Inlay sign={sign} key={space + i} />
       ))}

@@ -52,6 +52,20 @@ for (const tower of ['A', 'B'] as const) {
         expect(path(t)).toEqual(crossing)
       }
     })
+    it('brakes before every doorway and crosses it with a settled lens', () => {
+      const sample = flight(tower, 1440, 900)
+      const displacement = (at: number) => {
+        const a = new Vector3().fromArray(sample(at))
+        return a.distanceTo(new Vector3().fromArray(sample(at + 0.012)))
+      }
+      for (const [i] of route.entries()) {
+        const door = i + enterAt(i)
+        expect(displacement(door)).toBeLessThan(0.5 * displacement(door - 0.055))
+        expect(displacement(door)).toBeGreaterThan(0)
+        const lens = sample(door)[6]
+        expect(sample(door + 0.03)[6]).toBeCloseTo(lens, 2)
+      }
+    })
     it('starts at the selected orbit and joins the same path without cutting through a tower', () => {
       const rear: Pose = [-45, 127, -205, 0, 74, 0, 45, -0.087, -0.018]
       const sample = flight(tower, 1400, 800, false, rear)

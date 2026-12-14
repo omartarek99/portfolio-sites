@@ -4,6 +4,8 @@ A bilingual architectural tour built with Next.js 15, React Three Fiber and Thre
 
 ![The opening view](docs/arrival.webp)
 
+The opening view looks up from street level. Scroll to bring the entrances into view and move through the doors. To refresh the street previews after changing the exterior or camera, run `node tests/e2e/capture-rooms.mjs overview overview-tall overview-small overview-phone` with the site running on port 3187. This leaves the room previews untouched.
+
 ## Run locally
 
 Use Node.js 22.12 or newer and npm. Development and production share the same data validation step.

@@ -17,6 +17,7 @@ import { ignore } from '../Batch'
 import { night } from '../world/World'
 import { slab } from './slab'
 import { envelope } from './terraces'
+import { upperLevels } from './exteriorLight'
 
 // One tile of interlocking eight-point rosettes. Mipmaps preserve the fine
 // outlines at a distance without thousands of separate screen meshes.
@@ -37,11 +38,11 @@ function fretwork() {
       else g.lineTo(xx, yy)
     }
     g.closePath()
-    g.lineWidth = 7
+    g.lineWidth = 10
     g.stroke()
     g.save()
     g.translate(x, y)
-    g.lineWidth = 3.7
+    g.lineWidth = 6
     for (let j = 0; j < 2; j++) {
       g.strokeRect(-r * 0.39, -r * 0.39, r * 0.78, r * 0.78)
       g.rotate(Math.PI / 4)
@@ -52,16 +53,18 @@ function fretwork() {
   for (const x of [0, 256]) for (const y of [0, 256]) rosette(x, y, 92)
   const map = new CanvasTexture(c)
   map.wrapS = map.wrapT = RepeatWrapping
-  map.anisotropy = 4
+  map.anisotropy = 8
   return map
 }
 
 const vertex = `
 #include <clipping_planes_pars_vertex>
 varying vec3 point,face;
+varying vec2 panel;
 void main(){
  vec4 p=modelMatrix*vec4(position,1.);
  point=p.xyz;
+ panel=uv;
  face=mat3(modelMatrix)*normal;
  vec4 mvPosition=viewMatrix*p;
  gl_Position=projectionMatrix*mvPosition;
@@ -71,6 +74,7 @@ void main(){
 const fragment = `
 #include <clipping_planes_pars_fragment>
 varying vec3 point,face;
+varying vec2 panel;
 uniform float dusk,front,base,storey,origin;
 uniform vec4 bays[BAY_COUNT];
 uniform sampler2D skyMap,screenMap;
@@ -83,6 +87,9 @@ float edge(float x,float width){
  float aa=min(.25,fwidth(x)*.55)+.001;
  return 1.-smoothstep(width-aa,width+aa,abs(fract(x+.5)-.5));
 }
+#ifndef PODIUM
+ ${upperLevels}
+#endif
 void main(){
  #include <clipping_planes_fragment>
  // These world-space apertures are shared with the camera and interior.
@@ -91,15 +98,12 @@ void main(){
     if(point.x>b.x&&point.x<b.y&&point.y>b.z&&point.y<b.w)discard;
  }
  vec3 n=normalize(face),view=normalize(cameraPosition-point);
- vec3 tangent=vec3(n.z,0.,-n.x);
- float s=abs(n.z)>.7?point.x-origin:point.z;
  float row=(point.y-base)/storey;
  #ifdef PODIUM
-   row=point.y<base?point.y/base:1.+row;
-   float column=s/2.5;
- #else
-   float column=s/1.56;
- #endif
+ vec3 tangent=vec3(n.z,0.,-n.x);
+ float s=abs(n.z)>.7?point.x-origin:point.z;
+ row=point.y<base?point.y/base:1.+row;
+ float column=s/2.5;
  vec2 cell=floor(vec2(column,row));
  float a=seed(cell+31.+origin), b=seed(vec2(floor(column*.5),cell.y+25.));
  vec2 uv=fract(vec2(column,row));
@@ -120,10 +124,7 @@ void main(){
  float shelf=step(roomUV.y, .21+.065*seed(floor(vec2(column*2.,row))));
  float strip=1.-smoothstep(.008,.026,abs(roomUV.y-.74));
  float blind=step(.47,b)*step(.27+.29*a,uv.y)*(1.-edge(uv.y*14.,.091));
- float lamps=step(.67-.18*dusk,b);
- #ifdef PODIUM
-   lamps=.68+.23*b;
- #endif
+ float lamps=.68+.23*b;
  vec3 inside=vec3(.016,.023,.033)+(.18+.68*a)*(.32+.68*lamps)*vec3(.156,.094,.051);
  inside*=1.-ceiling*.61-.42*shelf;
  inside+=vec3(.98,.51,.18)*lamps*(.34*strip+.17*blind+.06)*(1.-.56*shelf);
@@ -135,23 +136,12 @@ void main(){
  float upright=edge(column,.034), reveal=edge(column-.034,.011);
  color=mix(color,vec3(.031,.032,.036),upright);
  color+=vec3(.32,.25,.195)*reveal*sideLight*.7;
- #ifndef PODIUM
-   float bay=(s+13.2)/3.3;
-   float panel=1.-step(.5,fract((floor(bay)+floor((row)/4.)*2.+step(0.,origin)*2.)/6.));
-   panel*=1.-smoothstep(12.98,13.23,abs(s));
-   vec2 uvScreen=vec2(s,point.y)/.78;
-   float cut=texture2D(screenMap,uvScreen).a;
-   float shade=texture2D(screenMap,uvScreen+vec2(.063,.084)).a;
-   float surround=max(edge(bay,.017),edge(uv.y+.13,.016));
-   float shadow=1.-.52*smoothstep(.52,.84,uv.y);
-   vec3 finish=vec3(.93,.897,.84)*(.48+.52*sideLight)*(1.-dusk*.72);
-   color=mix(color*(1.-panel*(.32+.51*shade)),finish,panel*max(cut,surround));
-   color*=shadow*(.6+.4*smoothstep(.04,.17,uv.y));
- #else
-   color*=.81+.19*smoothstep(.08,.24,uv.y);
-   color=mix(color,vec3(.072,.062,.054),edge(uv.y*2.,.012));
- #endif
+ color*=.81+.19*smoothstep(.08,.24,uv.y);
+ color=mix(color,vec3(.072,.062,.054),edge(uv.y*2.,.012));
  if(abs(n.y)>.9)color=vec3(.056,.061,.065);
+ #else
+ vec3 color=wall(n,view,row);
+ #endif
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>

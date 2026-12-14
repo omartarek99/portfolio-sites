@@ -115,7 +115,7 @@ function Street() {
     <>
       <directionalLight color="#fff1d8" intensity={evening ? 0.2 : 2.06} position={[-29, 31, 70]} />
       <hemisphereLight args={['#cbdfff', '#f8ddba', evening ? 0.1 : 0.54]} />
-      <mesh raycast={ignore} renderOrder={-3}>
+      <mesh raycast={ignore} renderOrder={3}>
         <sphereGeometry args={[1650, 48, 24]} />
         <shaderMaterial
           side={BackSide}

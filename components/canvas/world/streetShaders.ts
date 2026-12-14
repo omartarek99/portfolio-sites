@@ -5,29 +5,6 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`
 
-export const daylight = `
-varying vec3 wp;
-uniform sampler2D environment;
-uniform float night;
-void main(){
- vec3 d=normalize(wp-cameraPosition);
- float h=clamp(d.y,0.,1.);
- float u=fract(.55+atan(d.x,-d.z)*.159155);
- vec2 sampleAt=vec2(u,.521+asin(h)*.31831);
- vec3 hdr=texture2D(environment,sampleAt).rgb;
- vec3 color=pow(max(vec3(.001),hdr),vec3(1.04))*.33*vec3(.87,.93,1.13);
- color*=mix(vec3(1.54,1.,.84),vec3(.61,.83,1.),smoothstep(.06,.84,h));
- float glow=pow(max(0.,dot(d,normalize(vec3(.32,.14,-1.)))),8.);
- color=mix(color,color*vec3(1.43,1.13,.91)+vec3(.36,.166,.043),glow);
- vec3 haze=mix(vec3(1.3,.8,.53),vec3(2.12,1.18,.51),glow);
- color=mix(haze,color,smoothstep(-.03,.21,h));
- vec3 blue=mix(vec3(.056,.083,.17),vec3(.005,.013,.05),smoothstep(.0,.6,h));
- color=mix(color,blue*(.68+.32*min(vec3(1.),hdr)),night);
- gl_FragColor=vec4(color,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
-}`
-
 const grain = `
 float hash(vec2 p){
  vec3 p3=fract(p.xyx*.1031);
@@ -43,6 +20,48 @@ float line(float n,float width){
  return 1.-smoothstep(width-a,width+a,abs(n));
 }
 `
+
+export const daylight = `
+varying vec3 wp;
+uniform sampler2D environment;
+uniform float night;
+${grain}
+// Sunlit tufts high above the HDR horizon. Sample a common horizontal
+// cloud layer in world directions so the sky stays put while turning.
+float cloud(vec2 p){
+ float density=0., weight=.48;
+ for(int i=0;i<7;i++){
+    density+=weight*noise(p);
+    p=mat2(1.64,-1.2,1.2,1.64)*p+vec2(8.81,3.52);
+    weight*=.521;
+ }
+ return density;
+}
+void main(){
+ vec3 d=normalize(wp-cameraPosition);
+ float h=clamp(d.y,0.,1.);
+ // Lift the scattered cloud bank into the upward-facing lens. Keep the
+ // sun behind the west elevation rather than directly above the road.
+ float u=fract(.05+atan(d.x,-d.z)*.159155);
+ vec2 sampleAt=vec2(u,.511+asin(h)*.098+.17*pow(h,8.));
+ vec3 hdr=texture2D(environment,sampleAt).rgb;
+ vec3 color=pow(max(vec3(.001),hdr),vec3(1.19))*.284;
+ color*=mix(vec3(1.46,1.07,.98),vec3(1.13,.9,1.01),smoothstep(.12,.74,h));
+ float glow=pow(max(0.,dot(d,normalize(vec3(.386,.255,-1.)))),12.);
+ vec2 p=d.xz/(.13+h)*4.5+vec2(4.7,-13.4);
+ float amount=cloud(p);
+ float edge=clamp(.5+2.7*(amount-noise(p+vec2(.17,-.14))),0.,1.);
+ vec3 shade=mix(vec3(.39,.394,.45),vec3(1.48,1.19,.941),edge);
+ color=mix(color,shade,smoothstep(.423,.628,amount)*.81*smoothstep(.12,.29,h));
+ color+=vec3(.57,.296,.11)*glow;
+ vec3 haze=mix(vec3(1.3,.8,.53),vec3(2.12,1.18,.51),glow);
+ color=mix(haze,color,smoothstep(-.015,.17,h));
+ vec3 blue=mix(vec3(.056,.083,.17),vec3(.005,.013,.05),smoothstep(.0,.6,h));
+ color=mix(color,blue*(.68+.32*min(vec3(1.),hdr)),night);
+ gl_FragColor=vec4(color,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`
 
 export const boulevard = `
 varying vec3 wp;

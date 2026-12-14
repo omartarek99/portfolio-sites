@@ -1,12 +1,46 @@
 import { describe, it, expect } from 'vitest'
-import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
-import { towers } from '@/lib/building'
+import { DoubleSide, Mesh, MeshBasicMaterial, PerspectiveCamera, Raycaster, Vector3 } from 'three'
+import { height, towers } from '@/lib/building'
 import { visits, enterAt } from '@/lib/visits'
 import { flight } from '@/components/canvas/camera/flight'
 import { buildSkin, envelope, tierAt } from '@/components/canvas/tower/terraces'
 import { streetscape } from '@/components/canvas/world/streetscape'
 
 const street = streetscape()
+
+describe('street-level arrival', () => {
+  it.each([
+    [1440, 900],
+    [1920, 1080],
+    [820, 720],
+    [672, 610],
+    [375, 812],
+  ])('looks up at both façades and keeps the red crown in frame at %ix%i', (w, h) => {
+    for (const rtl of [false, true]) {
+      const [x, y, z, tx, ty, tz, fov, ox, oy] = flight('A', w, h, rtl)(0)
+      const camera = new PerspectiveCamera(fov, w / h, 0.05, 2800)
+      camera.position.set(x, y, z)
+      camera.setViewOffset(w, h, ox * w, oy * h, w, h)
+      camera.lookAt(tx, ty, tz)
+      camera.updateMatrixWorld()
+      expect(y).toBeGreaterThan(1.45)
+      expect(y).toBeLessThan(1.85)
+      expect(camera.getWorldDirection(new Vector3()).y).toBeGreaterThan(0.3)
+      for (const t of towers) {
+        const shell = envelope(t)
+        const center = new Vector3(shell.x, height(t) * 0.6, shell.z).project(camera)
+        expect(Math.abs(center.x)).toBeLessThan(0.9)
+        expect(Math.abs(center.y)).toBeLessThan(0.9)
+      }
+      const b = envelope(towers[1])
+      const crown = new Vector3(b.x - b.width / 2, height(towers[1]) + 4.4, b.z + b.depth / 2).project(
+        camera,
+      )
+      expect(crown.y).toBeGreaterThan(0.42)
+      expect(crown.y).toBeLessThan(0.92)
+    }
+  })
+})
 
 for (const tower of towers) {
   describe(tower.label.en + ' exterior', () => {
@@ -35,6 +69,7 @@ for (const tower of towers) {
       material.dispose()
       skin.glass.dispose()
       skin.concrete.dispose()
+      skin.foliage.dispose()
     })
     it.each([
       [1440, 900],

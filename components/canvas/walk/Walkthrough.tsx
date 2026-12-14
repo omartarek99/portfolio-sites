@@ -256,7 +256,7 @@ export default function Walkthrough() {
     const progress = reduced ? (chapter ? chapter - 1 + 0.51 : 0) : frame.progress * route.length
     const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
     const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
-    cam.position.set(x + frame.parallax[0] * 4 * pan, y - frame.parallax[1] * 1.6 * pan, z)
+    cam.position.set(x + frame.parallax[0] * 1.8 * pan, y - frame.parallax[1] * 0.22 * pan, z)
     cam.fov = fov
     cam.setViewOffset(
       size.width,

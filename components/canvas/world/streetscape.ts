@@ -2,7 +2,7 @@ import { BufferGeometry, Color, Float32BufferAttribute, Vector3 } from 'three'
 import { random } from '@/lib/procedural/rng'
 import { Batch } from '../Batch'
 
-export const turn = -0.55,
+export const turn = -Math.atan2(80, 68),
   baseX = -28,
   baseZ = 56
 const cos = Math.cos(turn),
@@ -216,7 +216,8 @@ export function streetscape() {
       const [x, z] = avenue(side * 8.49, 19 + 12 * j)
       b.at(x, 0, z, turn)
       b.box('#d0c7b8', 0, 0.01, 0, 0.33, 0.195, 11.99)
-      if (j % 2 === 0 && j < 11) {
+      // Leave a clear sight line from the central crossing up to the towers.
+      if (j % 2 === 0 && j < 11 && j !== 6) {
         const [px, pz] = avenue(side * 10.61, 19 + 12 * j)
         palm(px, pz, 0.89 + rng() * 0.44)
         const [lx, lz] = avenue(side * 9.18, 25 + 12 * j)

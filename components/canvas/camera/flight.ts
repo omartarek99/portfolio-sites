@@ -3,7 +3,7 @@ import { visits, enterAt, leaveAt, type Pose } from '@/lib/visits'
 import type { Tower } from '@/lib/schemas'
 import { walkPath } from './paths'
 
-// One camera, in world metres, from the harbour through every doorway.
+// One camera, in world metres, from the boulevard through every doorway.
 // Progress is expressed in rooms. Whole numbers after 0 are the midpoints
 // of the lifts between floors, where both openings can be seen together.
 type Key = { at: number; pose: Pose }
@@ -23,10 +23,12 @@ export function flight(
   const keys: Key[] = []
   const key = (at: number, ...pose: Pose) => keys.push({ at, pose })
   const roomFov = MathUtils.clamp(MathUtils.radToDeg(2 * Math.atan(0.89 / aspect)), 49, 83)
-  const wide = MathUtils.clamp(aspect, 1, 1.9)
-  const dx = compact ? 0 : (rtl ? 1 : -1) * Math.min(0.213, 0.09 + 0.072 * wide)
-  const dy = compact ? 0.1 : -0.051
-  const openingFov = compact ? Math.max(71.5, MathUtils.radToDeg(2 * Math.atan(0.27 / aspect))) : 60.5
+  // An architectural lens shift leaves room for the title without yawing
+  // away from the corners. Anchor the farther crown as the aspect changes.
+  const halfView = compact ? Math.max(0.53, 0.332 / aspect) : Math.max(0.31, 0.56 / aspect)
+  const openingFov = MathUtils.radToDeg(2 * Math.atan(halfView))
+  const dx = compact ? 0 : (rtl ? 1 : -1) * 0.204
+  const dy = (compact ? 0.37 : 0.314) - 0.208 / halfView
   const first = rooms[0]
   const x = first.x
   if (departure) {
@@ -51,12 +53,14 @@ export function flight(
         departure[8] * (1 - u),
       )
     }
-    key(0.126, x - 27, 27, 126, x - 1.5, 26, 15, compact ? 64 : 50, dx * 0.19, dy * 0.27)
+    key(0.126, x - 27, 27, 126, x - 1.5, 26, 15, compact ? 64 : 50, dx * 0.19, compact ? 0.027 : -0.014)
   } else {
-    // Stand in the boulevard and follow its centre toward the junction.
-    key(0, compact ? -119 : -90, 5.4, compact ? 201 : 157, 0, compact ? 62 : 60, 0, openingFov, dx, dy)
-    key(0.068, -72, 6.8, 125, x * 0.51, 47, 5, compact ? 70 : 58, dx * 0.71, dy * 0.62)
-    key(0.126, -45.2, 7.9, 81, x - 3.5, 19, 15, compact ? 66 : 52, dx * 0.22, dy * 0.23)
+    // Start at pedestrian eye height, looking up. Follow the central lanes
+    // while tilting down to reveal the street, then turn toward the doors.
+    key(0, -108, 1.62, 124, -7, 56, 0, openingFov, dx, dy)
+    key(0.055, -89, 1.73, 108, -8, 53, 3, compact ? 71 : 50, dx * 0.57, dy * 0.41)
+    key(0.093, -72, 1.93, 93.4, x * 0.64 - 7, 32, 9, compact ? 70 : 56, dx * 0.25, -0.027)
+    key(0.126, -52, 2.42, 76.4, x - 5, 14, 15, compact ? 66 : 52, dx * 0.12, -0.012)
     if (tower === 'B') key(0.168, -1.5, 6.38, 59, x, 7.22, 20, compact ? 64 : 49, 0, 0)
   }
   key(0.202, x - 3.9, 4.62, 52, x, 3.19, 21, compact ? 62 : 43, 0, 0)

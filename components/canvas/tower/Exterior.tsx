@@ -1,6 +1,6 @@
 import { useMemo, useRef, useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CanvasTexture, Group, SRGBColorSpace, MeshStandardMaterial, Plane, Vector3 } from 'three'
+import { CanvasTexture, Group, SRGBColorSpace, ShaderMaterial, Plane, Vector3, DoubleSide } from 'three'
 import { building, elevation, towers } from '@/lib/building'
 import { visits, type Visit } from '@/lib/visits'
 import { state, useTour } from '@/lib/store'
@@ -9,6 +9,7 @@ import { Batch, Instances, ignore } from '../Batch'
 import { night } from '../world/World'
 import { buildSkin, envelope } from './terraces'
 import { Facade } from './Facade'
+import { bandFragment, bandVertex } from './exteriorLight'
 
 const bronze = '#977758',
   ink = '#142633',
@@ -103,7 +104,8 @@ function Sign({ config }: { config: Config }) {
 }
 function Block({ t, openings, guided }: { t: Config; openings: Visit[]; guided?: Tower }) {
   const ref = useRef<Group>(null!),
-    material = useRef<MeshStandardMaterial>(null!)
+    material = useRef<ShaderMaterial>(null!)
+  const uniforms = useMemo(() => ({ dusk: { value: night() } }), [])
   const skin = useMemo(() => buildSkin(t), [t])
   const planes = useMemo(() => [new Plane(new Vector3(0, 0, 1), 1000)], [])
   const front = t.position[2] + t.footprint.depth / 2
@@ -111,6 +113,7 @@ function Block({ t, openings, guided }: { t: Config; openings: Visit[]; guided?:
     () => () => {
       skin.glass.dispose()
       skin.concrete.dispose()
+      skin.foliage.dispose()
     },
     [skin],
   )
@@ -132,23 +135,27 @@ function Block({ t, openings, guided }: { t: Config; openings: Visit[]; guided?:
       !guided ||
       state().departure !== null ||
       !(atPodium || (guided === t.id && p.z < t.position[2] + t.footprint.depth / 2 + 0.28))
-    material.current.color.setScalar(1.18 - 0.69 * night())
+    material.current.uniforms.dusk.value = night()
   })
   const { x, z } = envelope(t)
   return (
     <group ref={ref} position={[x, t.position[1], z]} rotation-y={t.rotationY}>
       <Facade config={t} openings={openings} shell={skin.glass} planes={planes} />
       <mesh geometry={skin.concrete} raycast={ignore}>
-        <meshStandardMaterial
+        <shaderMaterial
           ref={material}
+          uniforms={uniforms}
+          clipping
           clippingPlanes={planes}
           vertexColors
-          roughness={0.4}
-          metalness={0.12}
+          vertexShader={bandVertex}
+          fragmentShader={bandFragment}
         />
       </mesh>
       <Instances batch={skin.rail} />
-      <Instances batch={skin.foliage} />
+      <mesh geometry={skin.foliage} raycast={ignore}>
+        <meshStandardMaterial side={DoubleSide} vertexColors roughness={0.86} clippingPlanes={planes} />
+      </mesh>
     </group>
   )
 }

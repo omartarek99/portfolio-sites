@@ -25,7 +25,7 @@ for (const tower of ['A', 'B'] as const) {
       const path = flight(tower, width, height)
       const rooms = visits[tower]
       expect(path(0)[2]).toBeGreaterThan(120)
-      expect(path(0)[1]).toBeLessThan(7)
+      expect(path(0)[1]).toBeCloseTo(1.62)
       for (const [i, room] of rooms.entries()) {
         const t = i + enterAt(i)
         const crossing = [...path(t)]

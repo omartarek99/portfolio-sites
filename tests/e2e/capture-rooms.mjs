@@ -28,9 +28,12 @@ try {
   await page.addStyleTag({ content: 'nextjs-portal{display:none!important}' })
   await page.locator('main[data-render=webgl]').waitFor({ timeout: 65000 })
   for (const [file, width, height] of [
-    ['overview', 2112, 960],
-    ['overview-small', 760, 568],
-    ['overview-phone', 820, 1120],
+    // Overscan along the unconstrained dimension of each opening lens.
+    // CSS crops about the same optical centre used by the live camera.
+    ['overview', 2340, 980],
+    ['overview-tall', 1536, 1700],
+    ['overview-small', 760, 516],
+    ['overview-phone', 750, 1710],
   ]) {
     if (process.argv.length > 2 && !process.argv.includes(file)) continue
     await page.setViewportSize({ width, height })

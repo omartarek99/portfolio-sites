@@ -154,8 +154,8 @@ b {
 }
 .heroMode .veil {
   background:
-    linear-gradient(180deg, #03122786 0%, transparent 22%, transparent 77%, #031022de 101%),
-    linear-gradient(90deg, #031126da 0%, #07172c91 26%, #0c1a3040 45%, transparent 62%);
+    linear-gradient(180deg, #03122775 0%, transparent 17%, transparent 82%, #031022be 101%),
+    linear-gradient(90deg, #031126e0 0%, #07172ca6 27%, #0c1a306b 40%, transparent 53%);
 }
 .studio .veil {
   background: linear-gradient(180deg, #04101f96, transparent 17%, transparent 79%, #04101faf);
@@ -942,15 +942,22 @@ h1 em {
   width: 100%;
   height: 100%;
   transform: none;
-  background: url('/rooms/overview.webp') 71.3% center / cover no-repeat;
+  background: url('/rooms/overview.webp') 70.4% 18.6% / cover no-repeat;
+}
+/* Match the lens shift and the change of limiting dimension in flight(). */
+@media (max-aspect-ratio: 56/31) {
+  .viewport[data-mode='cinematic'] .cinemaCover {
+    background-image: url('/rooms/overview-tall.webp');
+  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-small.webp');
-    background-position: center;
+    background-position: center 13%;
+    scale: none;
   }
 }
-@media (max-aspect-ratio: 73/100) {
+@media (max-aspect-ratio: 166/265) {
   .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-phone.webp');
   }
@@ -963,7 +970,10 @@ h1 em {
    them to the loading artwork. */
 .heroMode[data-render='webgl'] .cinemaCover {
   opacity: 0;
-  transition: opacity 0.32s ease-out;
+  transition: opacity 0.14s ease-out;
+}
+[dir='rtl'] .heroMode[data-render='webgl'] .cinemaCover {
+  transition: none;
 }
 .heroMode[data-render='webgl'] .beacons {
   inset: 0;

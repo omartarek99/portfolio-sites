@@ -183,17 +183,15 @@ test('scroll through unique interiors in either tower and reverse to the entranc
     await expect(page.locator('h1')).toBeVisible()
   }
 })
-test('real touch scroll enters the lobby and advances on a phone', async ({ browser }) => {
-  const context = await browser.newContext({
+test.describe('phone tour', () => {
+  test.use({
     viewport: { width: 375, height: 812 },
     isMobile: true,
     hasTouch: true,
     reducedMotion: 'no-preference',
   })
-  const page = await context.newPage()
-  await open(page)
-  const client = await context.newCDPSession(page)
-  async function swipe() {
+  async function swipe(page: Page) {
+    const client = await page.context().newCDPSession(page)
     for (const y of [520, 490, 450, 410, 370]) {
       await client.send('Input.dispatchTouchEvent', {
         type: y === 520 ? 'touchStart' : 'touchMove',
@@ -202,25 +200,31 @@ test('real touch scroll enters the lobby and advances on a phone', async ({ brow
     }
     await page.waitForTimeout(125)
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await client.detach()
   }
-  await swipe()
-  const main = page.locator('main')
-  await expect(main).toHaveAttribute('data-space', 'lobby-main')
-  await expect(main).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
-  const start = await page.evaluate(() => scrollY)
-  await swipe()
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 35)
-  await expect(page.locator('.sound,.transport,.progressNav,audio')).toHaveCount(0)
-  await expect(page.locator('.tourToggle')).toBeVisible()
-  await page.locator('.brand').tap()
-  await expect(page.locator('h1')).toBeVisible()
-  await open(page, '?tower=B')
-  await page.getByRole('button', { name: 'Show exterior' }).tap()
-  await swipe()
-  await mode(page, 'cinematic')
-  await expect(page.locator('html')).toHaveAttribute('data-flight', 'inside')
-  await expect(main).toHaveAttribute('data-tower', 'B')
-  await context.close()
+  test('real touch scroll enters the lobby and advances on a phone', async ({ page }) => {
+    await open(page)
+    await swipe(page)
+    const main = page.locator('main')
+    await expect(main).toHaveAttribute('data-space', 'lobby-main')
+    await expect(main).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
+    const start = await page.evaluate(() => scrollY)
+    await swipe(page)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 35)
+    await expect(page.locator('.sound,.transport,.progressNav,audio')).toHaveCount(0)
+    await expect(page.locator('.tourToggle')).toBeVisible()
+    await page.locator('.brand').tap()
+    await expect(page.locator('h1')).toBeVisible()
+  })
+  test('a swipe from the orbit view enters Tower B on a phone', async ({ page }) => {
+    await open(page, '?tower=B')
+    await page.getByRole('button', { name: 'Show exterior' }).tap()
+    await swipe(page)
+    await mode(page, 'cinematic')
+    await expect(page.locator('html')).toHaveAttribute('data-flight', 'inside')
+    await expect(page.locator('main')).toHaveAttribute('data-tower', 'B')
+    await expect(page.locator('main')).toHaveAttribute('data-space', 'lobby-main')
+  })
 })
 test('room stills stay visible while scrolling without WebGL', async ({ page }) => {
   await page.addInitScript(() => {

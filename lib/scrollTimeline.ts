@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { arrive } from './arrival'
 import { enterAt, leaveAt } from './visits'
 import { chapterAt, enterTour, frame, itinerary, patch, state, useTour } from './store'
 
@@ -50,7 +51,7 @@ export function timeline(reduced: boolean) {
   })
   lenis?.on('scroll', ScrollTrigger.update)
   let auto: gsap.core.Tween | undefined
-  let flight: gsap.core.Tween | undefined
+  let flight: { kill(): void } | undefined
   const jump = (p: number) => {
     const top = p * ScrollTrigger.maxScroll(window)
     if (lenis) lenis.scrollTo(top, { force: true, immediate: true })
@@ -65,6 +66,11 @@ export function timeline(reduced: boolean) {
     stopAuto()
     if (reduced || state().render === 'fallback' || !seconds) {
       jump(p)
+      return
+    }
+    const stops = itinerary(state().tower).length
+    if (frame.progress * stops < enterAt(0) && p * stops < 1) {
+      flight = arrive(frame.progress, p, seconds, jump)
       return
     }
     const cursor = { p: frame.progress }

@@ -44,8 +44,17 @@ const shot = async (name, delay = 500) => {
   console.log('shot', name)
 }
 for (const part of process.argv.slice(2)) {
-  if (part === 'hero') await shot('hero')
-  else if (part === 'towerA' || part === 'towerB') {
+  if (part === 'hero') await shot('hero', 1650)
+  else if (part === 'title') {
+    await page.locator('.revealTitle').click()
+    await shot('title', 1550)
+  } else if (part === 'gallery' || part === 'details' || part === 'lead') {
+    await page
+      .locator(part === 'gallery' ? '.marinaPhotos' : part === 'lead' ? '.marinaLead' : '.marinaDetails')
+      .evaluate((el) => el.scrollIntoView())
+    await shot(part, 1300)
+  } else if (part === 'towerA' || part === 'towerB') {
+    if (await page.locator('.revealTitle').isVisible()) await page.locator('.revealTitle').click()
     await page
       .locator('.switch')
       .getByText('Tower ' + part.slice(-1))
@@ -63,7 +72,7 @@ for (const part of process.argv.slice(2)) {
   } else if (part === 'desktop') await page.setViewportSize({ width: 1366, height: 768 })
   else if (part[0] === '#') {
     await page.evaluate(
-      (p) => scrollTo(0, p * (document.body.scrollHeight - innerHeight)),
+      (p) => scrollTo(0, p * (document.getElementById('travel').offsetHeight - innerHeight)),
       Number(part.slice(1)),
     )
     await shot('stop' + part.slice(1), 1500)

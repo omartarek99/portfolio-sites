@@ -20,6 +20,7 @@ import assets from '@/data/assets.json'
 import { Header, Story } from './Story'
 import Explorer from './Explorer'
 import Dialogs from './Dialogs'
+import Marina from './Marina'
 
 const Experience = dynamic(() => import('../canvas/Experience'), { ssr: false })
 class Boundary extends Component<{ children: ReactNode }, { error: boolean }> {
@@ -162,6 +163,8 @@ export default function Shell() {
         data-render={s.render}
         data-tour-ready={tourReady}
         data-chapter={s.chapter}
+        data-intro={hero ? (s.title ? 'title' : 'towers') : undefined}
+        data-light={s.layers.includes('night') ? 'night' : 'day'}
         data-space={walk ? currentSpace(s).space : undefined}
         data-tower={s.tower}
       >
@@ -198,6 +201,7 @@ export default function Shell() {
         )}
         {s.modal && <Dialogs />}
       </main>
+      {cinema && <Marina />}
     </MotionConfig>
   )
 }

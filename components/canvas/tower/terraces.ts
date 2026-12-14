@@ -16,32 +16,39 @@ import { CurtainWall } from './curtainWall'
 
 // The ends cantilever sideways. The front plane stays fixed at the actual
 // window positions so changing a setback cannot displace an interior.
-const slate = '#858e99',
-  silver = '#c4cad4',
-  lime = '#a1c424',
-  red = '#d92e23',
-  yellow = '#f5d05d'
+const slate = '#727b83',
+  silver = '#e1e5e5',
+  orange = '#ff992b',
+  red = '#ca202b',
+  yellow = '#ffd019'
+// From the roof down, three glazed storeys beneath the maintenance
+// pergola, then alternating three-storey links and four-storey bays.
+// The two upper bays cantilever in opposite directions on each tower.
 type Tier = [start: number, finish: string, shift: number, overhang: number]
 const tiers: Record<'A' | 'B', Tier[]> = {
   A: [
     [2, slate, 0, 0],
-    [8, red, 2.62, 0.72],
-    [13, slate, 0, 0],
-    [16, yellow, -2.54, 3.2],
-    [21, slate, 0, 0],
-    [25, lime, 0.7, 0.26],
+    [4, slate, 3.6, 0],
+    [8, slate, 0, 0],
+    [11, red, -1.05, 0.3],
+    [15, slate, 0, 0],
+    [18, orange, 0.45, 0],
+    [22, slate, 0, 0],
+    [25, yellow, 4.05, 0.1],
     [29, slate, 0, 0],
-    [33, silver, 0, 0.35],
+    [32, silver, -3.96, 0.2],
   ],
   B: [
-    [2, slate, 0.3, 0],
-    [7, silver, -1.83, 1.2],
-    [12, slate, 0, 0],
-    [16, lime, 2.38, 1.21],
-    [21, slate, 0, 0],
-    [24, yellow, 0.58, 1.64],
+    [2, slate, 0, 0],
+    [4, slate, -3.6, 0],
+    [8, slate, 0, 0],
+    [11, silver, 1.05, 0.3],
+    [15, slate, 0, 0],
+    [18, yellow, 0.26, 0],
+    [22, slate, 0, 0],
+    [25, orange, -4.05, 0.1],
     [29, slate, 0, 0],
-    [32, red, -0.45, 0.72],
+    [32, red, 3.96, 0.2],
   ],
 }
 
@@ -49,11 +56,11 @@ const tiers: Record<'A' | 'B', Tier[]> = {
 // from street level. Neither the street-facing glass nor the room moves.
 export function envelope(t: Config) {
   const { width, depth } = t.footprint
-  const setback = t.id === 'A' ? -2 : 9
+  const setback = 8.35
   return {
-    x: t.position[0] + (t.id === 'A' ? -4 : 4),
+    x: t.position[0],
     z: t.position[2] + setback / 2,
-    width: width - 3.6,
+    width: width - 9.3,
     depth: depth - setback,
   }
 }
@@ -80,7 +87,7 @@ function rounded(w: number, d: number, r: number, h: number, edge: number, inner
   if (inner) {
     // Form a continuous external ring, leaving the complete room volume
     // open behind the window, including the ceiling and finished floor.
-    const cr = 2.65,
+    const cr = 1.64,
       x = inner[0] / 2 - cr,
       z = inner[1] / 2 - cr,
       hole = new Path()
@@ -192,7 +199,7 @@ export function buildSkin(t: Config) {
       end = elevation(t, next)
     const deck = i === first
     const w = width + extension,
-      lip = deck ? 3.14 : 1.63
+      lip = deck ? 1.16 : 0.95
     const below = tierAt(t, i - 1)
     // The hole through a cantilever must fit inside both outlines. Carry
     // the soffit back to the glass below even at the largest lateral step.
@@ -206,28 +213,29 @@ export function buildSkin(t: Config) {
         shift,
         y,
         end - 1.16,
-        tiers[t.id].findIndex(([start]) => start === i) + (t.id === 'A' ? 0 : 2),
+        t.id,
+        tiers[t.id].length - 1 - tiers[t.id].findIndex(([start]) => start === i),
       )
       // Close the ledge over the lower tier wherever the next one
       // steps back. Keep the street-facing edge behind the window line.
       band(
         w - 0.06,
         depth - 0.06,
-        2.65,
-        1.14,
+        1.64,
+        1.16,
         shift,
         end - 1.17,
         tierAt(t, next).paint,
         0,
-        w - 7.9,
+        w - 9.2,
         depth - 0.84,
       )
     }
-    const thickness = deck ? 1.28 : 1.03
+    const thickness = deck ? 1.29 : 1.02
     band(
       w + lip,
       depth + lip,
-      deck ? 4.14 : 3.42,
+      1.64 + lip / 2,
       thickness,
       shift,
       y + 0.101 - thickness,
@@ -236,22 +244,12 @@ export function buildSkin(t: Config) {
       clearWidth,
       depth - (deck ? 0.18 : 0),
     )
-    band(
-      w + lip - 0.075,
-      depth + lip - 0.075,
-      deck ? 4.1 : 3.38,
-      0.058,
-      shift,
-      y + 0.105,
-      '#a4a2a0',
-      0,
-      w,
-    )
+    band(w + lip - 0.075, depth + lip - 0.075, 1.6 + lip / 2, 0.058, shift, y + 0.105, '#adc1c8', 0, w)
     if (deck) {
       band(
         w + lip - 0.5,
         depth + lip - 0.5,
-        3.89,
+        1.97,
         0.13,
         shift,
         y - 0.02 - thickness,
@@ -260,20 +258,12 @@ export function buildSkin(t: Config) {
         clearWidth,
         depth - 0.18,
       )
-      // Plant the open corners of each setback, including the exposed
-      // shoulder of the wider tier immediately below.
+      // Keep the projecting upper storeys bare. The planting and
+      // guardrails sit on the larger podium below the offices.
+      if (i !== building.podium.levels) continue
       for (const side of [-1, 1]) {
-        const ledge = (below.shift - shift) * side + (below.extension - extension) / 2
-        const x = shift + side * (w / 2 - 3.38),
-          z = depth / 2 + 0.86
-        if (ledge > 1.85) {
-          const end = shift + side * (w / 2 + ledge - 0.86)
-          for (const back of [-1, 1]) {
-            rail.box('#54515a', end, y + 0.26, back * (depth / 2 - 3.65), 1.14, 0.65, 3.1)
-            tree(end, y + 0.46, back * (depth / 2 - 3.8), 1.23 + rng() * 0.25)
-          }
-        }
-        if (i > 2 && ledge < 0.3 && (side < 0 || i > 30)) continue
+        const x = shift + side * (w / 2 - 2.55),
+          z = depth / 2 + 2.46
         rail.box('#56575a', x, y + 0.42, z, 3.04, 0.55, 0.77)
         for (const post of [-1, 0, 1])
           rail.box('#4c4846', x + post * 1.5, y + 0.85, z + 0.43, 0.046, 1.22, 0.05)
@@ -286,21 +276,46 @@ export function buildSkin(t: Config) {
   }
   const { shift, paint, extension } = tierAt(t, t.aboveGroundFloors)
   const w = width + extension
-  band(w + 1.6, depth + 1.6, 3.18, 1.12, shift, roof - 0.94, paint)
-  band(w - 14, depth - 14, 2.32, 2.18, shift, roof + 0.2, '#3f4855')
+  band(w + 0.95, depth + 0.95, 2.12, 1.32, shift, roof - 1.18, paint)
+  // A recessed service core behind a two-layer open steel cage.
+  band(w - 8, depth - 8, 0.46, 3.46, shift, roof + 0.12, '#a0abb0')
   for (let j = 0; j < 4; j++) {
     rail.at(shift, 0, 0, (j * Math.PI) / 2)
-    const span = (j % 2 ? depth : w) / 2 - 2.5,
+    const span = (j % 2 ? depth : w) / 2 - 1.46,
       z = (j % 2 ? w : depth) / 2
-    for (let m = 0; m <= 10; m++) {
-      rail.box('#343840', -span + (m * span) / 5, roof + 1.74, z - 0.22, m % 2 ? 0.11 : 0.34, 3.1, 0.26)
+    for (let m = -8; m <= 8; m++) {
+      const u = (m * span) / 8
+      rail.box('#bdc7cb', u, roof + 2.12, z - 0.12, m % 4 ? 0.1 : 0.25, 4.02, 0.16)
+      rail.box('#383f48', u, roof + 3.83, z - 1.96, 0.19, 0.29, 4.12)
+      if (m % 4 === 0) {
+        rail.box('#424852', u, roof + 2.06, z - 1.41, 0.42, 4.1, 0.54)
+      }
     }
-    for (let m = 0; m < 5; m++)
-      rail.box('#656466', 0, roof + 0.56 + 0.37 * m, z - 0.08, span * 2, 0.065, 0.083)
-    rail.box('#aec0ca', 0, roof + 2.92, z - 0.07, span * 2, 0.052, 0.087)
+    for (let m = 0; m < 8; m++) {
+      rail.box('#95a8b1', 0, roof + 0.45 + m * 0.45, z - 0.17, span * 2, 0.064, 0.078)
+      rail.box('#56626c', 0, roof + 0.65 + m * 0.34, z - 3.99, span * 2 - 7, 0.16, 0.22)
+    }
   }
-  band(w + 2.2, depth + 2.2, 3.35, 1.12, shift, roof + 3.19, paint, 0.075, w - 0.8, depth - 0.8)
-  band(w + 1.94, depth + 1.94, 3.26, 0.095, shift, roof + 4.31, '#bdc0bd', 0, w - 0.74, depth - 0.74)
+  band(w + 1.1, depth + 1.1, 2.14, 1.01, shift, roof + 4.02, paint, 0.052, w - 3.4, depth - 3.4)
+  band(w + 0.96, depth + 0.96, 2.07, 0.07, shift, roof + 5.04, '#cbd3d6', 0, w - 3.4, depth - 3.4)
+  // The two façade access rigs in the photograph are parked at different
+  // angles, one folded along the parapet, the other raised above the corner.
+  const raised = t.id === 'B'
+  rail.at(shift + 9.7, roof + 5.06, 10.2, raised ? 0.89 : 0.61)
+  const angle = raised ? 0.54 : -0.12
+  const reach = raised ? 7.35 : 10.1
+  const end = reach * Math.cos(angle),
+    lift = reach * Math.sin(angle)
+  rail.box('#888f92', 0, 0.58, 0, 0.86, 1.36, 0.9)
+  rail.box('#c1cacf', -0.94, 1.18, 0, 1.29, 1.24, 1.34)
+  for (const side of [-1, 1]) {
+    rail.box('#82898a', end / 2, 1.34 + lift / 2, side * 0.3, reach, 0.32, 0.21, [0, 0, angle])
+    rail.box('#ebeff0', end / 2, 1.68 + lift / 2, side * 0.3, reach, 0.1, 0.12, [0, 0, angle])
+    rail.box('#50585e', end, (1.12 + lift) / 2, side * 0.39, 0.052, 1.6 + lift, 0.052)
+  }
+  for (let i = 0; i <= 7; i++)
+    rail.box('#626d71', (end * i) / 7, 1.53 + (lift * i) / 7, 0, 0.13, 0.45, 0.73, [0, 0, angle])
+  rail.box('#b5bdc2', end, 1.57 + lift, 0, 0.58, 0.78, 1.04)
   const merge = (parts: BufferGeometry[]) => {
     const g = mergeGeometries(parts, false)
     for (const part of parts) part.dispose()

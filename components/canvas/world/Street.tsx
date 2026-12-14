@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useFrame, useLoader } from '@react-three/fiber'
+import { useFrame } from '@react-three/fiber'
 import {
   CanvasTexture,
   Color,
@@ -15,7 +15,6 @@ import {
   LessDepth,
   type BufferGeometry,
 } from 'three'
-import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { Instances, ignore } from '../Batch'
 import { state, useTour } from '@/lib/store'
 import { streetscape, palmGeometry, coachwork, baseX, baseZ, turn, type Fleet } from './streetscape'
@@ -92,16 +91,14 @@ function Street() {
   const trees = useMemo(palmGeometry, []),
     body = useMemo(coachwork, []),
     shade = useMemo(contact, [])
-  const env = useLoader(HDRLoader, '/hdri/wasteland_clouds_2k.hdr')
   const evening = useTour((s) => s.layers.includes('night'))
   const atmosphere = useMemo(
     () => ({
-      environment: { value: env },
       night: { value: evening ? 1 : 0 },
       origin: { value: new Vector2(baseX, baseZ) },
       rotation: { value: new Vector2(Math.cos(turn), -Math.sin(turn)) },
     }),
-    [env, evening],
+    [evening],
   )
   useEffect(
     () => () => {
@@ -113,8 +110,6 @@ function Street() {
   )
   return (
     <>
-      <directionalLight color="#fff1d8" intensity={evening ? 0.2 : 2.06} position={[-29, 31, 70]} />
-      <hemisphereLight args={['#cbdfff', '#f8ddba', evening ? 0.1 : 0.54]} />
       <mesh raycast={ignore} renderOrder={3}>
         <sphereGeometry args={[1650, 48, 24]} />
         <shaderMaterial
@@ -168,8 +163,8 @@ function Street() {
   )
 }
 
-// The existing marina through the side windows is part of the rooms. Swap
-// the surroundings at the threshold, without moving or relighting their sets.
+// The street gives way to the marina at the window. Both environments
+// share their daylight and the lights stay mounted across the threshold.
 export default function Streetside({ tour = false }: { tour?: boolean }) {
   const outdoor = useRef<Group>(null!),
     marine = useRef<Group>(null!)

@@ -12,7 +12,7 @@ import {
 import { frame, useTour } from '@/lib/store'
 import { towers, height } from '@/lib/building'
 import { random } from '@/lib/procedural/rng'
-import { flight } from '../camera/flight'
+import { flight, titleAt } from '../camera/flight'
 import { visits, nearVisit, type Visit } from '@/lib/visits'
 import Exterior from '../tower/Exterior'
 import { envelope } from '../tower/terraces'
@@ -87,7 +87,7 @@ function Inlay({ sign }: { sign: Sign }) {
   )
 }
 
-function stone(fit: ReturnType<typeof fitOut>, carpet: boolean) {
+function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean) {
   const [w, , d] = fit.dimensions
   const rand = random('stone')
   return texture(768, 1536, (c) => {
@@ -96,8 +96,8 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean) {
     const light = c.createLinearGradient(-w, 0, w, 0)
     light.addColorStop(0, carpet ? '#353436' : '#645041')
     light.addColorStop(0.09, carpet ? '#4c4d4d' : '#a5886b')
-    light.addColorStop(0.47, carpet ? '#757372' : '#bea186')
-    light.addColorStop(0.88, carpet ? '#92867a' : '#ebd8c1')
+    light.addColorStop(0.47, carpet ? '#7c8487' : '#c5b59f')
+    light.addColorStop(0.88, carpet ? '#9b9b97' : '#e4ded0')
     light.addColorStop(1, carpet ? '#797672' : '#beae9e')
     c.fillStyle = light
     c.fillRect(-w, -d, w * 2, d * 2)
@@ -113,17 +113,23 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean) {
         c.fillStyle = 'rgba(71,46,28,' + rand() * 0.07 + ')'
         c.fillRect(x, z, 1.34, 1.34)
       }
-    c.save()
-    c.transform(1, -0.56, 0, 1, 0, 0)
-    for (let z = -d - 3; z < d + 3; z += 1.84) {
-      const sun = c.createLinearGradient(-1, 0, w, 0)
-      sun.addColorStop(0, '#ffd69800')
-      sun.addColorStop(0.7, '#fff0c958')
-      sun.addColorStop(1, '#faf2ef0c')
+    if (dark) {
+      c.fillStyle = 'rgba(12,19,40,.36)'
+      c.fillRect(-w, -d, w * 2, d * 2)
+    } else {
+      c.save()
+      // Match the direction of the projected mullion shadows on furniture.
+      c.transform(1, 0.56, 0, 1, 0, -w * 0.56)
+      const reach = fit.dimensions[1] / 0.73
+      const sun = c.createLinearGradient(w - reach, 0, w, 0)
+      sun.addColorStop(0, '#fffdfa00')
+      sun.addColorStop(0.08, '#fff9e283')
+      sun.addColorStop(0.9, '#fffbe7ac')
+      sun.addColorStop(1, '#e3f3fa66')
       c.fillStyle = sun
-      c.fillRect(-1, z, w + 1, 1.656)
+      for (let z = -d; z < d; z += 1.84) c.fillRect(w - reach, z - 0.84, reach, 1.68)
+      c.restore()
     }
-    c.restore()
     for (const [x, z, rx, rz, opacity] of fit.shadows) {
       c.save()
       c.translate(x, z)
@@ -212,7 +218,8 @@ function FurnishedRoom({ room }: { room: Visit }) {
   const { space, tower, x, y, center, w, d } = room
   const fit = useMemo(() => fitOut(space, tower), [space, tower])
   const carpet = space === 'boardroom' || space === 'business-lounge' || space === 'office-standard'
-  const map = useMemo(() => stone(fit, carpet), [fit, carpet])
+  const dark = useTour((s) => s.layers.includes('night'))
+  const map = useMemo(() => stone(fit, carpet, dark), [fit, carpet, dark])
   useEffect(() => () => map.dispose(), [map])
   const ref = useRef<Group>(null!)
   useFrame(({ camera }) => {
@@ -240,6 +247,7 @@ export default function Walkthrough() {
   const { tower, chapter, reduced, lang, departure } = useTour()
   const { camera, size, invalidate } = useThree()
   const cam = camera as PerspectiveCamera
+  const dark = useTour((s) => s.layers.includes('night'))
   const route = visits[tower]
   const sample = useMemo(
     () => flight(tower, size.width, size.height, lang === 'ar', departure),
@@ -253,10 +261,19 @@ export default function Walkthrough() {
     }
   }, [cam, invalidate, sample])
   useFrame(() => {
-    const progress = reduced ? (chapter ? chapter - 1 + 0.51 : 0) : frame.progress * route.length
+    const travel = frame.progress * route.length
+    // Keep the door and every interior key on the same clock for both
+    // entries. Only the cinematic opening gets the title pullback.
+    const progress = reduced
+      ? chapter
+        ? chapter - 1 + 0.51
+        : titleAt * frame.reveal
+      : departure || travel >= 0.202
+        ? travel
+        : titleAt * frame.reveal + travel * (1 - titleAt / 0.202)
     const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
     const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
-    cam.position.set(x + frame.parallax[0] * 1.8 * pan, y - frame.parallax[1] * 0.22 * pan, z)
+    cam.position.set(x + frame.parallax[0] * 2.8 * pan, y - frame.parallax[1] * 0.22 * pan, z)
     cam.fov = fov
     cam.setViewOffset(
       size.width,
@@ -282,8 +299,12 @@ export default function Walkthrough() {
   }, -2)
   return (
     <>
-      <hemisphereLight args={['#c0d9ff', '#d79778', 1.32]} />
-      <directionalLight position={[55, 37, 20]} intensity={1.64} color="#ffcea3" />
+      <hemisphereLight args={['#dcf1ff', '#e1d7c9', dark ? 0.42 : 1.54]} />
+      <directionalLight
+        position={[-3, 47, 46]}
+        intensity={dark ? 0.48 : 2.39}
+        color={dark ? '#a8c0fa' : '#fff7e7'}
+      />
       <Streetside tour />
       <Exterior guided={tower} />
       {route.map(

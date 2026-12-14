@@ -2,8 +2,8 @@ import { BufferGeometry, Color, Float32BufferAttribute, Vector3 } from 'three'
 import { random } from '@/lib/procedural/rng'
 import { Batch } from '../Batch'
 
-export const turn = -Math.atan2(80, 68),
-  baseX = -28,
+export const turn = Math.atan2(27, 25),
+  baseX = 54,
   baseZ = 56
 const cos = Math.cos(turn),
   sin = Math.sin(turn)
@@ -207,8 +207,8 @@ export function streetscape() {
   for (const side of [-1, 1]) {
     b.at(0, 0, 0)
     for (const [a, d] of [
-      [-158, side < 0 ? 310 : 235],
-      [62, 146],
+      [-135, side < 0 ? 412 : 356],
+      [140, 128],
     ]) {
       b.box('#c9c1b4', a, 0.001, 48 + side * 8.49, d, 0.158, 0.31)
     }
@@ -256,7 +256,7 @@ export function streetscape() {
     const h = 13 + Math.pow(rng(), 2) * 64,
       x = Math.sin(a) * r,
       z = Math.cos(a) * r
-    if (z > 20 && Math.abs((x + 28) * cos - (z - 56) * sin) < 57) continue
+    if (z > 20 && Math.abs((x - baseX) * cos - (z - baseZ) * sin) < 72) continue
     const w = 13 + rng() * 17
     structures.push([x, h * 0.5, z, w, h, 18, a], [x, h + 1.49, z, w * 0.64, 3, 14, a])
   }

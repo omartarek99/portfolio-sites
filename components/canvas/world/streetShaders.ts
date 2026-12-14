@@ -23,14 +23,12 @@ float line(float n,float width){
 
 export const daylight = `
 varying vec3 wp;
-uniform sampler2D environment;
 uniform float night;
 ${grain}
-// Sunlit tufts high above the HDR horizon. Sample a common horizontal
-// cloud layer in world directions so the sky stays put while turning.
+// The street and every window share the same sun and scattering gradient.
 float cloud(vec2 p){
  float density=0., weight=.48;
- for(int i=0;i<7;i++){
+ for(int i=0;i<5;i++){
     density+=weight*noise(p);
     p=mat2(1.64,-1.2,1.2,1.64)*p+vec2(8.81,3.52);
     weight*=.521;
@@ -40,24 +38,18 @@ float cloud(vec2 p){
 void main(){
  vec3 d=normalize(wp-cameraPosition);
  float h=clamp(d.y,0.,1.);
- // Lift the scattered cloud bank into the upward-facing lens. Keep the
- // sun behind the west elevation rather than directly above the road.
- float u=fract(.05+atan(d.x,-d.z)*.159155);
- vec2 sampleAt=vec2(u,.511+asin(h)*.098+.17*pow(h,8.));
- vec3 hdr=texture2D(environment,sampleAt).rgb;
- vec3 color=pow(max(vec3(.001),hdr),vec3(1.19))*.284;
- color*=mix(vec3(1.46,1.07,.98),vec3(1.13,.9,1.01),smoothstep(.12,.74,h));
- float glow=pow(max(0.,dot(d,normalize(vec3(.386,.255,-1.)))),12.);
- vec2 p=d.xz/(.13+h)*4.5+vec2(4.7,-13.4);
- float amount=cloud(p);
- float edge=clamp(.5+2.7*(amount-noise(p+vec2(.17,-.14))),0.,1.);
- vec3 shade=mix(vec3(.39,.394,.45),vec3(1.48,1.19,.941),edge);
- color=mix(color,shade,smoothstep(.423,.628,amount)*.81*smoothstep(.12,.29,h));
- color+=vec3(.57,.296,.11)*glow;
- vec3 haze=mix(vec3(1.3,.8,.53),vec3(2.12,1.18,.51),glow);
- color=mix(haze,color,smoothstep(-.015,.17,h));
+ float sun=max(0.,dot(d,normalize(vec3(-.047,.709,.703))));
+ float glow=pow(sun,6.);
+ vec2 p=d.xz/(.13+h)*vec2(1.55,3.2)+vec2(4.7,-13.4);
+ float mist=cloud(p);
+ vec3 zenith=mix(vec3(.067,.409,.62),vec3(.024,.19,.46),smoothstep(.21,.87,h));
+ vec3 haze=vec3(.83,1.08,1.19)+vec3(.18,.125,.09)*glow;
+ vec3 color=mix(zenith,haze,exp(-11.*h));
+ color+=vec3(.025,.032,.025)*(mist-.46);
+ color+=smoothstep(.61,.86,mist)*vec3(.43,.42,.37)*smoothstep(0.,.08,h);
+ color+=vec3(1.,.974,.86)*(.41*glow+.83*pow(sun,75.)+5.*pow(sun,2000.));
  vec3 blue=mix(vec3(.056,.083,.17),vec3(.005,.013,.05),smoothstep(.0,.6,h));
- color=mix(color,blue*(.68+.32*min(vec3(1.),hdr)),night);
+ color=mix(color,blue*(.73+.27*mist),night);
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -112,7 +104,7 @@ void main(){
  float longShade=(1.-smoothstep(11.,18.,abs(abs(p.x-p.y*.35)-28.)))*smoothstep(20.,34.,p.y);
  color*=mix(vec3(1.21,1.06,.96),vec3(.48,.565,.67),max(shade,longShade));
  color*=vec3(1.)-night*vec3(.91,.89,.83);
- color=mix(color,vec3(.73,.62,.58)*(1.-night*.87),smoothstep(145.,590.,distance(cameraPosition,wp)));
+ color=mix(color,vec3(.54,.69,.78)*(1.-night*.87),smoothstep(145.,590.,distance(cameraPosition,wp)));
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -148,7 +140,7 @@ void main(){
  col*=shade*(1.-.88*night);
  col+=bay*vec3(.78,.41,.16)*step(.69,key)*night;
  float haze=smoothstep(34.,390.,distance(wp,cameraPosition));
- col=mix(col,vec3(.81,.72,.69)*(1.-.91*night),haze*.88);
+ col=mix(col,vec3(.59,.79,.93)*(1.-.91*night),haze*.88);
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>

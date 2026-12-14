@@ -32,14 +32,14 @@ try {
     // CSS crops about the same optical centre used by the live camera.
     ['overview', 2340, 980],
     ['overview-tall', 1536, 1700],
-    ['overview-small', 760, 516],
+    ['overview-small', 1080, 1728],
     ['overview-phone', 750, 1710],
   ]) {
     if (process.argv.length > 2 && !process.argv.includes(file)) continue
     await page.setViewportSize({ width, height })
     await page.waitForTimeout(1200)
     const shot = await page.screenshot({
-      style: '.viewport > :not(.world),.viewport > header.top{display:none!important}',
+      style: '.viewport::before,.viewport > :not(.world){display:none!important}',
       timeout: 35000,
     })
     const { channels } = await sharp(shot).stats()
@@ -53,7 +53,8 @@ try {
   for (const tower of ['A', 'B']) {
     if (process.argv.length > 2 && !process.argv.slice(2).some((f) => f.startsWith(tower + '-')))
       continue
-    await page.locator('.switch').getByText('Overview').click()
+    await page.locator('.brand').click()
+    await page.locator('.revealTitle').click()
     await page
       .locator('.switch')
       .getByText('Tower ' + tower)
@@ -63,7 +64,7 @@ try {
       const file = tower + '-' + space
       if (process.argv.length > 2 && !process.argv.includes(file)) continue
       await page.evaluate(
-        (p) => window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)),
+        (p) => window.scrollTo(0, p * (document.getElementById('travel').offsetHeight - innerHeight)),
         (index + 0.28) / journey[tower].length,
       )
       await page.locator('main[data-space="' + space + '"][data-tower="' + tower + '"]').waitFor()

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './explorer.css';
+@import './marina.css';
 
 :root {
   --navy: #0b1426;
@@ -156,6 +157,108 @@ b {
   background:
     linear-gradient(180deg, #03122775 0%, transparent 17%, transparent 82%, #031022be 101%),
     linear-gradient(90deg, #031126e0 0%, #07172ca6 27%, #0c1a306b 40%, transparent 53%);
+}
+.viewport[data-mode='cinematic'] {
+  opacity: var(--scene-alpha, 1);
+}
+.heroMode::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  background: linear-gradient(180deg, #051d3682, transparent 15%, transparent 80%, #032139b8);
+  transition: opacity 0.7s;
+}
+.heroMode[data-intro='title']::before {
+  opacity: 0;
+}
+.heroMode[data-intro='towers'] :is(.beacons, .hero, .switch) {
+  display: none;
+}
+.heroMode[data-intro='towers'] .veil {
+  opacity: 0;
+}
+.heroMode .veil {
+  transition: opacity 0.8s ease;
+}
+.heroMode[data-intro='title'] .hero > * {
+  animation: titleRise 0.78s cubic-bezier(0.2, 0.66, 0.22, 1) both;
+}
+.heroMode[data-intro='title'] .hero .eyebrow {
+  animation-delay: 0.1s;
+}
+.heroMode[data-intro='title'] .hero h1 {
+  animation-delay: 0.19s;
+}
+.heroMode[data-intro='title'] .hero p {
+  animation-delay: 0.29s;
+}
+.heroMode[data-intro='title'] .hero .actions {
+  animation-delay: 0.36s;
+}
+.heroMode[data-intro='title'] :is(.switch, .beacons) {
+  animation: fadeControls 0.5s 0.56s ease both;
+}
+@keyframes titleRise {
+  from {
+    opacity: 0;
+    transform: translateY(clamp(32px, 7vh, 74px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeControls {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.revealTitle {
+  position: absolute;
+  inset-inline: 0;
+  margin: auto;
+  bottom: max(4.4dvh, calc(12px + env(safe-area-inset-bottom)));
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  background: #06192ec9;
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  border: 1px solid #fff6;
+  padding: 13px 19px 13px 23px;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  z-index: 10;
+}
+.revealTitle:lang(ar) {
+  letter-spacing: normal;
+  font-size: 15px;
+}
+.revealTitle svg {
+  color: #ffdc9d;
+  animation: descend 2.4s ease-in-out infinite;
+}
+@keyframes descend {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.heroMode[data-intro='towers'] .top {
+  filter: drop-shadow(0 1px 4px #0f2f42a6);
 }
 .studio .veil {
   background: linear-gradient(180deg, #04101f96, transparent 17%, transparent 79%, #04101faf);
@@ -801,14 +904,13 @@ h1 em {
   background:
     linear-gradient(
       180deg,
-      #04101fce 0%,
-      #04101f33 13%,
-      transparent 25%,
-      transparent 53%,
-      #060f1b63 73%,
-      #030e1bf5 102%
+      #04101fb5 0%,
+      transparent 17%,
+      transparent 62%,
+      #060f1b45 82%,
+      #030e1bb5 102%
     ),
-    radial-gradient(ellipse 58% 40% at bottom left, #030e1be8, transparent);
+    radial-gradient(ellipse 60% 46% at bottom left, #030e1be8, transparent);
 }
 [dir='rtl'] .walking .veil {
   transform: scaleX(-1);
@@ -942,19 +1044,18 @@ h1 em {
   width: 100%;
   height: 100%;
   transform: none;
-  background: url('/rooms/overview.webp') 70.4% 18.6% / cover no-repeat;
+  background: url('/rooms/overview.webp') center 12.5% / cover no-repeat;
+  scale: none;
 }
 /* Match the lens shift and the change of limiting dimension in flight(). */
-@media (max-aspect-ratio: 56/31) {
+@media (max-aspect-ratio: 31/26) {
   .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-tall.webp');
   }
 }
-@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+@media (max-aspect-ratio: 9/10) {
   .viewport[data-mode='cinematic'] .cinemaCover {
     background-image: url('/rooms/overview-small.webp');
-    background-position: center 13%;
-    scale: none;
   }
 }
 @media (max-aspect-ratio: 166/265) {
@@ -964,6 +1065,12 @@ h1 em {
 }
 .heroMode:is([data-render='standby'], [data-render='loading']) .beacons {
   visibility: hidden;
+}
+.heroMode[data-render='fallback'] .beacons {
+  display: none;
+}
+.studio.inside[data-light='day'] .desk {
+  background: radial-gradient(ellipse at 53% 42%, #b9d7df 0%, #6595aa 42%, #253f57 91%);
 }
 
 /* Project the tower controls onto the current camera instead of anchoring

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { InstancedMesh } from 'three'
+import { useTour } from '@/lib/store'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { Batch, ignore, type Shape } from '../Batch'
 
@@ -21,6 +22,7 @@ void main(){
 const fragment = `
 varying vec3 pos, norm, paint, localEye;
 uniform vec3 bounds;
+uniform float day;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){
   vec2 u=fract(p);u=u*u*(3.-2.*u);
@@ -50,21 +52,30 @@ void main(){
   float edges = min(abs(wall),abs(soffit));
   float ao = (.5+.5*smoothstep(0.,.27,pos.y))*(.74+.26*smoothstep(0.,.33,edges));
   float windowLight = smoothstep(-bounds.x-.5,bounds.x,pos.x);
-  float sun = max(dot(n,normalize(vec3(.88,.47,-.55))),0.);
-  float direct = smoothstep(-1.5,1.7,pos.x + pos.y*.36) * (.19+.81*smoothstep(.04,.13,abs(fract((pos.z+.56*(bounds.x-pos.x))/1.8)-.5)));
+  // Project the side window, sill and glazing bars into the room. The
+  // light stops at the ceiling line even on the far side of a narrow room.
+  float distanceToPane = max(0.,bounds.x-pos.x);
+  float sourceY = pos.y+distanceToPane*.73;
+  float sourceZ = pos.z-distanceToPane*.56;
+  float opening = 1.-smoothstep(bounds.y-.26,bounds.y+.1,sourceY);
+  opening *= 1.-smoothstep(bounds.z-.35,bounds.z,abs(sourceZ));
+  float bar = abs(fract((sourceZ+bounds.z)/1.84)-.5);
+  float direct = opening*smoothstep(.016,.061+distanceToPane*.009,bar);
+  float sun = max(dot(n,normalize(vec3(1.,.73,-.56))),0.);
   float cove = exp(-abs(soffit)*2.9)*(.18+exp(-abs(wall-.28)*2.));
   float wash = pow(.5+.5*cos((abs(n.z)>.6 ? pos.x:pos.z)*3.14159),4.)*smoothstep(.55,bounds.y,pos.y);
-  vec3 lighting = vec3(.47,.415,.40)+up*vec3(.36,.32,.32)+n.x*.12+n.z*.035
-    +windowLight*vec3(.18,.22,.31)
-    +sun*direct*vec3(1.12,.81,.51)
-    +vec3(1.,.65,.32)*(1.2*cove+wash*.9);
+  vec3 lightFromGlass = vec3(.25,.34,.41)+up*vec3(.21,.25,.28)+n.x*.16+n.z*.054
+    + windowLight*vec3(.35,.47,.57)+sun*direct*vec3(1.42,1.31,1.09);
+  vec3 lamps = vec3(1.,.694,.412)*(.98*cove+wash*.67);
+  vec3 lighting = mix(vec3(.27,.24,.24)+up*.25,vec3(.29,.25,.214)+lightFromGlass,day)
+    +lamps*(1.22-.62*day);
   vec3 color=albedo*ao*lighting;
   float gloss=pow(max(dot(v,normalize(vec3(.68,.24,-.54))),0.),22.);
   float shine=pow(max(0.,.5+.5*sin(v.x*9.+v.z*11.)),6.);
   #ifdef BRASS
     color = albedo*(.36+shine*1.38+1.35*gloss+f*.64+.4*max(0.,v.y)) + vec3(.48,.31,.13)*shine;
   #elif defined(MARBLE)
-    color += (f*.16+gloss*.16+shine*.04)*vec3(1.,.89,.77);
+    color += (f*.16+gloss*.16+shine*.04)*mix(vec3(1.,.89,.77),vec3(.82,.94,1.),day);
   #elif defined(SOFT)
     color += (f*.086+.045*shine)*vec3(1.,.83,.67);
   #elif defined(LEAF)
@@ -86,7 +97,11 @@ function Pieces({ batch, shape, dimensions }: { batch: Batch; shape: Shape; dime
     [shape],
   )
   useEffect(() => () => rounded?.dispose(), [rounded])
-  const uniforms = useMemo(() => ({ bounds: { value: dimensions } }), [dimensions])
+  const dark = useTour((s) => s.layers.includes('night'))
+  const uniforms = useMemo(
+    () => ({ bounds: { value: dimensions }, day: { value: dark ? 0 : 1 } }),
+    [dimensions, dark],
+  )
   useLayoutEffect(() => {
     const mesh = ref.current
     items.forEach(({ matrix, color }, i) => {

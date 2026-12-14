@@ -9,6 +9,7 @@ import { walkPath } from './paths'
 type Key = { at: number; pose: Pose }
 export const insideAt = (i: number) => (i === 0 ? 0.41 : 0.26)
 export const walkEnd = 0.735
+export const titleAt = 0.036
 
 export function flight(
   tower: Tower,
@@ -23,12 +24,13 @@ export function flight(
   const keys: Key[] = []
   const key = (at: number, ...pose: Pose) => keys.push({ at, pose })
   const roomFov = MathUtils.clamp(MathUtils.radToDeg(2 * Math.atan(0.89 / aspect)), 49, 83)
-  // An architectural lens shift leaves room for the title without yawing
-  // away from the corners. Anchor the farther crown as the aspect changes.
-  const halfView = compact ? Math.max(0.53, 0.332 / aspect) : Math.max(0.31, 0.56 / aspect)
-  const openingFov = MathUtils.radToDeg(2 * Math.atan(halfView))
-  const dx = compact ? 0 : (rtl ? 1 : -1) * 0.204
-  const dy = (compact ? 0.37 : 0.314) - 0.208 / halfView
+  // Use the long axis of the boulevard as a telephoto sightline. Anchor
+  // the top of the red crown while the field of view widens on portrait screens.
+  const halfView = Math.max(0.08, 0.097 / aspect)
+  const titleView = compact ? Math.max(0.181, 0.14 / aspect) : Math.max(0.15, 0.215 / aspect)
+  const lens = (half: number) => MathUtils.radToDeg(2 * Math.atan(half))
+  const dx = compact ? 0 : (rtl ? 1 : -1) * 0.193
+  const dy = 0.36 - 0.147 / (2 * titleView)
   const first = rooms[0]
   const x = first.x
   if (departure) {
@@ -55,13 +57,13 @@ export function flight(
     }
     key(0.126, x - 27, 27, 126, x - 1.5, 26, 15, compact ? 64 : 50, dx * 0.19, compact ? 0.027 : -0.014)
   } else {
-    // Start at pedestrian eye height, looking up. Follow the central lanes
-    // while tilting down to reveal the street, then turn toward the doors.
-    key(0, -108, 1.62, 124, -7, 56, 0, openingFov, dx, dy)
-    key(0.055, -89, 1.73, 108, -8, 53, 3, compact ? 71 : 50, dx * 0.57, dy * 0.41)
-    key(0.093, -72, 1.93, 93.4, x * 0.64 - 7, 32, 9, compact ? 70 : 56, dx * 0.25, -0.027)
-    key(0.126, -52, 2.42, 76.4, x - 5, 14, 15, compact ? 66 : 52, dx * 0.12, -0.012)
-    if (tower === 'B') key(0.168, -1.5, 6.38, 59, x, 7.22, 20, compact ? 64 : 49, 0, 0)
+    key(0, 378, 1.62, 354, 4, 112, 3, lens(halfView), 0, 0.385 - 0.091 / (2 * halfView))
+    key(titleAt, 286, 1.62, 269, 1, 100, 4, lens(titleView), dx, dy)
+    key(0.066, 194, 1.71, 184, 0, 76, 4, lens(Math.max(0.349, 0.222 / aspect)), dx * 0.55, dy * 0.29)
+    key(0.096, 122, 1.9, 119, x * 0.34 + 4, 49, 8, compact ? 71 : 54, dx * 0.22, -0.027)
+    key(0.126, 85, 2.44, 84, x * 0.74 + 7, 22, 13, compact ? 68 : 54, dx * 0.12, -0.012)
+    key(0.151, 54, 4.15, 60, x + 3, 10.4, 19, compact ? 66 : 51, 0, 0)
+    if (tower === 'A') key(0.176, 11, 6.38, 55, x, 5.82, 20, compact ? 64 : 49, 0, 0)
   }
   key(0.202, x - 3.9, 4.62, 52, x, 3.19, 21, compact ? 62 : 43, 0, 0)
   key(0.25, x - 0.68, 2.65, 33.6, x, 2.44, 19, compact ? 68 : 46, 0, 0)

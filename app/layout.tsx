@@ -1,6 +1,16 @@
 import localFont from 'next/font/local'
 import type { Metadata } from 'next'
 import './globals.css'
+const galleryDisplay = localFont({
+  src: '../node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2',
+  variable: '--gallery-display',
+  preload: false,
+})
+const galleryText = localFont({
+  src: '../node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2',
+  variable: '--gallery-text',
+  preload: false,
+})
 const title = localFont({
   src: [
     {
@@ -48,7 +58,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html
       lang="en"
       dir="ltr"
-      className={[title.variable, ui.variable, arabic.variable, arabicTitle.variable].join(' ')}
+      className={[
+        title.variable,
+        ui.variable,
+        arabic.variable,
+        arabicTitle.variable,
+        galleryDisplay.variable,
+        galleryText.variable,
+      ].join(' ')}
     >
       <body>{children}</body>
     </html>

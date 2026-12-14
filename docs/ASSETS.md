@@ -4,6 +4,8 @@
 
 | Asset | Origin | Use |
 |---|---|---|
+| `public/marina/1.jpg` through `8.jpg` | [JMJ Group Holding, Marina Twin Towers](https://jmjgroupholding.com/development/marina-twin-towers/), in gallery order | Project photographs following the tour. Rights remain with their owners. Confirm permission before public distribution. |
+| Bodoni Moda and Nunito Sans | Fontsource, SIL Open Font License | Local alternatives to IvyMode and Omnes in the project section |
 | `public/marina.webp`, `public/og/marina.png` | [Original generated illustration and prompt](IMAGE.md) | Original concept and fallback for the marina view from the café |
 | `public/rooms/*.webp` | Local captures of the 3D scene from `tests/e2e/capture-rooms.mjs` | Opening street view, link preview and furnished rooms without WebGL |
 | `public/hdri/wasteland_clouds_2k.hdr` | Sergej Majboroda, [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds), CC0 | Outdoor sky and reflections on the windows |

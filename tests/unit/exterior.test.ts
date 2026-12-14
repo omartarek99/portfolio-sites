@@ -25,10 +25,21 @@ describe('street-level arrival', () => {
       camera.updateMatrixWorld()
       expect(y).toBeGreaterThan(1.45)
       expect(y).toBeLessThan(1.85)
-      expect(camera.getWorldDirection(new Vector3()).y).toBeGreaterThan(0.3)
+      expect(camera.getWorldDirection(new Vector3()).y).toBeGreaterThan(0.2)
       for (const t of towers) {
         const shell = envelope(t)
-        const center = new Vector3(shell.x, height(t) * 0.6, shell.z).project(camera)
+        const roof = new Vector3(
+          shell.x + tierAt(t, 34).shift + shell.width * 0.5,
+          height(t) + 6,
+          shell.z + shell.depth * 0.5,
+        ).project(camera)
+        expect(roof.y).toBeGreaterThan(0.39)
+        expect(roof.y).toBeLessThan(0.97)
+        expect(Math.abs(roof.x)).toBeLessThan(0.9)
+      }
+      for (const t of towers) {
+        const shell = envelope(t)
+        const center = new Vector3(shell.x, height(t) * 0.7, shell.z).project(camera)
         expect(Math.abs(center.x)).toBeLessThan(0.9)
         expect(Math.abs(center.y)).toBeLessThan(0.9)
       }

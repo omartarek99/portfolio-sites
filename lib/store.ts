@@ -10,6 +10,8 @@ export const frame = {
   orbit: null as Pose | null,
   inRoom: 0,
   progress: 0,
+  reveal: 0,
+  showTitle: () => {},
   parallax: [0, 0],
   heading: 0,
   pan: null as null | [number, number],
@@ -27,6 +29,7 @@ type State = Route & {
   auto: boolean
   reduced: boolean
   chapter: number
+  title: boolean
   departure: Pose | null
   playing: boolean
   modal: 'search' | 'settings' | 'help' | 'layers' | 'rooms' | 'notes' | null
@@ -47,6 +50,7 @@ export const useTour = create<State>()(
     auto: true,
     reduced: false,
     chapter: 0,
+    title: false,
     departure: null,
     playing: false,
     modal: null,
@@ -80,7 +84,7 @@ export function jumpTo(chapter: number, fromTower = false) {
   const distance = Math.abs(destination - frame.progress) * count
   const animateEntrance = chapter === 1 && frame.progress === 0
   const seconds =
-    fromTower || animateEntrance ? 2.65 : distance <= 1.4 && chapter > 0 && s.chapter > 0 ? 1.94 : 0
+    fromTower || animateEntrance ? 3.65 : distance <= 1.4 && chapter > 0 && s.chapter > 0 ? 1.94 : 0
   frame.go(destination, seconds)
 }
 export function enterTour(tower: Tower, chapter = 1) {
@@ -91,7 +95,7 @@ export function enterTour(tower: Tower, chapter = 1) {
     { mode: 'cinematic', tower, chapter: fly ? 0 : chapter, planRooms: null, departure },
     false,
   )
-  if (fly) frame.go(departure ? 0.00035 : 0)
+  if (fly && s.mode === 'explore') frame.go(departure ? 0.00035 : 0)
   jumpTo(chapter, fly)
 }
 export const roomsOf = (s: State) => s.planRooms ?? loadFloor(sceneFloor(s))
@@ -236,6 +240,11 @@ export function layer(key: Layer) {
 export function onKey(e: KeyboardEvent) {
   const s = state(),
     key = e.key.toLowerCase()
+  if (document.querySelector('.photoViewer[open]')) return
+  if (s.mode === 'cinematic' && document.documentElement.dataset.gallery === 'true') {
+    if (key === 'escape') home()
+    return
+  }
   if ((e.metaKey || e.ctrlKey) && key === 'k') {
     e.preventDefault()
     patch({ modal: 'search', playing: false })
@@ -262,10 +271,18 @@ export function onKey(e: KeyboardEvent) {
   }
   if (
     s.mode === 'cinematic' &&
-    ['arrowright', 'arrowleft', 'arrowup', 'arrowdown', 'pagedown', 'pageup'].includes(key)
+    (['arrowright', 'arrowleft', 'arrowup', 'arrowdown', 'pagedown', 'pageup'].includes(key) ||
+      (key === ' ' && !(e.target as Element)?.closest('button,a')))
   ) {
     e.preventDefault()
-    jumpTo(s.chapter + (['arrowright', 'arrowdown', 'pagedown'].includes(key) ? 1 : -1))
+    if (s.chapter === itinerary(s.tower).length && ['arrowdown', 'pagedown', ' '].includes(key)) {
+      document.getElementById('marina')?.scrollIntoView({ behavior: s.reduced ? 'instant' : 'smooth' })
+      return
+    }
+    const forward = ['arrowright', 'arrowdown', 'pagedown', ' '].includes(key)
+    if (forward && !s.chapter && !s.title) frame.showTitle()
+    else if (!forward && s.chapter === 1) frame.showTitle()
+    else jumpTo(s.chapter + (forward ? 1 : -1))
     return
   }
   if (key === 'arrowup' || key === 'arrowdown') {

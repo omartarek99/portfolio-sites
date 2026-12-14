@@ -21,10 +21,23 @@ async function open(page: Page, query = '') {
 }
 const mode = (page: Page, value: string) =>
   expect(page.locator('main')).toHaveAttribute('data-mode', value)
-test('first wheel enters a furnished room, then directory, floor and exact return', async ({ page }) => {
+async function revealTitle(page: Page) {
+  await expect(page.locator('main')).toHaveAttribute('data-intro', 'towers')
+  await expect(page.locator('h1')).toBeHidden()
+  await expect(page.locator('.actions')).toBeHidden()
+  await page.getByRole('button', { name: 'Scroll to explore' }).click()
+  await expect(page.locator('main')).toHaveAttribute('data-intro', 'title')
+  await expect(page.locator('.hero h1')).toBeVisible()
+}
+test('first wheel reveals the title, then lobby, directory, floor and exact return', async ({
+  page,
+}) => {
   await open(page)
-  await expect(page.locator('h1')).toContainText('Lusail Marina')
+  await expect(page.locator('h1')).toBeHidden()
   await page.mouse.wheel(0, 90)
+  await expect(page.locator('h1')).toBeVisible()
+  await expect(page.locator('h1')).toContainText('Lusail Marina')
+  await page.getByRole('button', { name: 'Enter the towers', exact: true }).click()
   await expect(page.locator('main')).toHaveAttribute('data-space', 'lobby-main')
   await expect(page.locator('.roomName h2')).toHaveText('Main lobby')
   await expect(page.locator('main')).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
@@ -145,16 +158,19 @@ test('no serious axe findings on arrival or in a meeting room', async ({ page })
 test('tour controls with smooth scrolling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)
+  await revealTitle(page)
   await page.getByRole('button', { name: 'Play tour', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Pause tour' })).toBeVisible()
   await page.getByRole('button', { name: 'Pause tour' }).click()
   await expect(page.locator('main')).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
-  await page.keyboard.press('End')
+  await page.evaluate(() =>
+    window.scrollTo(0, document.getElementById('travel')!.offsetHeight - innerHeight),
+  )
   await expect(page.locator('main')).toHaveAttribute('data-space', 'cafe-212')
   await page.getByRole('button', { name: 'Explore floor' }).click()
   await expect(page).toHaveURL(/floor=30/)
   await page.locator('.switch').getByText('Overview').click()
-  await expect(page.locator('h1')).toBeVisible()
+  await expect(page.locator('.revealTitle')).toBeVisible()
 })
 
 test('scroll through unique interiors in either tower and reverse to the entrance', async ({ page }) => {
@@ -164,6 +180,7 @@ test('scroll through unique interiors in either tower and reverse to the entranc
     A: ['lobby-main', 'office-vip', 'business-lounge', 'boardroom', 'cafe-planb', 'cafe-212'],
     B: ['lobby-main', 'retail-unit', 'office-standard', 'office-vip'],
   })) {
+    await revealTitle(page)
     await page
       .locator('.switch')
       .getByText('Tower ' + tower)
@@ -173,14 +190,14 @@ test('scroll through unique interiors in either tower and reverse to the entranc
     await expect(main).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
     for (let i = 0; i < rooms.length; i++) {
       await page.evaluate(
-        (p) => window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)),
+        (p) => window.scrollTo(0, p * (document.getElementById('travel')!.offsetHeight - innerHeight)),
         (i + 0.35) / rooms.length,
       )
       await expect(main).toHaveAttribute('data-space', rooms[i])
       await expect(page.locator('.roomCaption')).toHaveCount(1)
     }
     await page.evaluate(() => window.scrollTo(0, 0))
-    await expect(page.locator('h1')).toBeVisible()
+    await expect(page.locator('.revealTitle')).toBeVisible()
   }
 })
 test.describe('phone tour', () => {
@@ -202,10 +219,15 @@ test.describe('phone tour', () => {
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     await client.detach()
   }
-  test('real touch scroll enters the lobby and advances on a phone', async ({ page }) => {
+  test('a swipe reveals the title, the next swipe enters the lobby on a phone', async ({ page }) => {
     await open(page)
-    await swipe(page)
     const main = page.locator('main')
+    await expect(page.locator('.hero')).toBeHidden()
+    await swipe(page)
+    await expect(main).toHaveAttribute('data-intro', 'title')
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '1')
+    await expect(main).toHaveAttribute('data-chapter', '0')
+    await swipe(page)
     await expect(main).toHaveAttribute('data-space', 'lobby-main')
     await expect(main).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
     const start = await page.evaluate(() => scrollY)
@@ -214,7 +236,7 @@ test.describe('phone tour', () => {
     await expect(page.locator('.sound,.transport,.progressNav,audio')).toHaveCount(0)
     await expect(page.locator('.tourToggle')).toBeVisible()
     await page.locator('.brand').tap()
-    await expect(page.locator('h1')).toBeVisible()
+    await expect(page.locator('.revealTitle')).toBeVisible()
   })
   test('a swipe from the orbit view enters Tower B on a phone', async ({ page }) => {
     await open(page, '?tower=B')
@@ -236,6 +258,7 @@ test('room stills stay visible while scrolling without WebGL', async ({ page }) 
     })
   })
   await open(page)
+  await revealTitle(page)
   await page.mouse.wheel(0, 94)
   await expect(page.locator('.roomStill')).toHaveCSS('background-image', /A-lobby-main.webp/)
   await page.keyboard.press('ArrowDown')
@@ -253,6 +276,11 @@ test('the live exterior travels through the door and back on the same canvas', a
   await expect(root).toHaveAttribute('data-flight', 'overview')
   const surface = await page.locator('.world canvas').elementHandle()
   await page.mouse.move(700, 440)
+  await expect(page.locator('.hero')).toBeHidden()
+  await page.mouse.wheel(0, 540)
+  await expect(root).toHaveAttribute('data-flight', 'title')
+  await expect(page.locator('.hero .actions')).toHaveCSS('opacity', '1')
+  await expect(main).toHaveAttribute('data-chapter', '0')
   await page.mouse.wheel(0, 115)
   await expect(root).toHaveAttribute('data-flight', 'approach')
   await expect(page.locator('.cut,.transport,.sound,.progressNav,audio')).toHaveCount(0)
@@ -267,9 +295,38 @@ test('the live exterior travels through the door and back on the same canvas', a
   await expect(page.getByRole('button', { name: 'Explore floor' })).toBeVisible()
   await page.mouse.wheel(0, -460)
   await expect(root).toHaveAttribute('data-flight', 'approach')
+  await page.mouse.wheel(0, -130)
+  await expect(root).toHaveAttribute('data-flight', 'title')
   await page.mouse.wheel(0, -600)
   await expect(root).toHaveAttribute('data-flight', 'overview')
   expect(await surface?.evaluate((node) => node === document.querySelector('.world canvas'))).toBe(true)
+})
+
+test('scroll from the last room into the photographs and back without losing the tour', async ({
+  page,
+}) => {
+  await open(page)
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('main')).toHaveAttribute('data-intro', 'title')
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('main')).toHaveAttribute('data-space', 'lobby-main')
+  await page.evaluate(() =>
+    window.scrollTo(0, document.getElementById('travel')!.offsetHeight - innerHeight),
+  )
+  await expect(page.locator('main')).toHaveAttribute('data-space', 'cafe-212')
+  await page.locator('.toGallery').click()
+  await expect(page.locator('.marinaLead')).toBeInViewport()
+  await page.locator('.photoStrip').scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: 'Next photo' }).click()
+  await expect(page.locator('.marinaPhotos .photoTools span')).toHaveText('02 / 08')
+  await page.locator('.photoStrip button[tabindex="0"]').click()
+  await expect(page.locator('.photoViewer')).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('.photoViewer img')).toHaveAttribute('src', '/marina/1.jpg')
+  await page.keyboard.press('Escape')
+  await page.getByText('Back to the towers').click()
+  await expect(page.locator('.revealTitle')).toBeInViewport()
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'overview')
 })
 
 test('downward wheel from an orbited Tower B enters its own lobby', async ({ page }) => {

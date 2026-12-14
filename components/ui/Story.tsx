@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
+  ArrowDown,
   ArrowRight,
   Layers3,
   Map as PlanIcon,
@@ -17,6 +18,7 @@ import { findTower, roomTypes, levelName, towers } from '@/lib/building'
 import { useText } from '@/lib/i18n'
 import {
   enterTour,
+  frame,
   currentSpace,
   itinerary,
   goToFloor,
@@ -170,7 +172,13 @@ export function Story() {
   if (c === 0)
     return (
       <>
-        <section className="hero copy" aria-labelledby="title">
+        {!s.title && (
+          <button className="revealTitle" onClick={() => frame.showTitle()}>
+            <span>{t('scrollToExplore')}</span>
+            <ArrowDown aria-hidden size={21} />
+          </button>
+        )}
+        <section className="hero copy" aria-labelledby="title" hidden={!s.title}>
           <div className="eyebrow">
             <MapPin size={16} strokeWidth={1.6} />
             {t('place')}
@@ -196,7 +204,7 @@ export function Story() {
             </button>
           </div>
         </section>
-        <div className="beacons" aria-label={t('pick')}>
+        <div className="beacons" aria-label={t('pick')} hidden={!s.title}>
           {towers.map((v) => (
             <button
               key={v.id}
@@ -232,6 +240,20 @@ export function Story() {
         {c === 1 && (s.reduced || s.render === 'fallback') && <TowerFacts />}
       </div>
       <div className="roomActions">
+        {c === itinerary(s.tower).length && (
+          <button
+            className="toGallery"
+            onClick={() => {
+              patch({ playing: false })
+              document
+                .getElementById('marina')
+                ?.scrollIntoView({ behavior: s.reduced ? 'instant' : 'smooth' })
+            }}
+          >
+            {lang === 'ar' ? 'الصور' : 'Photos'}
+            <ArrowDown size={16} />
+          </button>
+        )}
         <button onClick={() => goToFloor(s.tower, a.level)}>
           <PlanIcon size={16} />
           {t('exploreFloor')}

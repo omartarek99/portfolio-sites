@@ -1,16 +1,21 @@
-// A low, warm key light on the front and cooler skylight on the west side.
+// Broad daylight on the front elevation with cooler light from the marina.
 // Both the enamel and the glazing use the same sun and ambient falloff.
 const illumination = `
-const vec3 sunDir=vec3(.507,.495,.705);
-const vec3 gold=vec3(1.,.725,.452);
+const vec3 sunDir=vec3(-.047,.709,.703);
+const vec3 gold=vec3(1.,.947,.862);
 float sunOn(vec3 n) {
  return smoothstep(-.08,.83,dot(n,sunDir));
 }
 vec3 irradiance(vec3 n) {
- return vec3(.143,.203,.308)+sunOn(n)*gold*1.13;
+ return vec3(.382,.445,.514)+sunOn(n)*gold*.73;
 }
 float lightLevel(float y) {
- return (.60+.4*smoothstep(15.,99.,y))*(1.-.92*smoothstep(.16,1.,dusk));
+ return (.73+.27*smoothstep(12.,92.,y))*(1.-.92*dusk);
+}
+vec3 aerial(vec3 color) {
+ float distanceToBuilding=length(cameraPosition-point);
+ float veil=smoothstep(38.,680.,distanceToBuilding)*.086;
+ return mix(color,vec3(.24,.42,.53)*(1.-.965*dusk),veil);
 }
 `
 
@@ -56,7 +61,7 @@ void main(){
  col*=1.-seam*min(1.,.009/width)*.31*max(0.,-n.y);
  col+=vec3(.008,.011,.016)*max(0.,-n.y);
  col*=lightLevel(point.y);
- gl_FragColor=vec4(col,1.);
+ gl_FragColor=vec4(aerial(col),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`
@@ -70,26 +75,26 @@ vec3 wall(vec3 n, vec3 view, float row) {
  float b=seed(vec2(floor(u*.5),floor(row)+origin));
  float sun=sunOn(n);
  float level=lightLevel(point.y);
- float shade=.94-.5*smoothstep(.51,.79,v);
+ float shade=1.-.47*smoothstep(.54,.795,v);
  float head=1.-smoothstep(.045,.10,v);
  vec3 daylight=irradiance(n)*level;
  if(material>2.5){
    // Thin perforated panels sit 29 cm proud of the windows. At a distance
    // resolve subpixel openings against dark glass instead of aliasing.
-   vec2 st=vec2(u,point.y)/1.24;
+   vec2 st=vec2(u,point.y)/1.06;
    float cut=texture2D(screenMap,st).a;
    float reveal=texture2D(screenMap,st+vec2(.019,.028)).a;
    float rim=max(head,edge(row-.713,.012));
    float mask=max(rim,cut);
    if(max(mask,reveal)<.055) discard;
    float detail=seed(floor(st*2.));
-   vec3 enamel=(vec3(.95,.916,.876)*daylight+vec3(.13,.144,.17)*level)*shade;
-   vec3 gap=(vec3(.012,.018,.024)+.024*reveal)*level+gold*dusk*.06;
-   float alpha=smoothstep(.088,.91,mask);
-   return mix(gap,enamel*(.77+.3*detail),alpha);
+   vec3 enamel=(vec3(.98,.99,.99)*daylight+vec3(.14,.16,.17)*level)*shade;
+   vec3 gap=(vec3(.037,.055,.068)+.033*reveal)*level+vec3(.09,.055,.022)*dusk;
+   float alpha=smoothstep(.205,1.,mask);
+   return mix(gap,enamel*(.54+.38*detail),alpha);
  }
- if(material>1.5) return vec3(.315,.289,.264)*daylight*shade;
- if(material>.5) return vec3(.095,.081,.062)*daylight*shade;
+ if(material>1.5) return vec3(.36,.39,.415)*daylight*shade;
+ if(material>.5) return vec3(.075,.091,.111)*daylight*shade;
 
  vec3 tangent=vec3(n.z,0.,-n.x);
  vec3 ray=reflect(-view,n);
@@ -99,10 +104,10 @@ vec3 wall(vec3 n, vec3 view, float row) {
  vec2 sampleAt=vec2(fract(.541+yaw*.159155+.004*(a-.5)),
                     .514+asin(clamp(abs(ray.y),0.,1.))*.195+.009*(b-.5));
  vec3 sky=min(texture2D(skyMap,sampleAt).rgb,vec3(5.));
- vec3 env=sky*mix(vec3(.046,.067,.095),vec3(.095,.083,.074),sun);
+ vec3 env=mix(vec3(.055,.151,.193),min(sky,vec3(1.6))*vec3(.079,.157,.19),.38);
  float neighbour=seed(vec2(floor(yaw*21.),34.));
  float town=1.-smoothstep(.065,.085,ray.y-neighbour*.18);
- env=mix(env,vec3(.026,.041,.064)*(.64+.68*neighbour),town);
+ env=mix(env,vec3(.036,.079,.095)*(.61+.8*neighbour),town);
  vec2 inside=vec2(fract(u*.5),v)-vec2(dot(view,tangent),view.y)*.33/max(.25,dot(n,view));
  float ceiling=smoothstep(.665,.705,inside.y);
  float blind=step(.61,b)*smoothstep(.23+.35*a,.25+.35*a,v);
@@ -110,16 +115,18 @@ vec3 wall(vec3 n, vec3 view, float row) {
  float divider=edge(inside.x,.032);
  float strip=1.-smoothstep(.003,.019,abs(inside.y-.695));
  vec3 back=vec3(.015,.023,.031)*(.74+.3*b);
- back+=gold*(.026+.065*lamp)*sun*(.32+.68*a);
- back+=vec3(.124,.105,.084)*blind*(1.-.33*edge(row*24.,.15));
+ back+=vec3(.033,.053,.057)*(.28+.72*a)*sun;
+ back+=vec3(.085,.113,.117)*blind*(1.-.33*edge(row*24.,.15));
  back*=1.-.41*ceiling-.25*divider;
- vec3 pane=mix(back,env,.23+.33*fres+.13*a);
+ vec3 pane=mix(back,env,.38+.33*fres+.2*a);
  float spec=pow(max(0.,dot(ray,sunDir)),24.);
- pane+=gold*(spec*.097+.028*sun)*(.51+.49*a);
+ pane+=gold*(spec*.089+.011*sun)*(.51+.49*a);
  pane*=level;
- pane+=vec3(1.,.54,.236)*lamp*(.018+smoothstep(.29,1.,dusk)*.59)*(.37+.3*blind+.36*strip);
+ pane+=vec3(1.,.54,.236)*lamp*(.008+dusk*.59)*(.37+.3*blind+.36*strip);
  pane*=shade*(1.-.53*head);
  pane*=1.-.68*edge(u-.038,.077);
- pane=mix(pane,vec3(.04,.039,.038)*daylight,max(edge(u,.027),edge(row-.131,.019)));
+ pane=mix(pane,vec3(.037,.049,.063)*daylight,max(edge(u,.021),edge(row-.136,.019)));
+ pane=mix(pane,vec3(.26,.32,.34)*daylight,edge(row-.155,.009));
+ pane+=vec3(.063,.094,.11)*daylight*edge(row-.56,.007);
  return pane;
 }`

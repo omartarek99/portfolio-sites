@@ -4,7 +4,11 @@ A bilingual architectural tour built with Next.js 15, React Three Fiber and Thre
 
 ![The opening view](docs/arrival.webp)
 
-The opening view looks up from street level. Scroll to bring the entrances into view and move through the doors. To refresh the street previews after changing the exterior or camera, run `node tests/e2e/capture-rooms.mjs overview overview-tall overview-small overview-phone` with the site running on port 3187. This leaves the room previews untouched.
+The first scroll, swipe or down arrow reveals the title. Scroll again to approach the doors. After the final room, keep scrolling to see the project details and eight photographs from [JMJ Group Holding](https://jmjgroupholding.com/development/marina-twin-towers/). Select a photograph for the full image. The gallery supports swipes, arrow keys and reduced motion. Automatic playback continues into the project section.
+
+[Title reveal](docs/title.webp) · [Project details](docs/details.webp) · [Photo gallery](docs/gallery.webp)
+
+To refresh all opening and room previews, run `node tests/e2e/capture-rooms.mjs` with the site running on port 3187.
 
 ## Run locally
 
@@ -17,7 +21,7 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). For production, run `npm run build` and `npm start`. There is no account, database, external asset purchase or API key requirement.
 
-* Scroll, swipe up or choose **Enter the towers** to enter the lobby. Keep scrolling to walk through the room, pull back through the glass and rise along the façade to the next window. Scroll up to retrace the route. On the approach, see the selected tower’s upper floors, basements and tour stops. The arrow keys move between rooms. **Play tour** advances automatically. Use the header button to pause or resume, or scroll to take over. The tour is silent.
+* Once the title appears, scroll, swipe up or choose **Enter the towers** to enter the lobby. Keep scrolling to walk through the room, pull back through the glass and rise along the façade to the next window. Scroll up to retrace the route. On the approach, see the selected tower’s upper floors, basements and tour stops. The arrow keys move between rooms. **Play tour** advances automatically. Use the header button to pause or resume, or scroll to take over. The tour is silent.
 * Tower A goes from reception to the VIP office, business lounge, boardroom, Plan B Cafe and 212 Cafe. Tower B visits the lobby, shop, office suite and VIP office. **Overview** returns to the street.
 * **Explore floor** opens the plan for your current room. **All floors** opens the 3D floor stack. Select **Show exterior** to orbit the towers. Scroll down or swipe up over the model to fly into the selected tower from your current angle. You can also pick a level on the stack or use the elevator rail. Scroll to the bottom of the rail to show B1 and B2.
 * In a floor or room view, drag to orbit, right-drag to pan and scroll to zoom. On touch screens use two fingers to zoom and pan. Tap a room, use the room list, or press Ctrl+K or ⌘K to search both towers.

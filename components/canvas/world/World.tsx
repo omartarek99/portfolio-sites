@@ -15,14 +15,13 @@ import {
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { Water } from 'three/examples/jsm/objects/Water.js'
 import { building } from '@/lib/building'
-import { frame, state, useTour } from '@/lib/store'
+import { state, useTour } from '@/lib/store'
+import { daylight } from './streetShaders'
 import { random } from '@/lib/procedural/rng'
 import { Batch, Instances, ignore } from '../Batch'
 
 export function night() {
-  const s = state()
-  if (s.layers.includes('night')) return 1
-  return s.mode === 'cinematic' ? 0.16 + 0.58 * frame.progress : 0.16
+  return state().layers.includes('night') ? 1 : 0
 }
 export function Lighting({ inside }: { inside: boolean }) {
   const { scene, invalidate } = useThree()
@@ -31,7 +30,9 @@ export function Lighting({ inside }: { inside: boolean }) {
   useEffect(() => {
     let stopped = false
     const hdr = new HDRLoader().load(
-      '/hdri/' + (dark ? 'shanghai_bund' : 'venice_sunset') + (tier === 'high' ? '_2k' : '_1k') + '.hdr',
+      dark
+        ? '/hdri/shanghai_bund_' + (tier === 'high' ? '2k' : '1k') + '.hdr'
+        : '/hdri/wasteland_clouds_2k.hdr',
       (texture) => {
         if (stopped) {
           texture.dispose()
@@ -54,9 +55,9 @@ export function Lighting({ inside }: { inside: boolean }) {
   return (
     <>
       <directionalLight
-        color={dark ? '#abc9ff' : '#ffe3c0'}
-        position={[26, 48, 35]}
-        intensity={inside ? 1.95 : dark ? 0.65 : 1.35}
+        color={dark ? '#abc9ff' : '#fff7e7'}
+        position={[-3, 47, 46]}
+        intensity={dark ? 0.65 : inside ? 2.02 : 2.35}
         castShadow={tier === 'high'}
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0002}
@@ -67,7 +68,7 @@ export function Lighting({ inside }: { inside: boolean }) {
         shadow-camera-bottom={-28}
         shadow-camera-far={145}
       />
-      <hemisphereLight args={['#dfebff', '#d2a174', inside ? (dark ? 0.56 : 1.25) : 0.68]} />
+      <hemisphereLight args={['#dcf1ff', '#e1d7c9', dark ? 0.56 : inside ? 1.61 : 1.28]} />
     </>
   )
 }
@@ -78,25 +79,6 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){
  vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);
-}`
-const sky = `varying vec3 wp;uniform float dusk;
-${noise}
-void main(){
- vec3 d=normalize(wp-cameraPosition);
- float h=max(0.,d.y);
- float glow=pow(max(0.,dot(d,normalize(vec3(.55,.055,-1.)))),6.);
- vec3 low=mix(vec3(.88,.29,.20),vec3(2.14,.66,.18),glow);
- vec3 col=mix(low,vec3(.085,.124,.275),smoothstep(-.025,.32,h));
- col=mix(col,vec3(.008,.032,.106),smoothstep(.15,.55,h));
- vec2 p=d.xz/(.065+h)*2.;
- float cloud=noise(p*2.)*.5+noise(p*6.)*.29+noise(p*14.)*.14+noise(p*25.)*.07;
- col+=smoothstep(.51,.82,cloud)*(.12+glow*.29)*vec3(1.,.49,.37)*smoothstep(0.,.12,h);
- col+=vec3(1.,.53,.19)*.44*pow(max(0.,dot(d,normalize(vec3(.76,.04,-1.)))),68.);
- col=mix(col,mix(vec3(.04,.077,.163),vec3(.002,.008,.037),smoothstep(0.,.38,h)),dusk);
- col+=dusk*step(.9987,hash(floor(d.xy*730.)))*smoothstep(.1,.3,h)*.45;
- gl_FragColor=vec4(col,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
 }`
 const sea = `varying vec3 wp; uniform float dusk;uniform float time;
 ${noise}
@@ -121,11 +103,17 @@ void main(){
  }
  color+=vec3(1.,.58,.235)*band*(.14+.47*horizon)*smoothstep(.35,1.27,n);
  color+=vec3(.84,.55,.24)*smoothstep(.66,.88,reflection)*smoothstep(.29,1.23,n)*(.17+dusk*.25);
+ // Reflected sky and fine sun glitter across the marina in daylight.
+ vec3 water=mix(vec3(.022,.263,.318),vec3(.205,.524,.643),horizon);
+ water*=.71+.39*n+.12*reflection;
+ float sunGlitter=pow(max(0.,dot(ray,normalize(vec2(-.047,.703)))),34.);
+ water+=vec3(.92,.97,1.)*(.14+sunGlitter*1.2)*smoothstep(.9,1.27,n+reflection*.24);
+ color=mix(water,color,dusk);
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`
-function Reflection() {
+function Reflection({ dark }: { dark: boolean }) {
   const water = useMemo(() => {
     const data = new Uint8Array(128 * 128 * 4),
       rng = random('wave')
@@ -144,13 +132,13 @@ function Reflection() {
       textureWidth: 896,
       textureHeight: 512,
       distortionScale: 8,
-      waterColor: 0x15446c,
-      sunColor: 0xfcc89a,
-      sunDirection: new Vector3(0.55, 0.13, -1).normalize(),
+      waterColor: dark ? 0x15446c : 0x32969e,
+      sunColor: dark ? 0xfcc89a : 0xfff7ec,
+      sunDirection: new Vector3(-0.047, 0.709, 0.703).normalize(),
     })
     sea.material.uniforms.size.value = 1.1
     return sea
-  }, [])
+  }, [dark])
   useEffect(
     () => () => {
       water.geometry.dispose()
@@ -165,7 +153,7 @@ function Reflection() {
   })
   return <primitive object={water} rotation-x={-Math.PI / 2} position-y={-1.55} raycast={ignore} />
 }
-function harbour() {
+function harbour(dark: boolean) {
   const batch = new Batch(),
     boat = new Batch(),
     city = new Batch(),
@@ -218,20 +206,39 @@ function harbour() {
     city.at(Math.sin(theta) * r, -2, Math.cos(theta) * r, theta)
     city.box('#324057', 0, 1.3, 0, 130, 4.2, 168)
     city.box('#3c5370', -w * 0.98, h * 0.23, 27, 22, h * 0.46, 22)
-    city.add('glow', '#eda159', 0, 3.76, -81, 38, 0.5, 0.28)
+    if (dark) city.add('glow', '#eda159', 0, 3.76, -81, 38, 0.5, 0.28)
     for (const side of [-1, 1]) {
       city.box('#9ca6b3', side * w * 0.43, h * 0.5, -w * 0.5, w * 0.034, h, 0.65)
-      if (j % 3 === 0)
+      if (dark && j % 3 === 0)
         city.add('glow', '#f8ad69', side * w * 0.44, h * 0.48, -w * 0.53, 0.4, h * 0.94, 0.3)
     }
     city.box('#444f60', w, 3, -9, 34, 9, 26)
-    city.add('glow', '#db9851', 0, 2.9, -37, 45, 0.32, 0.13)
-    city.box(['#394967', '#4b546e', '#475774', '#283856'][j % 4], 0, h / 2, 0, w, h, w)
+    if (dark) city.add('glow', '#db9851', 0, 2.9, -37, 45, 0.32, 0.13)
+    city.box(
+      (dark
+        ? ['#394967', '#4b546e', '#475774', '#283856']
+        : ['#6490a0', '#638292', '#849da5', '#95a9aa'])[j % 4],
+      0,
+      h / 2,
+      0,
+      w,
+      h,
+      w,
+    )
     city.box('#464e64', 0, h + 1, 0, w * 0.72, 2, w * 0.76)
     for (let k = 0; k < Math.floor(h / 5); k++)
       if (rng() > 0.36) {
         const span = w * (0.25 + rng() * 0.5)
-        city.add('glow', '#d38843', (w - span) * (rng() - 0.5), k * 5, -w / 2 - 0.15, span, 1.1, 0.45)
+        city.add(
+          dark ? 'glow' : 'box',
+          dark ? '#d38843' : '#b2c8cd',
+          (w - span) * (rng() - 0.5),
+          k * 5,
+          -w / 2 - 0.15,
+          span,
+          1.1,
+          0.45,
+        )
       }
   }
   for (let i = 0; i < 8; i++) {
@@ -251,14 +258,15 @@ export default function World() {
   const ships = useRef<Group>(null!)
   const tier = useTour((s) => s.tier)
   const walking = useTour((s) => s.mode === 'cinematic')
-  const { boat, batch, city } = useMemo(harbour, [])
-  const uniforms = useMemo(() => ({ dusk: { value: 0 }, time: { value: 0 } }), [])
+  const dark = useTour((s) => s.layers.includes('night'))
+  const { boat, batch, city } = useMemo(() => harbour(dark), [dark])
+  const uniforms = useMemo(() => ({ night: { value: 0 }, dusk: { value: 0 }, time: { value: 0 } }), [])
   const skyMat = useRef<ShaderMaterial>(null),
     waterMat = useRef<ShaderMaterial>(null)
-  const haze = useMemo(() => [new Color('#ebad94'), new Color('#35476b')], [])
+  const haze = useMemo(() => [new Color('#b8dce9'), new Color('#35476b')], [])
   useFrame(({ clock, scene }) => {
     uniforms.dusk.value = night()
-    if (skyMat.current) skyMat.current.uniforms.dusk.value = night()
+    if (skyMat.current) skyMat.current.uniforms.night.value = night()
     if (waterMat.current) {
       waterMat.current.uniforms.dusk.value = night()
       waterMat.current.uniforms.time.value = uniforms.time.value
@@ -271,7 +279,7 @@ export default function World() {
   })
   return (
     <>
-      <fogExp2 attach="fog" args={['#e9a579', walking ? 0.00089 : 0.00205]} />
+      <fogExp2 attach="fog" args={['#b8dce9', walking ? 0.00145 : 0.00194]} />
       <mesh raycast={ignore}>
         <sphereGeometry args={[1900, 48, 24]} />
         <shaderMaterial
@@ -279,12 +287,12 @@ export default function World() {
           side={BackSide}
           uniforms={uniforms}
           vertexShader={vertex}
-          fragmentShader={sky}
+          fragmentShader={daylight}
           depthWrite={false}
         />
       </mesh>
       {tier === 'high' && !walking ? (
-        <Reflection />
+        <Reflection dark={dark} />
       ) : (
         <mesh rotation-x={-Math.PI / 2} position-y={-1.56} raycast={ignore}>
           <planeGeometry args={[3500, 3500]} />

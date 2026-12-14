@@ -38,11 +38,11 @@ function fretwork() {
       else g.lineTo(xx, yy)
     }
     g.closePath()
-    g.lineWidth = 10
+    g.lineWidth = 14
     g.stroke()
     g.save()
     g.translate(x, y)
-    g.lineWidth = 6
+    g.lineWidth = 9
     for (let j = 0; j < 2; j++) {
       g.strokeRect(-r * 0.39, -r * 0.39, r * 0.78, r * 0.78)
       g.rotate(Math.PI / 4)
@@ -140,7 +140,7 @@ void main(){
  color=mix(color,vec3(.072,.062,.054),edge(uv.y*2.,.012));
  if(abs(n.y)>.9)color=vec3(.056,.061,.065);
  #else
- vec3 color=wall(n,view,row);
+ vec3 color=aerial(wall(n,view,row));
  #endif
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>

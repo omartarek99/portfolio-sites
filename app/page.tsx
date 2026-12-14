@@ -18,14 +18,14 @@ export default function Page() {
         rel="preload"
         href="/rooms/overview.webp"
         as="image"
-        media="(min-width: 761px) and (aspect-ratio > 56/31)"
+        media="(aspect-ratio > 31/26)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         href="/rooms/overview-tall.webp"
         as="image"
-        media="(min-width: 761px) and (9/10 < aspect-ratio <= 56/31)"
+        media="(9/10 < aspect-ratio <= 31/26)"
         fetchPriority="high"
       />
       <link
@@ -39,7 +39,7 @@ export default function Page() {
         rel="preload"
         href="/rooms/overview-small.webp"
         as="image"
-        media="(max-width: 760px) and (aspect-ratio > 166/265), (166/265 < aspect-ratio <= 9/10)"
+        media="(166/265 < aspect-ratio <= 9/10)"
         fetchPriority="high"
       />
       <script

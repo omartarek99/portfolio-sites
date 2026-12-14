@@ -25,7 +25,7 @@
       "rotationY": 0,
       "aboveGroundFloors": 34,
       "basementLevels": 2,
-      "floorToFloor": 4,
+      "floorToFloor": 4.32,
       "groundFloorHeight": 7,
       "footprint": {
         "shape": "roundedRect",

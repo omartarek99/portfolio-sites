@@ -33,17 +33,25 @@ void main(){
   vec3 n=normalize(norm), eye=normalize(localEye-pos);
   vec3 v=reflect(-eye,n);
   float up=max(n.y,0.),f=pow(1.-clamp(dot(eye,n),0.,1.),4.);
-  vec2 uv = vec2(pos.x+pos.z, pos.y+pos.z*.13);
-  float speck = hash(floor(uv*620.))-.5;
+  // Top surfaces need two independent axes for the grain and weave.
+  vec2 uv = abs(n.y)>.65 ? pos.xz : vec2(pos.x+pos.z, pos.y);
+  float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
+  float detail=1.-smoothstep(.002,.013,footprint);
+  float speck = (hash(floor(uv*240.))-.5)*detail;
   float grain = noise(uv*vec2(48.,1.7));
   vec3 albedo=paint;
   #ifdef TIMBER
-    float wood = noise(uv*vec2(102.,4.)+grain*1.45);
-    albedo *= .68+.35*wood+.31*grain+.09*speck;
+    float bend=noise(uv*vec2(4.,.83));
+    float wood = noise(uv*vec2(102.,4.)+grain*1.45+bend*4.);
+    float ring=sin(uv.x*185.+bend*19.+wood*2.);
+    albedo *= .68+.35*wood+.31*grain+detail*.085*ring+.09*speck;
   #elif defined(MARBLE)
     float cloud=noise(uv*.88)+.5*noise(uv*2.6)+.16*noise(uv*7.)+.067*noise(uv*19.);
     float vein = abs(sin(cloud*5.1+uv.x*1.1+uv.y*.56));
     albedo *= .77+.15*cloud-.21*exp(-vein*13.)+.052*speck;
+  #elif defined(SOFT)
+    vec2 yarn=sin(uv*vec2(696.,819.));
+    albedo *= .9+.2*noise(uv*15.)+.13*detail*yarn.x*yarn.y+.18*speck;
   #else
     albedo *= 1.+speck*.09;
   #endif
@@ -73,9 +81,13 @@ void main(){
   float gloss=pow(max(dot(v,normalize(vec3(.68,.24,-.54))),0.),22.);
   float shine=pow(max(0.,.5+.5*sin(v.x*9.+v.z*11.)),6.);
   #ifdef BRASS
+    float brush=noise(uv*vec2(3.,186.))-.5;
     color = albedo*(.36+shine*1.38+1.35*gloss+f*.64+.4*max(0.,v.y)) + vec3(.48,.31,.13)*shine;
+    color*=1.+brush*.34*detail;
   #elif defined(MARBLE)
-    color += (f*.16+gloss*.16+shine*.04)*mix(vec3(1.,.89,.77),vec3(.82,.94,1.),day);
+    float pane=smoothstep(.25,.66,v.x)*smoothstep(.0,.26,v.y);
+    float bars=smoothstep(.025,.09,abs(fract(v.z*4.5)-.5));
+    color += (f*.16+gloss*.16+shine*.04+day*pane*bars*.16)*mix(vec3(1.,.89,.77),vec3(.82,.94,1.),day);
   #elif defined(SOFT)
     color += (f*.086+.045*shine)*vec3(1.,.83,.67);
   #elif defined(LEAF)

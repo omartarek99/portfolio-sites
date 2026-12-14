@@ -7,13 +7,19 @@ import { chapterAt, enterTour, frame, itinerary, patch, state, useTour } from '.
 // resting place for the title, independent of the route's number of stops.
 const lead = 160
 const revealSeconds = 1.04
+// At fractional zoom the browser can settle on either side of the title
+// by half a device pixel. Keep the gesture handler and camera in agreement.
+function scrollPosition() {
+  const y = Math.max(0, window.scrollY)
+  return Math.abs(y - lead) <= 0.5 / window.devicePixelRatio + 0.01 ? lead : y
+}
 
 export function timeline(reduced: boolean) {
   const lenis = reduced
     ? null
     : new Lenis({
         autoRaf: true,
-        lerp: 0.16,
+        lerp: 0.095,
         smoothWheel: true,
         prevent: (node) => node.hasAttribute('data-lenis-prevent'),
       })
@@ -29,7 +35,7 @@ export function timeline(reduced: boolean) {
   const render = () => {
     const s = state()
     if (s.mode !== 'cinematic') return
-    const y = window.scrollY
+    const y = scrollPosition()
     const after = clamp((y - endOfTour) / viewport)
     if (lastAfter !== after) {
       lastAfter = after
@@ -105,7 +111,7 @@ export function timeline(reduced: boolean) {
   const reveal = (forward: boolean) => {
     stopAuto()
     const end = forward ? lead : 0
-    if (reduced || window.scrollY > lead || state().render === 'fallback') {
+    if (reduced || scrollPosition() > lead || state().render === 'fallback') {
       jumpToY(end)
       return
     }
@@ -180,7 +186,7 @@ export function timeline(reduced: boolean) {
     const s = state()
     if (s.modal || e.ctrlKey || !e.deltaY || (e.target as Element)?.closest?.('[data-lenis-prevent]'))
       return
-    if (s.mode === 'cinematic' && window.scrollY <= lead) {
+    if (s.mode === 'cinematic' && scrollPosition() <= lead) {
       const down = e.deltaY > 0
       const elapsed = e.timeStamp - lastWheel
       lastWheel = e.timeStamp
@@ -228,7 +234,7 @@ export function timeline(reduced: boolean) {
     }
     consumed = false
     firstTouch =
-      !s.modal && s.mode === 'cinematic' && window.scrollY <= lead && event.touches.length === 1
+      !s.modal && s.mode === 'cinematic' && scrollPosition() <= lead && event.touches.length === 1
         ? event.touches[0].clientY
         : null
     start =
@@ -277,7 +283,16 @@ export function timeline(reduced: boolean) {
   window.addEventListener('touchmove', touchMove, { passive: false, capture: true })
   window.addEventListener('touchend', touchEnd, { passive: true, capture: true })
   window.addEventListener('touchcancel', cancelTouch, { passive: true, capture: true })
-  window.addEventListener('scroll', render, { passive: true })
+  // Sample a smoothed wheel step on the frame that writes it. Native
+  // touch, history and keyboard scrolling still come through scroll.
+  const onStep = () => {
+    if (lenis?.isScrolling === 'smooth') render()
+  }
+  const onScroll = () => {
+    if (lenis?.isScrolling !== 'smooth') render()
+  }
+  lenis?.on('scroll', onStep)
+  window.addEventListener('scroll', onScroll, { passive: true })
   if (state().chapter && !scrollY && state().mode === 'cinematic') jump(0.01)
   render()
   play(state().playing)
@@ -287,7 +302,8 @@ export function timeline(reduced: boolean) {
     window.removeEventListener('touchmove', touchMove, true)
     window.removeEventListener('touchend', touchEnd, true)
     window.removeEventListener('touchcancel', cancelTouch, true)
-    window.removeEventListener('scroll', render)
+    lenis?.off('scroll', onStep)
+    window.removeEventListener('scroll', onScroll)
     auto?.kill()
     flight?.kill()
     playback()

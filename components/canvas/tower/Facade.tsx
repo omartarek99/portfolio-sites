@@ -109,7 +109,7 @@ void main(){
  float sideLight=clamp(.57+dot(n,vec3(.68,.17,.59))*.78,.17,1.28);
  vec3 ray=reflect(-view,n);
  ray.y+=.011*(b-.5);
- float fres=pow(1.-abs(dot(n,view)),3.);
+ float fres=pow(max(0.,1.-abs(dot(n,view))),3.);
  vec2 reflection=vec2(fract(.55+atan(ray.x,-ray.z)*.15915+.007*(a-.5)),.53+asin(clamp(abs(ray.y),0.,1.))*.29);
  vec3 env=3.*texture2D(skyMap,reflection).rgb;
  env=min(vec3(1.6),env*.6)*vec3(.29,.33,.38);
@@ -135,11 +135,14 @@ void main(){
  float upright=edge(column,.034), reveal=edge(column-.034,.011);
  color=mix(color,vec3(.031,.032,.036),upright);
  color+=vec3(.32,.25,.195)*reveal*sideLight*.7;
+ color+=vec3(.13,.165,.18)*edge(column+.029,.005)*(.42+fres);
  color*=.81+.19*smoothstep(.08,.24,uv.y);
  color=mix(color,vec3(.072,.062,.054),edge(uv.y*2.,.012));
  if(abs(n.y)>.9)color=vec3(.056,.061,.065);
  #else
- vec3 color=aerial(wall(n,view,row));
+ vec4 surface=wall(n,view,row);
+ if(surface.a<.055) discard;
+ vec3 color=aerial(surface.rgb);
  #endif
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
@@ -159,7 +162,7 @@ export function Facade({
   planes?: Plane[]
   pattern?: Texture
 }) {
-  const chapter = useTour((s) => s.chapter)
+  const chapter = useTour((s) => Math.max(1, s.chapter))
   const t = config ?? towers[0]
   const { width, depth } = config?.footprint ?? building.podium.footprint
   const geometry = useMemo(

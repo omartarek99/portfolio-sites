@@ -14,12 +14,17 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     channel: existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'chrome' : undefined,
     launchOptions: {
-      args: [
-        '--enable-unsafe-swiftshader',
-        '--use-angle=swiftshader',
-        '--ignore-gpu-blocklist',
-        '--use-gl=angle',
-      ],
+      // Exercise the actual Windows shader compiler as well as the
+      // reproducible software renderer used by CI.
+      args:
+        process.env.TEST_D3D11 === '1'
+          ? ['--use-angle=d3d11']
+          : [
+              '--enable-unsafe-swiftshader',
+              '--use-angle=swiftshader',
+              '--ignore-gpu-blocklist',
+              '--use-gl=angle',
+            ],
     },
   },
   webServer: process.env.TEST_URL

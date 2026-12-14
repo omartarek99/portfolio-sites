@@ -24,6 +24,7 @@ float line(float n,float width){
 export const daylight = `
 varying vec3 wp;
 uniform float night;
+uniform float drift;
 ${grain}
 // The street and every window share the same sun and scattering gradient.
 float cloud(vec2 p){
@@ -41,7 +42,7 @@ void main(){
  float sun=max(0.,dot(d,normalize(vec3(-.047,.709,.703))));
  float glow=pow(sun,6.);
  vec2 p=d.xz/(.13+h)*vec2(1.55,3.2)+vec2(4.7,-13.4);
- float mist=cloud(p);
+ float mist=cloud(p+vec2(drift,.16*drift));
  vec3 zenith=mix(vec3(.067,.409,.62),vec3(.024,.19,.46),smoothstep(.21,.87,h));
  vec3 haze=vec3(.83,1.08,1.19)+vec3(.18,.125,.09)*glow;
  vec3 color=mix(zenith,haze,exp(-11.*h));

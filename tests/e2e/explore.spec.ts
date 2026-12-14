@@ -306,6 +306,7 @@ test('the live exterior travels through the door and back on the same canvas', a
   await expect(root).toHaveAttribute('data-flight', 'inside')
   await expect(page.locator('.towerArrival')).toBeHidden()
   await expect(page.locator('.roomName h2')).toHaveText('Main lobby')
+  await expect(main).toHaveAttribute('data-render', 'webgl')
   await expect(main).toHaveAttribute('data-space', 'lobby-main')
   await expect(page.getByRole('button', { name: 'Explore floor' })).toBeVisible()
   await page.mouse.wheel(0, -460)
@@ -315,6 +316,28 @@ test('the live exterior travels through the door and back on the same canvas', a
   await page.mouse.wheel(0, -600)
   await expect(root).toHaveAttribute('data-flight', 'overview')
   expect(await surface?.evaluate((node) => node === document.querySelector('.world canvas'))).toBe(true)
+})
+
+test('a fractional pixel beyond the title stays on the title until the next scroll', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  await page.evaluate(() => {
+    // Simulate device-pixel rounding only at the resting point.
+    const read = Object.getOwnPropertyDescriptor(window, 'scrollY')!.get!
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      get() {
+        const y = read.call(window)
+        return y === 160 ? 160.294 : y
+      },
+    })
+    window.scrollTo(0, 160)
+  })
+  await expect(page.locator('main')).toHaveAttribute('data-intro', 'title')
+  await page.mouse.wheel(0, 60)
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
 })
 
 test('scroll from the last room into the photographs and back without losing the tour', async ({

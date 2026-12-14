@@ -77,6 +77,8 @@ npm run test:e2e
 
 The browser tests use an installed Windows Chrome when present. Set `TEST_URL` to point them at an existing local server. `node tests/e2e/preview.mjs hero '#0.33' '#0.5' mobile` writes local screenshots to `test-results/previews`. The default for that script is port 3187. For a memory and geometry sample, build with `NEXT_PUBLIC_RENDER_STATS=1`, serve locally and run `node tests/e2e/budget.mjs`. See [the build notes](docs/DECISIONS.md) for scope and checks.
 
+On Windows set `TEST_D3D11=1` for a second browser run with native Direct3D. This catches graphics driver issues that SwiftShader can miss. Auto quality uses the lighter rendering path for Intel HD and UHD graphics to reduce stutter on approach. Manual quality overrides take precedence.
+
 ### Exterior performance check
 
 After building, run `npm run start -- -H 127.0.0.1 -p 3187` and run `npm run test:performance` in a second terminal. Set `TEST_URL` for another local production server. The check expects the small reflection map, under 1.5 MB of opening resources, fewer than ten animation callbacks in an idle second, and no idle or gallery WebGL draws.

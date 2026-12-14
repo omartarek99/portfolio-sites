@@ -9,6 +9,7 @@ import {
   InstancedMesh,
   Matrix4,
   Quaternion,
+  type ShaderMaterial,
   Vector2,
   Vector3,
   BackSide,
@@ -90,11 +91,17 @@ function Street() {
   const atmosphere = useMemo(
     () => ({
       night: { value: evening ? 1 : 0 },
+      drift: { value: 0 },
       origin: { value: new Vector2(baseX, baseZ) },
       rotation: { value: new Vector2(Math.cos(turn), -Math.sin(turn)) },
     }),
     [evening],
   )
+  const sky = useRef<ShaderMaterial>(null!)
+  // Advance the breeze only on rendered frames, with no jump after idle.
+  useFrame((_, dt) => {
+    if (!state().reduced) sky.current.uniforms.drift.value += Math.min(dt, 0.05) * 0.013
+  })
   useEffect(
     () => () => {
       trees.dispose()
@@ -108,6 +115,7 @@ function Street() {
       <mesh raycast={ignore} renderOrder={3}>
         <sphereGeometry args={[1650, 48, 24]} />
         <shaderMaterial
+          ref={sky}
           side={BackSide}
           depthWrite={false}
           vertexShader={streetVertex}

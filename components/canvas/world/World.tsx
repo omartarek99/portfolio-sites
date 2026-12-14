@@ -261,14 +261,22 @@ export default function World() {
   const dark = useTour((s) => s.layers.includes('night'))
   const { boat, batch, city } = useMemo(() => harbour(dark), [dark])
   const uniforms = useMemo(
-    () => ({ night: { value: Number(dark) }, dusk: { value: Number(dark) }, time: { value: 0 } }),
+    () => ({
+      night: { value: Number(dark) },
+      dusk: { value: Number(dark) },
+      time: { value: 0 },
+      drift: { value: 0 },
+    }),
     [dark],
   )
   const waterMat = useRef<ShaderMaterial>(null)
-  useFrame(({ clock }) => {
+  const sky = useRef<ShaderMaterial>(null!)
+  useFrame((_, dt) => {
     if (state().reduced || !ships.current.parent?.visible) return
-    if (waterMat.current) waterMat.current.uniforms.time.value = clock.elapsedTime * 0.42
-    ships.current.position.y = Math.sin(clock.elapsedTime * 0.86) * 0.09
+    const drift = sky.current.uniforms.drift
+    drift.value += Math.min(dt, 0.05) * 0.013
+    if (waterMat.current) waterMat.current.uniforms.time.value += Math.min(dt, 0.05) * 0.42
+    ships.current.position.y = Math.sin(drift.value * 66) * 0.09
   })
   return (
     <>
@@ -276,6 +284,7 @@ export default function World() {
       <mesh raycast={ignore} renderOrder={3}>
         <sphereGeometry args={[1900, 48, 24]} />
         <shaderMaterial
+          ref={sky}
           side={BackSide}
           uniforms={uniforms}
           vertexShader={vertex}

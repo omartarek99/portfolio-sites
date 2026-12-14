@@ -36,6 +36,7 @@ export function roomsInTower(tower: Tower) {
 }
 export type Visit = ReturnType<typeof roomsInTower>[number]
 export function nearVisit(room: Visit, chapter: number) {
-  return Math.abs(chapter - 1 - room.index) <= 1
+  // Keep the lobby's neighbours mounted across the first wheel stroke.
+  return Math.abs(Math.max(0, chapter - 1) - room.index) <= 1
 }
 export const visits = { A: roomsInTower('A'), B: roomsInTower('B') }

@@ -19,11 +19,15 @@ export async function detect(gl?: WebGL2RenderingContext | WebGLRenderingContext
   }
   try {
     const { getGPUTier } = await import('detect-gpu')
-    const { tier, isMobile } = await getGPUTier({
+    const { tier, isMobile, gpu } = await getGPUTier({
       glContext: gl,
       benchmarksURL: location.origin + '/benchmarks',
     })
-    if (state().auto) patch({ tier: tier <= 1 ? 'low' : tier === 2 || isMobile ? 'medium' : 'high' })
+    // The generic GPU score overestimates Intel HD/UHD during the fly-in.
+    // Avoid recompiling the whole scene with postprocessing on those chips.
+    const integrated = /\bintel\b.*\bu?hd graphics\b/i.test(gpu ?? '')
+    if (state().auto)
+      patch({ tier: tier <= 1 || integrated ? 'low' : tier === 2 || isMobile ? 'medium' : 'high' })
   } catch {
     if (state().auto) patch({ tier: 'low' })
   }

@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow'
-import { useMemo, useEffect, useLayoutEffect, useRef } from 'react'
+import { memo, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   CanvasTexture,
@@ -124,6 +124,25 @@ function stone(fit: ReturnType<typeof fitOut>, carpet: boolean, dark: boolean, l
     c.fillStyle = c.createPattern(floorGrain(), 'repeat')!
     c.fillRect(0, 0, width, width * 2)
     c.restore()
+    // Bake the veins into the floor once, so fine lines use mipmaps
+    // instead of shimmering when the camera looks along the surface.
+    if (!carpet) {
+      const vein = random('limestone')
+      for (let i = 0; i < 52; i++) {
+        const x = (vein() * 2 - 1) * w
+        const z = (vein() * 2 - 1) * d
+        c.beginPath()
+        c.moveTo(x, z)
+        let dz = 0
+        for (let j = 1; j < 32; j++) {
+          dz += (vein() - 0.5) * 0.081
+          c.lineTo(x + j * 0.067, z + j * 0.031 + dz)
+        }
+        c.strokeStyle = i % 3 ? '#56463813' : '#fff9ea38'
+        c.lineWidth = 0.008 + vein() * 0.015
+        c.stroke()
+      }
+    }
     for (let x = -w; x < w; x += 1.34)
       for (let z = -d; z < d; z += 1.34) {
         c.lineWidth = 0.011
@@ -233,7 +252,7 @@ function Entrance({ room }: { room: Visit }) {
   )
 }
 
-function FurnishedRoom({ room }: { room: Visit }) {
+const FurnishedRoom = memo(function FurnishedRoom({ room }: { room: Visit }) {
   const { space, tower, x, y, center, w, d } = room
   const fit = useMemo(() => fitOut(space, tower), [space, tower])
   const carpet = space === 'boardroom' || space === 'business-lounge' || space === 'office-standard'
@@ -261,19 +280,32 @@ function FurnishedRoom({ room }: { room: Visit }) {
       <Entrance room={room} />
     </group>
   )
-}
+})
+
+const StreetScene = memo(Streetside)
+const Towers = memo(Exterior)
 
 export default function Walkthrough() {
   const { tower, chapter, reduced, lang, departure } = useTour(
     useShallow(({ tower, chapter, reduced, lang, departure }) => ({
       tower,
-      chapter,
+      chapter: reduced ? chapter : Math.max(1, chapter),
       reduced,
       lang,
       departure,
     })),
   )
-  const { camera, size, invalidate } = useThree()
+  const { camera, size, invalidate, gl, scene } = useThree()
+  const tier = useTour((s) => s.tier)
+  // The street camera initially culls most interior materials. Let the
+  // driver prepare them before the viewer crosses the first threshold.
+  useEffect(() => {
+    if (!('requestIdleCallback' in window)) return
+    const job = requestIdleCallback(() => {
+      if (!gl.getContext().isContextLost()) void gl.compileAsync(scene, camera)
+    })
+    return () => cancelIdleCallback(job)
+  }, [gl, scene, camera, tower, tier])
   const cam = camera as PerspectiveCamera
   const dark = useTour((s) => s.layers.includes('night'))
   const route = visits[tower]
@@ -290,7 +322,8 @@ export default function Walkthrough() {
       cam.clearViewOffset()
     }
   }, [cam, invalidate, sample])
-  useFrame(() => {
+  const gaze = useRef([0, 0])
+  useFrame((_, dt) => {
     const travel = frame.progress * route.length
     // Keep the door and every interior key on the same clock for both
     // entries. Only the cinematic opening gets the title pullback.
@@ -303,7 +336,15 @@ export default function Walkthrough() {
         : titleAt * frame.reveal + travel * (1 - titleAt / 0.202)
     const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
     const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
-    cam.position.set(x + frame.parallax[0] * 2.8 * pan, y - frame.parallax[1] * 0.22 * pan, z)
+    const offset = gaze.current
+    for (let axis = 0; axis < 2; axis++) {
+      const target = frame.parallax[axis]
+      if (pan && Math.abs(offset[axis] - target) > 0.001) {
+        offset[axis] = MathUtils.damp(offset[axis], target, 12, Math.min(dt, 0.04))
+        invalidate()
+      } else offset[axis] = target
+    }
+    cam.position.set(x + offset[0] * 2.8 * pan, y - offset[1] * 0.22 * pan, z)
     cam.fov = fov
     cam.setViewOffset(
       size.width,
@@ -315,7 +356,7 @@ export default function Walkthrough() {
     )
     cam.lookAt(tx, ty, tz)
     cam.updateMatrixWorld()
-    if (chapter === 0 && frame.reveal > 0 && size.width > 760 && size.width / size.height > 0.9)
+    if (travel === 0 && frame.reveal > 0 && size.width > 760 && size.width / size.height > 0.9)
       for (const t of towers) {
         const pin = document.querySelector<HTMLElement>('.beacon.' + t.id)
         if (pin) {
@@ -335,8 +376,8 @@ export default function Walkthrough() {
         intensity={dark ? 0.48 : 2.39}
         color={dark ? '#a8c0fa' : '#fff7e7'}
       />
-      <Streetside tour />
-      <Exterior guided={tower} />
+      <StreetScene tour />
+      <Towers guided={tower} />
       {route.map(
         (room) => nearVisit(room, chapter) && <FurnishedRoom key={tower + room.space} room={room} />,
       )}

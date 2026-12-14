@@ -1,7 +1,31 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { arrive } from '@/lib/arrival'
+import { arrive, playbackClock, streetPace } from '@/lib/arrival'
 
 afterEach(() => vi.unstubAllGlobals())
+
+it.each([4, 6])(
+  'gives the street extra time and preserves interior timing on a %i-stop tour',
+  (rooms) => {
+    for (const linear of [true, false]) {
+      const end = linear ? 1 : 0.51 / rooms
+      const seconds = linear ? rooms * 11.5 : 4.45
+      const original = playbackClock(0, end, seconds, linear, 0)
+      const flight = playbackClock(0, end, seconds, linear, rooms)
+      expect(flight.duration).toBeCloseTo(seconds + 4.25)
+      expect(flight.at(2) * rooms).toBeGreaterThan(0.06)
+      expect(flight.at(4) * rooms).toBeLessThan(0.21)
+      for (let t = 0; t < seconds; t += 0.1) {
+        if (original.at(t) * rooms >= 0.3) expect(flight.at(t + 4.25)).toBeCloseTo(original.at(t), 9)
+      }
+      expect(flight.at(flight.duration)).toBe(end)
+    }
+    const resume = playbackClock(0.15 / rooms, 1, (rooms - 0.15) * 11.5, true, rooms)
+    expect(resume.duration).toBeCloseTo((rooms - 0.15) * 11.5 + 2.125)
+    expect(streetPace(0.15)).toBeGreaterThan(15)
+    expect(streetPace(0.3)).toBe(0)
+    expect(streetPace(1.15)).toBe(0)
+  },
+)
 
 it('keeps autoplay linear and stops at its destination', () => {
   let tick: FrameRequestCallback

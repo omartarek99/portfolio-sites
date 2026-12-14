@@ -2,17 +2,7 @@
 import { useEffect, useState, Component, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { MotionConfig } from 'framer-motion'
-import {
-  currentSpace,
-  isInside,
-  onKey,
-  patch,
-  restore,
-  sceneFloor,
-  state,
-  useTour,
-  frame,
-} from '@/lib/store'
+import { currentSpace, isInside, onKey, patch, restore, sceneFloor, state, useTour } from '@/lib/store'
 import { prefetch, loadFloor } from '@/lib/floorLoader'
 import { useText } from '@/lib/i18n'
 
@@ -98,19 +88,6 @@ export default function Shell() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.documentElement.lang = lang
   }, [lang])
-  useEffect(() => {
-    if (!hero || s.reduced || s.render !== 'webgl') return
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      frame.parallax[0] = e.clientX / innerWidth - 0.5
-      frame.parallax[1] = e.clientY / innerHeight - 0.5
-      frame.invalidate()
-    }
-    window.addEventListener('pointermove', move)
-    return () => {
-      window.removeEventListener('pointermove', move)
-    }
-  }, [hero, s.reduced, s.render])
   const level = floor.level,
     layoutId = floor.layoutId,
     tower = floor.tower

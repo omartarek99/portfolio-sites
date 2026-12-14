@@ -92,18 +92,23 @@ vec4 wall(vec3 n, vec3 view, float row) {
    // Thin perforated panels sit 29 cm proud of the windows. At a distance
    // resolve subpixel openings against dark glass instead of aliasing.
    vec2 st=vec2(u,point.y)/1.06;
-   float cut=texture2D(screenMap,st).a;
-   float reveal=texture2D(screenMap,st+vec2(.019,.028)).a;
+   // Blend toward the area coverage of one tile when the perforations
+   // are too small to sample. Preserve the metal edges on close passes.
+   vec2 footprint=fwidth(st);
+   float detailWeight=1.-smoothstep(.055,.22,max(footprint.x,footprint.y));
+   float coverage=texture2D(screenMap,st,8.).a;
+   float cut=mix(coverage,texture2D(screenMap,st).a,detailWeight);
+   float reveal=mix(coverage,texture2D(screenMap,st+vec2(.019,.028)).a,detailWeight);
    float rim=max(head,edge(row-.713,.012));
    float mask=max(rim,cut);
-   float detail=seed(floor(st*2.));
+   float detail=mix(.5,seed(floor(st*2.)),detailWeight);
    // Catch light on the lip of the cut metal. The offset sample also
    // casts a shadow on the opposite edge of the opening.
    float lip=cut-reveal;
    vec3 enamel=(vec3(.98,.99,.99)*daylight+vec3(.14,.16,.17)*level)*shade;
    enamel+=gold*max(0.,lip)*sun*.36*level;
    vec3 gap=(vec3(.037,.055,.068)+.033*reveal)*level+vec3(.09,.055,.022)*dusk;
-   float alpha=smoothstep(.205,1.,mask);
+   float alpha=mix(mask*.84,smoothstep(.205,1.,mask),detailWeight);
    result=vec4(mix(gap,enamel*(.57+.33*detail),alpha),max(mask,reveal));
  } else if(material>1.5) {
    result=vec4(vec3(.36,.39,.415)*daylight*shade,1.);

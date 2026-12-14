@@ -307,8 +307,7 @@ export default function Walkthrough() {
       cam.clearViewOffset()
     }
   }, [cam, invalidate, sample])
-  const gaze = useRef([0, 0])
-  useFrame((_, dt) => {
+  useFrame(() => {
     const travel = frame.progress * route.length
     // Keep the door and every interior key on the same clock for both
     // entries. Only the cinematic opening gets the title pullback.
@@ -320,16 +319,8 @@ export default function Walkthrough() {
         ? travel
         : titleAt * frame.reveal + travel * (1 - titleAt / 0.202)
     const [x, y, z, tx, ty, tz, fov, ox, oy] = sample(progress)
-    const pan = reduced || departure ? 0 : 1 - MathUtils.smoothstep(progress, 0, 0.1)
-    const offset = gaze.current
-    for (let axis = 0; axis < 2; axis++) {
-      const target = frame.parallax[axis]
-      if (pan && Math.abs(offset[axis] - target) > 0.001) {
-        offset[axis] = MathUtils.damp(offset[axis], target, 12, Math.min(dt, 0.04))
-        invalidate()
-      } else offset[axis] = target
-    }
-    cam.position.set(x + offset[0] * 2.8 * pan, y - offset[1] * 0.22 * pan, z)
+    // The fine screen pattern stays registered to the same pixels at rest.
+    cam.position.set(x, y, z)
     cam.fov = fov
     cam.setViewOffset(
       size.width,

@@ -80,11 +80,9 @@ function Stack({ t, split }: { t: Config; split: boolean }) {
           fragmentShader={`varying vec3 pigment; varying vec3 local;varying float rim;uniform float alpha;
  void main(){
    vec2 q=abs(local.xz);
-   vec2 g=abs(fract(q/3.)-.5);
-   float grid=1.-smoothstep(.009,.038,min(g.x,g.y));
    float boundary=1.-smoothstep(.08,.25,abs(max(q.x,q.y)-9.));
    vec3 tint=mix(vec3(.055,.12,.205),pigment,alpha*.7);
-   vec3 fill=tint*(.27+.09*grid+.47*boundary)+vec3(.015,.024,.037);
+   vec3 fill=tint*(.29+.47*boundary)+vec3(.015,.024,.037);
    gl_FragColor=vec4(mix(fill,tint*1.85+.12,rim),alpha*mix(.48,.99,rim));
    #include <tonemapping_fragment>
    #include <colorspace_fragment>

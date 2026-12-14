@@ -1,5 +1,5 @@
 import Lenis from 'lenis'
-import { arrive } from './arrival'
+import { arrive, streetPace } from './arrival'
 import { enterAt, leaveAt } from './visits'
 import { chapterAt, enterTour, frame, itinerary, patch, state, useTour } from './store'
 
@@ -103,7 +103,7 @@ export function timeline(reduced: boolean) {
     const span = endOfTour - lead
     const count = itinerary(state().tower).length
     const current = frame.progress * span
-    const gap = target - lead - current
+    const gap = Math.max(0, target - lead) - current
     if (Math.abs(gap) < 0.35) {
       render(target)
       return
@@ -113,8 +113,19 @@ export function timeline(reduced: boolean) {
     const speed = 0.32 + 0.38 * clamp(distance / 0.14)
     // Keep large intentional skips responsive. A single small gesture
     // travels at the slower threshold speed regardless of refresh rate.
-    const limit = Math.max((speed * span) / count, Math.abs(gap) * 1.8)
-    const step = Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 18)), limit * dt)
+    const unit = span / count
+    const remaining = Math.abs(gap) / unit
+    const base = Math.max(speed, remaining * 1.8)
+    // Slow the avenue for a normal scroll or swipe. Ease out of the
+    // extra travel time for a deliberate skip several floors ahead.
+    const weight = clamp((1.45 - remaining) / 0.75) * (gap > 0 ? 1 : 0.42)
+    const pace = 1 / base + streetPace(room) * weight
+    const midpoint = room + (Math.sign(gap) * dt) / (2 * pace)
+    const limit = unit / (1 / base + streetPace(midpoint) * weight)
+    const step = Math.min(
+      Math.abs(gap) * (1 - Math.exp(-dt * (room < enterAt(0) ? 10 : 18))),
+      limit * dt,
+    )
     render(lead + current + Math.sign(gap) * step)
     followId = requestAnimationFrame(follow)
   }
@@ -122,7 +133,14 @@ export function timeline(reduced: boolean) {
     const s = state()
     if (s.mode !== 'cinematic' || s.modal || s.playing) return
     target = scrollPosition()
-    if (reduced || s.render !== 'webgl' || target <= lead || target >= endOfTour || lastAfter > 0) {
+    const reversingStreet = frame.progress > 0 && frame.progress * itinerary(s.tower).length < enterAt(0)
+    if (
+      reduced ||
+      s.render !== 'webgl' ||
+      (target <= lead && !reversingStreet) ||
+      target >= endOfTour ||
+      lastAfter > 0
+    ) {
       stopFollowing()
       render(target)
     } else if (!followId && Math.abs(target - lead - frame.progress * (endOfTour - lead)) > 0.5) {
@@ -133,10 +151,10 @@ export function timeline(reduced: boolean) {
   // Measure only when the scroll track or viewport changes. In particular,
   // the height of the photo gallery never changes a room's position.
   const measure = () => {
-    stopFollowing()
     viewport = innerHeight
     endOfTour = travel.offsetHeight - viewport
-    render()
+    if (followId) target = scrollPosition()
+    else render()
   }
   const resize = new ResizeObserver(measure)
   resize.observe(travel)
@@ -182,7 +200,7 @@ export function timeline(reduced: boolean) {
       jump(p)
       return
     }
-    flight = arrive(frame.progress, p, seconds, jump)
+    flight = arrive(frame.progress, p, seconds, jump, 'sine', itinerary(state().tower).length)
   }
   function play(on: boolean) {
     auto?.kill()
@@ -203,6 +221,7 @@ export function timeline(reduced: boolean) {
         }
       },
       'linear',
+      reduced || state().render === 'fallback' ? 0 : itinerary(state().tower).length,
     )
   }
   const playback = useTour.subscribe((s) => s.playing, play)
@@ -235,6 +254,13 @@ export function timeline(reduced: boolean) {
   const locked = (s: ReturnType<typeof state>) => s.mode !== 'cinematic' || !!s.modal
   const unsubscribe = useTour.subscribe(locked, lock)
   lock(locked(state()))
+  // A second gesture can reverse a long glide before it reaches the
+  // original scroll target. Start it at the position the visitor sees.
+  const resumeAtCamera = (direction: number) => {
+    if (!followId || frame.progress * itinerary(state().tower).length >= enterAt(0)) return
+    const top = lead + frame.progress * (endOfTour - lead)
+    if ((target - top) * direction < -1) jumpToY(top)
+  }
   let lastWheel = -Infinity
   let gestureStart = -Infinity
   let direction = 0
@@ -242,6 +268,7 @@ export function timeline(reduced: boolean) {
     const s = state()
     if (s.modal || e.ctrlKey || !e.deltaY || (e.target as Element)?.closest?.('[data-lenis-prevent]'))
       return
+    resumeAtCamera(Math.sign(e.deltaY))
     if (s.mode === 'cinematic' && scrollPosition() <= lead) {
       const down = e.deltaY > 0
       const elapsed = e.timeStamp - lastWheel
@@ -286,6 +313,7 @@ export function timeline(reduced: boolean) {
     const s = state()
     if (!s.modal) {
       if (revealing) jumpToY(direction < 0 ? 0 : lead)
+      if (event.touches.length === 1) resumeAtCamera(-1)
       stopAuto()
     }
     consumed = false

@@ -12,7 +12,6 @@ export const frame = {
   progress: 0,
   reveal: 0,
   showTitle: () => {},
-  parallax: [0, 0],
   heading: 0,
   pan: null as null | [number, number],
   reset: 0,

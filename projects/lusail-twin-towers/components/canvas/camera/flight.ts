@@ -59,13 +59,39 @@ export function flight(
   } else {
     key(0, 378, 1.62, 354, 4, 112, 3, lens(halfView), 0, 0.385 - 0.091 / (2 * halfView))
     key(titleAt, 286, 1.62, 269, 1, 100, 4, lens(titleView), dx, dy)
-    key(0.066, 194, 1.71, 184, 0, 76, 4, lens(Math.max(0.349, 0.222 / aspect)), dx * 0.55, dy * 0.29)
-    key(0.096, 122, 1.9, 119, x * 0.34 + 4, 49, 8, compact ? 71 : 54, dx * 0.22, -0.027)
-    key(0.126, 85, 2.44, 84, x * 0.74 + 7, 22, 13, compact ? 68 : 54, dx * 0.12, -0.012)
-    key(0.151, 54, 4.15, 60, x + 3, 10.4, 19, compact ? 66 : 51, 0, 0)
-    if (tower === 'A') key(0.176, 11, 6.38, 55, x, 5.82, 20, compact ? 64 : 49, 0, 0)
+    // Tilt down early enough to follow the traffic. Float just above the
+    // centre line, then crane over the crossing as the lobby comes into view.
+    const west = tower === 'A'
+    key(0.066, 194, 1.89, 184, 1, 59, 5, lens(Math.max(0.37, 0.25 / aspect)), dx * 0.5, dy * 0.2)
+    key(0.089, 129, 2.15, 125.4, 9, 34, 12, compact ? 71 : 54, dx * 0.19, -0.018)
+    key(0.113, 97, 2.38, 95.8, 12 + x * 0.38, 18, 15, compact ? 70 : 55, dx * 0.09, 0)
+    key(0.137, 72, 2.94, 73, 7 + x * 0.72, 10, 17, compact ? 68 : 54, 0, 0)
+    key(
+      0.159,
+      west ? 39 : 53,
+      4.15,
+      west ? 58 : 61,
+      west ? x + 17 : x + 5,
+      6.8,
+      19,
+      compact ? 65 : 52,
+      0,
+      0,
+    )
+    key(
+      0.18,
+      west ? 4 : 40,
+      west ? 5.42 : 4.58,
+      54.7,
+      west ? x + 11 : x + 2,
+      4.6,
+      20,
+      compact ? 63 : 49,
+      0,
+      0,
+    )
   }
-  key(0.202, x - 3.9, 4.62, 52, x, 3.19, 21, compact ? 62 : 43, 0, 0)
+  key(0.202, x + 3.6, 4.24, 50.5, x, 3.35, 21, compact ? 62 : 46, 0, 0)
   key(0.243, x - 0.68, 2.65, 33.6, x, 2.44, 19, compact ? 68 : 46, 0, 0)
   const eye = new Vector3(),
     target = new Vector3()

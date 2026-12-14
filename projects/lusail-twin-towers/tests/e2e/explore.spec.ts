@@ -282,6 +282,19 @@ test('room stills stay visible while scrolling without WebGL', async ({ page }) 
   await expect(page.locator('.plan svg')).toBeVisible()
 })
 
+test('moving the pointer over the towers keeps the façade still', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  await expect(page.locator('main')).toHaveAttribute('data-render', 'webgl', { timeout: 40000 })
+  await page.waitForTimeout(1100)
+  const facade = () => page.screenshot({ clip: { x: 380, y: 175, width: 680, height: 380 } })
+  const before = await facade()
+  await page.mouse.move(510, 360, { steps: 8 })
+  await page.mouse.move(995, 370, { steps: 10 })
+  await page.waitForTimeout(500)
+  expect((await facade()).equals(before)).toBe(true)
+})
+
 test('street life continues while the camera rests on the approach', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)
@@ -291,7 +304,7 @@ test('street life continues while the camera rests on the approach', async ({ pa
   })
   await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
   // Let the camera settle, then compare the carriageway on two frames.
-  await page.waitForTimeout(2200)
+  await page.waitForTimeout(3600)
   const road = () => page.screenshot({ clip: { x: 460, y: 635, width: 530, height: 195 } })
   const before = await road()
   await expect.poll(async () => (await road()).equals(before)).toBe(false)
@@ -347,6 +360,9 @@ test('a fast scroll between floors shows the ascent and the approach in both dir
       window.scrollTo(0, 160 + (length * pos) / 6)
     }, position)
   await travel(0.51)
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
+  await page.waitForTimeout(2000)
+  await expect(page.locator('html')).toHaveAttribute('data-flight', 'approach')
   await expect(page.locator('html')).toHaveAttribute('data-flight', 'inside')
   await page.evaluate(() => {
     const root = document.documentElement

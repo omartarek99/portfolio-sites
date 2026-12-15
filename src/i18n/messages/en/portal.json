@@ -243,10 +243,8 @@
     },
     "showcase": {
       "title": "Showcase",
-      "intro": "Add work to Recent work on the Services page. It appears there under the category you pick, newest first.",
+      "intro": "Each category of Recent work has its own section: the work that was on the site from the start and the work you add. Add pictures, videos, PDFs or PowerPoint files; hide or delete anything.",
       "view": "View Recent work",
-      "added": "Added work",
-      "empty": "Nothing added yet. Work you add here appears next to the work already on the site.",
       "visit": "Open",
       "delete": "Delete",
       "confirm": "Remove this work from the site? This cannot be undone.",
@@ -257,8 +255,8 @@
         "body": "Short description",
         "url": "Link",
         "urlHint": "optional, the live site or video",
-        "image": "Pictures and videos",
-        "imageHint": "as many as you like, any size; the first picture is the cover",
+        "image": "Files",
+        "imageHint": "pictures, videos, PDF or PowerPoint; as many as you like, any size; the first picture is the cover",
         "imageUrl": "Picture address (https://…)",
         "submit": "Add to Recent work",
         "sending": "Adding…",
@@ -271,7 +269,14 @@
         },
         "uploading": "Uploading {n} of {total}…"
       },
-      "files": "{count} files"
+      "files": "{count} files",
+      "sections": "Categories",
+      "examples": "{category}: examples",
+      "emptyCategory": "No work here yet. Add the first one with the form; it shows as \"Coming soon\" until then.",
+      "builtIn": "On the site",
+      "hidden": "Hidden",
+      "hide": "Hide",
+      "show": "Show again"
     },
     "nav": {
       "label": "Dashboard sections",

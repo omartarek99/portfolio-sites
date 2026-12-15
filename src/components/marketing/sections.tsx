@@ -4,10 +4,11 @@ import { dirOf, type Locale } from '@/schemas/fields'
 import { categoryFonts } from './category-fonts'
 import { Deck } from './deck'
 import { websiteProjects } from './featured'
-import { showcaseItems } from '@/lib/showcase'
+import { hiddenWork, showcaseItems } from '@/lib/showcase'
+import { siteKey } from '@/lib/builtin-work'
 import { ServiceRequest } from './ServiceRequest'
 import { ShowcaseMedia } from './ShowcaseMedia'
-import { isVideoFile } from '@/lib/uploads'
+import { fileKind } from '@/lib/uploads'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
 import { btn, localePath, SectionHead, Wrap } from './site'
@@ -17,19 +18,22 @@ import { WorkCategories, type WorkCategory } from './WorkCategories'
 
 /** Recent work: six categories; picking one shows its work as a carousel. */
 export async function WorkSection() {
-  const [t, a11y, locale, websites, added] = await Promise.all([
+  const [t, a11y, locale, websites, added, hidden] = await Promise.all([
     getTranslations('marketing'),
     getTranslations('common.a11y'),
     getLocale() as Promise<Locale>,
     websiteProjects(),
     showcaseItems(),
+    hiddenWork(),
   ])
+  const shown = (key: string) => !hidden.includes(key)
   // Add a piece of work to its category here; an empty category says "Coming soon".
   const work: Record<WorkCategory['key'], Project[]> = {
-    websites,
+    websites: websites.filter((p) => shown(siteKey(p.key))),
     presentations: [
+      // Built-in work the admin hid from /dashboard/showcase is left out (see builtin-work.ts).
       { key: 'deck', name: t('showcase.decks.name'), body: t('showcase.decks.caption'), media: <Deck /> },
-    ],
+    ].filter((p) => shown(p.key)),
     videos: [
       {
         key: 'explainer',
@@ -47,7 +51,7 @@ export async function WorkSection() {
           </video>
         ),
       },
-    ],
+    ].filter((p) => shown(p.key)),
     invitations: [],
     games: [],
     menus: [],
@@ -60,9 +64,9 @@ export async function WorkSection() {
       body: item.body || undefined,
       url: item.url || undefined,
       image: item.image,
-      // Several files, or a video, get the switcher; a single picture keeps the plain linked image.
+      // Several files, a video or a presentation get the viewer; a single picture keeps the plain linked image.
       media:
-        item.files.length > 1 || isVideoFile(item.files[0] ?? '') ? (
+        item.files.length > 1 || fileKind(item.files[0] ?? '') !== 'image' ? (
           <ShowcaseMedia files={item.files} label={t.raw('work.file') as string} />
         ) : undefined,
       visit: t('showcase.featured.visit'),

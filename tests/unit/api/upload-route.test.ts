@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { isVideoFile, SHOWCASE_MEDIA_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
+import { fileKind, SHOWCASE_MEDIA_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
 // Stand-in for Vercel Blob: it hands the route's own guard the requested path, as the real one does,
 // and returns whatever that guard allows.
@@ -62,10 +62,20 @@ describe('POST /api/upload', () => {
     expect(await response.json()).toEqual({ error: 'Only the admin adds showcase pictures.' })
   })
 
-  it('tells videos from pictures by extension, after the random suffix', () => {
-    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/tour-AbC123.mp4')).toBe(true)
-    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/clip-AbC123.MOV')).toBe(true)
-    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/shot-AbC123.webp')).toBe(false)
+  it('tells pictures, videos and presentations apart by extension, after the random suffix', () => {
+    const at = (name: string) => `https://x.public.blob.vercel-storage.com/showcase/${name}`
+    expect(fileKind(at('tour-AbC123.mp4'))).toBe('video')
+    expect(fileKind(at('clip-AbC123.MOV'))).toBe('video')
+    expect(fileKind(at('shot-AbC123.webp'))).toBe('image')
+    expect(fileKind(at('pitch-AbC123.pdf'))).toBe('pdf')
+    expect(fileKind(at('deck-AbC123.pptx'))).toBe('slides')
+  })
+
+  it('accepts PDF and PowerPoint presentations in the showcase', () => {
+    expect(SHOWCASE_MEDIA_TYPES).toContain('application/pdf')
+    expect(SHOWCASE_MEDIA_TYPES).toContain(
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    )
   })
 
   it('refuses a visitor who is not signed in', async () => {

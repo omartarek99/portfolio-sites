@@ -5,7 +5,7 @@ import { useActionState, useRef, useState, useTransition, type FormEvent } from 
 import { btn } from '@/components/marketing/site'
 import { SHOWCASE_CATEGORIES, type ShowcaseCategory } from '@/lib/portal/request'
 import { addShowcase, type ShowcaseState } from '@/lib/portal/showcase'
-import { SHOWCASE_MEDIA_TYPES } from '@/lib/uploads'
+import { SHOWCASE_ACCEPT } from '@/lib/uploads'
 
 export type ShowcaseFormLabels = {
   title: string
@@ -35,10 +35,13 @@ export function ShowcaseForm({
   labels,
   categories,
   uploads,
+  defaultCategory,
 }: {
   labels: ShowcaseFormLabels
   categories: Record<ShowcaseCategory, string>
   uploads: boolean
+  /** The category tab the admin is on. */
+  defaultCategory?: ShowcaseCategory
 }) {
   const form = useRef<HTMLFormElement>(null)
   const [problem, setProblem] = useState('')
@@ -83,7 +86,13 @@ export function ShowcaseForm({
       <h2 className="text-xl font-medium">{labels.title}</h2>
       <label className="block text-sm">
         {labels.category}
-        <select name="category" required className={glassField}>
+        <select
+          key={defaultCategory}
+          name="category"
+          required
+          defaultValue={defaultCategory}
+          className={glassField}
+        >
           {SHOWCASE_CATEGORIES.map((key) => (
             <option key={key} value={key}>
               {categories[key]}
@@ -118,7 +127,7 @@ export function ShowcaseForm({
             type="file"
             multiple
             required
-            accept={[...SHOWCASE_MEDIA_TYPES, '.mov'].join(',')}
+            accept={SHOWCASE_ACCEPT}
             className={`${glassField} text-sm`}
           />
         </label>

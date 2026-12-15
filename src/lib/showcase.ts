@@ -47,3 +47,17 @@ export async function showcaseItems(): Promise<ShowcaseItem[]> {
     return []
   }
 }
+
+/** Keys of built-in work the admin hid from Recent work. Cached and refreshed like the added work. */
+export async function hiddenWork(): Promise<string[]> {
+  'use cache'
+  cacheTag(SHOWCASE_TAG)
+  cacheLife('hours')
+  if (!process.env.DATABASE_URL) return []
+  try {
+    const sql = await db()
+    return ((await sql`select key from showcase_hidden`) as { key: string }[]).map((row) => row.key)
+  } catch {
+    return []
+  }
+}

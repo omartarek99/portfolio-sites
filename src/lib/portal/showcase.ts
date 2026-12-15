@@ -7,7 +7,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
 import { filesOf, SHOWCASE_TAG } from '@/lib/showcase'
-import { isVideoFile } from '@/lib/uploads'
+import { fileKind } from '@/lib/uploads'
 import { currentUser } from './auth'
 import { db } from './db'
 import { isShowcaseImage, SHOWCASE_CATEGORIES, type ShowcaseCategory } from './request'
@@ -56,8 +56,8 @@ export async function addShowcase(previous: ShowcaseState, form: FormData): Prom
   if (!SHOWCASE_CATEGORIES.includes(category) || !title) return { error: 'invalid' }
   if (url === null) return { error: 'link' }
   if (files.length === 0) return { error: 'image' }
-  // The cover is the first picture, or the first file when there are only videos.
-  const image = files.find((file) => !isVideoFile(file)) ?? files[0]!
+  // The cover is the first picture, or the first file when there is no picture (a video or a presentation).
+  const image = files.find((file) => fileKind(file) === 'image') ?? files[0]!
   const sql = await db()
   await sql`insert into showcase (id, category, title, body, url, image, files) values (${nanoid()}, ${category}, ${title}, ${body}, ${url}, ${image}, ${JSON.stringify(files)})`
   refresh()
@@ -75,5 +75,17 @@ export async function deleteShowcase(form: FormData) {
   // Files uploaded here are removed from storage too; a pasted address belongs to someone else.
   const mine = row ? filesOf(row).filter(isShowcaseImage) : []
   if (mine.length > 0 && process.env.BLOB_READ_WRITE_TOKEN) await del(mine).catch(() => {})
+  refresh()
+}
+
+/** Hides a piece of built-in work from Recent work, or shows it again (`hide` = '1' or '0'). */
+export async function setBuiltInHidden(form: FormData) {
+  await admin()
+  const key = text(form, 'key', 60)
+  if (!key) return
+  const sql = await db()
+  if (form.get('hide') === '1')
+    await sql`insert into showcase_hidden (key) values (${key}) on conflict do nothing`
+  else await sql`delete from showcase_hidden where key = ${key}`
   refresh()
 }

@@ -1,5 +1,5 @@
 /** Project requests sent by clients through the portal. Isomorphic. */
-export const SERVICES = ['websites', 'videos', 'presentations'] as const
+export const SERVICES = ['websites', 'presentations', 'videos', 'invitations', 'games', 'menus'] as const
 
 /** How many unanswered requests one client may have, so an open sign-up can't flood the portal. */
 export const MAX_PENDING = 3
@@ -8,6 +8,21 @@ export const MAX_PENDING = 3
 const UPLOAD_URL = /(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/enquiries\/[^\s]+)/i
 
 export const isUploadUrl = (url: string) => url.match(UPLOAD_URL)?.[0] === url
+
+/** The six Recent work categories on the Services page; the admin adds work to them from /dashboard/showcase. */
+export const SHOWCASE_CATEGORIES = [
+  'websites',
+  'presentations',
+  'videos',
+  'invitations',
+  'games',
+  'menus',
+] as const
+export type ShowcaseCategory = (typeof SHOWCASE_CATEGORIES)[number]
+
+/** A showcase picture the admin uploaded to our own storage (/dashboard/showcase). */
+export const isShowcaseImage = (url: string) =>
+  /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/showcase\/[^\s"'<>]+$/i.test(url)
 
 /** A message cut into plain text and upload links; the links are at the odd positions. */
 export const splitLinks = (body: string) => body.split(UPLOAD_URL)

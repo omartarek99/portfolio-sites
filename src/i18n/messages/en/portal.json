@@ -23,10 +23,8 @@
   },
   "home": {
     "title": "Projects",
-    "hello": "Signed in as {name}",
     "logout": "Log out",
     "empty": "No projects yet. Pick a service above to send your first request.",
-    "emptyAdmin": "No projects yet. Create the first one.",
     "progress": "{done} of {total} milestones done",
     "new": {
       "title": "New project",
@@ -36,7 +34,6 @@
       "create": "Create project"
     },
     "leads": {
-      "title": "Enquiries",
       "remove": "Delete",
       "confirm": "Delete this enquiry? This cannot be undone."
     }
@@ -109,10 +106,8 @@
     "retry": "Try again"
   },
   "team": {
-    "open": "Team dashboard",
     "title": "Team dashboard",
     "hello": "Signed in as {name}",
-    "portal": "Client portal",
     "role": {
       "admin": "Admin",
       "team": "Team member",
@@ -155,7 +150,6 @@
       "empty": "No client projects yet.",
       "noClient": "No client yet"
     },
-    "leads": "Latest enquiries",
     "admin": {
       "add": "Make an admin",
       "hint": "Admins see every client, project and file, and can add or remove team members. This cannot be undone here.",
@@ -171,6 +165,45 @@
       "pick": "Choose a registered account",
       "hint": "They register a normal account first, then you add them here.",
       "submit": "Add to team"
+    },
+    "requests": {
+      "title": "Customer requests",
+      "projects": "Project requests",
+      "enquiries": "Enquiries from the website",
+      "none": "Nothing waiting.",
+      "review": "Review request"
+    },
+    "showcase": {
+      "open": "Showcase",
+      "title": "Showcase",
+      "intro": "Add work to Recent work on the Services page. It appears there under the category you pick, newest first.",
+      "view": "View Recent work",
+      "added": "Added work",
+      "empty": "Nothing added yet. Work you add here appears next to the work already on the site.",
+      "visit": "Open",
+      "delete": "Delete",
+      "confirm": "Remove this work from the site? This cannot be undone.",
+      "form": {
+        "title": "Add work",
+        "category": "Category",
+        "name": "Title",
+        "body": "Short description",
+        "url": "Link",
+        "urlHint": "optional, the live site or video",
+        "image": "Picture",
+        "imageHint": "JPG, PNG or WebP, up to 10 MB, 16:10 looks best",
+        "imageUrl": "Picture address (https://…)",
+        "submit": "Add to Recent work",
+        "sending": "Adding…",
+        "added": "Added. It now shows in Recent work.",
+        "errors": {
+          "invalid": "Pick a category and write a title.",
+          "image": "Add a picture.",
+          "link": "The link must start with https://",
+          "upload": "The picture could not be uploaded. Try again.",
+          "size": "The picture is larger than 10 MB."
+        }
+      }
     }
   },
   "client": {
@@ -182,16 +215,28 @@
       "subtitle": "Pick a service to tell us what you need. We reply in the messages of your project.",
       "items": {
         "websites": {
-          "title": "Websites & web apps",
+          "title": "Websites",
           "body": "A professional bilingual website or web app, from a landing page to an interactive tool."
+        },
+        "presentations": {
+          "title": "Presentations",
+          "body": "A clean, on-brand slide deck for a pitch, a report or an event."
         },
         "videos": {
           "title": "Explainer videos",
           "body": "An animated explainer or short video that makes your product or idea clear."
         },
-        "presentations": {
-          "title": "Presentations",
-          "body": "A clean, on-brand slide deck for a pitch, a report or an event."
+        "invitations": {
+          "title": "Event invitations",
+          "body": "A digital invitation page for a wedding, a launch or any event, easy to share by link."
+        },
+        "games": {
+          "title": "Mini games",
+          "body": "A small browser game for a campaign, a classroom or an event."
+        },
+        "menus": {
+          "title": "Menu pages",
+          "body": "A digital menu for a restaurant or café that guests open from a QR code."
         }
       },
       "request": "Request this service",

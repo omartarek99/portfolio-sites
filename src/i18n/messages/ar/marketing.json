@@ -190,7 +190,10 @@
       "services": {
         "websites": "موقع إلكتروني",
         "videos": "فيديو",
-        "presentations": "عرض تقديمي"
+        "presentations": "عرض تقديمي",
+        "invitations": "دعوة مناسبة",
+        "games": "لعبة مصغرة",
+        "menus": "صفحة قائمة طعام"
       },
       "budget": "الميزانية",
       "budgets": [

@@ -20,7 +20,10 @@ const text = (form: FormData, key: string, max: number) =>
     .trim()
     .slice(0, max)
 const go = async (path: string): Promise<never> => redirect(localePath(await getLocale(), path))
-const refresh = () => revalidatePath('/portal', 'layout')
+const refresh = () => {
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/dashboard', 'layout')
+}
 
 async function member(): Promise<User> {
   return (await currentUser()) ?? (await go('/login'))
@@ -195,7 +198,11 @@ export type LeadState = { error?: 'invalid' | 'busy'; sent?: boolean } | undefin
 export async function sendLead(_: LeadState, form: FormData): Promise<LeadState> {
   // Honeypot: people never see this field, so only bots fill it.
   if (text(form, 'website', 100)) return { sent: true }
-  const [name, contact, details] = [text(form, 'name', 80), text(form, 'contact', 120), text(form, 'details', 1200)]
+  const [name, contact, details] = [
+    text(form, 'name', 80),
+    text(form, 'contact', 120),
+    text(form, 'details', 1200),
+  ]
   if (!name || contact.length < 5 || !details) return { error: 'invalid' }
   const sql = await db()
   // ponytail: one global hourly cap against flooding; per-visitor limits if real traffic ever hits it.

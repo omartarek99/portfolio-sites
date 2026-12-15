@@ -190,7 +190,10 @@
       "services": {
         "websites": "Website",
         "videos": "Video",
-        "presentations": "Presentation"
+        "presentations": "Presentation",
+        "invitations": "Event invitation",
+        "games": "Mini game",
+        "menus": "Menu page"
       },
       "budget": "Budget",
       "budgets": [

@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
+import { ImagePlus, LogOut } from 'lucide-react'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
+import { ClientSelect } from '@/components/portal/ClientSelect'
 import { SubmitButton } from '@/components/portal/SubmitButton'
+import { createProject, deleteLead, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff, TASK_STATUSES, type TaskStatus } from '@/lib/portal/db'
+import { contactHref } from '@/lib/portal/request'
 import { addTask, deleteTask, makeAdmin, moveTask, setTeamRole } from '@/lib/portal/team'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,13 +31,15 @@ type Task = {
 type Project = {
   id: string
   name: string
+  blurb: string
+  created: Date
   status: 'requested' | 'active' | 'declined'
   client: string | null
   done: number
   total: number
 }
 type Person = { id: string; name: string; email: string; role: 'admin' | 'team' | 'client' }
-type Lead = { id: string; name: string; details: string; created: Date }
+type Lead = { id: string; name: string; contact: string; details: string; created: Date }
 
 const glassField =
   'vz-glass-field mt-1 block w-full px-3 py-2 text-base outline-none transition focus:border-fg/40'
@@ -54,13 +60,14 @@ export default async function TeamDashboardPage() {
       from tasks t left join users a on a.id = t.assignee_id left join projects p on p.id = t.project_id
       order by t.due is null, t.due, t.created desc`,
     sql`
-      select p.id, p.name, p.status, u.name as client,
+      select p.id, p.name, p.blurb, p.created, p.status, u.name as client,
         count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
       from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
       group by p.id, u.name order by p.status = 'requested' desc, p.created desc`,
     // Clients are listed only for the admin, who can add them to the team.
     sql`select id, name, email, role from users where role in ('admin', 'team') or ${isAdmin} order by role = 'client', name`,
-    sql`select id, name, details, created from leads order by created desc limit 5`,
+    // Enquiries hold visitors' contact details: the admin sees them, the team only the count.
+    isAdmin ? sql`select id, name, contact, details, created from leads order by created desc limit 50` : [],
   ])) as [Task[], Project[], Person[], Lead[]]
 
   const team = people.filter((p) => p.role !== 'client')
@@ -72,6 +79,7 @@ export default async function TeamDashboardPage() {
     { label: t('team.stats.projects'), value: projects.filter((p) => p.status === 'active').length },
     { label: t('team.stats.requests'), value: projects.filter((p) => p.status === 'requested').length },
   ]
+  const requests = projects.filter((p) => p.status === 'requested')
   const date = (value: Date) => new Date(value).toLocaleDateString(locale, { day: 'numeric', month: 'short' })
 
   return (
@@ -85,9 +93,20 @@ export default async function TeamDashboardPage() {
             {t('team.hello', { name: user.name })} · {t(`team.role.${user.role}`)}
           </p>
         </div>
-        <a href={localePath(locale, '/portal')} className={btn.ghost}>
-          {t('team.portal')}
-        </a>
+        <div className="flex flex-wrap gap-3">
+          {isAdmin && (
+            <a href={localePath(locale, '/dashboard/showcase')} className={btn.primary}>
+              <ImagePlus className="size-4" aria-hidden="true" />
+              {t('team.showcase.open')}
+            </a>
+          )}
+          <form action={logout}>
+            <SubmitButton className={btn.ghost}>
+              <LogOut className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+              {t('home.logout')}
+            </SubmitButton>
+          </form>
+        </div>
       </header>
 
       <ul className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -98,6 +117,105 @@ export default async function TeamDashboardPage() {
           </li>
         ))}
       </ul>
+
+      {/* What customers have asked for: project requests from the portal, and enquiries from the public form. */}
+      <section className="vz-glass mb-6 p-6" aria-labelledby="requests-title">
+        <h2 id="requests-title" className="mb-4 text-xl font-medium">
+          {t('team.requests.title')}
+        </h2>
+        <div className={`grid gap-6 ${isAdmin ? 'lg:grid-cols-2' : ''}`}>
+          <div className="min-w-0">
+            <h3 className="text-fg/70 mb-2 flex items-center justify-between text-sm font-medium">
+              {t('team.requests.projects')}
+              <span className={chip}>{requests.length}</span>
+            </h3>
+            <ul className="space-y-3">
+              {requests.length === 0 && <li className="text-fg/50 text-sm">{t('team.requests.none')}</li>}
+              {requests.map((p) => {
+                const body = (
+                  <>
+                    <span className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-medium" dir="auto">
+                        {p.name}
+                      </span>
+                      <span className="text-fg/60 text-xs">{date(p.created)}</span>
+                    </span>
+                    <span className="text-fg/65 block text-sm">
+                      {p.client ?? t('team.projects.noClient')}
+                    </span>
+                    {p.blurb && (
+                      <span className="text-fg/75 mt-1 line-clamp-2 block text-sm" dir="auto">
+                        {p.blurb}
+                      </span>
+                    )}
+                    {isAdmin && (
+                      <span className="mt-2 block text-xs font-medium">{t('team.requests.review')} →</span>
+                    )}
+                  </>
+                )
+                return (
+                  <li key={p.id}>
+                    {isAdmin ? (
+                      <a
+                        href={localePath(locale, `/portal/${p.id}`)}
+                        className="vz-glass-soft hover:border-fg/25 block p-4 transition"
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="vz-glass-soft p-4">{body}</div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          {isAdmin && (
+            <div className="min-w-0">
+              <h3 className="text-fg/70 mb-2 flex items-center justify-between text-sm font-medium">
+                {t('team.requests.enquiries')}
+                <span className={chip}>{leads.length}</span>
+              </h3>
+              <ul className="max-h-[28rem] space-y-3 overflow-y-auto">
+                {leads.length === 0 && <li className="text-fg/50 text-sm">{t('team.requests.none')}</li>}
+                {leads.map((lead) => {
+                  const href = contactHref(lead.contact)
+                  return (
+                    <li key={lead.id} className="vz-glass-soft p-4 text-sm">
+                      <p className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-medium">{lead.name}</span>
+                        <span className="text-fg/60 text-xs">{date(lead.created)}</span>
+                      </p>
+                      <p className="text-fg/70" dir="auto">
+                        {href ? (
+                          <a href={href} className="underline underline-offset-4">
+                            {lead.contact}
+                          </a>
+                        ) : (
+                          lead.contact
+                        )}
+                      </p>
+                      <p className="text-fg/80 mt-2 whitespace-pre-wrap" dir="auto">
+                        {lead.details}
+                      </p>
+                      <form action={deleteLead} className="mt-2">
+                        <input type="hidden" name="leadId" value={lead.id} />
+                        <SubmitButton
+                          confirm={t('home.leads.confirm')}
+                          className="text-fg/60 hover:text-vz-danger rounded-md px-2 py-1 text-xs transition"
+                        >
+                          {t('home.leads.remove')}
+                        </SubmitButton>
+                      </form>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Task board */}
       <section className="vz-glass mb-6 p-6" aria-labelledby="tasks-title">
@@ -260,21 +378,23 @@ export default async function TeamDashboardPage() {
             })}
           </ul>
 
-          {leads.length > 0 && (
-            <>
-              <h3 className="mt-6 mb-3 font-medium">{t('team.leads')}</h3>
-              <ul className="space-y-2">
-                {leads.map((lead) => (
-                  <li key={lead.id} className="vz-glass-soft p-3 text-sm">
-                    <span className="font-medium">{lead.name}</span>
-                    <span className="text-fg/60"> · {date(lead.created)}</span>
-                    <p className="text-fg/70 mt-1 line-clamp-2" dir="auto">
-                      {lead.details}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </>
+          {isAdmin && (
+            <form action={createProject} className="vz-glass-soft mt-6 grid gap-3 p-4 sm:grid-cols-2">
+              <h3 className="font-medium sm:col-span-2">{t('home.new.title')}</h3>
+              <label className="block text-sm">
+                {t('home.new.name')}
+                <input name="name" required maxLength={100} className={glassField} />
+              </label>
+              <label className="block text-sm">
+                {t('project.client')}
+                <ClientSelect className={glassField} />
+              </label>
+              <label className="block text-sm sm:col-span-2">
+                {t('home.new.blurb')}
+                <textarea name="blurb" maxLength={400} rows={2} className={glassField} />
+              </label>
+              <SubmitButton className={`${btn.primary} sm:col-span-2`}>{t('home.new.create')}</SubmitButton>
+            </form>
           )}
         </section>
 

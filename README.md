@@ -24,8 +24,9 @@ Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pag
 | `/legal/<doc>` | Legal pages (an unknown document is a real 404) |
 | `/demo/<template>` | A live demo website rendered from a template (`/demo/<template>/ar` for Arabic) |
 | `/register`, `/login` | Client accounts |
-| `/portal`, `/portal/<id>` | Client portal: projects, milestone board, updates thread |
+| `/portal`, `/portal/<id>` | Customer portal: request a service, follow projects (milestone board, updates thread) |
 | `/dashboard` | Team dashboard (admin and team members only) |
+| `/dashboard/showcase` | Add work to Recent work on the Services page (admin only) |
 
 Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
 
@@ -40,12 +41,14 @@ Clients register and log in at `/register` and `/login`. Each project has a mile
 
 ## Team dashboard
 
-`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-dash`, `.vz-glass` in `src/app/globals.css`). The admin and team members open it from the **Team dashboard** button in `/portal`; anyone else gets a 404.
+`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-dash`, `.vz-glass` in `src/app/globals.css`). After logging in, the admin and team members are sent here instead of `/portal`; anyone else gets a 404.
 
+- **Customer requests:** project requests sent from the portal (the admin opens one to accept or decline it) and every enquiry from the public form, with its contact. Team members see the requests but not the enquiries.
 - **Team tasks:** a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
-- **Client projects:** every project with its client and progress, plus the 5 latest enquiries. Only the admin can open a project.
+- **Client projects:** every project with its client and progress. Only the admin can open a project, and creates new ones here.
 - **Team:** who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.
-- Code: `src/app/(platform)/(marketing)/dashboard`, `src/lib/portal/team.ts` (actions), the `tasks` table in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
+- **Showcase** (admin only, `/dashboard/showcase`): add a piece of work (category, title, description, link, picture) to Recent work on the Services page, or delete one. It shows first in its category, next to the work kept in code (`WorkSection`, `featured.tsx`). Pictures upload to Vercel Blob under `showcase/`; without `BLOB_READ_WRITE_TOKEN` the form asks for a picture address instead.
+- Code: `src/app/(platform)/(marketing)/dashboard`, `src/lib/portal/team.ts` and `src/lib/portal/showcase.ts` (actions), `src/lib/showcase.ts` (the cached list Recent work reads), the `tasks` and `showcase` tables in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
 
 ## Environment variables
 

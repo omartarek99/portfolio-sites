@@ -1,13 +1,14 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { NextResponse } from 'next/server'
 import { currentUser } from '@/lib/portal/auth'
-import { UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
+import { SHOWCASE_IMAGE_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
 /** A refusal whose reason is safe, and useful, to show the caller. */
 class UploadRejected extends Error {}
 
 /**
- * Issues short-lived tokens so a signed-in client's browser uploads request files
+ * Issues short-lived tokens so a signed-in client's browser uploads request files (and the admin's
+ * browser, showcase pictures)
  * straight to Vercel Blob (BLOB_READ_WRITE_TOKEN). The limits are enforced by Blob itself.
  */
 export async function POST(request: Request): Promise<NextResponse> {
@@ -17,14 +18,31 @@ export async function POST(request: Request): Promise<NextResponse> {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
-        if (!(await currentUser())) throw new UploadRejected('Sign in to upload files.')
+        const user = await currentUser()
+        if (!user) throw new UploadRejected('Sign in to upload files.')
+        // Showcase pictures appear on the public site, so only the admin may add them.
+        if (pathname.startsWith('showcase/')) {
+          if (user.role !== 'admin') throw new UploadRejected('Only the admin adds showcase pictures.')
+          return {
+            allowedContentTypes: SHOWCASE_IMAGE_TYPES,
+            maximumSizeInBytes: UPLOAD_MAX_BYTES,
+            addRandomSuffix: true,
+          }
+        }
         if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Uploads go to enquiries/ only.')
-        return { allowedContentTypes: UPLOAD_TYPES, maximumSizeInBytes: UPLOAD_MAX_BYTES, addRandomSuffix: true }
+        return {
+          allowedContentTypes: UPLOAD_TYPES,
+          maximumSizeInBytes: UPLOAD_MAX_BYTES,
+          addRandomSuffix: true,
+        }
       },
     })
     return NextResponse.json(result)
   } catch (error) {
     // Anything else (a malformed body, a storage error) stays on the server: its text can name internals.
-    return NextResponse.json({ error: error instanceof UploadRejected ? error.message : 'Upload failed' }, { status: 400 })
+    return NextResponse.json(
+      { error: error instanceof UploadRejected ? error.message : 'Upload failed' },
+      { status: 400 },
+    )
   }
 }

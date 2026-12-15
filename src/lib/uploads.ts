@@ -13,6 +13,9 @@ const IMAGE_TYPES = [
   'image/heif',
 ]
 
+/** Pictures for the public Recent work (/dashboard/showcase): formats every browser shows, so no HEIC. */
+export const SHOWCASE_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+
 /** What a project request accepts (shared by the portal form and /api/upload). Isomorphic. */
 export const UPLOAD_TYPES = [
   ...IMAGE_TYPES,

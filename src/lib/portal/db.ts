@@ -42,6 +42,7 @@ export async function db() {
     await sql`alter table projects add column if not exists status text not null default 'active'`
     // The team's task board. A task can point at a client project; deleting the project or the person keeps the task.
     await sql`create table if not exists tasks (id text primary key, title text not null, detail text not null default '', status text not null default 'todo', assignee_id text references users(id) on delete set null, project_id text references projects(id) on delete set null, due date, created_by text references users(id) on delete set null, created timestamptz not null default now(), updated timestamptz not null default now())`
+    await sql`create table if not exists showcase (id text primary key, category text not null, title text not null, body text not null default '', url text not null default '', image text not null, created timestamptz not null default now())`
   })().catch((error) => {
     ready = undefined
     throw error

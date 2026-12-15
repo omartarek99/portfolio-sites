@@ -4,6 +4,7 @@ import { dirOf, type Locale } from '@/schemas/fields'
 import { categoryFonts } from './category-fonts'
 import { Deck } from './deck'
 import { websiteProjects } from './featured'
+import { showcaseItems } from '@/lib/showcase'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
 import { btn, localePath, SectionHead, Wrap } from './site'
@@ -13,11 +14,12 @@ import { WorkCategories, type WorkCategory } from './WorkCategories'
 
 /** Recent work: six categories; picking one shows its work as a carousel. */
 export async function WorkSection() {
-  const [t, a11y, locale, websites] = await Promise.all([
+  const [t, a11y, locale, websites, added] = await Promise.all([
     getTranslations('marketing'),
     getTranslations('common.a11y'),
     getLocale() as Promise<Locale>,
     websiteProjects(),
+    showcaseItems(),
   ])
   // Add a piece of work to its category here; an empty category says "Coming soon".
   const work: Record<WorkCategory['key'], Project[]> = {
@@ -46,6 +48,17 @@ export async function WorkSection() {
     invitations: [],
     games: [],
     menus: [],
+  }
+  // Work the admin added from /dashboard/showcase comes first in its category, newest first.
+  for (const item of [...added].reverse()) {
+    work[item.category].unshift({
+      key: item.id,
+      name: item.title,
+      body: item.body || undefined,
+      url: item.url || undefined,
+      image: item.image,
+      visit: t('showcase.featured.visit'),
+    })
   }
   const categories = (Object.keys(work) as WorkCategory['key'][]).map((key) => ({
     key,

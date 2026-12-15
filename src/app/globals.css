@@ -584,6 +584,8 @@ html[lang='ar'] .vz-hero-title {
 .vz-dash {
   position: relative;
   isolation: isolate;
+  /* The glow reaches past the sides; clip it there so the page never scrolls sideways. */
+  overflow-x: clip;
 }
 .vz-dash::before {
   content: '';

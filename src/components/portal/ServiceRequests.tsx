@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, Clapperboard, CodeXml, Presentation, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { SERVICES } from '@/lib/portal/request'
 import { RequestForm, type BriefLabels, type RequestLabels } from './RequestForm'
@@ -12,8 +12,6 @@ export type ServiceCardLabels = {
   close: string
   dialogTitle: string
 }
-
-const ICONS = { websites: CodeXml, videos: Clapperboard, presentations: Presentation } as const
 
 /** The client portal's services. Picking one opens a window with the request form for it. */
 export function ServiceRequests({
@@ -42,34 +40,26 @@ export function ServiceRequests({
 
   return (
     <>
-      <ul className="grid gap-4 md:grid-cols-3">
-        {services.map((key) => {
-          const Icon = ICONS[key]
-          return (
-            <li key={key}>
-              <button
-                type="button"
-                onClick={() => setOpen(key)}
-                className="group border-fg/10 hover:border-fg/30 bg-fg/[0.03] flex h-full w-full flex-col rounded-2xl border p-6 text-start transition"
-              >
-                <span className="bg-vz-accent/10 text-vz-accent grid size-11 place-items-center rounded-xl">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="mt-5 text-lg font-medium">{labels.items[key].title}</span>
-                <span className="text-fg/70 mt-2 flex-1 text-sm leading-relaxed">
-                  {labels.items[key].body}
-                </span>
-                <span className="text-fg mt-5 inline-flex items-center gap-2 text-sm font-medium">
-                  {labels.request}
-                  <ArrowRight
-                    className="size-4 transition group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </button>
-            </li>
-          )
-        })}
+      {/* Same cards as Recent work on the Services page (the category font comes from the page). */}
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        {services.map((key) => (
+          <li key={key}>
+            <button
+              type="button"
+              onClick={() => setOpen(key)}
+              className="group border-fg/10 bg-fg/[0.03] hover:border-fg/30 hover:bg-fg/[0.06] flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border p-5 text-center transition md:p-8"
+            >
+              <span className="vz-category text-lg md:text-2xl">{labels.items[key].title}</span>
+              <span className="text-fg/65 inline-flex items-center gap-1 text-xs">
+                {labels.request}
+                <ArrowRight
+                  className="size-3 transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+          </li>
+        ))}
       </ul>
 
       <dialog
@@ -82,9 +72,12 @@ export function ServiceRequests({
         {open && (
           <div className="p-6">
             <div className="mb-5 flex items-start justify-between gap-4">
-              <h2 id="service-dialog-title" className="text-xl font-semibold">
-                {labels.dialogTitle.replace('{service}', labels.items[open].title)}
-              </h2>
+              <div>
+                <h2 id="service-dialog-title" className="text-xl font-semibold">
+                  {labels.dialogTitle.replace('{service}', labels.items[open].title)}
+                </h2>
+                <p className="text-fg/65 mt-1 text-sm">{labels.items[open].body}</p>
+              </div>
               <button
                 type="button"
                 onClick={() => setOpen(null)}

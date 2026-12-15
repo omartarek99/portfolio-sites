@@ -8,7 +8,7 @@ import { SubmitButton } from '@/components/portal/SubmitButton'
 import { field } from '@/components/portal/ui'
 import { addMilestone, assignClient, postMessage, reviewRequest, setStatus } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
-import { db, STATUSES } from '@/lib/portal/db'
+import { db, STATUSES, isStaff } from '@/lib/portal/db'
 import { splitLinks } from '@/lib/portal/request'
 
 export const metadata: Metadata = { robots: { index: false } }
@@ -66,7 +66,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
   return (
     <Wrap>
-      <a href={localePath(locale, '/portal')} className="text-fg/65 hover:text-fg text-sm">
+      <a
+        href={localePath(locale, isStaff(user) ? '/dashboard' : '/portal')}
+        className="text-fg/65 hover:text-fg text-sm"
+      >
         ← {t('project.back')}
       </a>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{project.name}</h1>
@@ -142,7 +145,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                         <p className="font-medium">{m.title}</p>
                         {m.detail && <p className="text-fg/70 mt-1">{m.detail}</p>}
                         {m.due && (
-                          <p className="text-fg/60 mt-2 text-xs">{t('project.due', { date: day.format(new Date(m.due)) })}</p>
+                          <p className="text-fg/60 mt-2 text-xs">
+                            {t('project.due', { date: day.format(new Date(m.due)) })}
+                          </p>
                         )}
                         {(isAdmin || status === 'review') && (
                           <form action={setStatus} className="mt-3 flex flex-wrap gap-2">
@@ -161,14 +166,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                                     </option>
                                   ))}
                                 </select>
-                                <SubmitButton className={btn.ghost + ' !px-3 !py-1'}>{t('project.move')}</SubmitButton>
+                                <SubmitButton className={btn.ghost + ' !px-3 !py-1'}>
+                                  {t('project.move')}
+                                </SubmitButton>
                               </>
                             ) : (
                               <>
-                                <SubmitButton name="status" value="done" className={btn.primary + ' !px-3 !py-1'}>
+                                <SubmitButton
+                                  name="status"
+                                  value="done"
+                                  className={btn.primary + ' !px-3 !py-1'}
+                                >
                                   {t('project.approve')}
                                 </SubmitButton>
-                                <SubmitButton name="status" value="doing" className={btn.ghost + ' !px-3 !py-1'}>
+                                <SubmitButton
+                                  name="status"
+                                  value="doing"
+                                  className={btn.ghost + ' !px-3 !py-1'}
+                                >
                                   {t('project.changes')}
                                 </SubmitButton>
                               </>

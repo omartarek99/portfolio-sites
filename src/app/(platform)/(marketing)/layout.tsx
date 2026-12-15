@@ -1,6 +1,7 @@
 import { Almarai, Anton, Noto_Sans_Arabic, PT_Sans, Poppins } from 'next/font/google'
 import { getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
+import { AccountLink } from '@/components/marketing/AccountLink'
 import { SiteFooter, SiteHeader, WhatsAppFab } from '@/components/marketing/site'
 import { THEME_SCRIPT } from '@/components/marketing/ThemeToggle'
 
@@ -33,7 +34,7 @@ export default async function MarketingLayout({ children }: { children: ReactNod
       >
         {t('a11y.skipToContent')}
       </a>
-      <SiteHeader />
+      <SiteHeader account={<AccountLink />} />
       <main id="main">{children}</main>
       <SiteFooter />
       <WhatsAppFab />

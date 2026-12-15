@@ -3,13 +3,14 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
 import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { ClientSelect } from '@/components/portal/ClientSelect'
-import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
+import type { BriefLabels, RequestLabels } from '@/components/portal/RequestForm'
+import { ServiceRequests, type ServiceCardLabels } from '@/components/portal/ServiceRequests'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { field } from '@/components/portal/ui'
 import { createProject, deleteLead, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff } from '@/lib/portal/db'
-import { contactHref } from '@/lib/portal/request'
+import { contactHref, SERVICES } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('home.title'), robots: { index: false } }
@@ -48,8 +49,12 @@ export default async function PortalPage() {
     <Wrap>
       <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{t('home.title')}</h1>
-          <p className="text-fg/65 mt-1 text-sm">{t('home.hello', { name: user.name })}</p>
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            {isAdmin ? t('home.title') : t('client.welcome', { name: user.name })}
+          </h1>
+          <p className="text-fg/65 mt-1 text-sm">
+            {isAdmin ? t('home.hello', { name: user.name }) : t('client.intro')}
+          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           {isStaff(user) && (
@@ -95,8 +100,25 @@ export default async function PortalPage() {
         </section>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
-        <ul className="grid content-start gap-4 sm:grid-cols-2">
+      {!isAdmin && (
+        <section className="mb-14" aria-labelledby="services-title">
+          <h2 id="services-title" className="text-2xl font-semibold tracking-tight">
+            {t('client.services.title')}
+          </h2>
+          <p className="text-fg/65 mt-1 mb-6 text-sm">{t('client.services.subtitle')}</p>
+          <ServiceRequests
+            services={SERVICES}
+            labels={t.raw('client.services') as ServiceCardLabels}
+            form={t.raw('request.form') as RequestLabels}
+            brief={marketing!.raw('enquiry.form') as BriefLabels}
+            uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
+          />
+        </section>
+      )}
+
+      {!isAdmin && <h2 className="mb-4 text-2xl font-semibold tracking-tight">{t('client.projects')}</h2>}
+      <div className={isAdmin ? 'grid gap-10 lg:grid-cols-[1fr_20rem]' : ''}>
+        <ul className={`grid content-start gap-4 sm:grid-cols-2 ${isAdmin ? '' : 'lg:grid-cols-3'}`}>
           {projects.length === 0 && (
             <li className="text-fg/65">{t(isAdmin ? 'home.emptyAdmin' : 'home.empty')}</li>
           )}
@@ -131,7 +153,7 @@ export default async function PortalPage() {
           ))}
         </ul>
 
-        {isAdmin ? (
+        {isAdmin && (
           <form action={createProject} className="border-fg/10 space-y-3 self-start rounded-2xl border p-5">
             <h2 className="font-medium">{t('home.new.title')}</h2>
             <input
@@ -153,12 +175,6 @@ export default async function PortalPage() {
             <ClientSelect className={field} />
             <SubmitButton className={`${btn.primary} w-full`}>{t('home.new.create')}</SubmitButton>
           </form>
-        ) : (
-          <RequestForm
-            labels={t.raw('request.form') as RequestLabels}
-            brief={marketing!.raw('enquiry.form') as BriefLabels}
-            uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
-          />
         )}
       </div>
     </Wrap>

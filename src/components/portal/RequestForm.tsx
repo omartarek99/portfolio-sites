@@ -38,11 +38,14 @@ export function RequestForm({
   labels,
   brief,
   uploads,
+  service,
 }: {
   labels: RequestLabels
   brief: BriefLabels
   /** File uploads are offered only once Blob storage is configured. */
   uploads: boolean
+  /** A service chosen beforehand (the portal's service cards): the form then asks no service question. */
+  service?: (typeof SERVICES)[number]
 }) {
   const [problem, setProblem] = useState('')
   const [sending, start] = useTransition()
@@ -79,22 +82,29 @@ export function RequestForm({
   const error = problem || (state?.error && labels.errors[state.error])
 
   return (
-    <form onSubmit={submit} className="border-fg/10 space-y-3 self-start rounded-2xl border p-5">
-      <h2 className="font-medium">{labels.title}</h2>
+    <form
+      onSubmit={submit}
+      className={service ? 'space-y-3' : 'border-fg/10 space-y-3 self-start rounded-2xl border p-5'}
+    >
+      {!service && <h2 className="font-medium">{labels.title}</h2>}
       <label className="block text-sm">
         {labels.name}
         <input name="name" required maxLength={100} className={field} />
       </label>
-      <label className="block text-sm">
-        {brief.service}
-        <select name="service" className={field}>
-          {SERVICES.map((key) => (
-            <option key={key} value={key}>
-              {brief.services[key]}
-            </option>
-          ))}
-        </select>
-      </label>
+      {service ? (
+        <input type="hidden" name="service" value={service} />
+      ) : (
+        <label className="block text-sm">
+          {brief.service}
+          <select name="service" className={field}>
+            {SERVICES.map((key) => (
+              <option key={key} value={key}>
+                {brief.services[key]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {(['budget', 'deadline'] as const).map((key) => (
         <label key={key} className="block text-sm">
           {brief[key]}

@@ -1,4 +1,4 @@
-import { ArrowUpRight, LogIn, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { siWhatsapp } from 'simple-icons'
@@ -78,7 +78,8 @@ export function Wrap({ id, className, children }: { id?: string; className?: str
   )
 }
 
-export async function SiteHeader() {
+/** `account` is the Log in / My portal button (AccountLink), passed in by the layout because it is server-only. */
+export async function SiteHeader({ account: login }: { account: ReactNode }) {
   const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
   const links = [
     { href: localePath(locale, '/'), label: t('links.home') },
@@ -86,16 +87,6 @@ export async function SiteHeader() {
     { href: localePath(locale, '/pricing'), label: t('links.pricing') },
     { href: localePath(locale, '/about'), label: t('links.about') },
   ]
-  // Signed-in visitors are sent on from /login to their portal.
-  const login = (
-    <a
-      href={localePath(locale, '/login')}
-      className="bg-fg text-vz-bg hover:bg-fg/85 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium transition"
-    >
-      <LogIn className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-      {t('login')}
-    </a>
-  )
 
   return (
     <header className="bg-vz-bg/70 sticky top-0 z-40 backdrop-blur-lg">
@@ -174,7 +165,13 @@ export async function SiteFooter() {
           <h2 className={heading}>{t('footer.contact.title')}</h2>
           <ul>
             <li>
-              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} className={link}>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('whatsapp')}
+                className={link}
+              >
                 <WhatsAppIcon className="text-[#25D366]" />
                 <span>{APP_NAME}</span>
                 <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />

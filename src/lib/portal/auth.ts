@@ -42,6 +42,13 @@ export async function endSession() {
   ;(await cookies()).delete(COOKIE)
 }
 
+/** Whether the visitor holds a valid session cookie. Checks the signature only (no database), so it is cheap enough for the header on every page. */
+export async function hasSession(): Promise<boolean> {
+  await connection()
+  const [id, expires, signature] = ((await cookies()).get(COOKIE)?.value ?? '').split('.')
+  return Boolean(signature) && same(sign(`${id}.${expires}`), signature) && Number(expires) >= Date.now()
+}
+
 export async function currentUser(): Promise<User | null> {
   await connection() // the session check depends on the clock, so it runs per request
   const [id, expires, signature] = ((await cookies()).get(COOKIE)?.value ?? '').split('.')

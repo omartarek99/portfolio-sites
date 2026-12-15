@@ -25,7 +25,7 @@
     "title": "Projects",
     "hello": "Signed in as {name}",
     "logout": "Log out",
-    "empty": "No projects yet. Send your first request with the form.",
+    "empty": "No projects yet. Pick a service above to send your first request.",
     "emptyAdmin": "No projects yet. Create the first one.",
     "progress": "{done} of {total} milestones done",
     "new": {
@@ -171,6 +171,32 @@
       "pick": "Choose a registered account",
       "hint": "They register a normal account first, then you add them here.",
       "submit": "Add to team"
+    }
+  },
+  "client": {
+    "welcome": "Welcome, {name}",
+    "intro": "Request a new project or follow the ones in progress.",
+    "projects": "Your projects",
+    "services": {
+      "title": "Our services",
+      "subtitle": "Pick a service to tell us what you need. We reply in the messages of your project.",
+      "items": {
+        "websites": {
+          "title": "Websites & web apps",
+          "body": "A professional bilingual website or web app, from a landing page to an interactive tool."
+        },
+        "videos": {
+          "title": "Explainer videos",
+          "body": "An animated explainer or short video that makes your product or idea clear."
+        },
+        "presentations": {
+          "title": "Presentations",
+          "body": "A clean, on-brand slide deck for a pitch, a report or an event."
+        }
+      },
+      "request": "Request this service",
+      "close": "Close",
+      "dialogTitle": "Request: {service}"
     }
   }
 }

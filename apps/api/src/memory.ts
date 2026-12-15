@@ -1,5 +1,6 @@
 import type { Activity, Role } from '@vizo/shared';
 import { DuplicateError } from './errors';
+import { nowIso } from './util';
 import {
   MAX_DEVICES,
   applyPatch,
@@ -51,7 +52,7 @@ export class MemoryStore implements Store {
   async updateBrief(id: string, patch: Partial<Pick<BriefRec, 'status' | 'note'>>) {
     const b = this.briefs.get(id);
     if (!b) return null;
-    const n = applyPatch(b, { ...patch, updatedAt: new Date().toISOString() });
+    const n = applyPatch(b, { ...patch, updatedAt: nowIso() });
     this.briefs.set(id, n);
     return c(n);
   }
@@ -101,7 +102,7 @@ export class MemoryStore implements Store {
   async updateProject(id: string, patch: Partial<Omit<ProjectRec, 'id' | 'rev'>>, ifRev?: number) {
     const p = this.projects.get(id);
     if (!p || (ifRev !== undefined && p.rev !== ifRev)) return null;
-    const n = applyPatch(p, { ...c(patch), rev: p.rev + 1, updatedAt: new Date().toISOString() });
+    const n = applyPatch(p, { ...c(patch), rev: p.rev + 1, updatedAt: nowIso() });
     this.projects.set(id, n);
     return c(n);
   }
@@ -129,7 +130,7 @@ export class MemoryStore implements Store {
   async updateTask(projectId: string, id: string, patch: Partial<Omit<TaskRec, 'id' | 'projectId'>>, ifStatus?: TaskRec['status']) {
     const t = this.tasks.get(id);
     if (!t || t.projectId !== projectId || (ifStatus && t.status !== ifStatus)) return null;
-    const n = applyPatch(t, { ...c(patch), updatedAt: new Date().toISOString() });
+    const n = applyPatch(t, { ...c(patch), updatedAt: nowIso() });
     this.tasks.set(id, n);
     return c(n);
   }

@@ -1,6 +1,7 @@
 import type { Activity, Role } from '@vizo/shared';
 import { MongoClient, type Collection, type Db, type Document } from 'mongodb';
 import { DuplicateError } from './errors';
+import { nowIso } from './util';
 import {
   MAX_DEVICES,
   TASKS_KEY,
@@ -25,7 +26,8 @@ const out = <T>(d: Document | null): T | null => {
 };
 const outs = <T>(ds: Document[]): T[] => ds.map((d) => out<T>(d) as T);
 const isDup = (e: unknown) => typeof e === 'object' && e !== null && (e as { code?: number }).code === 11000;
-const now = () => new Date().toISOString();
+/** The same strictly increasing clock as read markers (`setRead`), so an update made after a read always sorts after it. */
+const now = nowIso;
 
 /** `undefined` => `$unset`, everything else => `$set` (+ optional `$inc`). */
 function upd(patch: object, inc?: Record<string, number>): Document {

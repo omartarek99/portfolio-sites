@@ -1,3 +1,4 @@
+import { Clapperboard, CodeXml, Gauge, Languages, LifeBuoy, ListChecks, Presentation } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { dirOf, type Locale } from '@/schemas/fields'
 import { categoryFonts } from './category-fonts'
@@ -5,7 +6,7 @@ import { Deck } from './deck'
 import { websiteProjects } from './featured'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
-import { SectionHead, Wrap } from './site'
+import { btn, localePath, SectionHead, Wrap } from './site'
 import { WorkCategories, type WorkCategory } from './WorkCategories'
 
 /** Sections shared by the Vizo pages (home, services, about). */
@@ -94,15 +95,104 @@ export async function StepsSection() {
   )
 }
 
-/** About Omar. The heading uses the page-title font. */
+/** Tools the team builds with. Product names, so they are the same in both languages. */
+const TOOLKIT = [
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Tailwind CSS',
+  'Three.js',
+  'Node.js',
+  'PostgreSQL',
+  'Vercel',
+  'Figma',
+]
+
+/** The About page: who the team is, what it makes, how it works and its tools. The heading uses the page-title font. */
 export async function AboutSection() {
-  const t = await getTranslations('marketing')
+  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  const services = [
+    { key: 'web', Icon: CodeXml },
+    { key: 'video', Icon: Clapperboard },
+    { key: 'decks', Icon: Presentation },
+  ] as const
+  const values = [
+    { key: 'bilingual', Icon: Languages },
+    { key: 'fast', Icon: Gauge },
+    { key: 'clear', Icon: ListChecks },
+    { key: 'support', Icon: LifeBuoy },
+  ] as const
+  const card = 'border-fg/10 bg-fg/[0.03] rounded-2xl border p-6'
+  const icon = 'bg-vz-accent/10 text-vz-accent grid size-11 place-items-center rounded-xl'
   return (
     <Wrap id="about">
       <div className="border-fg/10 bg-fg/[0.03] rounded-3xl border p-8 md:p-12">
-        <h1 className="vz-title text-4xl md:text-5xl">{t('about.title')}</h1>
+        <p className="text-vz-accent text-sm font-semibold tracking-[0.14em] uppercase">
+          {t('about.eyebrow')}
+        </p>
+        <h1 className="vz-title mt-3 text-4xl md:text-5xl">{t('about.title')}</h1>
         <OmarBio text={t('about.body1')} />
         <OmarBio text={t('about.body2')} className="mt-3" />
+      </div>
+
+      <section className="mt-20" aria-labelledby="about-what">
+        <h2 id="about-what" className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {t('about.what.title')}
+        </h2>
+        <p className="text-fg/65 mt-2">{t('about.what.subtitle')}</p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {services.map(({ key, Icon }) => (
+            <li key={key} className={card}>
+              <span className={icon}>
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg font-medium">{t(`about.what.items.${key}.title`)}</h3>
+              <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.what.items.${key}.body`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-20" aria-labelledby="about-how">
+        <h2 id="about-how" className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {t('about.how.title')}
+        </h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {values.map(({ key, Icon }) => (
+            <li key={key} className={`${card} flex gap-4`}>
+              <span className={`${icon} shrink-0`}>
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <span>
+                <h3 className="font-medium">{t(`about.how.items.${key}.title`)}</h3>
+                <p className="text-fg/70 mt-1 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-20" aria-labelledby="about-tools">
+        <h2 id="about-tools" className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {t('about.tools')}
+        </h2>
+        <ul className="mt-6 flex flex-wrap gap-2" dir="ltr">
+          {TOOLKIT.map((tool) => (
+            <li key={tool} className="border-fg/15 text-fg/80 rounded-full border px-4 py-1.5 text-sm">
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="border-fg/10 mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
+          <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
+        </div>
+        <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
+          {t('about.cta.button')}
+        </a>
       </div>
     </Wrap>
   )

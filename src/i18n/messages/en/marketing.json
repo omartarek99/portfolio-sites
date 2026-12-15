@@ -46,9 +46,55 @@
     ]
   },
   "about": {
+    "eyebrow": "About us",
     "title": "We're the {app} team",
-    "body1": "We’re the team behind {app}. We build professional, bilingual websites and web apps, from simple landing pages to interactive tools.",
-    "body2": "Every project is made to look polished, load fast and stay simple to run. We also create animated explainers and short videos."
+    "body1": "{app} is a team of developers and designers based in Doha, Qatar. We design and build professional bilingual websites and web apps, from focused landing pages to interactive 3D tours and online tools.",
+    "body2": "We also produce explainer videos and presentations, so a business can get its website, its story and its pitch from one team that understands both English and Arabic audiences.",
+    "what": {
+      "title": "What we do",
+      "subtitle": "Three crafts, one team.",
+      "items": {
+        "web": {
+          "title": "Web development",
+          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily."
+        },
+        "video": {
+          "title": "Explainer videos",
+          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute."
+        },
+        "decks": {
+          "title": "Presentations",
+          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share."
+        }
+      }
+    },
+    "how": {
+      "title": "How we work",
+      "items": {
+        "bilingual": {
+          "title": "Bilingual from day one",
+          "body": "Every project is planned in English and Arabic, with right-to-left layouts built in, not a translation added at the end."
+        },
+        "fast": {
+          "title": "Fast and accessible",
+          "body": "We test speed, phones and accessibility before launch, so your site loads quickly and works for everyone."
+        },
+        "clear": {
+          "title": "A clear process",
+          "body": "You follow your project in the client portal: milestones, progress and messages in one place."
+        },
+        "support": {
+          "title": "With you after launch",
+          "body": "We stay available for changes, updates and new features once your project is live."
+        }
+      }
+    },
+    "tools": "Our toolkit",
+    "cta": {
+      "title": "Let's build something together",
+      "body": "Tell us about your project and we'll reply with ideas and a quote.",
+      "button": "Request a project"
+    }
   },
   "cta": {
     "android": "Download for Android",

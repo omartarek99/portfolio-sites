@@ -1,17 +1,19 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
-import { LeadForm, type LeadLabels } from '@/components/portal/LeadForm'
+import { AuthForm } from '@/components/portal/AuthForm'
+import { login } from '@/lib/portal/actions'
 import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
 import type { SERVICES } from '@/lib/portal/request'
 import { sessionUser } from './AccountLink'
+import { localePath } from './site'
 import { RequestDialog } from './RequestDialog'
 
 type Service = (typeof SERVICES)[number]
 
 /**
  * The "Request your project" button under a service in Recent work. A signed-in customer gets the
- * project request (it appears in their projects and the team's Requests); a visitor gets the
- * no-account enquiry form, tagged with the service.
+ * project request (it appears in their projects and the team's Requests); a visitor is asked to
+ * log in first, in the same window, and comes back to Services afterwards.
  */
 export function ServiceRequest({ service }: { service: Service }) {
   return (
@@ -27,7 +29,11 @@ async function SessionDialog({ service }: { service: Service }) {
 }
 
 async function Dialog({ service, signedIn, email }: { service: Service; signedIn: boolean; email?: string }) {
-  const [t, portal] = await Promise.all([getTranslations('marketing'), getTranslations('portal')])
+  const [t, portal, locale] = await Promise.all([
+    getTranslations('marketing'),
+    getTranslations('portal'),
+    getLocale(),
+  ])
   const name = t(`work.categories.${service}`)
   return (
     <RequestDialog
@@ -45,8 +51,14 @@ async function Dialog({ service, signedIn, email }: { service: Service; signedIn
         />
       ) : (
         <>
-          <p className="text-fg/65 mb-4 text-sm">{t('work.request.guest')}</p>
-          <LeadForm labels={t.raw('lead') as LeadLabels} topic={name} />
+          <h3 className="text-lg font-semibold">{t('work.request.loginTitle')}</h3>
+          <p className="text-fg/65 mt-1 mb-5 text-sm">{t('work.request.guest')}</p>
+          <AuthForm
+            mode="login"
+            action={login}
+            alt={localePath(locale, '/register?next=services')}
+            next="services"
+          />
         </>
       )}
     </RequestDialog>

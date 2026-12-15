@@ -24,10 +24,12 @@ Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pag
 | `/legal/<doc>` | Legal pages (an unknown document is a real 404) |
 | `/demo/<template>` | A live demo website rendered from a template (`/demo/<template>/ar` for Arabic) |
 | `/register`, `/login` | Client accounts |
-| `/portal`, `/portal/<id>` | Customer portal: request a service, follow projects (milestone board, updates thread) |
+| `/portal`, `/portal/<id>` | Customer portal: My projects, and each project with its request details, progress, contact details, Add information (text and files), milestones and messages |
 | `/dashboard` | Team dashboard (admin and team members only) |
 | `/dashboard/requests`, `/dashboard/requests/<id>` | Customer requests and the New project form; one request with the customer, status, progress, private notes and the chat with the customer (admin only) |
+| `/dashboard/tasks` | Task management: the team's task board by person (admin and team) |
 | `/dashboard/showcase` | Add work to Recent work on the Services page (admin only) |
+| `/dashboard/admin` | Admins, team members and customer accounts (admin only) |
 
 Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
 
@@ -42,19 +44,19 @@ Clients register and log in at `/register` and `/login`. Once signed in, the hom
 
 ## Team dashboard
 
-`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-app`, `.vz-glass` in `src/app/globals.css`). After logging in, the admin and team members are sent here instead of `/portal`; anyone else gets a 404.
+`/dashboard` is the Vizo team's own workspace, and, with the customer project page `/portal/<id>`, the only place with the frosted-glass look (`.vz-app`, `.vz-glass` in `src/app/globals.css`). After logging in, the admin and team members are sent here instead of `/portal`; anyone else gets a 404.
 
-- **Layout:** an app of its own (`src/app/(platform)/(app)`), without the website's menu and footer: a glass side bar on the left with Overview, Requests and Showcase (team members see Overview only), language and theme, Back to the website, who is signed in and Log out. Icons only on tablets and phones.
-- **Requests:** status cards (Waiting, In progress, Declined, All) filter the list. Each request carries the phone (WhatsApp) and email the customer gave in the form (`projects.phone`, `projects.email`); its page has **Send email** and **Send WhatsApp** buttons.
+- **Layout:** an app of its own (`src/app/(platform)/(app)`), without the website's menu and footer: a glass side bar on the left with Overview, Task management, Requests, Showcase and Admin (team members see Overview and Task management), Back to the website, who is signed in and Log out. Language and theme follow what was last chosen on the website. Icons only on tablets and phones.
+- **Requests:** status cards (Waiting, In progress, Declined, All) filter the list, and each waiting request has **Accept request** and **Decline** buttons (also on its page). Each request carries the phone (WhatsApp) and email the customer gave in the form (`projects.phone`, `projects.email`); its page has **Send email** and **Send WhatsApp** buttons.
 - **Website enquiries** (visitors without an account) are listed at the bottom of Requests. A request whose last message is the customer's shows **Needs a reply**; the chat and reply box are at the bottom of its page.
 - **24-hour reply:** a new request posts an automatic message under the customer's own (`messages.event = 'received'`): the team will contact them within 24 hours.
 - **Task management** (`/dashboard/tasks`, admin and team): counts (To do, In progress, Done, Overdue), the task board filtered to one person (`?who=<id>`, new tasks default to that person) and the New task form. The side bar badge is your own open tasks.
 - **Admin (admin):** admins and team (open tasks each), add or remove team members, make an admin, and every customer account.
 - **Analytics (admin, top of Overview):** counted live from the database: customers, projects and website enquiries (with this month's new ones), acceptance rate, average progress of active projects, overdue tasks and messages in the last 30 days; charts for the last 6 months, projects by status, requests by service (`projects.service`, or the blurb for older requests) and each team member's open tasks (`src/components/portal/Analytics.tsx`).
 - **Requests** (admin only, `/dashboard/requests`): every customer request, filterable by status (Waiting, In progress, Declined), with the **New project** form beside it. Opening one shows the customer (name, email, since when, how many projects), what they asked for, a status and a progress (0–100%, also shown on the customer's project card while it has no milestones), **private notes** only the team sees (`notes` table), and at the bottom the whole conversation with the customer with a reply box. Actions in `src/lib/portal/requests.ts`.
-- **Team tasks:** a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
-- **Client projects:** every project with its client and progress. Only the admin can open a project, and creates new ones here.
-- **Team:** who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.
+- **Team tasks** (on Task management): a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
+- **Client projects** (Overview): every project with its client and progress. The admin opens one on its request page in the dashboard; new projects are made with the New project form on Requests.
+- **Team** (on Admin): who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.
 - **Showcase** (admin only, `/dashboard/showcase`): add a piece of work (category, title, description, link, picture) to Recent work on the Services page, or delete one. It shows first in its category, next to the work kept in code (`WorkSection`, `featured.tsx`). Pictures upload to Vercel Blob under `showcase/`; without `BLOB_READ_WRITE_TOKEN` the form asks for a picture address instead.
 - Code: `src/app/(platform)/(app)/dashboard`, `src/lib/portal/team.ts` and `src/lib/portal/showcase.ts` (actions), `src/lib/showcase.ts` (the cached list Recent work reads), the `tasks` and `showcase` tables in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
 

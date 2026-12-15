@@ -6,21 +6,24 @@ import type { AuthState } from '@/lib/portal/actions'
 import { btn } from '@/components/marketing/site'
 import { field } from './ui'
 
-/** Login or registration form; `alt` is the link to the other one. */
+/** Login or registration form; `alt` is the link to the other one, `next` where to go after (see afterAuth). */
 export function AuthForm({
   mode,
   action,
   alt,
+  next,
 }: {
   mode: 'login' | 'register'
   action: (state: AuthState, form: FormData) => Promise<AuthState>
   alt: string
+  next?: 'services'
 }) {
   const t = useTranslations('portal')
   const [state, submit, pending] = useActionState(action, undefined)
   const other = mode === 'login' ? 'register' : 'login'
   return (
     <form action={submit} className="space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       {mode === 'register' && (
         <label className="block text-sm">
           {t('auth.name')}

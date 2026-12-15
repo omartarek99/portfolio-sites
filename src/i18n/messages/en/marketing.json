@@ -31,7 +31,8 @@
       "button": "Request your project",
       "title": "Request: {service}",
       "close": "Close",
-      "guest": "Tell us how to reach you and what you need. To follow your project online, log in first."
+      "guest": "Log in first and your request goes straight to your projects, where you can follow it and message us.",
+      "loginTitle": "Log in to request"
     }
   },
   "steps": {

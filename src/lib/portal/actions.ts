@@ -25,6 +25,9 @@ const refresh = () => {
   revalidatePath('/dashboard', 'layout')
 }
 
+/** Where to go after logging in or registering: back to Services when the form came from there, else the portal. */
+const afterAuth = (form: FormData) => (form.get('next') === 'services' ? '/services#work' : '/portal')
+
 async function member(): Promise<User> {
   return (await currentUser()) ?? (await go('/login'))
 }
@@ -51,7 +54,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
     on conflict (email) do nothing returning id`
   if (!row) return { error: 'taken' }
   await startSession(row.id as string)
-  return go('/portal')
+  return go(afterAuth(form))
 }
 
 export async function login(_: AuthState, form: FormData): Promise<AuthState> {
@@ -70,7 +73,7 @@ export async function login(_: AuthState, form: FormData): Promise<AuthState> {
     return { error: 'login' }
   await sql`delete from login_attempts where key = ${key}`
   await startSession(row.id as string)
-  return go('/portal')
+  return go(afterAuth(form))
 }
 
 export async function logout() {

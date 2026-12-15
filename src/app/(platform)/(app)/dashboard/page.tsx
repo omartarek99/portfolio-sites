@@ -6,10 +6,8 @@ import arMarketing from '@/i18n/messages/ar/marketing.json'
 import enMarketing from '@/i18n/messages/en/marketing.json'
 import { Analytics, type AnalyticsData } from '@/components/portal/Analytics'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
-import { ClientSelect } from '@/components/portal/ClientSelect'
 import { DashboardTitle } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
-import { createProject } from '@/lib/portal/actions'
 import { SERVICES } from '@/lib/portal/request'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff, TASK_STATUSES, type TaskStatus } from '@/lib/portal/db'
@@ -379,25 +377,6 @@ export default async function TeamDashboardPage({
               )
             })}
           </ul>
-
-          {isAdmin && (
-            <form action={createProject} className="vz-glass-soft mt-6 grid gap-3 p-4 sm:grid-cols-2">
-              <h3 className="font-medium sm:col-span-2">{t('home.new.title')}</h3>
-              <label className="block text-sm">
-                {t('home.new.name')}
-                <input name="name" required maxLength={100} className={glassField} />
-              </label>
-              <label className="block text-sm">
-                {t('project.client')}
-                <ClientSelect className={glassField} />
-              </label>
-              <label className="block text-sm sm:col-span-2">
-                {t('home.new.blurb')}
-                <textarea name="blurb" maxLength={400} rows={2} className={glassField} />
-              </label>
-              <SubmitButton className={`${btn.primary} sm:col-span-2`}>{t('home.new.create')}</SubmitButton>
-            </form>
-          )}
         </section>
       </div>
     </div>

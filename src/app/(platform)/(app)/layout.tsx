@@ -1,9 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { FONTS } from '@/components/marketing/fonts'
-import { LangLink } from '@/components/marketing/LangLink'
 import { localePath } from '@/components/marketing/site'
-import { THEME_SCRIPT, ThemeToggle } from '@/components/marketing/ThemeToggle'
+import { THEME_SCRIPT } from '@/components/marketing/ThemeToggle'
 import { DashboardSidebar, type SidebarItem } from '@/components/portal/DashboardSidebar'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff } from '@/lib/portal/db'
@@ -13,12 +12,7 @@ import { db, isStaff } from '@/lib/portal/db'
  * A glass side bar on the left, the same colours and glow as the site.
  */
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const [t, nav, locale, user] = await Promise.all([
-    getTranslations('portal'),
-    getTranslations('nav'),
-    getLocale(),
-    currentUser(),
-  ])
+  const [t, locale, user] = await Promise.all([getTranslations('portal'), getLocale(), currentUser()])
   // Everyone else is sent away by the page itself (log in, or not found).
   const staff = user && isStaff(user)
   const isAdmin = user?.role === 'admin'
@@ -57,12 +51,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             user={{ name: user.name, role: t(`team.role.${user.role}`) }}
             siteHref={localePath(locale, '/')}
             labels={{ nav: t('team.nav.label'), site: t('team.nav.site'), logout: t('home.logout') }}
-            settings={
-              <>
-                <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={nav('language')} />
-                <ThemeToggle labels={{ light: nav('theme.light'), dark: nav('theme.dark') }} />
-              </>
-            }
           />
           <main id="main" className="min-w-0 flex-1 px-4 py-6 md:px-6 md:py-8 lg:px-10">
             {children}

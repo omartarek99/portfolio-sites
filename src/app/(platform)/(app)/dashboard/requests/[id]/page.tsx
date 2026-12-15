@@ -5,6 +5,7 @@ import { notFound, redirect } from 'next/navigation'
 import { btn, localePath, WhatsAppIcon } from '@/components/marketing/site'
 import { DashboardTitle, statusTone } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
+import { postMessage } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
 import { REQUEST_STATUSES, splitLinks, whatsappHref, type RequestStatus } from '@/lib/portal/request'
@@ -28,6 +29,14 @@ type Project = {
   joined: Date | null
 }
 type Note = { id: string; body: string; author: string | null; created: Date }
+type Message = {
+  id: string
+  body: string
+  event: string | null
+  author: string
+  role: string
+  created: Date
+}
 
 const chip = 'rounded-full border border-fg/15 px-2.5 py-0.5 text-xs'
 const glassField =
@@ -50,7 +59,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
     from projects p left join users u on u.id = p.client_id where p.id = ${id}`) as Project[]
   if (!project) notFound()
 
-  const [[brief], notes, [counts]] = (await Promise.all([
+  const [[brief], notes, [counts], messages] = (await Promise.all([
     // What the customer wrote with the request: the first message they posted on it.
     sql`select body from messages where project_id = ${id} and author_id = ${project.client_id} and event is null order by created limit 1`,
     sql`select n.id, n.body, u.name as author, n.created from notes n left join users u on u.id = n.author_id
@@ -58,7 +67,11 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
     sql`select (select count(*)::int from projects where client_id = ${project.client_id}) as projects,
         (select count(*) filter (where status = 'done')::int from milestones where project_id = ${id}) as done,
         (select count(*)::int from milestones where project_id = ${id}) as total`,
-  ])) as [{ body: string }[], Note[], { projects: number; done: number; total: number }[]]
+    // The whole conversation with the customer, newest first (shown bottom-up).
+    sql`select m.id, m.body, m.event, u.name as author, u.role, m.created
+        from messages m join users u on u.id = m.author_id
+        where m.project_id = ${id} order by m.created desc limit 200`,
+  ])) as [{ body: string }[], Note[], { projects: number; done: number; total: number }[], Message[]]
 
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
@@ -295,6 +308,94 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           )}
         </aside>
       </div>
+
+      {/* The conversation with the customer, the same thread they see in their project. */}
+      <section className="vz-glass mt-6 p-6" aria-labelledby="chat-title">
+        <h3 id="chat-title" className="mb-4 flex items-center justify-between gap-2 text-lg font-medium">
+          {t('team.requests.chat')}
+          <a
+            href={localePath(locale, `/portal/${project.id}`)}
+            className="text-fg/65 hover:text-fg inline-flex items-center gap-1 text-sm font-normal underline underline-offset-4"
+          >
+            {t('team.requests.board')}
+            <ArrowUpRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+          </a>
+        </h3>
+        {/* Newest first in the DOM with column-reverse, so it opens scrolled to the latest message. */}
+        <ul
+          aria-live="polite"
+          className="vz-glass-soft flex max-h-[32rem] flex-col-reverse gap-3 overflow-y-auto p-4"
+        >
+          {messages.length === 0 && <li className="text-fg/60 text-sm">{t('project.noMessages')}</li>}
+          {messages.map((m) => {
+            if (m.event === 'received')
+              return (
+                <li key={m.id} className="flex max-w-[85%] flex-col items-end self-end">
+                  <p className="text-fg/60 mb-1 text-xs">
+                    {t('project.team')} · {t('project.automatic')} · {when.format(m.created)}
+                  </p>
+                  <p className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm">
+                    {t('project.received')}
+                  </p>
+                </li>
+              )
+            if (m.event)
+              return (
+                <li key={m.id} className="text-fg/60 mx-auto text-center text-xs">
+                  {t(`project.event.${m.event}`)} · {when.format(m.created)}
+                </li>
+              )
+            const ours = m.role !== 'client'
+            return (
+              <li
+                key={m.id}
+                className={`flex max-w-[85%] flex-col ${ours ? 'items-end self-end' : 'items-start self-start'}`}
+              >
+                <p className="text-fg/60 mb-1 text-xs">
+                  {m.author} · {when.format(m.created)}
+                </p>
+                <p
+                  className={`rounded-2xl px-4 py-2 text-sm whitespace-pre-wrap ${ours ? 'bg-fg text-vz-bg' : 'bg-fg/[0.07]'}`}
+                  dir="auto"
+                >
+                  {splitLinks(m.body).map((part, i) =>
+                    i % 2 ? (
+                      <a
+                        key={i}
+                        href={part}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all underline"
+                      >
+                        {part.split('/').pop()}
+                      </a>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </p>
+              </li>
+            )
+          })}
+        </ul>
+        <form action={postMessage} className="mt-3 flex items-end gap-2">
+          <input type="hidden" name="projectId" value={project.id} />
+          <label className="sr-only" htmlFor="chat-body">
+            {t('project.write')}
+          </label>
+          <textarea
+            id="chat-body"
+            name="body"
+            required
+            rows={2}
+            maxLength={2000}
+            placeholder={t('project.write')}
+            className={`${glassField} !mt-0 flex-1 resize-y`}
+            dir="auto"
+          />
+          <SubmitButton className={btn.primary}>{t('team.messages.send')}</SubmitButton>
+        </form>
+      </section>
     </div>
   )
 }

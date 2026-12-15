@@ -33,7 +33,6 @@ export function DashboardSidebar({
   user,
   siteHref,
   labels,
-  settings,
 }: {
   items: SidebarItem[]
   /** Counts shown on an item: requests waiting for an answer, messages waiting for a reply. */
@@ -41,8 +40,6 @@ export function DashboardSidebar({
   user: { name: string; role: string }
   siteHref: string
   labels: { nav: string; site: string; logout: string }
-  /** Language and theme switches, rendered by the server. */
-  settings: React.ReactNode
 }) {
   const path = usePathname().replace(/^\/ar(?=\/|$)/, '') || '/'
   const isActive = (href: string) => {
@@ -97,7 +94,6 @@ export function DashboardSidebar({
       </nav>
 
       <div className="flex shrink-0 items-center gap-1 md:mt-auto md:flex-col md:items-stretch md:gap-2">
-        <div className="hidden items-center justify-center gap-3 pb-2 lg:flex">{settings}</div>
         <a
           href={siteHref}
           title={labels.site}

@@ -26,7 +26,7 @@ Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pag
 | `/register`, `/login` | Client accounts |
 | `/portal`, `/portal/<id>` | Customer portal: request a service, follow projects (milestone board, updates thread) |
 | `/dashboard` | Team dashboard (admin and team members only) |
-| `/dashboard/requests`, `/dashboard/requests/<id>` | Customer requests and enquiries; one request with the customer, status, progress and private notes (admin only) |
+| `/dashboard/requests`, `/dashboard/requests/<id>` | Customer requests and the New project form; one request with the customer, status, progress, private notes and the chat with the customer (admin only) |
 | `/dashboard/showcase` | Add work to Recent work on the Services page (admin only) |
 
 Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
@@ -46,12 +46,12 @@ Clients register and log in at `/register` and `/login`. Once signed in, the hom
 
 - **Layout:** an app of its own (`src/app/(platform)/(app)`), without the website's menu and footer: a glass side bar on the left with Overview, Requests and Showcase (team members see Overview only), language and theme, Back to the website, who is signed in and Log out. Icons only on tablets and phones.
 - **Requests:** status cards (Waiting, In progress, Declined, All) filter the list. Each request carries the phone (WhatsApp) and email the customer gave in the form (`projects.phone`, `projects.email`); its page has **Send email** and **Send WhatsApp** buttons.
-- **Messages (admin):** every project conversation, the ones whose last message is the customer's first (badge in the side bar), with a reply box, email and WhatsApp links.
+- **Messages (admin):** the enquiries from the public form (visitors without an account) at the bottom, and every project conversation, the ones whose last message is the customer's first (badge in the side bar), with a reply box, email and WhatsApp links.
 - **24-hour reply:** a new request posts an automatic message under the customer's own (`messages.event = 'received'`): the team will contact them within 24 hours.
 - **Tasks by person:** the Overview task board filters to one person (`?who=<id>`) and new tasks default to that person.
 - **Admin (admin):** admins and team (open tasks each), add or remove team members, make an admin, and every customer account.
 - **Analytics (admin, top of Overview):** counted live from the database: customers, projects and website enquiries (with this month's new ones), acceptance rate, average progress of active projects, overdue tasks and messages in the last 30 days; charts for the last 6 months, projects by status, requests by service (`projects.service`, or the blurb for older requests) and each team member's open tasks (`src/components/portal/Analytics.tsx`).
-- **Requests** (admin only, `/dashboard/requests`): every customer request, filterable by status (Waiting, In progress, Declined), plus the enquiries from the public form. Opening one shows the customer (name, email, since when, how many projects), what they asked for, a status and a progress (0–100%, also shown on the customer's project card while it has no milestones), and **private notes** only the team sees (`notes` table). Actions in `src/lib/portal/requests.ts`.
+- **Requests** (admin only, `/dashboard/requests`): every customer request, filterable by status (Waiting, In progress, Declined), with the **New project** form beside it. Opening one shows the customer (name, email, since when, how many projects), what they asked for, a status and a progress (0–100%, also shown on the customer's project card while it has no milestones), **private notes** only the team sees (`notes` table), and at the bottom the whole conversation with the customer with a reply box. Actions in `src/lib/portal/requests.ts`.
 - **Team tasks:** a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
 - **Client projects:** every project with its client and progress. Only the admin can open a project, and creates new ones here.
 - **Team:** who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.

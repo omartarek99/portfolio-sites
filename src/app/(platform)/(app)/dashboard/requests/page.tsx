@@ -2,14 +2,15 @@ import type { Metadata } from 'next'
 import { ChevronRight, MessageSquareLock } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
-import { localePath } from '@/components/marketing/site'
+import { btn, localePath } from '@/components/marketing/site'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
+import { ClientSelect } from '@/components/portal/ClientSelect'
 import { DashboardTitle, statusTone } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
-import { deleteLead } from '@/lib/portal/actions'
+import { createProject } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
-import { contactHref, REQUEST_STATUSES, type RequestStatus } from '@/lib/portal/request'
+import { REQUEST_STATUSES, type RequestStatus } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('team.requests.title'), robots: { index: false } }
@@ -27,9 +28,10 @@ type Request = {
   phone: string | null
   notes: number
 }
-type Lead = { id: string; name: string; contact: string; details: string; created: Date }
 
 const chip = 'rounded-full border border-fg/15 px-2.5 py-0.5 text-xs'
+const glassField =
+  'vz-glass-field mt-1 block w-full px-3 py-2 text-base outline-none transition focus:border-fg/40'
 const statusDot: Record<RequestStatus, string> = {
   requested: 'bg-amber-500',
   active: 'bg-emerald-500',
@@ -48,15 +50,12 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
   if (user.role !== 'admin') notFound()
   const filter = REQUEST_STATUSES.find((s) => s === show) ?? null
   const sql = await db()
-  const [requests, leads] = (await Promise.all([
-    sql`
-      select p.id, p.name, p.blurb, p.status, p.progress, p.created, u.name as client,
-        coalesce(p.email, u.email) as email, p.phone,
-        (select count(*)::int from notes n where n.project_id = p.id) as notes
-      from projects p left join users u on u.id = p.client_id
-      order by p.status = 'requested' desc, p.created desc`,
-    sql`select id, name, contact, details, created from leads order by created desc limit 50`,
-  ])) as [Request[], Lead[]]
+  const requests = (await sql`
+    select p.id, p.name, p.blurb, p.status, p.progress, p.created, u.name as client,
+      coalesce(p.email, u.email) as email, p.phone,
+      (select count(*)::int from notes n where n.project_id = p.id) as notes
+    from projects p left join users u on u.id = p.client_id
+    order by p.status = 'requested' desc, p.created desc`) as Request[]
 
   const count = (status: RequestStatus | null) =>
     status ? requests.filter((r) => r.status === status).length : requests.length
@@ -163,47 +162,26 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
           </ul>
         </section>
 
-        {/* Enquiries from the public form: visitors without an account. */}
-        <section className="vz-glass self-start p-6" aria-labelledby="enquiries-title">
-          <h2 id="enquiries-title" className="mb-4 flex items-center justify-between text-xl font-medium">
-            {t('team.requests.enquiries')}
-            <span className={chip}>{leads.length}</span>
+        {/* A project made by the admin, for a customer or for no one yet. */}
+        <section className="vz-glass self-start p-6" aria-labelledby="new-project-title">
+          <h2 id="new-project-title" className="mb-4 text-xl font-medium">
+            {t('home.new.title')}
           </h2>
-          {leads.length === 0 && <p className="text-fg/60 text-sm">{t('team.requests.none')}</p>}
-          <ul className="max-h-[40rem] space-y-3 overflow-y-auto">
-            {leads.map((lead) => {
-              const href = contactHref(lead.contact)
-              return (
-                <li key={lead.id} className="vz-glass-soft p-4 text-sm">
-                  <p className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-medium">{lead.name}</span>
-                    <span className="text-fg/60 text-xs">{date(lead.created)}</span>
-                  </p>
-                  <p className="text-fg/70" dir="auto">
-                    {href ? (
-                      <a href={href} className="underline underline-offset-4">
-                        {lead.contact}
-                      </a>
-                    ) : (
-                      lead.contact
-                    )}
-                  </p>
-                  <p className="text-fg/80 mt-2 whitespace-pre-wrap" dir="auto">
-                    {lead.details}
-                  </p>
-                  <form action={deleteLead} className="mt-2">
-                    <input type="hidden" name="leadId" value={lead.id} />
-                    <SubmitButton
-                      confirm={t('home.leads.confirm')}
-                      className="text-fg/60 hover:text-vz-danger rounded-md px-2 py-1 text-xs transition"
-                    >
-                      {t('home.leads.remove')}
-                    </SubmitButton>
-                  </form>
-                </li>
-              )
-            })}
-          </ul>
+          <form action={createProject} className="space-y-3">
+            <label className="block text-sm">
+              {t('home.new.name')}
+              <input name="name" required maxLength={100} className={glassField} />
+            </label>
+            <label className="block text-sm">
+              {t('project.client')}
+              <ClientSelect className={glassField} />
+            </label>
+            <label className="block text-sm">
+              {t('home.new.blurb')}
+              <textarea name="blurb" maxLength={400} rows={3} className={glassField} />
+            </label>
+            <SubmitButton className={`${btn.primary} w-full`}>{t('home.new.create')}</SubmitButton>
+          </form>
         </section>
       </div>
     </div>

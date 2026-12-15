@@ -26,13 +26,14 @@ Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pag
 | `/register`, `/login` | Client accounts |
 | `/portal`, `/portal/<id>` | Customer portal: request a service, follow projects (milestone board, updates thread) |
 | `/dashboard` | Team dashboard (admin and team members only) |
+| `/dashboard/requests`, `/dashboard/requests/<id>` | Customer requests and enquiries; one request with the customer, status, progress and private notes (admin only) |
 | `/dashboard/showcase` | Add work to Recent work on the Services page (admin only) |
 
 Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
 
 ## Client portal
 
-Clients register and log in at `/register` and `/login`. Each project has a milestone board (To do, Doing, Review, Done) and an updates thread. A client can move a milestone that is in Review to Doing or Done. Everything else is the admin's job. A client can also request a project from `/portal` (service, budget, deadline, details and files); it waits as "Waiting for review" until the admin accepts or declines it. One client can have 3 requests waiting at most.
+Clients register and log in at `/register` and `/login`. Once signed in, the home page greets them by name, and the 3-line menu at the top right shows their account (name, email), **My projects** (`/portal`) and **Log out**. Every **Request a project** button goes to Services: picking a service shows its examples, then **Request your project** opens a window with the request form (a signed-in customer's request lands in their projects and the team's Requests; a visitor's becomes an enquiry tagged with the service). Each project has a milestone board (To do, Doing, Review, Done) and an updates thread. A client can move a milestone that is in Review to Doing or Done. Everything else is the admin's job. A client can also request a project from `/portal` (service, budget, deadline, details and files); it waits as "Waiting for review" until the admin accepts or declines it. One client can have 3 requests waiting at most.
 
 - **The first account registered becomes the admin.** Everyone after that is a client. Register your own account first on a fresh database.
 - Data is in Postgres (Neon) through `DATABASE_URL`. The tables are created on first use, so there's nothing to migrate.
@@ -41,14 +42,15 @@ Clients register and log in at `/register` and `/login`. Each project has a mile
 
 ## Team dashboard
 
-`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-dash`, `.vz-glass` in `src/app/globals.css`). After logging in, the admin and team members are sent here instead of `/portal`; anyone else gets a 404.
+`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-app`, `.vz-glass` in `src/app/globals.css`). After logging in, the admin and team members are sent here instead of `/portal`; anyone else gets a 404.
 
-- **Customer requests:** project requests sent from the portal (the admin opens one to accept or decline it) and every enquiry from the public form, with its contact. Team members see the requests but not the enquiries.
+- **Layout:** an app of its own (`src/app/(platform)/(app)`), without the website's menu and footer: a glass side bar on the left with Overview, Requests and Showcase (team members see Overview only), language and theme, Back to the website, who is signed in and Log out. Icons only on tablets and phones.
+- **Requests** (admin only, `/dashboard/requests`): every customer request, filterable by status (Waiting, In progress, Declined), plus the enquiries from the public form. Opening one shows the customer (name, email, since when, how many projects), what they asked for, a status and a progress (0–100%, also shown on the customer's project card while it has no milestones), and **private notes** only the team sees (`notes` table). Actions in `src/lib/portal/requests.ts`.
 - **Team tasks:** a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
 - **Client projects:** every project with its client and progress. Only the admin can open a project, and creates new ones here.
 - **Team:** who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.
 - **Showcase** (admin only, `/dashboard/showcase`): add a piece of work (category, title, description, link, picture) to Recent work on the Services page, or delete one. It shows first in its category, next to the work kept in code (`WorkSection`, `featured.tsx`). Pictures upload to Vercel Blob under `showcase/`; without `BLOB_READ_WRITE_TOKEN` the form asks for a picture address instead.
-- Code: `src/app/(platform)/(marketing)/dashboard`, `src/lib/portal/team.ts` and `src/lib/portal/showcase.ts` (actions), `src/lib/showcase.ts` (the cached list Recent work reads), the `tasks` and `showcase` tables in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
+- Code: `src/app/(platform)/(app)/dashboard`, `src/lib/portal/team.ts` and `src/lib/portal/showcase.ts` (actions), `src/lib/showcase.ts` (the cached list Recent work reads), the `tasks` and `showcase` tables in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
 
 ## Environment variables
 

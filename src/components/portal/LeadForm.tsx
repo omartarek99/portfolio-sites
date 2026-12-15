@@ -16,7 +16,7 @@ export type LeadLabels = {
 }
 
 /** The no-account enquiry form. */
-export function LeadForm({ labels }: { labels: LeadLabels }) {
+export function LeadForm({ labels, topic }: { labels: LeadLabels; topic?: string }) {
   const [state, send] = useActionState(sendLead, undefined)
   const [sending, start] = useTransition()
 
@@ -48,6 +48,7 @@ export function LeadForm({ labels }: { labels: LeadLabels }) {
         {labels.details}
         <textarea name="details" required rows={4} maxLength={1200} className={field} />
       </label>
+      {topic && <input type="hidden" name="topic" value={topic} />}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {state?.error && (
         <p role="alert" className="text-vz-danger text-sm">

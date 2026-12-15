@@ -204,11 +204,14 @@ export async function sendLead(_: LeadState, form: FormData): Promise<LeadState>
     text(form, 'details', 1200),
   ]
   if (!name || contact.length < 5 || !details) return { error: 'invalid' }
+  // Sent from a service in Recent work: say which one.
+  const topic = text(form, 'topic', 60)
+  const message = topic ? `${topic}\n\n${details}` : details
   const sql = await db()
   // ponytail: one global hourly cap against flooding; per-visitor limits if real traffic ever hits it.
   const [row] = await sql`
     insert into leads (id, name, contact, details)
-    select ${nanoid()}, ${name}, ${contact}, ${details}
+    select ${nanoid()}, ${name}, ${contact}, ${message}
     where (select count(*) from leads where created > now() - interval '1 hour') < 20
     returning id`
   return row ? { sent: true } : { error: 'busy' }

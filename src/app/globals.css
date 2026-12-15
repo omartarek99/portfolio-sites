@@ -579,18 +579,17 @@ html[lang='ar'] .vz-hero-title {
 }
 
 /* ---- Team dashboard only (/dashboard): frosted glass over soft colour light ----
- * Scoped to .vz-dash so no other page picks it up. Glass tints come from --vz-fg, so
+ * Scoped to .vz-app so no other page picks it up. Glass tints come from --vz-fg, so
  * the same rules work in light and dark mode. */
-.vz-dash {
+.vz-app {
   position: relative;
   isolation: isolate;
-  /* The glow reaches past the sides; clip it there so the page never scrolls sideways. */
-  overflow-x: clip;
 }
-.vz-dash::before {
+/* The glow stays put behind the dashboard while it scrolls, and never widens the page. */
+.vz-app::before {
   content: '';
-  position: absolute;
-  inset: -6rem -2rem -4rem;
+  position: fixed;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background:

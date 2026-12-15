@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
-import { categoryFonts } from '@/components/marketing/category-fonts'
-import { btn, localePath, SectionHead, Wrap } from '@/components/marketing/site'
-import type { BriefLabels, RequestLabels } from '@/components/portal/RequestForm'
-import { ServiceRequests, type ServiceCardLabels } from '@/components/portal/ServiceRequests'
+import { Plus } from 'lucide-react'
+import { btn, localePath, Wrap } from '@/components/marketing/site'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff } from '@/lib/portal/db'
-import { SERVICES } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('home.title'), robots: { index: false } }
@@ -20,6 +17,7 @@ type Row = {
   name: string
   blurb: string
   status: 'requested' | 'active' | 'declined'
+  progress: number
   done: number
   total: number
 }
@@ -30,16 +28,12 @@ export default async function PortalPage() {
   if (!user) redirect(localePath(locale, '/login'))
   if (isStaff(user)) redirect(localePath(locale, '/dashboard'))
   const sql = await db()
-  // Read together: each query is its own round trip to the database.
-  const [projects, marketing] = (await Promise.all([
-    sql`
-      select p.id, p.name, p.blurb, p.status,
+  const projects = (await sql`
+      select p.id, p.name, p.blurb, p.status, p.progress,
         count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
       from projects p left join milestones m on m.project_id = p.id
       where p.client_id = ${user.id}
-      group by p.id order by p.status = 'requested' desc, p.created desc`,
-    getTranslations('marketing'),
-  ])) as [Row[], Awaited<ReturnType<typeof getTranslations<'marketing'>>>]
+      group by p.id order by p.status = 'requested' desc, p.created desc`) as Row[]
 
   return (
     <Wrap>
@@ -50,22 +44,17 @@ export default async function PortalPage() {
           </h1>
           <p className="text-fg/65 mt-1 text-sm">{t('client.intro')}</p>
         </div>
-        <form action={logout}>
-          <SubmitButton className={btn.ghost}>{t('home.logout')}</SubmitButton>
-        </form>
+        <div className="flex flex-wrap gap-3">
+          {/* New requests start from a service on the Services page, with its examples. */}
+          <a href={localePath(locale, '/services#work')} className={btn.primary}>
+            <Plus className="size-4" aria-hidden="true" />
+            {t('client.new')}
+          </a>
+          <form action={logout}>
+            <SubmitButton className={btn.ghost}>{t('home.logout')}</SubmitButton>
+          </form>
+        </div>
       </div>
-
-      <section className={`mt-6 mb-20 ${categoryFonts}`} aria-label={t('client.services.title')}>
-        {/* Styled like Recent work on the Services page. */}
-        <SectionHead display title={t('client.services.title')} subtitle={t('client.services.subtitle')} />
-        <ServiceRequests
-          services={SERVICES}
-          labels={t.raw('client.services') as ServiceCardLabels}
-          form={t.raw('request.form') as RequestLabels}
-          brief={marketing.raw('enquiry.form') as BriefLabels}
-          uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
-        />
-      </section>
 
       <h2 className="mb-4 text-2xl font-semibold tracking-tight">{t('client.projects')}</h2>
       <ul className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,11 +72,13 @@ export default async function PortalPage() {
                   <span className="bg-fg/10 mt-4 block h-1.5 overflow-hidden rounded-full">
                     <span
                       className="bg-fg block h-full"
-                      style={{ width: `${p.total ? (p.done / p.total) * 100 : 0}%` }}
+                      style={{ width: `${p.total ? (p.done / p.total) * 100 : p.progress}%` }}
                     />
                   </span>
                   <span className="text-fg/65 mt-2 block text-xs">
-                    {t('home.progress', { done: p.done, total: p.total })}
+                    {p.total
+                      ? t('home.progress', { done: p.done, total: p.total })
+                      : t('client.progress', { value: p.progress })}
                   </span>
                 </>
               ) : (

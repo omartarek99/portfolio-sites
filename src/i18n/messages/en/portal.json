@@ -168,13 +168,40 @@
     },
     "requests": {
       "title": "Customer requests",
+      "intro": "Every request from your customers. Open one to see the customer, set its status and progress, and keep private notes.",
       "projects": "Project requests",
       "enquiries": "Enquiries from the website",
-      "none": "Nothing waiting.",
-      "review": "Review request"
+      "none": "Nothing here.",
+      "filter": "Show",
+      "all": "All",
+      "status": {
+        "requested": "Waiting",
+        "active": "In progress",
+        "declined": "Declined"
+      },
+      "back": "All requests",
+      "request": "The request",
+      "sent": "Sent",
+      "brief": "Service, budget and deadline",
+      "progressTitle": "Status and progress",
+      "statusLabel": "Status",
+      "progress": "Progress",
+      "save": "Save",
+      "noMilestones": "No milestones yet.",
+      "board": "Open project board and chat",
+      "notes": "Private notes",
+      "notesHint": "Only you and your team see these. The customer never does.",
+      "notePlaceholder": "Write a note…",
+      "addNote": "Add note",
+      "noNotes": "No notes yet.",
+      "noteDelete": "Delete",
+      "noteConfirm": "Delete this note? This cannot be undone.",
+      "customer": "Customer",
+      "joined": "Customer since",
+      "projectsCount": "Projects with us",
+      "email": "Email the customer"
     },
     "showcase": {
-      "open": "Showcase",
       "title": "Showcase",
       "intro": "Add work to Recent work on the Services page. It appears there under the category you pick, newest first.",
       "view": "View Recent work",
@@ -204,44 +231,20 @@
           "size": "The picture is larger than 10 MB."
         }
       }
+    },
+    "nav": {
+      "label": "Dashboard sections",
+      "overview": "Overview",
+      "requests": "Requests",
+      "showcase": "Showcase",
+      "site": "Back to the website"
     }
   },
   "client": {
     "welcome": "Welcome, {name}",
     "intro": "Request a new project or follow the ones in progress.",
     "projects": "Your projects",
-    "services": {
-      "title": "Our services",
-      "subtitle": "Pick a service to tell us what you need. We reply in the messages of your project.",
-      "items": {
-        "websites": {
-          "title": "Websites",
-          "body": "A professional bilingual website or web app, from a landing page to an interactive tool."
-        },
-        "presentations": {
-          "title": "Presentations",
-          "body": "A clean, on-brand slide deck for a pitch, a report or an event."
-        },
-        "videos": {
-          "title": "Explainer videos",
-          "body": "An animated explainer or short video that makes your product or idea clear."
-        },
-        "invitations": {
-          "title": "Event invitations",
-          "body": "A digital invitation page for a wedding, a launch or any event, easy to share by link."
-        },
-        "games": {
-          "title": "Mini games",
-          "body": "A small browser game for a campaign, a classroom or an event."
-        },
-        "menus": {
-          "title": "Menu pages",
-          "body": "A digital menu for a restaurant or café that guests open from a QR code."
-        }
-      },
-      "request": "Request this service",
-      "close": "Close",
-      "dialogTitle": "Request: {service}"
-    }
+    "progress": "{value}% done",
+    "new": "Request a new project"
   }
 }

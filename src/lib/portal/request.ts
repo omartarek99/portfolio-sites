@@ -1,6 +1,10 @@
 /** Project requests sent by clients through the portal. Isomorphic. */
 export const SERVICES = ['websites', 'presentations', 'videos', 'invitations', 'games', 'menus'] as const
 
+/** A customer project's status: waiting for an answer, accepted (in progress) or declined. */
+export const REQUEST_STATUSES = ['requested', 'active', 'declined'] as const
+export type RequestStatus = (typeof REQUEST_STATUSES)[number]
+
 /** How many unanswered requests one client may have, so an open sign-up can't flood the portal. */
 export const MAX_PENDING = 3
 

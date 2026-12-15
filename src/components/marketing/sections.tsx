@@ -5,6 +5,7 @@ import { categoryFonts } from './category-fonts'
 import { Deck } from './deck'
 import { websiteProjects } from './featured'
 import { showcaseItems } from '@/lib/showcase'
+import { ServiceRequest } from './ServiceRequest'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
 import { btn, localePath, SectionHead, Wrap } from './site'
@@ -64,18 +65,25 @@ export async function WorkSection() {
     key,
     title: t(`work.categories.${key}`),
     note: work[key].length > 0 ? t('work.count', { count: work[key].length }) : t('work.soon'),
-    content:
-      work[key].length > 0 ? (
-        <FeaturedCarousel
-          dir={dirOf(locale)}
-          labels={{ previous: a11y('previous'), next: a11y('next') }}
-          projects={work[key]}
-        />
-      ) : (
-        <p className="border-fg/15 text-fg/70 rounded-2xl border border-dashed p-10 text-center">
-          {t('work.soonBody')}
-        </p>
-      ),
+    content: (
+      <>
+        {work[key].length > 0 ? (
+          <FeaturedCarousel
+            dir={dirOf(locale)}
+            labels={{ previous: a11y('previous'), next: a11y('next') }}
+            projects={work[key]}
+          />
+        ) : (
+          <p className="border-fg/15 text-fg/70 rounded-2xl border border-dashed p-10 text-center">
+            {t('work.soonBody')}
+          </p>
+        )}
+        {/* Examples first, then the way to ask for one. */}
+        <div className="mt-10 flex justify-center">
+          <ServiceRequest service={key} />
+        </div>
+      </>
+    ),
   }))
 
   return (
@@ -203,7 +211,7 @@ export async function AboutSection() {
           <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
           <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
         </div>
-        <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
+        <a href={localePath(locale, '/services#work')} className={`${btn.primary} shrink-0`}>
           {t('about.cta.button')}
         </a>
       </div>

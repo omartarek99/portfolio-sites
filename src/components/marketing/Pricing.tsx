@@ -39,7 +39,11 @@ export async function PricingSection() {
                 ))}
               </ul>
               {/* Placeholder until PayPal is linked. */}
-              <button type="button" disabled className={`${btn.primary} mt-8 w-full cursor-not-allowed opacity-50`}>
+              <button
+                type="button"
+                disabled
+                className={`${btn.primary} mt-8 w-full cursor-not-allowed opacity-50`}
+              >
                 {t('pay')}
               </button>
               <p className="text-fg/60 mt-2 text-center text-xs">{t('soon')}</p>
@@ -58,7 +62,7 @@ export async function PricingSection() {
           ))}
         </ul>
         <div className="mt-10 flex justify-center">
-          <a href={localePath(locale, '/request')} className={btn.primary}>
+          <a href={localePath(locale, '/services#work')} className={btn.primary}>
             {t('cta')}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>

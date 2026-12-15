@@ -78,8 +78,19 @@ export function Wrap({ id, className, children }: { id?: string; className?: str
   )
 }
 
-/** `account` is the Log in / My portal button (AccountLink), passed in by the layout because it is server-only. */
-export async function SiteHeader({ account: login }: { account: ReactNode }) {
+/**
+ * The account parts (AccountLink) are passed in by the layout because they are server-only:
+ * `account` on a laptop, `accountMobile` beside the phone menu, `accountInMenu` inside it.
+ */
+export async function SiteHeader({
+  account,
+  accountMobile,
+  accountInMenu,
+}: {
+  account: ReactNode
+  accountMobile: ReactNode
+  accountInMenu: ReactNode
+}) {
   const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
   const links = [
     { href: localePath(locale, '/'), label: t('links.home') },
@@ -102,10 +113,10 @@ export async function SiteHeader({ account: login }: { account: ReactNode }) {
           <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm lg:flex">
             <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
             <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
-            {login}
+            {account}
           </div>
           <div className="ms-auto flex shrink-0 items-center gap-2 lg:hidden">
-            {login}
+            {accountMobile}
             <HeaderMenu label={t('options')}>
               <ul className="border-fg/10 mb-2 border-b pb-2">
                 <NavLinks links={links} variant="menu" />
@@ -120,6 +131,7 @@ export async function SiteHeader({ account: login }: { account: ReactNode }) {
                   <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
                 </div>
               </div>
+              {accountInMenu}
             </HeaderMenu>
           </div>
         </nav>
@@ -140,7 +152,7 @@ export async function SiteFooter() {
           <Logo className="text-fg" size={28} />
           <p className="text-fg/70 mt-4 max-w-sm text-sm leading-relaxed">{t('footer.about')}</p>
           <a
-            href={localePath(locale, '/request')}
+            href={localePath(locale, '/services#work')}
             className="bg-fg text-vz-bg hover:bg-fg/85 mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition"
           >
             {t('footer.cta')}

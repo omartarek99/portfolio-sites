@@ -35,5 +35,13 @@
     "dark": "Switch to dark mode"
   },
   "email": "Email",
-  "login": "Log in"
+  "login": "Log in",
+  "account": {
+    "title": "Account",
+    "menu": "Account menu",
+    "projects": "My projects",
+    "dashboard": "Team dashboard",
+    "logout": "Log out",
+    "welcome": "Welcome, {name}"
+  }
 }

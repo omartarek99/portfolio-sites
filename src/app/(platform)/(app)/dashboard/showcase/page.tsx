@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { ArrowUpRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
-import { localePath, Wrap } from '@/components/marketing/site'
+import { localePath } from '@/components/marketing/site'
+import { DashboardTitle } from '@/components/portal/DashboardNav'
 import { ShowcaseForm, type ShowcaseFormLabels } from '@/components/portal/ShowcaseForm'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { currentUser } from '@/lib/portal/auth'
@@ -35,26 +36,18 @@ export default async function ShowcaseAdminPage() {
   ) as Record<ShowcaseCategory, string>
 
   return (
-    <Wrap className="vz-dash">
-      <header className="vz-glass mb-6 flex flex-wrap items-center justify-between gap-4 p-6">
-        <div>
-          <a href={localePath(locale, '/dashboard')} className="text-fg/65 hover:text-fg text-sm">
-            ← {t('team.title')}
-          </a>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-            {t('team.showcase.title')}
-          </h1>
-          <p className="text-fg/65 mt-1 text-sm">{t('team.showcase.intro')}</p>
-        </div>
+    <div>
+      <DashboardTitle title={t('team.showcase.title')} subtitle={t('team.showcase.intro')} />
+      <p className="-mt-2 mb-6">
         <a
           href={localePath(locale, '/services#work')}
           target="_blank"
           rel="noopener"
-          className="text-sm underline underline-offset-4"
+          className="text-fg/70 hover:text-fg text-sm underline underline-offset-4"
         >
           {t('team.showcase.view')}
         </a>
-      </header>
+      </p>
 
       <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
         <section className="vz-glass self-start p-6">
@@ -134,6 +127,6 @@ export default async function ShowcaseAdminPage() {
           </div>
         </section>
       </div>
-    </Wrap>
+    </div>
   )
 }

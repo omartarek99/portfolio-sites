@@ -26,7 +26,13 @@
     },
     "count": "{count, plural, one {# project} other {# projects}}",
     "soon": "Coming soon",
-    "soonBody": "Work in this category is on its way."
+    "soonBody": "Work in this category is on its way.",
+    "request": {
+      "button": "Request your project",
+      "title": "Request: {service}",
+      "close": "Close",
+      "guest": "Tell us how to reach you and what you need. To follow your project online, log in first."
+    }
   },
   "steps": {
     "title": "From a request to finished work",

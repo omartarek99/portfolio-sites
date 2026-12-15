@@ -174,18 +174,16 @@ export async function SiteFooter() {
           <h2 className={heading}>{t('footer.contact.title')}</h2>
           <ul>
             <li>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className={link}>
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} className={link}>
                 <WhatsAppIcon className="text-[#25D366]" />
-                <span dir="ltr">+974 7741 8054</span>
+                <span>{APP_NAME}</span>
                 <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href={`mailto:${EMAIL}`} className={`${link} max-w-full`}>
+              <a href={`mailto:${EMAIL}`} aria-label={t('email')} className={`${link} max-w-full`}>
                 <Mail className="text-vz-accent size-4 shrink-0" aria-hidden="true" />
-                <span dir="ltr" className="truncate">
-                  {EMAIL}
-                </span>
+                <span className="truncate">{APP_NAME}</span>
               </a>
             </li>
             <li className="text-fg/65 flex min-h-9 items-center gap-2 text-sm">

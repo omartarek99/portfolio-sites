@@ -5,8 +5,8 @@ import { getTranslations } from 'next-intl/server'
  * straight to the real site. Add one: an entry here, a 1440×900
  * screenshot in public/showcase/, and its copy under
  * `showcase.featured.<key>` in both marketing.json files. Mark the newest with
- * `isNew`: it is shown only as the glowing card on the home page (`NewProjectSpotlight`),
- * not in Recent work.
+ * `isNew`: it also gets the glowing card on the home page (`NewProjectSpotlight`);
+ * in Recent work it is a card like the others.
  */
 export const FEATURED: { key: string; url: string; image: string; isNew?: boolean }[] = [
   { key: 'lusail', url: 'https://lusail-twin-towers.vercel.app/', image: '/showcase/lusail.jpg', isNew: true },
@@ -19,10 +19,10 @@ export const FEATURED: { key: string; url: string; image: string; isNew?: boolea
   { key: 'bozo', url: 'https://bozo-seven.vercel.app/', image: '/showcase/bozo.jpg' },
 ]
 
-/** The websites as carousel cards (the `isNew` project lives on the home page only). */
+/** The websites as carousel cards, newest first. */
 export async function websiteProjects() {
   const t = await getTranslations('marketing')
-  return FEATURED.filter((p) => !p.isNew).map((p) => ({
+  return FEATURED.map((p) => ({
     ...p,
     name: t(`showcase.featured.${p.key}.name`),
     body: t(`showcase.featured.${p.key}.body`),

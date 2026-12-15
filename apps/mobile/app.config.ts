@@ -23,14 +23,14 @@ const config: ExpoConfig = {
   name: 'Vizo',
   slug: 'vizo',
   scheme: 'vizo',
-  version: '0.3.5',
+  version: '0.3.6',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
   // New Architecture and edge-to-edge are always on in SDK 58 (no flags).
   android: {
     package: 'qa.vizo.app',
-    versionCode: 7,
+    versionCode: 8,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       monochromeImage: './assets/adaptive-icon.png',

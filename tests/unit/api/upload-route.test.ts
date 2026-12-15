@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
+import { isVideoFile, SHOWCASE_MEDIA_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
 // Stand-in for Vercel Blob: it hands the route's own guard the requested path, as the real one does,
 // and returns whatever that guard allows.
@@ -41,6 +41,31 @@ describe('POST /api/upload', () => {
     expect(token.allowedContentTypes).toEqual(UPLOAD_TYPES)
     expect(token.maximumSizeInBytes).toBe(UPLOAD_MAX_BYTES)
     expect(token.addRandomSuffix).toBe(true)
+  })
+
+  it('lets the admin upload showcase pictures and videos with no size limit', async () => {
+    currentUser.mockResolvedValue({ id: 'a1', role: 'admin' })
+    const response = await post(JSON.stringify({ pathname: 'showcase/tour.mp4' }))
+    expect(response.status).toBe(200)
+    const { token } = (await response.json()) as {
+      token: { allowedContentTypes: string[]; maximumSizeInBytes?: number }
+    }
+    expect(token.allowedContentTypes).toEqual(SHOWCASE_MEDIA_TYPES)
+    expect(token.allowedContentTypes).toContain('video/mp4')
+    expect(token.allowedContentTypes).not.toContain('image/svg+xml')
+    expect(token.maximumSizeInBytes).toBeUndefined()
+  })
+
+  it('refuses showcase uploads from anyone but the admin', async () => {
+    const response = await post(JSON.stringify({ pathname: 'showcase/a.png' }))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Only the admin adds showcase pictures.' })
+  })
+
+  it('tells videos from pictures by extension, after the random suffix', () => {
+    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/tour-AbC123.mp4')).toBe(true)
+    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/clip-AbC123.MOV')).toBe(true)
+    expect(isVideoFile('https://x.public.blob.vercel-storage.com/showcase/shot-AbC123.webp')).toBe(false)
   })
 
   it('refuses a visitor who is not signed in', async () => {

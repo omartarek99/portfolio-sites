@@ -6,7 +6,8 @@ import { revalidatePath, updateTag } from 'next/cache'
 import { notFound, redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
-import { SHOWCASE_TAG } from '@/lib/showcase'
+import { filesOf, SHOWCASE_TAG } from '@/lib/showcase'
+import { isVideoFile } from '@/lib/uploads'
 import { currentUser } from './auth'
 import { db } from './db'
 import { isShowcaseImage, SHOWCASE_CATEGORIES, type ShowcaseCategory } from './request'
@@ -48,12 +49,17 @@ export async function addShowcase(previous: ShowcaseState, form: FormData): Prom
   const title = text(form, 'title', 80)
   const body = text(form, 'body', 300)
   const url = httpsUrl(text(form, 'url', 600))
-  const image = httpsUrl(text(form, 'image', 600))
+  // Uploaded files (any number, pictures and videos) or one pasted picture address when there is no storage.
+  const uploaded = form.getAll('files').map(String).filter(isShowcaseImage)
+  const pasted = httpsUrl(text(form, 'image', 600))
+  const files = uploaded.length > 0 ? uploaded : pasted ? [pasted] : []
   if (!SHOWCASE_CATEGORIES.includes(category) || !title) return { error: 'invalid' }
   if (url === null) return { error: 'link' }
-  if (!image) return { error: 'image' }
+  if (files.length === 0) return { error: 'image' }
+  // The cover is the first picture, or the first file when there are only videos.
+  const image = files.find((file) => !isVideoFile(file)) ?? files[0]!
   const sql = await db()
-  await sql`insert into showcase (id, category, title, body, url, image) values (${nanoid()}, ${category}, ${title}, ${body}, ${url}, ${image})`
+  await sql`insert into showcase (id, category, title, body, url, image, files) values (${nanoid()}, ${category}, ${title}, ${body}, ${url}, ${image}, ${JSON.stringify(files)})`
   refresh()
   return { added: (previous?.added ?? 0) + 1 }
 }
@@ -61,12 +67,13 @@ export async function addShowcase(previous: ShowcaseState, form: FormData): Prom
 export async function deleteShowcase(form: FormData) {
   await admin()
   const sql = await db()
-  const [row] = (await sql`delete from showcase where id = ${text(form, 'id', 40)} returning image`) as {
-    image: string
-  }[]
-  // A picture uploaded here is removed from storage too; a pasted address belongs to someone else.
-  if (row && isShowcaseImage(row.image) && process.env.BLOB_READ_WRITE_TOKEN) {
-    await del(row.image).catch(() => {})
-  }
+  const [row] =
+    (await sql`delete from showcase where id = ${text(form, 'id', 40)} returning image, files`) as {
+      image: string
+      files: string
+    }[]
+  // Files uploaded here are removed from storage too; a pasted address belongs to someone else.
+  const mine = row ? filesOf(row).filter(isShowcaseImage) : []
+  if (mine.length > 0 && process.env.BLOB_READ_WRITE_TOKEN) await del(mine).catch(() => {})
   refresh()
 }

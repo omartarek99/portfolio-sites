@@ -10,6 +10,17 @@ export type ShowcaseItem = {
   body: string
   url: string
   image: string
+  /** Every picture and video, cover first; older items have only `image`. */
+  files: string[]
+}
+
+/** The stored JSON list of files, falling back to the cover for items added before files existed. */
+export function filesOf(row: { image: string; files?: string | null }): string[] {
+  try {
+    const list = JSON.parse(row.files ?? '[]') as unknown
+    if (Array.isArray(list) && list.length > 0) return list.filter((x): x is string => typeof x === 'string')
+  } catch {}
+  return [row.image]
 }
 
 export const SHOWCASE_TAG = 'showcase'
@@ -26,7 +37,12 @@ export async function showcaseItems(): Promise<ShowcaseItem[]> {
   if (!process.env.DATABASE_URL) return []
   try {
     const sql = await db()
-    return (await sql`select id, category, title, body, url, image from showcase order by created desc`) as ShowcaseItem[]
+    const rows =
+      (await sql`select id, category, title, body, url, image, files from showcase order by created desc`) as (Omit<
+        ShowcaseItem,
+        'files'
+      > & { files: string })[]
+    return rows.map((row) => ({ ...row, files: filesOf(row) }))
   } catch {
     return []
   }

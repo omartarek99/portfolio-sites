@@ -33,7 +33,8 @@
       "close": "Close",
       "guest": "Log in first and your request goes straight to your projects, where you can follow it and message us.",
       "loginTitle": "Log in to request"
-    }
+    },
+    "file": "File {n}"
   },
   "steps": {
     "title": "From a request to finished work",

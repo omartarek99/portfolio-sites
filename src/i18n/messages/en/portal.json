@@ -257,20 +257,21 @@
         "body": "Short description",
         "url": "Link",
         "urlHint": "optional, the live site or video",
-        "image": "Picture",
-        "imageHint": "JPG, PNG or WebP, up to 10 MB, 16:10 looks best",
+        "image": "Pictures and videos",
+        "imageHint": "as many as you like, any size; the first picture is the cover",
         "imageUrl": "Picture address (https://…)",
         "submit": "Add to Recent work",
         "sending": "Adding…",
         "added": "Added. It now shows in Recent work.",
         "errors": {
           "invalid": "Pick a category and write a title.",
-          "image": "Add a picture.",
+          "image": "Add at least one picture or video.",
           "link": "The link must start with https://",
-          "upload": "The picture could not be uploaded. Try again.",
-          "size": "The picture is larger than 10 MB."
-        }
-      }
+          "upload": "A file could not be uploaded. Try again."
+        },
+        "uploading": "Uploading {n} of {total}…"
+      },
+      "files": "{count} files"
     },
     "nav": {
       "label": "Dashboard sections",

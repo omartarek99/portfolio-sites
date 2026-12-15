@@ -10,7 +10,8 @@ import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
 import { SHOWCASE_CATEGORIES, type ShowcaseCategory } from '@/lib/portal/request'
 import { deleteShowcase } from '@/lib/portal/showcase'
-import type { ShowcaseItem } from '@/lib/showcase'
+import { filesOf, type ShowcaseItem } from '@/lib/showcase'
+import { ShowcaseFile } from '@/components/marketing/ShowcaseMedia'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('team.showcase.title'), robots: { index: false } }
@@ -29,8 +30,12 @@ export default async function ShowcaseAdminPage() {
   if (!user) redirect(localePath(locale, '/login'))
   if (user.role !== 'admin') notFound()
   const sql = await db()
-  const items =
-    (await sql`select id, category, title, body, url, image from showcase order by created desc`) as ShowcaseItem[]
+  const items = (
+    (await sql`select id, category, title, body, url, image, files from showcase order by created desc`) as (Omit<
+      ShowcaseItem,
+      'files'
+    > & { files: string })[]
+  ).map((row) => ({ ...row, files: filesOf(row) }))
   const categories = Object.fromEntries(
     SHOWCASE_CATEGORIES.map((key) => [key, marketing(`work.categories.${key}`)]),
   ) as Record<ShowcaseCategory, string>
@@ -76,17 +81,15 @@ export default async function ShowcaseAdminPage() {
                   <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {group.map((item) => (
                       <li key={item.id} className="vz-glass-soft overflow-hidden">
-                        <img
-                          src={item.image}
-                          alt=""
-                          width={1440}
-                          height={900}
-                          loading="lazy"
-                          className="aspect-[16/10] w-full object-cover"
-                        />
+                        <ShowcaseFile src={item.image} className="aspect-[16/10] w-full object-cover" />
                         <div className="p-4 text-sm">
-                          <p className="font-medium" dir="auto">
+                          <p className="flex items-center justify-between gap-2 font-medium" dir="auto">
                             {item.title}
+                            {item.files.length > 1 && (
+                              <span className={chip}>
+                                {t('team.showcase.files', { count: item.files.length })}
+                              </span>
+                            )}
                           </p>
                           {item.body && (
                             <p className="text-fg/70 mt-1 line-clamp-3" dir="auto">

@@ -15,6 +15,10 @@ const IMAGE_TYPES = [
 
 /** Pictures for the public Recent work (/dashboard/showcase): formats every browser shows, so no HEIC. */
 export const SHOWCASE_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+/** Showcase files: those pictures plus videos. No size or count limit (large files upload in parts). */
+export const SHOWCASE_MEDIA_TYPES = [...SHOWCASE_IMAGE_TYPES, 'video/mp4', 'video/webm', 'video/quicktime']
+/** A showcase file that is a video, told by its extension (Blob keeps it after the random suffix). */
+export const isVideoFile = (url: string) => /\.(mp4|webm|mov)$/i.test(new URL(url, 'https://x').pathname)
 
 /** What a project request accepts (shared by the portal form and /api/upload). Isomorphic. */
 export const UPLOAD_TYPES = [

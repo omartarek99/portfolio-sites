@@ -44,6 +44,8 @@ export async function db() {
     await sql`create table if not exists tasks (id text primary key, title text not null, detail text not null default '', status text not null default 'todo', assignee_id text references users(id) on delete set null, project_id text references projects(id) on delete set null, due date, created_by text references users(id) on delete set null, created timestamptz not null default now(), updated timestamptz not null default now())`
     await sql`create table if not exists showcase (id text primary key, category text not null, title text not null, body text not null default '', url text not null default '', image text not null, created timestamptz not null default now())`
     // Private notes on a customer's request: only the admin and the team ever see them.
+    // Every picture and video of a showcase item (JSON array of URLs); `image` stays the cover.
+    await sql`alter table showcase add column if not exists files text not null default '[]'`
     await sql`create table if not exists notes (id text primary key, project_id text not null references projects(id) on delete cascade, author_id text references users(id) on delete set null, body text not null, created timestamptz not null default now())`
     // How far along a project is (0-100), set by the admin; milestones show the detail.
     await sql`alter table projects add column if not exists progress int not null default 0`

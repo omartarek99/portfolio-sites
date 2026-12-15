@@ -6,6 +6,8 @@ import { Deck } from './deck'
 import { websiteProjects } from './featured'
 import { showcaseItems } from '@/lib/showcase'
 import { ServiceRequest } from './ServiceRequest'
+import { ShowcaseMedia } from './ShowcaseMedia'
+import { isVideoFile } from '@/lib/uploads'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
 import { OmarBio } from './OmarBio'
 import { btn, localePath, SectionHead, Wrap } from './site'
@@ -58,6 +60,11 @@ export async function WorkSection() {
       body: item.body || undefined,
       url: item.url || undefined,
       image: item.image,
+      // Several files, or a video, get the switcher; a single picture keeps the plain linked image.
+      media:
+        item.files.length > 1 || isVideoFile(item.files[0] ?? '') ? (
+          <ShowcaseMedia files={item.files} label={t.raw('work.file') as string} />
+        ) : undefined,
       visit: t('showcase.featured.visit'),
     })
   }

@@ -58,6 +58,14 @@ export const PAGESPEED = {
     'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/y4y91iyotw6dqbzourvb69?form_factor=desktop',
 } as const;
 
+/** One-time prices in Qatari riyals, per product (no monthly or yearly plans). Same as the site's /pricing page. */
+export const PRICES = [
+  { id: 'presentation', qar: 100 },
+  { id: 'video', qar: 200 },
+  { id: 'website', qar: 500 },
+] as const;
+export type PriceId = (typeof PRICES)[number]['id'];
+
 /** The newest project: shown only as the glowing card on Home, not in Recent work (as on the site). */
 export const NEWEST = {
   id: 'lusail',

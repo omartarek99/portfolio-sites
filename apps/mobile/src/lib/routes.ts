@@ -15,6 +15,7 @@ export const routes = {
   onboarding: (): Href => '/onboarding',
   settings: (): Href => '/settings',
   about: (): Href => '/about',
+  pricing: (): Href => '/pricing',
   /** the site's no-account enquiry form */
   request: (): Href => '/request',
   service: (slug: string): Href => ({ pathname: '/services/[slug]', params: { slug } }),

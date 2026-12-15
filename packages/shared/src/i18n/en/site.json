@@ -55,6 +55,50 @@
     "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
     "sendWhatsApp": "Send on WhatsApp"
   },
+  "pricing": {
+    "nav": "Pricing",
+    "title": "Simple, one-time pricing",
+    "subtitle": "Building and previewing are free. You pay once, per product, when you publish or export. No monthly or yearly plans.",
+    "once": "one-time payment",
+    "cur": "QAR",
+    "pay": "Pay with PayPal",
+    "soon": "Payments open soon",
+    "link": "See pricing",
+    "items": {
+      "presentation": {
+        "name": "Presentation",
+        "features": [
+          "PDF and PowerPoint export",
+          "No watermark",
+          "Pay once, keep it forever"
+        ]
+      },
+      "video": {
+        "name": "Video",
+        "features": [
+          "HD export",
+          "No watermark",
+          "Pay once, keep it forever"
+        ]
+      },
+      "website": {
+        "name": "Whole website",
+        "features": [
+          "Live on your own domain",
+          "No badge",
+          "Pay once, no hosting plans"
+        ]
+      }
+    },
+    "free": {
+      "title": "Free to build",
+      "body": "Design and preview as much as you like. Nothing is charged until you publish or export."
+    },
+    "help": {
+      "title": "Questions?",
+      "body": "Not sure which one you need? Tell us about your project and we will point you the right way."
+    }
+  },
   "newest": {
     "label": "Our newest project",
     "explore": "Explore the site",

@@ -76,6 +76,18 @@ export default function ServicesScreen() {
           </Card>
         </View>
 
+        <Card large style={s.cta}>
+          <Text variant="h3" style={s.center}>
+            {t('site:pricing.title')}
+          </Text>
+          <Text variant="small" muted style={s.center}>
+            {t('site:pricing.subtitle')}
+          </Text>
+          <Button variant="secondary" icon="arrow-up-right" fullWidth onPress={() => router.push(routes.pricing())}>
+            {t('site:pricing.link')}
+          </Button>
+        </Card>
+
         <View style={s.cards}>
           <SectionHeader center title={t('site:steps.title')} />
           <Steps />

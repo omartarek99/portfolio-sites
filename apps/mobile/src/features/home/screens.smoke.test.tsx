@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/theme';
 import HomeScreen from './HomeScreen';
 import ContactScreen from '@/features/contact/ContactScreen';
 import AboutScreen from '@/features/about/AboutScreen';
+import PricingScreen from '@/features/pricing/PricingScreen';
 import ServicesScreen from '@/features/services/ServicesScreen';
 import ServiceDetailScreen from '@/features/services/ServiceDetailScreen';
 
@@ -51,7 +52,7 @@ beforeAll(() => {
   i18next.on('missingKey', (lngs, ns, key) => missing.push(`${lngs.join()}:${ns}:${key}`));
 });
 
-const screens = { Home: HomeScreen, Services: ServicesScreen, Contact: ContactScreen, About: AboutScreen, Detail: ServiceDetailScreen };
+const screens = { Home: HomeScreen, Services: ServicesScreen, Contact: ContactScreen, About: AboutScreen, Pricing: PricingScreen, Detail: ServiceDetailScreen };
 
 describe.each(['en', 'ar'])('screens render in %s', (lang) => {
   beforeAll(async () => {

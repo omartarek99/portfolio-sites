@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { SITE_URL } from '@vizo/shared';
+import { useRouter } from 'expo-router';
+import { routes } from '@/lib/routes';
 import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
 import { Divider, Icon, Logo, Text, Touchable, type IconName } from '@/ui';
@@ -10,6 +12,8 @@ const s = StyleSheet.create({
   brand: { gap: 8, paddingTop: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   label: { flex: 1, alignItems: 'flex-start' },
+  heading: { paddingTop: 8 },
+  services: { gap: 6 },
   ltr: { writingDirection: 'ltr' },
   legal: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 8 },
   link: { justifyContent: 'center', paddingHorizontal: 4 },
@@ -31,22 +35,38 @@ function ContactRow({ icon, label, onPress }: { icon: IconName; label: string; o
   );
 }
 
-/** Logo + tagline, WhatsApp and email rows, rights line, Privacy · Terms. Sits at the end of Home, Services, Contact and About. */
+/** As on the website: logo + what we do, the services, contact (WhatsApp, email, Doha), rights, Privacy · Terms. */
 export function SiteFooter() {
   const { t } = useTranslation('site');
   const { t: tc } = useTranslation();
   const open = useOpen();
+  const router = useRouter();
   return (
     <View style={s.footer}>
       <Divider />
       <View style={s.brand}>
         <Logo wordmark />
         <Text variant="small" muted>
-          {t('tagline')}
+          {t('footer.about')}
         </Text>
+      </View>
+      <Text variant="label" style={s.heading}>
+        {t('footer.services')}
+      </Text>
+      <View style={s.services}>
+        {(['websites', 'videos', 'presentations', 'invitations', 'menus'] as const).map((k) => (
+          <Touchable key={k} accessibilityRole="link" accessibilityLabel={t(`footer.items.${k}`)} onPress={() => router.navigate(routes.services())}>
+            <Text variant="small" muted>
+              {t(`footer.items.${k}`)}
+            </Text>
+          </Touchable>
+        ))}
       </View>
       <ContactRow icon="whatsapp" label="WhatsApp" onPress={open.whatsapp} />
       <ContactRow icon="mail" label={t('footer.email')} onPress={open.mail} />
+      <Text variant="small" muted>
+        {t('footer.location')}
+      </Text>
       <Text variant="xs" muted>
         {t('footer.rights')}
       </Text>

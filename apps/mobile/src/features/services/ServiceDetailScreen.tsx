@@ -12,6 +12,9 @@ import type { ServiceCardData } from './ServiceCard';
 
 const BULLETS = [1, 2, 3, 4, 5] as const;
 
+/** The website's service key for each app service, so the request form opens with it chosen. */
+const SITE_SERVICE = { website: 'websites', 'web-app': 'websites', 'explainer-video': 'videos', presentation: 'presentations' } as const;
+
 const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
     page: { gap: 32 },
@@ -39,7 +42,7 @@ function Detail({ card }: { card: ServiceCardData }) {
       <Screen
         edges={['bottom']}
         footer={
-          <Button fullWidth icon="send" onPress={() => router.push(routes.request())}>
+          <Button fullWidth icon="send" onPress={() => router.push(routes.request(SITE_SERVICE[card.slug]))}>
             {t('detail.cta')}
           </Button>
         }

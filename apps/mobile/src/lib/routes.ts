@@ -16,8 +16,8 @@ export const routes = {
   settings: (): Href => '/settings',
   about: (): Href => '/about',
   pricing: (): Href => '/pricing',
-  /** the site's no-account enquiry form */
-  request: (): Href => '/request',
+  /** the site's request form; `service` is the website's key (websites, videos, presentations, …) */
+  request: (service?: string): Href => (service ? { pathname: '/request', params: { service } } : '/request'),
   service: (slug: string): Href => ({ pathname: '/services/[slug]', params: { slug } }),
   /** in-app viewer for one of the showcase websites (by id, never a raw URL) */
   site: (id: string): Href => ({ pathname: '/site/[id]', params: { id } }),

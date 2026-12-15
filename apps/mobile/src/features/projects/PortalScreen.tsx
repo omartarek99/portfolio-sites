@@ -21,13 +21,17 @@ const HIDE_SITE_CHROME = `(function(){function a(){try{var r=document.head||docu
  * same data and features. Navigation stays on the site; anything else (WhatsApp, mail, other domains) goes to the OS.
  * The session cookie persists in the WebView, so clients stay logged in between launches.
  */
-export function PortalScreen({ path = '/portal' }: { path?: '/portal' | '/request' }) {
+/** The website's service keys; anything else from a route param is dropped. */
+const SITE_SERVICES = ['websites', 'videos', 'presentations', 'invitations', 'games', 'menus'];
+
+export function PortalScreen({ path = '/portal', service }: { path?: '/portal' | '/request'; service?: string }) {
   const { t } = useTranslation('common');
   const { c, lang } = useTheme();
   const web = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [failed, setFailed] = useState(false);
-  const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}${path}`;
+  const query = service && SITE_SERVICES.includes(service) ? `?service=${service}` : '';
+  const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}${path}${query}`;
 
   // Only while this screen is in front: tabs stay mounted, and the portal must not eat Back on the other tabs.
   useFocusEffect(

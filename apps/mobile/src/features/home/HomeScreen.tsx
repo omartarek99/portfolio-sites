@@ -13,7 +13,6 @@ import { ProjectCard } from './ProjectCard';
 import { RecentWork } from './RecentWork';
 import { SiteFooter } from './SiteFooter';
 import { SpeedScores } from './SpeedScores';
-import { useOpen } from './useOpen';
 
 const WHY: readonly { key: 'owner' | 'bilingual' | 'fast'; icon: IconName }[] = [
   { key: 'owner', icon: 'user' },
@@ -41,7 +40,6 @@ export default function HomeScreen() {
   const { t } = useTranslation(['home', 'site']);
   const s = useStyles(makeStyles);
   const router = useRouter();
-  const open = useOpen();
   const project = useActiveProject();
   const request = () => router.push(routes.request());
 
@@ -77,9 +75,6 @@ export default function HomeScreen() {
             <View style={s.buttons}>
               <Button icon="send" fullWidth onPress={request}>
                 {t('site:cta.request')}
-              </Button>
-              <Button variant="whatsapp" icon="whatsapp" fullWidth onPress={open.whatsapp}>
-                {t('site:cta.whatsapp')}
               </Button>
             </View>
           </Card>

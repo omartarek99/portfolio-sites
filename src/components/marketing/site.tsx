@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, LogIn, Mail, MapPin } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { siWhatsapp } from 'simple-icons'
@@ -85,8 +85,17 @@ export async function SiteHeader() {
     { href: localePath(locale, '/services'), label: t('links.services') },
     { href: localePath(locale, '/pricing'), label: t('links.pricing') },
     { href: localePath(locale, '/about'), label: t('links.about') },
-    { href: localePath(locale, '/portal'), label: t('links.portal') },
   ]
+  // Signed-in visitors are sent on from /login to their portal.
+  const login = (
+    <a
+      href={localePath(locale, '/login')}
+      className="bg-fg text-vz-bg hover:bg-fg/85 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium transition"
+    >
+      <LogIn className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+      {t('login')}
+    </a>
+  )
 
   return (
     <header className="bg-vz-bg/70 sticky top-0 z-40 backdrop-blur-lg">
@@ -96,14 +105,16 @@ export async function SiteHeader() {
           <a href={localePath(locale, '/')} className="rounded-md">
             <Logo className="text-fg" size={30} />
           </a>
-          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm md:flex lg:gap-12 lg:text-base xl:gap-14 rtl:translate-x-1/2">
+          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm lg:flex xl:gap-14 xl:text-base rtl:translate-x-1/2">
             <NavLinks links={links} variant="bar" />
           </ul>
-          <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm md:flex">
+          <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm lg:flex">
             <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
             <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
+            {login}
           </div>
-          <div className="ms-auto flex shrink-0 items-center gap-2 md:hidden">
+          <div className="ms-auto flex shrink-0 items-center gap-2 lg:hidden">
+            {login}
             <HeaderMenu label={t('options')}>
               <ul className="border-fg/10 mb-2 border-b pb-2">
                 <NavLinks links={links} variant="menu" />
@@ -128,34 +139,63 @@ export async function SiteHeader() {
 
 export async function SiteFooter() {
   const [t, locale, wa] = await Promise.all([getTranslations('nav'), getLocale(), waHref()])
+  const services = ['websites', 'videos', 'presentations', 'invitations', 'menus'] as const
+  const heading = 'text-fg mb-4 text-xs font-semibold tracking-[0.14em] uppercase'
+  const link = 'text-fg/65 hover:text-fg inline-flex min-h-9 items-center gap-2 text-sm transition'
   return (
-    <footer className="border-fg/5 border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-xs">
+    <footer className="border-fg/10 border-t">
+      <div className="mx-auto grid max-w-6xl gap-x-6 gap-y-10 px-5 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr] lg:gap-12">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo className="text-fg" size={28} />
-          <p className="text-fg/65 mt-3 text-sm">{t('footer.tagline')}</p>
+          <p className="text-fg/70 mt-4 max-w-sm text-sm leading-relaxed">{t('footer.about')}</p>
+          <a
+            href={localePath(locale, '/request')}
+            className="bg-fg text-vz-bg hover:bg-fg/85 mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition"
+          >
+            {t('footer.cta')}
+            <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </a>
         </div>
-        <div className="flex flex-col gap-1 text-sm" dir="ltr">
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
-          >
-            <WhatsAppIcon className="text-[#25D366]" />
-            WhatsApp
-            <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
-          </a>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="text-fg/80 hover:text-fg inline-flex items-center gap-2 py-1 transition"
-          >
-            <Mail className="text-vz-accent size-4" aria-hidden="true" />
-            {t('email')}
-          </a>
+
+        <nav aria-label={t('footer.services.title')}>
+          <h2 className={heading}>{t('footer.services.title')}</h2>
+          <ul>
+            {services.map((s) => (
+              <li key={s}>
+                <a href={localePath(locale, '/services#work')} className={link}>
+                  {t(`footer.services.${s}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className={heading}>{t('footer.contact.title')}</h2>
+          <ul>
+            <li>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={link}>
+                <WhatsAppIcon className="text-[#25D366]" />
+                <span dir="ltr">+974 7741 8054</span>
+                <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`} className={`${link} max-w-full`}>
+                <Mail className="text-vz-accent size-4 shrink-0" aria-hidden="true" />
+                <span dir="ltr" className="truncate">
+                  {EMAIL}
+                </span>
+              </a>
+            </li>
+            <li className="text-fg/65 flex min-h-9 items-center gap-2 text-sm">
+              <MapPin className="size-4 shrink-0 opacity-70" aria-hidden="true" />
+              {t('footer.contact.location')}
+            </li>
+          </ul>
         </div>
       </div>
-      <div className="border-fg/5 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-4 text-xs">
+      <div className="border-fg/10 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-5 text-xs">
         <p>
           © {APP_NAME}. {t('footer.rights')}
         </p>

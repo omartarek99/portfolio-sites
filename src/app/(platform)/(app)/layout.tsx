@@ -22,20 +22,26 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // Everyone else is sent away by the page itself (log in, or not found).
   const staff = user && isStaff(user)
   const isAdmin = user?.role === 'admin'
-  let waiting = 0
+  let badges: { requests?: number; messages?: number } = {}
   if (isAdmin) {
     const sql = await db()
-    ;[{ waiting }] =
-      (await sql`select count(*)::int as waiting from projects where status = 'requested'`) as {
-        waiting: number
-      }[]
+    // Requests nobody has answered, and conversations whose last message is the customer's.
+    ;[badges] = (await sql`
+      select (select count(*)::int from projects where status = 'requested') as requests,
+        (select count(*)::int from (
+          select distinct on (m.project_id) u.role
+          from messages m join users u on u.id = m.author_id
+          where m.event is null order by m.project_id, m.created desc
+        ) last where role = 'client') as messages`) as { requests: number; messages: number }[]
   }
   const items: SidebarItem[] = [
     { key: 'overview', href: localePath(locale, '/dashboard'), label: t('team.nav.overview') },
     ...(isAdmin
       ? ([
           { key: 'requests', href: localePath(locale, '/dashboard/requests'), label: t('team.nav.requests') },
+          { key: 'messages', href: localePath(locale, '/dashboard/messages'), label: t('team.nav.messages') },
           { key: 'showcase', href: localePath(locale, '/dashboard/showcase'), label: t('team.nav.showcase') },
+          { key: 'admin', href: localePath(locale, '/dashboard/admin'), label: t('team.nav.admin') },
         ] as SidebarItem[])
       : []),
   ]
@@ -47,7 +53,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <div className="md:flex">
           <DashboardSidebar
             items={items}
-            waiting={waiting}
+            badges={badges}
             user={{ name: user.name, role: t(`team.role.${user.role}`) }}
             siteHref={localePath(locale, '/')}
             labels={{ nav: t('team.nav.label'), site: t('team.nav.site'), logout: t('home.logout') }}

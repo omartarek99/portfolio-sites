@@ -75,7 +75,9 @@
       "review": "Ready for your review",
       "done": "Milestone completed"
     },
-    "eventProgress": "{done} of {total} done"
+    "eventProgress": "{done} of {total} done",
+    "automatic": "Automatic reply",
+    "received": "Thank you, we have received your request. Our team will contact you within 24 hours at most."
   },
   "request": {
     "status": {
@@ -96,8 +98,12 @@
       "sending": "Sending…",
       "errors": {
         "invalid": "Fill in the project name and try again.",
-        "limit": "You already have 3 requests waiting. Send a message on one of them instead."
-      }
+        "limit": "You already have 3 requests waiting. Send a message on one of them instead.",
+        "contact": "Add a phone number with its country code and a valid email."
+      },
+      "phone": "Phone / WhatsApp",
+      "phoneHint": "+974 5555 1234",
+      "email": "Email"
     }
   },
   "failed": {
@@ -143,7 +149,9 @@
       "project": "Client project",
       "noProject": "None",
       "dueLabel": "Due date",
-      "add": "Add task"
+      "add": "Add task",
+      "everyone": "Everyone",
+      "byPerson": "Tasks by person"
     },
     "projects": {
       "title": "Client projects",
@@ -154,7 +162,15 @@
       "add": "Make an admin",
       "hint": "Admins see every client, project and file, and can add or remove team members. This cannot be undone here.",
       "confirm": "Make this account an admin? They will see all clients, projects and files. This cannot be undone here.",
-      "submit": "Make admin"
+      "submit": "Make admin",
+      "title": "Admin",
+      "intro": "Who runs the site, the team and every customer account.",
+      "admins": "Admins",
+      "members": "Team members",
+      "customers": "Customers",
+      "open": "{count} open tasks",
+      "noCustomers": "No customers yet.",
+      "projects": "{count, plural, one {# project} other {# projects}}"
     },
     "members": {
       "title": "Team",
@@ -199,7 +215,9 @@
       "customer": "Customer",
       "joined": "Customer since",
       "projectsCount": "Projects with us",
-      "email": "Email the customer"
+      "email": "Send email",
+      "phone": "Phone",
+      "whatsapp": "Send WhatsApp"
     },
     "showcase": {
       "title": "Showcase",
@@ -237,7 +255,57 @@
       "overview": "Overview",
       "requests": "Requests",
       "showcase": "Showcase",
-      "site": "Back to the website"
+      "site": "Back to the website",
+      "messages": "Messages",
+      "admin": "Admin"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Counted live from the site’s data",
+      "thisMonth": "+{count} this month",
+      "empty": "Nothing to show yet.",
+      "kpi": {
+        "customers": "Customers",
+        "projects": "Projects",
+        "enquiries": "Website enquiries",
+        "acceptance": "Acceptance rate",
+        "acceptanceNote": "Accepted out of answered requests",
+        "progress": "Average progress",
+        "progressNote": "Across active projects",
+        "overdue": "Overdue tasks",
+        "messages": "{count} messages in 30 days"
+      },
+      "activity": {
+        "title": "Last 6 months",
+        "requests": "Projects and requests",
+        "enquiries": "Website enquiries"
+      },
+      "status": {
+        "title": "Projects by status",
+        "active": "In progress",
+        "requested": "Waiting for an answer",
+        "declined": "Declined"
+      },
+      "services": {
+        "title": "Requests by service"
+      },
+      "workload": {
+        "title": "Team workload",
+        "open": "{count} open",
+        "done": "{count} done"
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "waiting": "{count, plural, one {# conversation is} other {# conversations are}} waiting for your reply",
+      "allAnswered": "Every customer has an answer.",
+      "none": "No messages yet.",
+      "needsReply": "Needs a reply",
+      "answered": "Answered",
+      "count": "{count, plural, one {# message} other {# messages}}",
+      "reply": "Write a reply…",
+      "send": "Send",
+      "open": "Open the chat"
     }
   },
   "client": {

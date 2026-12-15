@@ -26,7 +26,8 @@ type Message = {
   author: string
   role: string
   author_id: string
-  event: Milestone['status'] | null
+  /** A milestone moving, or 'received': the automatic answer to a new request. */
+  event: Milestone['status'] | 'received' | null
   milestone: string | null
   created: Date
 }
@@ -232,7 +233,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <ul aria-live="polite" className="flex max-h-[32rem] flex-col-reverse gap-3 overflow-y-auto p-4">
           {messages.length === 0 && <li className="text-fg/65 text-sm">{t('project.noMessages')}</li>}
           {messages.map((m) =>
-            m.event ? (
+            m.event === 'received' ? (
+              <li key={m.id} className="flex max-w-[85%] flex-col items-start self-start">
+                <p className="text-fg/60 mb-1 flex flex-wrap gap-x-1.5 text-xs">
+                  <span className="text-fg/80 font-medium">{t('project.team')}</span>
+                  <span>· {t('project.automatic')}</span>
+                  <span>· {when.format(m.created)}</span>
+                </p>
+                <p className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2">
+                  {t('project.received')}
+                </p>
+              </li>
+            ) : m.event ? (
               <li
                 key={m.id}
                 className={`mx-auto max-w-sm rounded-xl border px-4 py-2 text-center text-sm ${m.event === 'done' ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-fg/10 bg-fg/[0.04]'}`}

@@ -22,10 +22,11 @@ export function ServiceRequest({ service }: { service: Service }) {
 }
 
 async function SessionDialog({ service }: { service: Service }) {
-  return <Dialog service={service} signedIn={Boolean(await sessionUser())} />
+  const user = await sessionUser()
+  return <Dialog service={service} signedIn={Boolean(user)} email={user?.email} />
 }
 
-async function Dialog({ service, signedIn }: { service: Service; signedIn: boolean }) {
+async function Dialog({ service, signedIn, email }: { service: Service; signedIn: boolean; email?: string }) {
   const [t, portal] = await Promise.all([getTranslations('marketing'), getTranslations('portal')])
   const name = t(`work.categories.${service}`)
   return (
@@ -40,6 +41,7 @@ async function Dialog({ service, signedIn }: { service: Service; signedIn: boole
           brief={t.raw('enquiry.form') as BriefLabels}
           uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
           service={service}
+          email={email}
         />
       ) : (
         <>

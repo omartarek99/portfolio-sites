@@ -28,9 +28,12 @@ export type BriefLabels = {
 export type RequestLabels = {
   title: string
   name: string
+  phone: string
+  phoneHint: string
+  email: string
   submit: string
   sending: string
-  errors: { invalid: string; limit: string }
+  errors: { invalid: string; limit: string; contact: string }
 }
 
 /** A client's "request a project" form. */
@@ -39,6 +42,7 @@ export function RequestForm({
   brief,
   uploads,
   service,
+  email,
 }: {
   labels: RequestLabels
   brief: BriefLabels
@@ -46,6 +50,8 @@ export function RequestForm({
   uploads: boolean
   /** A service chosen beforehand (the portal's service cards): the form then asks no service question. */
   service?: (typeof SERVICES)[number]
+  /** The account's email, filled in for the customer to keep or change. */
+  email?: string
 }) {
   const [problem, setProblem] = useState('')
   const [sending, start] = useTransition()
@@ -91,6 +97,35 @@ export function RequestForm({
         {labels.name}
         <input name="name" required maxLength={100} className={field} />
       </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block text-sm">
+          {labels.phone}
+          <input
+            name="phone"
+            type="tel"
+            required
+            maxLength={30}
+            autoComplete="tel"
+            placeholder={labels.phoneHint}
+            dir="ltr"
+            pattern="[+0-9 ().\-]{7,30}"
+            className={field}
+          />
+        </label>
+        <label className="block text-sm">
+          {labels.email}
+          <input
+            name="email"
+            type="email"
+            required
+            maxLength={120}
+            autoComplete="email"
+            dir="ltr"
+            defaultValue={email}
+            className={field}
+          />
+        </label>
+      </div>
       {service ? (
         <input type="hidden" name="service" value={service} />
       ) : (

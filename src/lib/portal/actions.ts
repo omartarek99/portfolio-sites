@@ -9,7 +9,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from './auth'
 import { db, STATUSES, type Status, type User } from './db'
-import { isUploadUrl, MAX_PENDING, SERVICES } from './request'
+import { cleanEmail, cleanPhone, isUploadUrl, MAX_PENDING, SERVICES } from './request'
 
 export type AuthState = { error?: string } | undefined
 
@@ -86,7 +86,7 @@ export async function createProject(form: FormData) {
   return go(`/portal/${id}`)
 }
 
-export type RequestState = { error?: 'invalid' | 'limit' } | undefined
+export type RequestState = { error?: 'invalid' | 'limit' | 'contact' } | undefined
 
 /** A signed-in client asks for a project; it waits as 'requested' until the admin answers. */
 export async function requestProject(_: RequestState, form: FormData): Promise<RequestState> {
@@ -96,7 +96,10 @@ export async function requestProject(_: RequestState, form: FormData): Promise<R
   const service = SERVICES.find((s) => s === text(form, 'service', 20))
   const budget = (brief.raw('budgets') as string[])[Number(text(form, 'budget', 2))]
   const deadline = (brief.raw('deadlines') as string[])[Number(text(form, 'deadline', 2))]
+  const phone = cleanPhone(text(form, 'phone', 30))
+  const email = cleanEmail(text(form, 'email', 120))
   if (!name || !service || !budget || !deadline) return { error: 'invalid' }
+  if (!phone || !email) return { error: 'contact' }
   const blurb = [
     brief(`services.${service}`),
     `${brief('budget')}: ${budget}`,
@@ -121,13 +124,15 @@ export async function requestProject(_: RequestState, form: FormData): Promise<R
   const sql = await db()
   const id = nanoid()
   const [row] = await sql`
-    insert into projects (id, name, blurb, client_id, status)
-    select ${id}, ${name}, ${blurb}, ${user.id}, 'requested'
+    insert into projects (id, name, blurb, client_id, status, service, phone, email)
+    select ${id}, ${name}, ${blurb}, ${user.id}, 'requested', ${service}, ${phone}, ${email}
     where (select count(*) from projects where client_id = ${user.id} and status = 'requested') < ${MAX_PENDING}
     returning id`
   if (!row) return { error: 'limit' }
   if (first)
     await sql`insert into messages (id, project_id, author_id, body) values (${nanoid()}, ${id}, ${user.id}, ${first})`
+  // The automatic answer under the customer's message: the team replies within 24 hours.
+  await sql`insert into messages (id, project_id, author_id, body, event) values (${nanoid()}, ${id}, ${user.id}, '', 'received')`
   return go(`/portal/${id}`)
 }
 

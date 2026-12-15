@@ -47,6 +47,11 @@ export async function db() {
     await sql`create table if not exists notes (id text primary key, project_id text not null references projects(id) on delete cascade, author_id text references users(id) on delete set null, body text not null, created timestamptz not null default now())`
     // How far along a project is (0-100), set by the admin; milestones show the detail.
     await sql`alter table projects add column if not exists progress int not null default 0`
+    // Which service a customer asked for (one of SERVICES); older requests only say it in the blurb.
+    await sql`alter table projects add column if not exists service text`
+    // How the customer wants to be reached about this request.
+    await sql`alter table projects add column if not exists phone text`
+    await sql`alter table projects add column if not exists email text`
   })().catch((error) => {
     ready = undefined
     throw error

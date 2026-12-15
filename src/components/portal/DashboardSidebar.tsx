@@ -1,13 +1,27 @@
 'use client'
 
-import { ArrowUpRight, ImagePlus, Inbox, LayoutDashboard, LogOut } from 'lucide-react'
+import {
+  ArrowUpRight,
+  ImagePlus,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+  MessagesSquare,
+  ShieldCheck,
+} from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { Logo } from '@/components/brand/Logo'
 import { logout } from '@/lib/portal/actions'
 
-export type SidebarItem = { key: 'overview' | 'requests' | 'showcase'; href: string; label: string }
+const ICONS = {
+  overview: LayoutDashboard,
+  requests: Inbox,
+  messages: MessagesSquare,
+  showcase: ImagePlus,
+  admin: ShieldCheck,
+} as const
 
-const ICONS = { overview: LayoutDashboard, requests: Inbox, showcase: ImagePlus } as const
+export type SidebarItem = { key: keyof typeof ICONS; href: string; label: string }
 
 /**
  * The team dashboard's glass side bar: on a laptop a column on the left with icons and names,
@@ -15,15 +29,15 @@ const ICONS = { overview: LayoutDashboard, requests: Inbox, showcase: ImagePlus 
  */
 export function DashboardSidebar({
   items,
-  waiting,
+  badges,
   user,
   siteHref,
   labels,
   settings,
 }: {
   items: SidebarItem[]
-  /** Requests waiting for an answer: a badge on Requests. */
-  waiting: number
+  /** Counts shown on an item: requests waiting for an answer, messages waiting for a reply. */
+  badges: Partial<Record<SidebarItem['key'], number>>
   user: { name: string; role: string }
   siteHref: string
   labels: { nav: string; site: string; logout: string }
@@ -53,6 +67,7 @@ export function DashboardSidebar({
           {items.map(({ key, href, label }) => {
             const Icon = ICONS[key]
             const current = isActive(href)
+            const badge = badges[key] ?? 0
             return (
               <li key={key}>
                 <a
@@ -65,13 +80,13 @@ export function DashboardSidebar({
                 >
                   <Icon className="size-5 shrink-0" aria-hidden="true" />
                   <span className="sr-only whitespace-nowrap lg:not-sr-only">{label}</span>
-                  {key === 'requests' && waiting > 0 && (
+                  {badge > 0 && (
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[0.7rem] leading-none tabular-nums md:absolute md:-end-1 md:-top-1 lg:static lg:ms-auto ${
                         current ? 'bg-vz-bg/20' : 'bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-white'
                       }`}
                     >
-                      {waiting}
+                      {badge}
                     </span>
                   )}
                 </a>

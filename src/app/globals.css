@@ -406,6 +406,25 @@
   --vz-accent: #ffcf3f;
   --vz-danger: #ef4444;
 }
+/* Dashboard charts: three categorical colours, checked for colour-blind separation on both backgrounds.
+   Light orange and aqua sit under 3:1, so every chart value is also written out as text. */
+.vz-viz {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .vz-viz {
+    --viz-1: #338ced;
+    --viz-2: #e76624;
+    --viz-3: #00a888;
+  }
+}
+:root[data-theme='dark'] .vz-viz {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+}
 /* Native controls (dropdown menus, scrollbars) follow the Vizo theme, not the OS. */
 .vz {
   color-scheme: light;

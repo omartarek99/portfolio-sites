@@ -2,14 +2,18 @@ import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
 import { btn, localePath } from '@/components/marketing/site'
+import arMarketing from '@/i18n/messages/ar/marketing.json'
+import enMarketing from '@/i18n/messages/en/marketing.json'
+import { Analytics, type AnalyticsData } from '@/components/portal/Analytics'
 import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { DashboardTitle } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { createProject } from '@/lib/portal/actions'
+import { SERVICES } from '@/lib/portal/request'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff, TASK_STATUSES, type TaskStatus } from '@/lib/portal/db'
-import { addTask, deleteTask, makeAdmin, moveTask, setTeamRole } from '@/lib/portal/team'
+import { addTask, deleteTask, moveTask } from '@/lib/portal/team'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('team.title'), robots: { index: false } }
@@ -36,6 +40,8 @@ type Project = {
   client: string | null
   done: number
   total: number
+  progress: number
+  service: string | null
 }
 type Person = { id: string; name: string; email: string; role: 'admin' | 'team' | 'client' }
 
@@ -43,9 +49,31 @@ const glassField =
   'vz-glass-field mt-1 block w-full px-3 py-2 text-base outline-none transition focus:border-fg/40'
 const chip = 'rounded-full border border-fg/15 px-2.5 py-0.5 text-xs'
 
+type Counts = Omit<AnalyticsData['kpis'], 'acceptance' | 'progress'>
+type Month = AnalyticsData['months'][number]
+
+/** Older requests saved their service only as the first words of the blurb, in either language. */
+function serviceOf(p: Project): string | null {
+  if (p.service) return p.service
+  return (
+    SERVICES.find((key) =>
+      [enMarketing, arMarketing].some((m) => p.blurb.startsWith(m.enquiry.form.services[key])),
+    ) ?? null
+  )
+}
+
 /** The Vizo team's own workspace: task board, every client project, the team and new enquiries. */
-export default async function TeamDashboardPage() {
-  const [t, locale, user] = await Promise.all([getTranslations('portal'), getLocale(), currentUser()])
+export default async function TeamDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ who?: string }>
+}) {
+  const [t, locale, user, { who: whoParam }] = await Promise.all([
+    getTranslations('portal'),
+    getLocale(),
+    currentUser(),
+    searchParams,
+  ])
   if (!user) redirect(localePath(locale, '/login'))
   if (!isStaff(user)) notFound()
   const isAdmin = user.role === 'admin'
@@ -59,23 +87,81 @@ export default async function TeamDashboardPage() {
       order by t.due is null, t.due, t.created desc`,
     sql`
       select p.id, p.name, p.blurb, p.created, p.status, u.name as client,
-        count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total
+        count(m.id) filter (where m.status = 'done')::int as done, count(m.id)::int as total, p.progress, p.service
       from projects p left join users u on u.id = p.client_id left join milestones m on m.project_id = p.id
       group by p.id, u.name order by p.status = 'requested' desc, p.created desc`,
-    // Clients are listed only for the admin, who can add them to the team.
-    sql`select id, name, email, role from users where role in ('admin', 'team') or ${isAdmin} order by role = 'client', name`,
+    sql`select id, name, email, role from users where role in ('admin', 'team') order by role <> 'admin', name`,
   ])) as [Task[], Project[], Person[]]
+
+  // The admin's analytics: a few counts straight from the tables, the rest from the rows above.
+  const [counts, months] = isAdmin
+    ? ((await Promise.all([
+        sql`
+          select
+            (select count(*)::int from users where role = 'client') as customers,
+            (select count(*)::int from users where role = 'client' and created >= date_trunc('month', now())) as "customersNew",
+            (select count(*)::int from projects) as projects,
+            (select count(*)::int from projects where created >= date_trunc('month', now())) as "projectsNew",
+            (select count(*)::int from leads) as leads,
+            (select count(*)::int from leads where created >= date_trunc('month', now())) as "leadsNew",
+            (select count(*)::int from tasks where status <> 'done' and due < current_date) as overdue,
+            (select count(*)::int from messages where created > now() - interval '30 days') as messages`,
+        sql`
+          select to_char(m, 'YYYY-MM') as month,
+            (select count(*)::int from projects where date_trunc('month', created) = m) as projects,
+            (select count(*)::int from leads where date_trunc('month', created) = m) as leads
+          from generate_series(date_trunc('month', now()) - interval '5 months', date_trunc('month', now()), interval '1 month') m
+          order by m`,
+      ])) as [Counts[], Month[]])
+    : [[], []]
 
   const requests = projects.filter((p) => p.status === 'requested')
   const team = people.filter((p) => p.role !== 'client')
-  const clients = people.filter((p) => p.role === 'client')
   const open = tasks.filter((task) => task.status !== 'done')
+  // The board for one person (?who=<id>), or for everyone.
+  const who = team.find((p) => p.id === whoParam)?.id ?? null
+  const board = who ? tasks.filter((task) => task.assignee_id === who) : tasks
+  const filters = [
+    { id: null, name: t('team.tasks.everyone'), open: open.length },
+    ...team.map((p) => ({
+      id: p.id,
+      name: p.id === user.id ? `${p.name} · ${t('team.members.you')}` : p.name,
+      open: open.filter((task) => task.assignee_id === p.id).length,
+    })),
+  ]
   const stats: { label: string; value: number; href?: string }[] = [
     { label: t('team.stats.open'), value: open.length },
     { label: t('team.stats.mine'), value: open.filter((task) => task.assignee_id === user.id).length },
     { label: t('team.stats.projects'), value: projects.filter((p) => p.status === 'active').length },
     { label: t('team.stats.requests'), value: requests.length, href: '/dashboard/requests' },
   ]
+  let analytics: AnalyticsData | null = null
+  if (isAdmin && counts[0]) {
+    const marketing = await getTranslations('marketing.enquiry.form.services')
+    const active = projects.filter((p) => p.status === 'active')
+    const declined = projects.filter((p) => p.status === 'declined').length
+    const progress = (p: Project) => (p.total ? (p.done / p.total) * 100 : p.progress)
+    const services = SERVICES.map((key) => ({
+      key,
+      label: marketing(key),
+      count: projects.filter((p) => serviceOf(p) === key).length,
+    }))
+    analytics = {
+      kpis: {
+        ...counts[0],
+        acceptance: active.length + declined ? (active.length / (active.length + declined)) * 100 : null,
+        progress: active.length ? active.reduce((sum, p) => sum + progress(p), 0) / active.length : null,
+      },
+      months,
+      status: { requested: requests.length, active: active.length, declined },
+      services: services.sort((a, b) => b.count - a.count),
+      workload: team.map((p) => ({
+        name: p.name,
+        open: tasks.filter((task) => task.assignee_id === p.id && task.status !== 'done').length,
+        done: tasks.filter((task) => task.assignee_id === p.id && task.status === 'done').length,
+      })),
+    }
+  }
   const date = (value: Date) => new Date(value).toLocaleDateString(locale, { day: 'numeric', month: 'short' })
 
   return (
@@ -86,6 +172,8 @@ export default async function TeamDashboardPage() {
         title={t('team.title')}
         subtitle={`${t('team.hello', { name: user.name })} · ${t(`team.role.${user.role}`)}`}
       />
+
+      {analytics && <Analytics data={analytics} />}
 
       <ul className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => {
@@ -117,9 +205,28 @@ export default async function TeamDashboardPage() {
         <h2 id="tasks-title" className="mb-4 text-xl font-medium">
           {t('team.tasks.title')}
         </h2>
+        <ul className="mb-5 flex flex-wrap gap-2" aria-label={t('team.tasks.byPerson')}>
+          {filters.map((p) => {
+            const current = p.id === who
+            return (
+              <li key={p.id ?? 'everyone'}>
+                <a
+                  href={localePath(locale, p.id ? `/dashboard?who=${p.id}` : '/dashboard')}
+                  aria-current={current ? 'page' : undefined}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition ${
+                    current ? 'border-fg bg-fg text-vz-bg' : 'border-fg/15 hover:border-fg/35'
+                  }`}
+                >
+                  {p.name}
+                  <span className="tabular-nums opacity-70">{p.open}</span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
         <div className="grid gap-4 lg:grid-cols-[1fr_1fr_1fr_17rem]">
           {TASK_STATUSES.map((column) => {
-            const items = tasks.filter((task) => task.status === column)
+            const items = board.filter((task) => task.status === column)
             return (
               <div key={column} className="min-w-0">
                 <h3 className="text-fg/70 mb-2 flex items-center justify-between text-sm font-medium">
@@ -194,7 +301,7 @@ export default async function TeamDashboardPage() {
             </label>
             <label className="block text-sm">
               {t('team.tasks.assignee')}
-              <select name="assigneeId" defaultValue={user.id} className={glassField}>
+              <select name="assigneeId" defaultValue={who ?? user.id} className={glassField}>
                 <option value="">{t('team.tasks.nobody')}</option>
                 {team.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -223,13 +330,13 @@ export default async function TeamDashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div>
         {/* Every client project */}
         <section className="vz-glass p-6" aria-labelledby="projects-title">
           <h2 id="projects-title" className="mb-4 text-xl font-medium">
             {t('team.projects.title')}
           </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {projects.length === 0 && <li className="text-fg/60 text-sm">{t('team.projects.empty')}</li>}
             {projects.map((p) => {
               const body = (
@@ -289,89 +396,6 @@ export default async function TeamDashboardPage() {
                 <textarea name="blurb" maxLength={400} rows={2} className={glassField} />
               </label>
               <SubmitButton className={`${btn.primary} sm:col-span-2`}>{t('home.new.create')}</SubmitButton>
-            </form>
-          )}
-        </section>
-
-        {/* The team */}
-        <section className="vz-glass self-start p-6" aria-labelledby="team-title">
-          <h2 id="team-title" className="mb-4 text-xl font-medium">
-            {t('team.members.title')}
-          </h2>
-          <ul className="space-y-2">
-            {team.map((p) => (
-              <li key={p.id} className="vz-glass-soft flex items-center gap-3 p-3">
-                <span
-                  aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-sm font-semibold text-white"
-                >
-                  {p.name.slice(0, 1).toUpperCase()}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">
-                    {p.name}
-                    {p.id === user.id && <span className="text-fg/60"> · {t('team.members.you')}</span>}
-                  </span>
-                  <span className="text-fg/60 block text-xs">{t(`team.role.${p.role}`)}</span>
-                </span>
-                {isAdmin && p.role === 'team' && (
-                  <form action={setTeamRole}>
-                    <input type="hidden" name="userId" value={p.id} />
-                    <input type="hidden" name="role" value="client" />
-                    <SubmitButton
-                      confirm={t('team.members.confirm', { name: p.name })}
-                      className="text-fg/60 hover:text-vz-danger rounded-md px-2 py-1 text-xs transition"
-                    >
-                      {t('team.members.remove')}
-                    </SubmitButton>
-                  </form>
-                )}
-              </li>
-            ))}
-          </ul>
-
-          {isAdmin && (
-            <form action={setTeamRole} className="mt-5 space-y-3">
-              <input type="hidden" name="role" value="team" />
-              <label className="block text-sm">
-                {t('team.members.add')}
-                <select name="userId" required defaultValue="" className={glassField}>
-                  <option value="" disabled>
-                    {t('team.members.pick')}
-                  </option>
-                  {clients.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} ({p.email})
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p className="text-fg/60 text-xs">{t('team.members.hint')}</p>
-              <SubmitButton className={`${btn.primary} w-full`}>{t('team.members.submit')}</SubmitButton>
-            </form>
-          )}
-
-          {isAdmin && (
-            <form action={makeAdmin} className="border-fg/10 mt-5 space-y-3 border-t pt-5">
-              <label className="block text-sm">
-                {t('team.admin.add')}
-                <select name="userId" required defaultValue="" className={glassField}>
-                  <option value="" disabled>
-                    {t('team.members.pick')}
-                  </option>
-                  {people
-                    .filter((p) => p.role !== 'admin')
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} ({p.email})
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <p className="text-fg/60 text-xs">{t('team.admin.hint')}</p>
-              <SubmitButton confirm={t('team.admin.confirm')} className={`${btn.ghost} w-full`}>
-                {t('team.admin.submit')}
-              </SubmitButton>
             </form>
           )}
         </section>

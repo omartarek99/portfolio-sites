@@ -31,6 +31,20 @@ export const isShowcaseImage = (url: string) =>
 /** A message cut into plain text and upload links; the links are at the odd positions. */
 export const splitLinks = (body: string) => body.split(UPLOAD_URL)
 
+const EMAIL = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/
+
+/** An email address as typed, or null when it does not look like one. */
+export const cleanEmail = (value: string) => (EMAIL.test(value.trim()) ? value.trim() : null)
+
+/** A phone number reduced to an optional + and 7-15 digits, or null. */
+export function cleanPhone(value: string): string | null {
+  const digits = value.replace(/[\s().-]/g, '')
+  return /^\+?\d{7,15}$/.test(digits) ? digits : null
+}
+
+/** A WhatsApp chat with this number (wa.me wants the digits only, country code included). */
+export const whatsappHref = (phone: string) => `https://wa.me/${phone.replace(/\D/g, '')}`
+
 /** A tappable link for what a visitor typed as their contact: an email or a phone number, else null. */
 export function contactHref(contact: string): string | null {
   if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(contact)) return `mailto:${contact}`

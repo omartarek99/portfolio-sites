@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import { ArrowUpRight, LockKeyhole, Mail } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
-import { btn, localePath } from '@/components/marketing/site'
+import { btn, localePath, WhatsAppIcon } from '@/components/marketing/site'
 import { DashboardTitle, statusTone } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
-import { REQUEST_STATUSES, splitLinks, type RequestStatus } from '@/lib/portal/request'
+import { REQUEST_STATUSES, splitLinks, whatsappHref, type RequestStatus } from '@/lib/portal/request'
 import { addNote, deleteNote, updateRequest } from '@/lib/portal/requests'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,6 +24,7 @@ type Project = {
   client_id: string | null
   client: string | null
   email: string | null
+  phone: string | null
   joined: Date | null
 }
 type Note = { id: string; body: string; author: string | null; created: Date }
@@ -45,7 +46,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   const sql = await db()
   const [project] = (await sql`
     select p.id, p.name, p.blurb, p.status, p.progress, p.created, p.client_id,
-      u.name as client, u.email, u.created as joined
+      u.name as client, coalesce(p.email, u.email) as email, p.phone, u.created as joined
     from projects p left join users u on u.id = p.client_id where p.id = ${id}`) as Project[]
   if (!project) notFound()
 
@@ -244,6 +245,16 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                 </span>
               </div>
               <dl className="mt-5 space-y-3 text-sm">
+                {project.phone && (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-fg/60">{t('team.requests.phone')}</dt>
+                    <dd dir="ltr" className="tabular-nums">
+                      <a href={`tel:${project.phone}`} className="underline underline-offset-4">
+                        {project.phone}
+                      </a>
+                    </dd>
+                  </div>
+                )}
                 {project.joined && (
                   <div className="flex justify-between gap-3">
                     <dt className="text-fg/60">{t('team.requests.joined')}</dt>
@@ -255,12 +266,29 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                   <dd className="tabular-nums">{counts.projects}</dd>
                 </div>
               </dl>
-              {project.email && (
-                <a href={`mailto:${project.email}`} className={`${btn.ghost} mt-5 w-full`}>
-                  <Mail className="size-4" aria-hidden="true" />
-                  {t('team.requests.email')}
-                </a>
-              )}
+              {/* Reach the customer outside the site: their email app or a WhatsApp chat. */}
+              <div className="mt-5 grid gap-2">
+                {project.email && (
+                  <a
+                    href={`mailto:${project.email}?subject=${encodeURIComponent(project.name)}`}
+                    className={`${btn.ghost} w-full`}
+                  >
+                    <Mail className="size-4" aria-hidden="true" />
+                    {t('team.requests.email')}
+                  </a>
+                )}
+                {project.phone && (
+                  <a
+                    href={whatsappHref(project.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btn.primary} w-full`}
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    {t('team.requests.whatsapp')}
+                  </a>
+                )}
+              </div>
             </>
           ) : (
             <p className="text-fg/60 text-sm">{t('team.projects.noClient')}</p>

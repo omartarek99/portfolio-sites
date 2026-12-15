@@ -5,8 +5,8 @@ import {
   ImagePlus,
   Inbox,
   LayoutDashboard,
+  ListChecks,
   LogOut,
-  MessagesSquare,
   ShieldCheck,
 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
@@ -15,8 +15,8 @@ import { logout } from '@/lib/portal/actions'
 
 const ICONS = {
   overview: LayoutDashboard,
+  tasks: ListChecks,
   requests: Inbox,
-  messages: MessagesSquare,
   showcase: ImagePlus,
   admin: ShieldCheck,
 } as const
@@ -35,7 +35,7 @@ export function DashboardSidebar({
   labels,
 }: {
   items: SidebarItem[]
-  /** Counts shown on an item: requests waiting for an answer, messages waiting for a reply. */
+  /** Counts shown on an item: your open tasks, requests waiting for an answer. */
   badges: Partial<Record<SidebarItem['key'], number>>
   user: { name: string; role: string }
   siteHref: string

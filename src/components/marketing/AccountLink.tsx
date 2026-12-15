@@ -1,4 +1,4 @@
-import { FolderKanban, LayoutDashboard, LogIn, LogOut } from 'lucide-react'
+import { FolderKanban, LayoutDashboard, LogOut } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cache, Suspense } from 'react'
 import { logout } from '@/lib/portal/actions'
@@ -30,9 +30,8 @@ async function LoginLink() {
   return (
     <a
       href={localePath(locale, '/login')}
-      className="bg-fg text-vz-bg hover:bg-fg/85 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition"
+      className="border-fg/25 text-fg hover:bg-fg hover:text-vz-bg focus-visible:outline-fg inline-flex min-h-10 items-center rounded-full border px-5 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200"
     >
-      <LogIn className="size-4 rtl:-scale-x-100" aria-hidden="true" />
       {t('login')}
     </a>
   )

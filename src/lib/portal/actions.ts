@@ -146,6 +146,18 @@ export async function reviewRequest(form: FormData) {
   refresh()
 }
 
+/** The customer (or the admin) changes how to reach them about a project. Invalid values are ignored. */
+export async function updateContact(form: FormData) {
+  const user = await member()
+  const phone = cleanPhone(text(form, 'phone', 30))
+  const email = cleanEmail(text(form, 'email', 120))
+  if (!phone || !email) return
+  const sql = await db()
+  await sql`update projects set phone = ${phone}, email = ${email}
+    where id = ${text(form, 'projectId', 40)} and (${user.role === 'admin'} or client_id = ${user.id})`
+  refresh()
+}
+
 export async function assignClient(form: FormData) {
   await admin()
   const sql = await db()

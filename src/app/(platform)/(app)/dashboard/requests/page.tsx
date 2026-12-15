@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ChevronRight, MessageSquareLock } from 'lucide-react'
+import { Check, ChevronRight, MessageSquareLock, X } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
 import { btn, localePath } from '@/components/marketing/site'
@@ -7,10 +7,10 @@ import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { ClientSelect } from '@/components/portal/ClientSelect'
 import { DashboardTitle, statusTone } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
-import { createProject } from '@/lib/portal/actions'
+import { createProject, deleteLead, reviewRequest } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
-import { REQUEST_STATUSES, type RequestStatus } from '@/lib/portal/request'
+import { contactHref, REQUEST_STATUSES, type RequestStatus } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('team.requests.title'), robots: { index: false } }
@@ -27,7 +27,10 @@ type Request = {
   email: string | null
   phone: string | null
   notes: number
+  /** The last message on it is the customer's: the team has not answered yet. */
+  needsReply: boolean
 }
+type Lead = { id: string; name: string; contact: string; details: string; created: Date }
 
 const chip = 'rounded-full border border-fg/15 px-2.5 py-0.5 text-xs'
 const glassField =
@@ -53,9 +56,13 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
   const requests = (await sql`
     select p.id, p.name, p.blurb, p.status, p.progress, p.created, u.name as client,
       coalesce(p.email, u.email) as email, p.phone,
-      (select count(*)::int from notes n where n.project_id = p.id) as notes
+      (select count(*)::int from notes n where n.project_id = p.id) as notes,
+      coalesce((select u2.role = 'client' from messages m join users u2 on u2.id = m.author_id
+        where m.project_id = p.id and m.event is null order by m.created desc limit 1), false) as "needsReply"
     from projects p left join users u on u.id = p.client_id
     order by p.status = 'requested' desc, p.created desc`) as Request[]
+  const leads =
+    (await sql`select id, name, contact, details, created from leads order by created desc limit 50`) as Lead[]
 
   const count = (status: RequestStatus | null) =>
     status ? requests.filter((r) => r.status === status).length : requests.length
@@ -106,10 +113,10 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
           {shown.length === 0 && <p className="text-fg/60 text-sm">{t('team.requests.none')}</p>}
           <ul className="space-y-3">
             {shown.map((r) => (
-              <li key={r.id}>
+              <li key={r.id} className="vz-glass-soft hover:border-fg/30 transition">
                 <a
                   href={localePath(locale, `/dashboard/requests/${r.id}`)}
-                  className="vz-glass-soft hover:border-fg/30 group flex items-center gap-4 p-4 transition"
+                  className="group flex items-center gap-4 p-4"
                 >
                   <span
                     aria-hidden="true"
@@ -125,6 +132,11 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                       <span className={`${chip} ${statusTone[r.status]}`}>
                         {t(`team.requests.status.${r.status}`)}
                       </span>
+                      {r.needsReply && (
+                        <span className={`${chip} border-amber-500/40 text-amber-600 dark:text-amber-400`}>
+                          {t('team.messages.needsReply')}
+                        </span>
+                      )}
                       {r.notes > 0 && (
                         <span className={`${chip} inline-flex items-center gap-1`}>
                           <MessageSquareLock className="size-3" aria-hidden="true" />
@@ -157,6 +169,30 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                     aria-hidden="true"
                   />
                 </a>
+                {r.status === 'requested' && (
+                  <form
+                    action={reviewRequest}
+                    className="border-fg/10 flex flex-wrap gap-2 border-t px-4 py-3"
+                  >
+                    <input type="hidden" name="projectId" value={r.id} />
+                    <SubmitButton
+                      name="decision"
+                      value="active"
+                      className={`${btn.primary} !px-3 !py-1.5 text-sm`}
+                    >
+                      <Check className="size-4" aria-hidden="true" />
+                      {t('request.accept')}
+                    </SubmitButton>
+                    <SubmitButton
+                      name="decision"
+                      value="declined"
+                      className={`${btn.ghost} !px-3 !py-1.5 text-sm`}
+                    >
+                      <X className="size-4" aria-hidden="true" />
+                      {t('request.decline')}
+                    </SubmitButton>
+                  </form>
+                )}
               </li>
             ))}
           </ul>
@@ -184,6 +220,49 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
           </form>
         </section>
       </div>
+
+      {/* Enquiries from the public form: visitors without an account. */}
+      <section className="vz-glass mt-6 p-6" aria-labelledby="enquiries-title">
+        <h2 id="enquiries-title" className="mb-4 flex items-center justify-between text-xl font-medium">
+          {t('team.requests.enquiries')}
+          <span className={chip}>{leads.length}</span>
+        </h2>
+        {leads.length === 0 && <p className="text-fg/60 text-sm">{t('team.requests.none')}</p>}
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {leads.map((lead) => {
+            const href = contactHref(lead.contact)
+            return (
+              <li key={lead.id} className="vz-glass-soft p-4 text-sm">
+                <p className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-medium">{lead.name}</span>
+                  <span className="text-fg/60 text-xs">{date(lead.created)}</span>
+                </p>
+                <p className="text-fg/70" dir="auto">
+                  {href ? (
+                    <a href={href} className="underline underline-offset-4">
+                      {lead.contact}
+                    </a>
+                  ) : (
+                    lead.contact
+                  )}
+                </p>
+                <p className="text-fg/80 mt-2 whitespace-pre-wrap" dir="auto">
+                  {lead.details}
+                </p>
+                <form action={deleteLead} className="mt-2">
+                  <input type="hidden" name="leadId" value={lead.id} />
+                  <SubmitButton
+                    confirm={t('home.leads.confirm')}
+                    className="text-fg/60 hover:text-vz-danger rounded-md px-2 py-1 text-xs transition"
+                  >
+                    {t('home.leads.remove')}
+                  </SubmitButton>
+                </form>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
     </div>
   )
 }

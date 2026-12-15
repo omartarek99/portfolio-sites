@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight, LockKeyhole, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, LockKeyhole, Mail, X } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
 import { btn, localePath, WhatsAppIcon } from '@/components/marketing/site'
 import { DashboardTitle, statusTone } from '@/components/portal/DashboardNav'
 import { SubmitButton } from '@/components/portal/SubmitButton'
-import { postMessage } from '@/lib/portal/actions'
+import { postMessage, reviewRequest } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
 import { REQUEST_STATUSES, splitLinks, whatsappHref, type RequestStatus } from '@/lib/portal/request'
@@ -91,6 +91,29 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           {t(`team.requests.status.${project.status}`)}
         </span>
       </div>
+
+      {/* Answer the request here: accepting starts the project, declining can be undone by accepting later. */}
+      {project.status !== 'active' && (
+        <div className="vz-glass mb-6 flex flex-wrap items-center justify-between gap-4 border-amber-500/40 p-5">
+          <span>
+            <span className="block font-medium">{t(`request.status.${project.status}`)}</span>
+            <span className="text-fg/70 block text-sm">{t('request.note.admin')}</span>
+          </span>
+          <form action={reviewRequest} className="flex flex-wrap gap-2">
+            <input type="hidden" name="projectId" value={project.id} />
+            <SubmitButton name="decision" value="active" className={btn.primary}>
+              <Check className="size-4" aria-hidden="true" />
+              {t('request.accept')}
+            </SubmitButton>
+            {project.status === 'requested' && (
+              <SubmitButton name="decision" value="declined" className={btn.ghost}>
+                <X className="size-4" aria-hidden="true" />
+                {t('request.decline')}
+              </SubmitButton>
+            )}
+          </form>
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-6">

@@ -77,7 +77,27 @@
     },
     "eventProgress": "{done} of {total} done",
     "automatic": "Automatic reply",
-    "received": "Thank you, we have received your request. Our team will contact you within 24 hours at most."
+    "received": "Thank you, we have received your request. Our team will contact you within 24 hours at most.",
+    "details": {
+      "title": "Your request",
+      "sent": "Sent",
+      "brief": "Service, budget and deadline",
+      "progress": "Progress",
+      "noMilestones": "Milestones will appear here once the work starts."
+    },
+    "contact": {
+      "title": "Contact details",
+      "hint": "How the team reaches you about this project.",
+      "save": "Save contact details"
+    },
+    "more": {
+      "title": "Add information",
+      "hint": "Anything that helps: more details, links, your logo or files.",
+      "placeholder": "Write the details here…",
+      "submit": "Add to the project",
+      "sending": "Adding…",
+      "sent": "Added. You can see it in the messages below."
+    }
   },
   "request": {
     "status": {
@@ -151,7 +171,8 @@
       "dueLabel": "Due date",
       "add": "Add task",
       "everyone": "Everyone",
-      "byPerson": "Tasks by person"
+      "byPerson": "Tasks by person",
+      "intro": "Give each person their tasks and follow them from To do to Done."
     },
     "projects": {
       "title": "Client projects",
@@ -257,8 +278,8 @@
       "requests": "Requests",
       "showcase": "Showcase",
       "site": "Back to the website",
-      "messages": "Messages",
-      "admin": "Admin"
+      "admin": "Admin",
+      "tasks": "Task management"
     },
     "analytics": {
       "title": "Analytics",

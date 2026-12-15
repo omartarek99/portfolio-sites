@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { IntroTerminal } from '@/components/marketing/IntroTerminal'
 import { NewProjectSpotlight } from '@/components/marketing/NewProjectSpotlight'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
-import { btn, localePath, waHref, WHATSAPP, WhatsAppIcon, Wrap } from '@/components/marketing/site'
+import { btn, localePath, WHATSAPP, Wrap } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
@@ -21,7 +21,7 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 }
 
 export default async function HomePage() {
-  const [t, wa, locale] = await Promise.all([getTranslations('marketing'), waHref(), getLocale()])
+  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
   // What search engines may show about the business. Only facts the page already shows publicly.
   const businessData = {
     '@context': 'https://schema.org',
@@ -67,10 +67,6 @@ export default async function HomePage() {
             <a href={localePath(locale, '/request')} className={btn.primary}>
               {t('cta.request')}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-            </a>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={btn.ghost}>
-              <WhatsAppIcon />
-              {t('cta.button')}
             </a>
           </div>
           <a

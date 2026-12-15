@@ -8,7 +8,7 @@ import { SubmitButton } from '@/components/portal/SubmitButton'
 import { field } from '@/components/portal/ui'
 import { createProject, deleteLead, logout } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
-import { db } from '@/lib/portal/db'
+import { db, isStaff } from '@/lib/portal/db'
 import { contactHref } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -51,9 +51,16 @@ export default async function PortalPage() {
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{t('home.title')}</h1>
           <p className="text-fg/65 mt-1 text-sm">{t('home.hello', { name: user.name })}</p>
         </div>
-        <form action={logout}>
-          <SubmitButton className={btn.ghost}>{t('home.logout')}</SubmitButton>
-        </form>
+        <div className="flex flex-wrap gap-3">
+          {isStaff(user) && (
+            <a href={localePath(locale, '/dashboard')} className={btn.primary}>
+              {t('team.open')}
+            </a>
+          )}
+          <form action={logout}>
+            <SubmitButton className={btn.ghost}>{t('home.logout')}</SubmitButton>
+          </form>
+        </div>
       </div>
 
       {leads.length > 0 && (
@@ -78,7 +85,9 @@ export default async function PortalPage() {
                 </p>
                 <form action={deleteLead} className="mt-3">
                   <input type="hidden" name="leadId" value={lead.id} />
-                  <SubmitButton className={btn.ghost} confirm={t('home.leads.confirm')}>{t('home.leads.remove')}</SubmitButton>
+                  <SubmitButton className={btn.ghost} confirm={t('home.leads.confirm')}>
+                    {t('home.leads.remove')}
+                  </SubmitButton>
                 </form>
               </li>
             ))}

@@ -25,6 +25,7 @@ Open http://localhost:3000 (Arabic: http://localhost:3000/ar). The marketing pag
 | `/demo/<template>` | A live demo website rendered from a template (`/demo/<template>/ar` for Arabic) |
 | `/register`, `/login` | Client accounts |
 | `/portal`, `/portal/<id>` | Client portal: projects, milestone board, updates thread |
+| `/dashboard` | Team dashboard (admin and team members only) |
 
 Put `/ar` in front of any path for Arabic. `/en/...` redirects to the path without a prefix. Routing lives in `src/proxy.ts`.
 
@@ -36,6 +37,15 @@ Clients register and log in at `/register` and `/login`. Each project has a mile
 - Data is in Postgres (Neon) through `DATABASE_URL`. The tables are created on first use, so there's nothing to migrate.
 - Sessions are signed httpOnly cookies that last 30 days. The signing key comes from `DATABASE_URL`, so changing that URL signs everyone out.
 - Code: `src/lib/portal` (database, auth, actions), `src/components/portal`, `src/app/(platform)/(marketing)/portal`.
+
+## Team dashboard
+
+`/dashboard` is the Vizo team's own workspace, and the only page with the frosted-glass look (`.vz-dash`, `.vz-glass` in `src/app/globals.css`). The admin and team members open it from the **Team dashboard** button in `/portal`; anyone else gets a 404.
+
+- **Team tasks:** a board (To do, In progress, Done). Each task can have an assignee from the team, a due date (shown in red when late) and a link to a client project. The admin can delete any task, a team member only their own.
+- **Client projects:** every project with its client and progress, plus the 5 latest enquiries. Only the admin can open a project.
+- **Team:** who is on the team. To add someone, they register a normal account, then the admin picks it under **Add to the team**. **Remove** turns them back into a client.
+- Code: `src/app/(platform)/(marketing)/dashboard`, `src/lib/portal/team.ts` (actions), the `tasks` table in `src/lib/portal/db.ts`, text under `team` in `portal.json`.
 
 ## Environment variables
 

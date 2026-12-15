@@ -12,6 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 The public website of **Vizo**: website design and AI video creation. Contact is WhatsApp (+974 7741 8054) and email. Pricing is one-time per product in QAR (`/pricing`, `src/components/marketing/Pricing.tsx`); the PayPal buttons are disabled placeholders until PayPal is linked. There are no monthly or yearly plans. Clients register and log in to a portal (`/portal`): projects, a Jira-style milestone board and a Slack-style updates thread per project. Code in `src/lib/portal` (Postgres via `DATABASE_URL`, tables self-create; signed-cookie sessions; the first registered account is the admin).
 
+Roles are `admin`, `team` and `client`. `/dashboard` is the team dashboard (admin and team only, else 404): a task board (`tasks` table), every client project, the latest enquiries and the team list, where the admin adds a registered account to the team or removes it. Actions in `src/lib/portal/team.ts`. It is the only page with the glass look (`.vz-dash`, `.vz-glass*` in `globals.css`); keep glass out of other pages.
+
 - Pages: `src/app/(platform)/(marketing)` — home, `/services` (with Recent work: a grid of six categories, each opening a carousel), `/pricing`, `/about`, `/legal/[doc]`, `/login`, `/register`, `/portal`. `/showcase` is gone and redirects to `/services#work` (`next.config.ts`). The header, footer, theme switch and WhatsApp button live in `src/components/marketing`.
 - Routing: `src/proxy.ts` handles `/ar` (Arabic), `/en` (redirects to no prefix), `/demo/...` and real 404s.
 - Copy: next-intl, `src/i18n/messages/{en,ar}/{common,nav,marketing,portal}.json`. Both languages, same keys (a test checks). Write `{app}` for the product name. Only video copy says "AI".

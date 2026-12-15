@@ -107,5 +107,64 @@
     "title": "Something went wrong",
     "body": "The page could not load. Check your connection and try again.",
     "retry": "Try again"
+  },
+  "team": {
+    "open": "Team dashboard",
+    "title": "Team dashboard",
+    "hello": "Signed in as {name}",
+    "portal": "Client portal",
+    "role": {
+      "admin": "Admin",
+      "team": "Team member",
+      "client": "Client"
+    },
+    "stats": {
+      "open": "Open tasks",
+      "mine": "My open tasks",
+      "projects": "Active projects",
+      "requests": "Requests waiting"
+    },
+    "tasks": {
+      "title": "Team tasks",
+      "status": {
+        "todo": "To do",
+        "doing": "In progress",
+        "done": "Done"
+      },
+      "to": {
+        "todo": "To do",
+        "doing": "Start",
+        "done": "Done"
+      },
+      "empty": "Nothing here.",
+      "nobody": "Unassigned",
+      "due": "Due {date}",
+      "delete": "Delete",
+      "confirm": "Delete this task? This cannot be undone.",
+      "new": "New task",
+      "name": "Task",
+      "detail": "Details",
+      "assignee": "Assign to",
+      "project": "Client project",
+      "noProject": "None",
+      "dueLabel": "Due date",
+      "add": "Add task"
+    },
+    "projects": {
+      "title": "Client projects",
+      "empty": "No client projects yet.",
+      "noClient": "No client yet"
+    },
+    "leads": "Latest enquiries",
+    "members": {
+      "title": "Team",
+      "you": "you",
+      "remove": "Remove",
+      "confirm": "Remove {name} from the team? Their account stays as a client.",
+      "add": "Add to the team",
+      "pick": "Choose a registered account",
+      "hint": "They register a normal account first, then you add them here.",
+      "submit": "Add to team"
+    }
   }
 }

@@ -6,7 +6,7 @@ import { AutoRefresh } from '@/components/portal/AutoRefresh'
 import { SubmitButton } from '@/components/portal/SubmitButton'
 import { currentUser } from '@/lib/portal/auth'
 import { db, isStaff, TASK_STATUSES, type TaskStatus } from '@/lib/portal/db'
-import { addTask, deleteTask, moveTask, setTeamRole } from '@/lib/portal/team'
+import { addTask, deleteTask, makeAdmin, moveTask, setTeamRole } from '@/lib/portal/team'
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('portal'))('team.title'), robots: { index: false } }
@@ -333,6 +333,30 @@ export default async function TeamDashboardPage() {
               </label>
               <p className="text-fg/60 text-xs">{t('team.members.hint')}</p>
               <SubmitButton className={`${btn.primary} w-full`}>{t('team.members.submit')}</SubmitButton>
+            </form>
+          )}
+
+          {isAdmin && (
+            <form action={makeAdmin} className="border-fg/10 mt-5 space-y-3 border-t pt-5">
+              <label className="block text-sm">
+                {t('team.admin.add')}
+                <select name="userId" required defaultValue="" className={glassField}>
+                  <option value="" disabled>
+                    {t('team.members.pick')}
+                  </option>
+                  {people
+                    .filter((p) => p.role !== 'admin')
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} ({p.email})
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <p className="text-fg/60 text-xs">{t('team.admin.hint')}</p>
+              <SubmitButton confirm={t('team.admin.confirm')} className={`${btn.ghost} w-full`}>
+                {t('team.admin.submit')}
+              </SubmitButton>
             </form>
           )}
         </section>

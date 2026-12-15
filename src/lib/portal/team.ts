@@ -59,6 +59,18 @@ export async function deleteTask(form: FormData) {
   refresh()
 }
 
+/**
+ * The admin makes a registered account an admin too. Not undone in the app (an admin account never
+ * changes there), so the dashboard asks first. The admin role is never granted any other way.
+ */
+export async function makeAdmin(form: FormData) {
+  const user = await staff()
+  if (user.role !== 'admin') notFound()
+  const sql = await db()
+  await sql`update users set role = 'admin' where id = ${text(form, 'userId', 40)} and role in ('team', 'client')`
+  refresh()
+}
+
 /** The admin moves a registered account onto the team ('team') or off it ('client'). Admin accounts never change. */
 export async function setTeamRole(form: FormData) {
   const user = await staff()

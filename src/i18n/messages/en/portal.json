@@ -156,6 +156,12 @@
       "noClient": "No client yet"
     },
     "leads": "Latest enquiries",
+    "admin": {
+      "add": "Make an admin",
+      "hint": "Admins see every client, project and file, and can add or remove team members. This cannot be undone here.",
+      "confirm": "Make this account an admin? They will see all clients, projects and files. This cannot be undone here.",
+      "submit": "Make admin"
+    },
     "members": {
       "title": "Team",
       "you": "you",

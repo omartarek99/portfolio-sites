@@ -83,6 +83,7 @@ export async function SiteHeader() {
   const links = [
     { href: localePath(locale, '/'), label: t('links.home') },
     { href: localePath(locale, '/services'), label: t('links.services') },
+    { href: localePath(locale, '/pricing'), label: t('links.pricing') },
     { href: localePath(locale, '/about'), label: t('links.about') },
     { href: localePath(locale, '/portal'), label: t('links.portal') },
   ]
@@ -95,7 +96,7 @@ export async function SiteHeader() {
           <a href={localePath(locale, '/')} className="rounded-md">
             <Logo className="text-fg" size={30} />
           </a>
-          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-14 text-base md:flex rtl:translate-x-1/2">
+          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm md:flex lg:gap-12 lg:text-base xl:gap-14 rtl:translate-x-1/2">
             <NavLinks links={links} variant="bar" />
           </ul>
           <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm md:flex">

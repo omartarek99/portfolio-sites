@@ -4,7 +4,8 @@
     "description": "{app} creates professional, beautifully designed websites, videos and presentations that load fast and get results. Request your project online.",
     "pages": {
       "services": "See {app}'s recent work, from websites and web apps to videos and presentations, plus how fast the sites load and how a project runs.",
-      "about": "Meet the {app} team: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast."
+      "about": "Meet the {app} team: professional bilingual websites and web apps, explainer videos and presentations that look polished and load fast.",
+      "pricing": "Simple one-time prices in Qatari riyals for {app}'s presentations, videos and websites. Build and preview for free; pay once when you publish or export."
     }
   },
   "whatsappMessage": "Hi {app}! I'd like to talk about a project.",
@@ -196,5 +197,54 @@
     "account": "To message us and follow your project's milestones, use the client portal:",
     "register": "Create an account",
     "login": "Log in"
+  },
+  "pricing": {
+    "title": "Simple, one-time pricing",
+    "subtitle": "Building and previewing are free. You pay once, per product, when you publish or export. No monthly or yearly plans.",
+    "once": "one-time payment",
+    "cur": "QAR",
+    "pay": "Pay with PayPal",
+    "soon": "Payments open soon",
+    "items": {
+      "presentation": {
+        "name": "Presentation",
+        "features": [
+          "PDF and PowerPoint export",
+          "No watermark",
+          "Pay once, keep it forever"
+        ]
+      },
+      "video": {
+        "name": "Video",
+        "features": [
+          "HD export",
+          "No watermark",
+          "Pay once, keep it forever"
+        ]
+      },
+      "website": {
+        "name": "Whole website",
+        "features": [
+          "Live on your own domain",
+          "No badge",
+          "Pay once, no hosting plans"
+        ]
+      }
+    },
+    "notes": {
+      "free": {
+        "title": "Free to build",
+        "body": "Design and preview as much as you like. Nothing is charged until you publish or export."
+      },
+      "once": {
+        "title": "Paid once per product",
+        "body": "One price for each presentation, video or website. There are no monthly or yearly plans."
+      },
+      "help": {
+        "title": "Questions?",
+        "body": "Not sure which one you need? Tell us about your project and we will point you the right way."
+      }
+    },
+    "cta": "Request a project"
   }
 }

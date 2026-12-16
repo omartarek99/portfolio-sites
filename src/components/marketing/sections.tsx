@@ -147,7 +147,7 @@ export async function AboutSection() {
   const values = ['bilingual', 'fast', 'clear', 'support'] as const
   const pill =
     'border-fg/15 bg-fg/[0.04] inline-flex items-center rounded-full border px-6 py-3 text-sm tracking-wide uppercase'
-  const card = 'rounded-[2rem] border p-7 md:p-8'
+  const card = 'rounded-[2.5rem] border p-7 md:p-8'
   const plain = 'border-fg/10 bg-fg/[0.04]'
   return (
     <Wrap id="about">
@@ -226,7 +226,7 @@ export async function AboutSection() {
         </ul>
       </section>
 
-      <div className="border-fg/10 mt-24 flex flex-col items-start justify-between gap-6 rounded-[2rem] border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
+      <div className="border-fg/10 mt-24 flex flex-col items-start justify-between gap-6 rounded-[2.5rem] border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
           <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>

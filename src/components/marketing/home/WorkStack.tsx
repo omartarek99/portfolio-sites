@@ -16,12 +16,12 @@ export async function WorkStack() {
       <Eyebrow index={5}>{t('home.work.eyebrow')}</Eyebrow>
       <h2 className={`${display} mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]`}>{t('home.work.title')}</h2>
       <p className="text-fg/70 mt-6 max-w-xl text-lg">{t('home.work.subtitle')}</p>
-      <ul className="mt-16">
+      <ul className="vz-stack mt-16" style={{ '--n': FEATURED.length } as CSSProperties}>
         {FEATURED.map((project, i) => {
           const name = t(`showcase.featured.${project.key}.name`)
           return (
             <li key={project.key} className="vz-stack-card" style={{ '--i': i } as CSSProperties}>
-              <div className={project.isNew ? 'vz-aura relative rounded-[2.5rem]' : 'relative'}>
+              <div className={project.isNew ? 'vz-aura relative origin-top rounded-[2.5rem]' : 'relative origin-top'}>
                 <a
                   href={project.url}
                   target="_blank"

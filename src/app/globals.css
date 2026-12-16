@@ -785,8 +785,8 @@ html[lang='ar'] .vz-manifesto-text {
 .vz-cursor > span {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   translate: -50% -50%;
   border: 1.5px solid color-mix(in oklab, var(--vz-fg) 55%, transparent);
   border-radius: 999px;
@@ -801,12 +801,12 @@ html[lang='ar'] .vz-manifesto-text {
     font-size 0.2s;
 }
 .vz-cursor[data-active='true'] > span {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-color: transparent;
   background: var(--vz-fg);
   color: var(--vz-bg);
-  font-size: 0.8rem;
+  font-size: 0.65rem;
 }
 
 /* Default (no scroll-driven animation, or reduced motion): plain stacked sections. */
@@ -903,13 +903,23 @@ html[lang='ar'] .vz-manifesto-text {
       counter-reset: vz-n var(--vz-n);
       animation: vz-count linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 45%;
+      animation-range: entry 0% entry 85%;
     }
     .vz-count > span {
       display: none;
     }
     .vz-count::after {
       content: counter(vz-n);
+    }
+
+    /* Work deck: each card sinks back while the next one covers it. */
+    .vz-stack {
+      view-timeline: --work block;
+    }
+    .vz-stack-card:not(:last-child) > div {
+      animation: vz-sink linear both;
+      animation-timeline: --work;
+      animation-range: contain calc((var(--i) - 0.25) * 100% / var(--n)) contain calc((var(--i) + 0.75) * 100% / var(--n));
     }
 
     /* Process line draws itself. */
@@ -931,7 +941,7 @@ html[lang='ar'] .vz-manifesto-text {
     @media (min-width: 768px) {
       /* Hero: pinned, the copy scales up and fades as you scroll on. */
       .vz-hero {
-        height: 175svh;
+        height: 150svh;
         view-timeline: --hero block;
       }
       .vz-hero .vz-stage {
@@ -1013,6 +1023,12 @@ html[lang='ar'] .vz-manifesto-text {
     --vz-n: var(--to);
   }
 }
+@keyframes vz-sink {
+  to {
+    transform: scale(0.92);
+    filter: brightness(0.55);
+  }
+}
 @keyframes vz-grow-y {
   from {
     transform: scaleY(0);
@@ -1024,7 +1040,7 @@ html[lang='ar'] .vz-manifesto-text {
   }
 }
 @keyframes vz-hero-out {
-  35% {
+  55% {
     opacity: 1;
   }
   to {

@@ -41,7 +41,6 @@
     "menu": "Account menu",
     "projects": "My projects",
     "dashboard": "Team dashboard",
-    "logout": "Log out",
-    "welcome": "Welcome, {name}"
+    "logout": "Log out"
   }
 }

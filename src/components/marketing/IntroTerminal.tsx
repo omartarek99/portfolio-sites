@@ -12,7 +12,7 @@ const COMMANDS: { id: string; command: string; typed: boolean }[] = [
 ]
 
 /**
- * Home-page introduction: the Terminal demo's typing terminal (reused as is),
+ * Introduction on the Services page: the Terminal demo's typing terminal (reused as is),
  * in Vizo's colours via `.vz-terminal` (globals.css).
  */
 export async function IntroTerminal() {

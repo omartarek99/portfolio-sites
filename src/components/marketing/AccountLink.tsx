@@ -1,4 +1,4 @@
-import { FolderKanban, LayoutDashboard, LogOut } from 'lucide-react'
+import { FolderKanban, LayoutDashboard, LogOut, User } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cache, Suspense } from 'react'
 import { logout } from '@/lib/portal/actions'
@@ -121,38 +121,29 @@ export function AccountLink({ variant = 'bar' }: { variant?: 'bar' | 'mobile' | 
   )
 }
 
-/** "Welcome, name" at the top of the home page for a signed-in visitor. */
-export function Welcome() {
+/** The signed-in visitor's profile icon at the top of the home page: one click opens My projects (the team dashboard for staff). */
+export function ProfileIcon() {
   return (
     <Suspense fallback={null}>
-      <WelcomeLine />
+      <ProfileLink />
     </Suspense>
   )
 }
 
-async function WelcomeLine() {
+async function ProfileLink() {
   const [t, locale, user] = await Promise.all([getTranslations('nav'), getLocale(), sessionUser()])
   if (!user) return null
-  const staff = isStaff(user)
+  const label = isStaff(user) ? t('account.dashboard') : t('account.projects')
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-8">
-      <div className="border-fg/10 bg-fg/[0.03] flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-4">
-        <p className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] font-semibold text-white"
-          >
-            {user.name.slice(0, 1).toUpperCase()}
-          </span>
-          <span className="text-lg font-medium md:text-xl">{t('account.welcome', { name: user.name })}</span>
-        </p>
-        <a
-          href={localePath(locale, staff ? '/dashboard' : '/portal')}
-          className="text-fg/70 hover:text-fg text-sm underline underline-offset-4"
-        >
-          {staff ? t('account.dashboard') : t('account.projects')}
-        </a>
-      </div>
+    <div className="mx-auto flex max-w-6xl justify-end px-5 pt-6">
+      <a
+        href={localePath(locale, isStaff(user) ? '/dashboard' : '/portal')}
+        aria-label={label}
+        title={label}
+        className="focus-visible:outline-fg grid size-11 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-white shadow-sm transition hover:scale-105 hover:shadow-md"
+      >
+        <User className="size-5" aria-hidden="true" />
+      </a>
     </div>
   )
 }

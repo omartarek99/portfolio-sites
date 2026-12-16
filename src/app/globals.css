@@ -398,7 +398,7 @@
   --vz-grain-o: 0.035;
   /* Desert video (home/Desert.tsx): same colours, brightened in light mode. */
   --vz-d-filter: brightness(1.7) saturate(1.05);
-  --vz-d-wash: transparent;
+  --vz-d-wash: linear-gradient(to top, rgb(247 248 251 / 0.7) 10%, rgb(247 248 251 / 0.45) 45%, transparent 68%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -706,7 +706,7 @@ html[lang='ar'] .vz-manifesto-text {
   min-height: 34rem;
 }
 
-/* Soft moving gradient (transform only), a vignette into the page colour, and film grain. */
+/* The desert backdrop and film grain. */
 .vz-mesh {
   position: absolute;
   inset: 0;
@@ -714,25 +714,13 @@ html[lang='ar'] .vz-manifesto-text {
 .vz-desert-video {
   filter: var(--vz-d-filter);
 }
-/* The frame dissolves into the page: soft top under the header, a long fade at the bottom and
-   gentle sides, so no edge of the video is ever visible. */
+/* Full-bleed; only the bottom dissolves into the next chapter. */
 .vz-desert {
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 .vz-desert-wash {
   background: var(--vz-d-wash);
-}
-.vz-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, var(--vz-bg) 100%);
 }
 .vz-grain {
   position: absolute;

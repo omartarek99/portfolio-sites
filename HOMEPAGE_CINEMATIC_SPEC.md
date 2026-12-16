@@ -208,7 +208,7 @@ Only the pieces that need scroll maths are client components; copy and layout st
 
 1. Confirm the **manifesto** copy (English; I will write the Arabic).
 2. Which **screenshots or visuals** to use for the Websites / Videos / Slides panels (or I use the existing project screenshots).
-3. Whether you want a **hero video loop** (needs a file from you) or the gradient mesh only (my recommendation, lighter and faster).
+3. **Decided:** lighter gradient background (CSS gradient mesh, no hero video).
 4. Any **real stats or client logos** you want shown in the proof chapter. Without them it shows only the PageSpeed scores and the existing facts.
 5. Keep or drop the **custom cursor** (desktop nicety).
 

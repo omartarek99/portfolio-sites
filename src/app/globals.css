@@ -396,9 +396,9 @@
   --vz-title-end: #000;
   --vz-mesh-o: 0.45;
   --vz-grain-o: 0.035;
-  /* Desert video (home/Desert.tsx): brightened and washed pale in light mode. */
-  --vz-d-filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.05);
-  --vz-d-wash: rgb(247 244 255 / 0.2);
+  /* Desert video (home/Desert.tsx): same colours, brightened in light mode. */
+  --vz-d-filter: brightness(1.7) saturate(1.05);
+  --vz-d-wash: transparent;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {

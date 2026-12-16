@@ -51,7 +51,7 @@ Total roughly 12-14 screens of scroll. Keep the existing glowing Lusail spotligh
 - **Recommendation:** start with native CSS `animation-timeline: view()` / `scroll()` for reveals (zero JS), fall back to a tiny IntersectionObserver where unsupported. Add Lenis only if the pinned sections feel jerky.
 - Never hijack the scroll wheel speed on touch devices.
 
-### 2.4 Custom cursor (desktop only, optional)
+### 2.4 Custom cursor (desktop only, confirmed)
 - Small dot that grows to a ring with the text "View" over work cards and "Drag" over the horizontal story.
 - Disabled on touch and when `prefers-reduced-motion`.
 
@@ -210,7 +210,7 @@ Only the pieces that need scroll maths are client components; copy and layout st
 2. Which **screenshots or visuals** to use for the Websites / Videos / Slides panels (or I use the existing project screenshots).
 3. **Decided:** lighter gradient background (CSS gradient mesh, no hero video).
 4. Any **real stats or client logos** you want shown in the proof chapter. Without them it shows only the PageSpeed scores and the existing facts.
-5. Keep or drop the **custom cursor** (desktop nicety).
+5. **Decided:** keep the custom cursor (desktop only, off on touch and reduced motion).
 
 ---
 

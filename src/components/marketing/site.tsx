@@ -59,7 +59,7 @@ export function SectionHead({
       <Heading
         className={
           display
-            ? 'vz-title from-fg to-fg/55 bg-linear-to-b bg-clip-text text-4xl text-balance text-transparent md:text-6xl'
+            ? 'vz-title from-(--vz-title-start) to-(--vz-title-end) bg-linear-to-b bg-clip-text text-4xl text-balance text-transparent md:text-6xl'
             : 'text-3xl font-semibold tracking-tight text-balance md:text-4xl'
         }
       >

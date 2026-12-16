@@ -45,11 +45,11 @@ export default async function HomePage() {
       <ProfileIcon />
       {/* Page title */}
       <div className="mx-auto flex max-w-6xl justify-center px-5 pt-20 text-center md:pt-28">
-        <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-fg to-fg/55 bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-(--vz-title-start) to-(--vz-title-end) bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
           {t('hero.title')}
         </h1>
       </div>
-      <p className="text-fg/65 mx-auto mt-6 max-w-2xl px-5 text-center text-base text-pretty md:text-lg">{t('hero.subtitle')}</p>
+      <p className="text-fg/85 mx-auto mt-6 max-w-2xl px-5 text-center text-base text-pretty md:text-lg">{t('hero.subtitle')}</p>
 
       {/* Our newest project, glowing */}
       <Wrap className="pb-0 md:pb-0">

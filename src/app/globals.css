@@ -391,6 +391,9 @@
   --vz-accent: #2e5bff;
   /* Error text: 6.1:1 on the light background (the old fixed red-500 was 3.5:1). */
   --vz-danger: #b91c1c;
+  /* Big page titles: solid black in light mode (no fade), a white-to-grey fade in dark mode. */
+  --vz-title-start: #000;
+  --vz-title-end: #000;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -398,6 +401,8 @@
     --vz-fg: #ffffff;
     --vz-accent: #ffcf3f;
     --vz-danger: #ef4444;
+    --vz-title-start: #fff;
+    --vz-title-end: rgb(255 255 255 / 0.55);
   }
 }
 :root[data-theme='dark'] {
@@ -405,6 +410,8 @@
   --vz-fg: #ffffff;
   --vz-accent: #ffcf3f;
   --vz-danger: #ef4444;
+  --vz-title-start: #fff;
+  --vz-title-end: rgb(255 255 255 / 0.55);
 }
 /* Dashboard charts: three categorical colours, checked for colour-blind separation on both backgrounds.
    Light orange and aqua sit under 3:1, so every chart value is also written out as text. */

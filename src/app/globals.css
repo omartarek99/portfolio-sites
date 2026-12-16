@@ -399,6 +399,14 @@
   /* Desert video (home/Desert.tsx): same colours, brightened in light mode. */
   --vz-d-filter: brightness(1.7) saturate(1.05);
   --vz-d-wash: linear-gradient(to top, rgb(247 248 251 / 0.7) 10%, rgb(247 248 251 / 0.45) 45%, transparent 68%);
+  /* Desert edges: light mode runs full-bleed and only fades out at the bottom (and in at the top
+     of the closing scene); dark mode fades every edge and adds a vignette. */
+  --vz-d-mask: linear-gradient(to bottom, #000 72%, transparent);
+  --vz-d-mask-close: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
+  --vz-vignette: none;
+  /* Hero and closing titles over the desert: a thin white outline. */
+  --vz-title-fx: drop-shadow(0.008em 0 0 #fff) drop-shadow(-0.008em 0 0 #fff) drop-shadow(0 0.008em 0 #fff)
+    drop-shadow(0 -0.008em 0 #fff);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -412,6 +420,10 @@
     --vz-grain-o: 0.06;
     --vz-d-filter: none;
     --vz-d-wash: transparent;
+    --vz-title-fx: none;
+    --vz-d-mask: linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    --vz-d-mask-close: var(--vz-d-mask);
+    --vz-vignette: radial-gradient(ellipse at center, transparent 55%, var(--vz-bg) 100%);
   }
 }
 :root[data-theme='dark'] {
@@ -425,6 +437,10 @@
   --vz-grain-o: 0.06;
   --vz-d-filter: none;
   --vz-d-wash: transparent;
+  --vz-title-fx: none;
+  --vz-d-mask: linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  --vz-d-mask-close: var(--vz-d-mask);
+  --vz-vignette: radial-gradient(ellipse at center, transparent 55%, var(--vz-bg) 100%);
 }
 /* Dashboard charts: three categorical colours, checked for colour-blind separation on both backgrounds.
    Light orange and aqua sit under 3:1, so every chart value is also written out as text. */
@@ -714,13 +730,27 @@ html[lang='ar'] .vz-manifesto-text {
 .vz-desert-video {
   filter: var(--vz-d-filter);
 }
-/* Full-bleed; only the bottom dissolves into the next chapter. */
+/* How the desert's edges meet the page: --vz-d-mask in the theme blocks. */
 .vz-desert {
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  -webkit-mask-image: var(--vz-d-mask);
+  mask-image: var(--vz-d-mask);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .vz-desert-wash {
   background: var(--vz-d-wash);
+}
+.vz-echo {
+  filter: var(--vz-title-fx);
+}
+#close .vz-desert {
+  -webkit-mask-image: var(--vz-d-mask-close);
+  mask-image: var(--vz-d-mask-close);
+}
+.vz-vignette {
+  position: absolute;
+  inset: 0;
+  background: var(--vz-vignette);
 }
 .vz-grain {
   position: absolute;

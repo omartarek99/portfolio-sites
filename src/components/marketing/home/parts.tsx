@@ -28,13 +28,14 @@ export function Eyebrow({ index, children, className }: { index: number; childre
   )
 }
 
-/** The purple desert behind the hero and the closing scene, with film grain. */
+/** The purple desert behind the hero and the closing scene, with film grain (and a vignette in dark mode). */
 export function Mesh() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="vz-mesh">
         <Desert />
       </div>
+      <div className="vz-vignette" />
       <div className="vz-grain" />
     </div>
   )

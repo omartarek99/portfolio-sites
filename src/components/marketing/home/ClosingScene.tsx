@@ -10,7 +10,7 @@ export async function ClosingScene({ apkUrl }: { apkUrl: string }) {
     <section id="close" data-chapter={t('home.chapters.close')} className="relative isolate overflow-hidden">
       <Mesh />
       <div className="mx-auto flex min-h-[calc(100svh-var(--vz-head))] max-w-6xl flex-col items-center justify-center px-5 py-24 text-center">
-        <h2 className={`${display} vz-reveal max-w-[12ch] text-[clamp(3.5rem,12vw,11rem)] leading-[0.92] text-balance`}>
+        <h2 className={`${display} vz-echo vz-reveal max-w-[12ch] text-[clamp(3.5rem,12vw,11rem)] leading-[0.92] text-balance`}>
           {t('home.close.title')}
         </h2>
         <p className="text-fg/80 mt-8 max-w-md text-lg text-pretty">{t('cta.subtitle')}</p>

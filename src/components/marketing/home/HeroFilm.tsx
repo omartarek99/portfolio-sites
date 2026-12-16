@@ -21,7 +21,7 @@ export async function HeroFilm() {
           <ProfileIcon />
         </div>
         <div className="vz-hero-copy flex flex-col items-center">
-          <h1 className="vz-title vz-hero-title max-w-[14ch] text-[clamp(3.5rem,min(12.5vw,17svh),11.5rem)] leading-[0.92] text-balance">
+          <h1 className="vz-title vz-hero-title vz-echo max-w-[14ch] text-[clamp(3.5rem,min(12.5vw,17svh),11.5rem)] leading-[0.92] text-balance">
             {words.map((word, i) => (
               <span key={i}>
                 <span

@@ -126,20 +126,7 @@ export async function StepsSection() {
   )
 }
 
-/** Tools the team builds with. Product names, so they are the same in both languages. */
-const TOOLKIT = [
-  'Next.js',
-  'React',
-  'TypeScript',
-  'Tailwind CSS',
-  'Three.js',
-  'Node.js',
-  'PostgreSQL',
-  'Vercel',
-  'Figma',
-]
-
-/** The About page: who the team is, what it makes, how it works and its tools. The heading uses the page-title font. */
+/** The About page: who the team is, what it makes, and how it works. The heading uses the page-title font. */
 export async function AboutSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
   const crafts = ['web', 'video', 'decks'] as const
@@ -208,19 +195,6 @@ export async function AboutSection() {
               <span className="text-fg/50 font-mono text-lg">0{i + 1}</span>
               <h3 className="mt-6 text-xl font-semibold tracking-tight">{t(`about.how.items.${key}.title`)}</h3>
               <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-24" aria-labelledby="about-tools">
-        <h2 id="about-tools" className={pill}>
-          {t('about.tools')}
-        </h2>
-        <ul className="mt-6 flex flex-wrap gap-2" dir="ltr">
-          {TOOLKIT.map((tool) => (
-            <li key={tool} className="border-fg/15 text-fg/80 rounded-full border px-4 py-1.5 text-sm">
-              {tool}
             </li>
           ))}
         </ul>

@@ -261,7 +261,7 @@
   "pricing": {
     "title": "Simple, one-time pricing",
     "subtitle": "Building and previewing are free. You pay once, per product, when you publish or export. No monthly or yearly plans.",
-    "once": "one-time payment",
+    "from": "Starts at",
     "cur": "QAR",
     "pay": "Pay with PayPal",
     "soon": "Payments open soon",

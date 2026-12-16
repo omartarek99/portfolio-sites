@@ -25,11 +25,11 @@ export async function PricingSection() {
           {PRODUCTS.map(({ key, price }) => (
             <li key={key} className="border-fg/10 bg-fg/[0.03] flex flex-col rounded-3xl border p-7">
               <h2 className="text-xl font-semibold">{t(`items.${key}.name`)}</h2>
-              <p className="mt-5 flex items-baseline gap-2">
+              <p className="text-fg/70 mt-5 text-sm">{t('from')}</p>
+              <p className="mt-1 flex items-baseline gap-2">
                 <span className="text-vz-accent text-sm font-medium">{t('cur')}</span>
                 <span className="text-5xl font-semibold tracking-tight tabular-nums">{price}</span>
               </p>
-              <p className="text-fg/60 mt-1 text-sm">{t('once')}</p>
               <ul className="mt-6 flex-1 space-y-3 text-sm">
                 {(t.raw(`items.${key}.features`) as string[]).map((feature) => (
                   <li key={feature} className="flex items-start gap-3">

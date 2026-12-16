@@ -714,6 +714,18 @@ html[lang='ar'] .vz-manifesto-text {
 .vz-desert-video {
   filter: var(--vz-d-filter);
 }
+/* The frame dissolves into the page: soft top under the header, a long fade at the bottom and
+   gentle sides, so no edge of the video is ever visible. */
+.vz-desert {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, rgb(0 0 0 / 0.55) 78%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
 .vz-desert-wash {
   background: var(--vz-d-wash);
 }

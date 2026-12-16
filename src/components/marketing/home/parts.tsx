@@ -36,8 +36,6 @@ export function Mesh() {
         <Desert />
       </div>
       <div className="vz-vignette" />
-      {/* Melts the scene into the page so the next chapter has no hard edge. */}
-      <div className="from-vz-bg absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t to-transparent" />
       <div className="vz-grain" />
     </div>
   )

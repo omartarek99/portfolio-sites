@@ -31,8 +31,8 @@
       "button": "Request your project",
       "title": "Request: {service}",
       "close": "Close",
-      "guest": "Log in first and your request goes straight to your projects, where you can follow it and message us.",
-      "loginTitle": "Log in to request"
+      "guest": "No account needed. To keep the request in your projects and follow it,",
+      "login": "log in first"
     },
     "file": "File {n}"
   },
@@ -243,7 +243,7 @@
     "name": "Your name",
     "contact": "Email or WhatsApp number",
     "details": "What do you need?",
-    "submit": "Send request",
+    "submit": "Send by website",
     "sending": "Sending…",
     "sent": "Thank you. We got your request and will reply soon.",
     "errors": {
@@ -252,7 +252,10 @@
     },
     "account": "To message us and follow your project's milestones, use the client portal:",
     "register": "Create an account",
-    "login": "Log in"
+    "login": "Log in",
+    "whatsapp": "Send by WhatsApp",
+    "whatsappHello": "Hello {app}, I'd like to request a project.",
+    "topic": "Service"
   },
   "pricing": {
     "title": "Simple, one-time pricing",

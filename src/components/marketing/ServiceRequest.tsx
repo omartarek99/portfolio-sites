@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
-import { AuthForm } from '@/components/portal/AuthForm'
-import { login } from '@/lib/portal/actions'
+import { LeadForm, type LeadLabels } from '@/components/portal/LeadForm'
 import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
 import type { SERVICES } from '@/lib/portal/request'
 import { sessionUser } from './AccountLink'
@@ -12,8 +11,9 @@ type Service = (typeof SERVICES)[number]
 
 /**
  * The "Request your project" button under a service in Recent work. A signed-in customer gets the
- * project request (it appears in their projects and the team's Requests); a visitor is asked to
- * log in first, in the same window, and comes back to Services afterwards.
+ * project request (it appears in their projects and the team's Requests). A visitor sends it without
+ * an account (it reaches the team's Requests as an enquiry), or logs in first to keep it in their projects.
+ * Both forms can also send the request as a WhatsApp message.
  */
 export function ServiceRequest({ service }: { service: Service }) {
   return (
@@ -51,14 +51,16 @@ async function Dialog({ service, signedIn, email }: { service: Service; signedIn
         />
       ) : (
         <>
-          <h3 className="text-lg font-semibold">{t('work.request.loginTitle')}</h3>
-          <p className="text-fg/65 mt-1 mb-5 text-sm">{t('work.request.guest')}</p>
-          <AuthForm
-            mode="login"
-            action={login}
-            alt={localePath(locale, '/register?next=services')}
-            next="services"
-          />
+          <p className="text-fg/65 mb-4 text-sm">
+            {t('work.request.guest')}{' '}
+            <a
+              href={localePath(locale, '/login?next=services')}
+              className="text-fg inline-block py-1 underline underline-offset-4"
+            >
+              {t('work.request.login')}
+            </a>
+          </p>
+          <LeadForm labels={t.raw('lead') as LeadLabels} topic={name} />
         </>
       )}
     </RequestDialog>

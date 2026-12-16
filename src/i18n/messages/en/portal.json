@@ -114,7 +114,7 @@
     "form": {
       "title": "Request a project",
       "name": "Project name",
-      "submit": "Send request",
+      "submit": "Send by website",
       "sending": "Sending…",
       "errors": {
         "invalid": "Fill in the project name and try again.",
@@ -123,7 +123,9 @@
       },
       "phone": "Phone / WhatsApp",
       "phoneHint": "+974 5555 1234",
-      "email": "Email"
+      "email": "Email",
+      "whatsapp": "Send by WhatsApp",
+      "whatsappHello": "Hello {app}, I'd like to request a project."
     }
   },
   "failed": {

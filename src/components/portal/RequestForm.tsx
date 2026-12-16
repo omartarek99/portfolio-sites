@@ -1,12 +1,13 @@
 'use client'
 
 import { upload } from '@vercel/blob/client'
-import { useActionState, useState, useTransition, type FormEvent } from 'react'
+import { useActionState, useRef, useState, useTransition, type FormEvent } from 'react'
 import { btn } from '@/components/marketing/site'
 import { requestProject, type RequestState } from '@/lib/portal/actions'
 import { SERVICES } from '@/lib/portal/request'
 import { UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, UPLOAD_MAX_FILES } from '@/lib/uploads'
 import { field } from './ui'
+import { sendOnWhatsApp } from './whatsappSend'
 
 /** The questions about the work itself (`marketing.enquiry.form`). */
 export type BriefLabels = {
@@ -32,11 +33,16 @@ export type RequestLabels = {
   phoneHint: string
   email: string
   submit: string
+  whatsapp: string
+  whatsappHello: string
   sending: string
   errors: { invalid: string; limit: string; contact: string }
 }
 
-/** A client's "request a project" form. */
+/**
+ * The "request a project" form for a logged-in customer: sent through the website it becomes a project in their
+ * account; "Send by WhatsApp" opens a chat with the same details instead (files are then shared in the chat).
+ */
 export function RequestForm({
   labels,
   brief,
@@ -55,6 +61,22 @@ export function RequestForm({
 }) {
   const [problem, setProblem] = useState('')
   const [sending, start] = useTransition()
+  const form = useRef<HTMLFormElement>(null)
+  const whatsapp = () => {
+    const data = new FormData(form.current ?? undefined)
+    const value = (key: string) => String(data.get(key) ?? '')
+    const pick = (list: string[], key: string) => list[Number(value(key))] ?? ''
+    const chosen = value('service') as (typeof SERVICES)[number]
+    sendOnWhatsApp(form.current, labels.whatsappHello, [
+      [brief.service, brief.services[chosen] ?? ''],
+      [labels.name, value('name')],
+      [labels.phone, value('phone')],
+      [labels.email, value('email')],
+      [brief.budget, pick(brief.budgets, 'budget')],
+      [brief.deadline, pick(brief.deadlines, 'deadline')],
+      [brief.details, value('details')],
+    ])
+  }
   const [state, send] = useActionState(async (previous: RequestState, data: FormData) => {
     const files = data.getAll('files').filter((f): f is File => f instanceof File && f.size > 0)
     data.delete('files')
@@ -89,6 +111,7 @@ export function RequestForm({
 
   return (
     <form
+      ref={form}
       onSubmit={submit}
       className={service ? 'space-y-3' : 'border-fg/10 space-y-3 self-start rounded-2xl border p-5'}
     >
@@ -173,9 +196,14 @@ export function RequestForm({
           {error}
         </p>
       )}
-      <button disabled={sending} className={`${btn.primary} w-full disabled:opacity-60`}>
-        {sending ? labels.sending : labels.submit}
-      </button>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <button disabled={sending} className={`${btn.primary} w-full disabled:opacity-60`}>
+          {sending ? labels.sending : labels.submit}
+        </button>
+        <button type="button" onClick={whatsapp} className={`${btn.ghost} w-full`}>
+          {labels.whatsapp}
+        </button>
+      </div>
     </form>
   )
 }

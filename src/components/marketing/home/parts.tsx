@@ -1,3 +1,4 @@
+import { Desert } from './Desert'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -27,16 +28,16 @@ export function Eyebrow({ index, children, className }: { index: number; childre
   )
 }
 
-/** Soft moving gradient behind the hero and the closing scene, with film grain and a vignette. */
+/** The purple desert behind the hero and the closing scene, with film grain and a vignette. */
 export function Mesh() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="vz-mesh">
-        <span />
-        <span />
-        <span />
+        <Desert />
       </div>
       <div className="vz-vignette" />
+      {/* Melts the scene into the page so the next chapter has no hard edge. */}
+      <div className="from-vz-bg absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t to-transparent" />
       <div className="vz-grain" />
     </div>
   )

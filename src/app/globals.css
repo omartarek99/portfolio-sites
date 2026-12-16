@@ -396,6 +396,9 @@
   --vz-title-end: #000;
   --vz-mesh-o: 0.45;
   --vz-grain-o: 0.035;
+  /* Desert video (home/Desert.tsx): brightened and washed pale in light mode. */
+  --vz-d-filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.05);
+  --vz-d-wash: rgb(247 244 255 / 0.2);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -407,6 +410,8 @@
     --vz-title-end: rgb(255 255 255 / 0.55);
     --vz-mesh-o: 0.7;
     --vz-grain-o: 0.06;
+    --vz-d-filter: none;
+    --vz-d-wash: transparent;
   }
 }
 :root[data-theme='dark'] {
@@ -418,6 +423,8 @@
   --vz-title-end: rgb(255 255 255 / 0.55);
   --vz-mesh-o: 0.7;
   --vz-grain-o: 0.06;
+  --vz-d-filter: none;
+  --vz-d-wash: transparent;
 }
 /* Dashboard charts: three categorical colours, checked for colour-blind separation on both backgrounds.
    Light orange and aqua sit under 3:1, so every chart value is also written out as text. */
@@ -704,38 +711,11 @@ html[lang='ar'] .vz-manifesto-text {
   position: absolute;
   inset: 0;
 }
-.vz-mesh span {
-  position: absolute;
-  width: 62vmax;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--c), transparent);
-  opacity: var(--vz-mesh-o);
-  animation: vz-drift 18s ease-in-out infinite alternate;
+.vz-desert-video {
+  filter: var(--vz-d-filter);
 }
-.vz-mesh span:nth-child(1) {
-  --c: rgb(46 91 255 / 0.55);
-  top: -28%;
-  left: -14%;
-}
-.vz-mesh span:nth-child(2) {
-  --c: rgb(139 92 246 / 0.5);
-  bottom: -34%;
-  right: -16%;
-  animation-duration: 23s;
-  animation-direction: alternate-reverse;
-}
-.vz-mesh span:nth-child(3) {
-  --c: rgb(34 211 238 / 0.32);
-  top: 30%;
-  left: 38%;
-  width: 40vmax;
-  animation-duration: 27s;
-}
-@keyframes vz-drift {
-  to {
-    transform: translate3d(9%, 7%, 0) scale(1.15);
-  }
+.vz-desert-wash {
+  background: var(--vz-d-wash);
 }
 .vz-vignette {
   position: absolute;
@@ -848,8 +828,8 @@ html[lang='ar'] .vz-manifesto-text {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vz-mesh span {
-    animation: none;
+  .vz-desert-video {
+    display: none;
   }
 }
 
@@ -1050,7 +1030,7 @@ html[lang='ar'] .vz-manifesto-text {
 }
 @keyframes vz-mesh-out {
   to {
-    transform: translateY(-12%) scale(1.1);
+    transform: translateY(-4%) scale(1.12);
   }
 }
 @keyframes vz-track {

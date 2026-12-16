@@ -1,4 +1,3 @@
-import { Clapperboard, CodeXml, Gauge, Languages, LifeBuoy, ListChecks, Presentation } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { dirOf, type Locale } from '@/schemas/fields'
 import { categoryFonts } from './category-fonts'
@@ -143,69 +142,79 @@ const TOOLKIT = [
 /** The About page: who the team is, what it makes, how it works and its tools. The heading uses the page-title font. */
 export async function AboutSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
-  const services = [
-    { key: 'web', Icon: CodeXml },
-    { key: 'video', Icon: Clapperboard },
-    { key: 'decks', Icon: Presentation },
-  ] as const
-  const values = [
-    { key: 'bilingual', Icon: Languages },
-    { key: 'fast', Icon: Gauge },
-    { key: 'clear', Icon: ListChecks },
-    { key: 'support', Icon: LifeBuoy },
-  ] as const
-  const card = 'border-fg/10 bg-fg/[0.03] rounded-2xl border p-6'
-  const icon = 'bg-vz-accent/10 text-vz-accent grid size-11 place-items-center rounded-xl'
+  const crafts = ['web', 'video', 'decks'] as const
+  const stats = ['languages', 'crafts', 'speed'] as const
+  const values = ['bilingual', 'fast', 'clear', 'support'] as const
+  const pill =
+    'border-fg/15 bg-fg/[0.04] inline-flex items-center rounded-full border px-6 py-3 text-sm tracking-wide uppercase'
+  const card = 'rounded-[2rem] border p-7 md:p-8'
+  const plain = 'border-fg/10 bg-fg/[0.04]'
   return (
     <Wrap id="about">
-      <div className="border-fg/10 bg-fg/[0.03] rounded-3xl border p-8 md:p-12">
-        <p className="text-vz-accent text-sm font-semibold tracking-[0.14em] uppercase">
-          {t('about.eyebrow')}
-        </p>
-        <h1 className="vz-title mt-3 text-4xl md:text-5xl">{t('about.title')}</h1>
-        <OmarBio text={t('about.body1')} />
-        <OmarBio text={t('about.body2')} className="mt-3" />
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Left: who we are, then three facts */}
+        <div className="flex flex-col">
+          <p className={`${pill} self-start`}>{t('about.eyebrow')}</p>
+          <h1 className="vz-title mt-8 text-4xl md:text-6xl">{t('about.title')}</h1>
+          <OmarBio text={t('about.body1')} className="text-fg/75 mt-5 max-w-xl" />
+          <OmarBio text={t('about.body2')} className="text-fg/75 mt-3 max-w-xl" />
+          <dl className="mt-12 space-y-8 lg:mt-auto lg:pt-16">
+            {stats.map((key) => (
+              <div key={key}>
+                <dt className="vz-title text-5xl md:text-6xl">{t(`about.stats.${key}.value`)}</dt>
+                <dd className="text-fg/70 mt-2 max-w-xs text-sm">{t(`about.stats.${key}.label`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Right: what we do, as three numbered cards (the middle one stands out) */}
+        <div>
+          <p className={pill}>{t('about.what.title')}</p>
+          <ul className="mt-6 space-y-4">
+            {crafts.map((key, i) => {
+              const lead = i === 1
+              return (
+                <li
+                  key={key}
+                  className={`${card} vz-card-font ${lead ? 'bg-fg text-vz-bg border-transparent' : plain}`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/50'}`}>0{i + 1}</span>
+                    <span
+                      className={`rounded-full px-4 py-2 text-sm ${lead ? 'bg-vz-bg text-fg' : 'bg-fg text-vz-bg'}`}
+                    >
+                      {t(`about.what.items.${key}.tag`)}
+                    </span>
+                  </div>
+                  <h2 className="mt-8 text-3xl font-medium">{t(`about.what.items.${key}.title`)}</h2>
+                  <p className={`mt-3 text-base leading-relaxed ${lead ? 'text-vz-bg/75' : 'text-fg/70'}`}>
+                    {t(`about.what.items.${key}.body`)}
+                  </p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
 
-      <section className="mt-20" aria-labelledby="about-what">
-        <h2 id="about-what" className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t('about.what.title')}
-        </h2>
-        <p className="text-fg/65 mt-2">{t('about.what.subtitle')}</p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {services.map(({ key, Icon }) => (
-            <li key={key} className={card}>
-              <span className={icon}>
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-lg font-medium">{t(`about.what.items.${key}.title`)}</h3>
-              <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.what.items.${key}.body`)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-20" aria-labelledby="about-how">
-        <h2 id="about-how" className="text-2xl font-semibold tracking-tight md:text-3xl">
+      <section className="mt-24" aria-labelledby="about-how">
+        <h2 id="about-how" className={pill}>
           {t('about.how.title')}
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {values.map(({ key, Icon }) => (
-            <li key={key} className={`${card} flex gap-4`}>
-              <span className={`${icon} shrink-0`}>
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <span>
-                <h3 className="font-medium">{t(`about.how.items.${key}.title`)}</h3>
-                <p className="text-fg/70 mt-1 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
-              </span>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          {values.map((key, i) => (
+            <li key={key} className={`${card} ${plain}`}>
+              <span className="text-fg/50 font-mono text-lg">0{i + 1}</span>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">{t(`about.how.items.${key}.title`)}</h3>
+              <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-20" aria-labelledby="about-tools">
-        <h2 id="about-tools" className="text-2xl font-semibold tracking-tight md:text-3xl">
+      <section className="mt-24" aria-labelledby="about-tools">
+        <h2 id="about-tools" className={pill}>
           {t('about.tools')}
         </h2>
         <ul className="mt-6 flex flex-wrap gap-2" dir="ltr">
@@ -217,7 +226,7 @@ export async function AboutSection() {
         </ul>
       </section>
 
-      <div className="border-fg/10 mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
+      <div className="border-fg/10 mt-24 flex flex-col items-start justify-between gap-6 rounded-[2rem] border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
           <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>

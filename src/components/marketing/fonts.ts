@@ -1,4 +1,4 @@
-import { Almarai, Anton, Noto_Sans_Arabic, PT_Sans, Poppins } from 'next/font/google'
+import { Almarai, Anton, Noto_Sans_Arabic, PT_Sans, Poppins, Urbanist } from 'next/font/google'
 
 // Fonts (see globals.css .vz): Poppins headings and UI, PT Sans paragraphs, Anton page titles,
 // Noto Sans Arabic for Arabic text and Almarai for Arabic titles and headings.
@@ -30,5 +30,12 @@ const almarai = Almarai({
   display: 'swap',
   preload: false,
 })
+// Urbanist: the rounded, tight geometric face of the About page's right-hand cards.
+const urbanist = Urbanist({
+  weight: ['300', '400', '500', '600'],
+  subsets: ['latin'],
+  variable: '--font-vz-card',
+  display: 'swap',
+})
 /** The font variables of every Vizo page: the public site and the team dashboard. */
-export const FONTS = [poppins, ptSans, anton, notoArabic, almarai].map((font) => font.variable).join(' ')
+export const FONTS = [poppins, ptSans, anton, notoArabic, almarai, urbanist].map((font) => font.variable).join(' ')

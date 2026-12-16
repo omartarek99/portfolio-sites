@@ -65,15 +65,18 @@
       "items": {
         "web": {
           "title": "Web development",
-          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily."
+          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily.",
+          "tag": "Websites"
         },
         "video": {
           "title": "Explainer videos",
-          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute."
+          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute.",
+          "tag": "Videos"
         },
         "decks": {
           "title": "Presentations",
-          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share."
+          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share.",
+          "tag": "Slides"
         }
       }
     },
@@ -103,6 +106,20 @@
       "title": "Let's build something together",
       "body": "Tell us about your project and we'll reply with ideas and a quote.",
       "button": "Request a project"
+    },
+    "stats": {
+      "languages": {
+        "value": "2",
+        "label": "Languages, English and Arabic, from day one"
+      },
+      "crafts": {
+        "value": "3",
+        "label": "Crafts in one team: websites, videos and presentations"
+      },
+      "speed": {
+        "value": "100",
+        "label": "PageSpeed score in all four categories"
+      }
     }
   },
   "cta": {

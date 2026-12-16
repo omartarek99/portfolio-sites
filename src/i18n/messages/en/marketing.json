@@ -123,7 +123,6 @@
   },
   "cta": {
     "android": "Download for Android",
-    "title": "Have a project in mind?",
     "subtitle": "Tell us what you need and we'll reply with ideas and a quote. No account needed.",
     "request": "Request a project"
   },
@@ -140,8 +139,6 @@
       "title": "Featured projects",
       "visit": "Visit",
       "new": "New project",
-      "spotlight": "Our newest project",
-      "explore": "Explore the site",
       "lusail": {
         "name": "Lusail Marina Twin Towers",
         "body": "A 3D tour of the twin towers in Lusail, Qatar. Scroll from the street through the lobby doors and walk the furnished rooms at eye level, open any floor plan, orbit the towers and search every room in both towers, then finish with the project details and a photo gallery. In English and Arabic."
@@ -322,5 +319,40 @@
       }
     },
     "cta": "Request a project"
+  },
+  "home": {
+    "scroll": "Scroll",
+    "chapters": {
+      "intro": "Intro",
+      "manifesto": "Who we are",
+      "crafts": "What we make",
+      "proof": "Proof",
+      "work": "Work",
+      "process": "Process",
+      "pricing": "Pricing",
+      "close": "Start"
+    },
+    "manifesto": "We are {app}, a team of developers and designers in Doha. We build *websites*, *videos* and *presentations* that speak English and Arabic, and look like your brand from day one.",
+    "crafts": {
+      "eyebrow": "What we make"
+    },
+    "work": {
+      "eyebrow": "Selected work",
+      "title": "Live sites we built",
+      "subtitle": "Every card opens the real website."
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "cta": "See pricing"
+    },
+    "close": {
+      "title": "Let's build yours",
+      "top": "Back to top"
+    },
+    "cursor": {
+      "view": "View",
+      "drag": "Scroll"
+    },
+    "nav": "Chapters"
   }
 }

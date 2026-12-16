@@ -7,7 +7,7 @@ import { SectionHead, Wrap } from './site'
  * Google PageSpeed Insights result for this site (desktop, Lighthouse), run on 14 Dec 2026.
  * Update the scores and link after re-running the test.
  */
-const REPORT = {
+export const REPORT = {
   url: 'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/y4y91iyotw6dqbzourvb69?form_factor=desktop',
   scores: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
 }

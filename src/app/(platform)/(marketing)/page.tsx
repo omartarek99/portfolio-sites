@@ -1,10 +1,18 @@
-import { ArrowRight, Smartphone } from 'lucide-react'
 import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { ProfileIcon } from '@/components/marketing/AccountLink'
-import { NewProjectSpotlight } from '@/components/marketing/NewProjectSpotlight'
+import { CinemaCursor } from '@/components/marketing/home/CinemaCursor'
+import { ClosingScene } from '@/components/marketing/home/ClosingScene'
+import { CraftsStory } from '@/components/marketing/home/CraftsStory'
+import { HeroFilm } from '@/components/marketing/home/HeroFilm'
+import { Manifesto } from '@/components/marketing/home/Manifesto'
+import { CHAPTERS } from '@/components/marketing/home/parts'
+import { PricingTeaser } from '@/components/marketing/home/PricingTeaser'
+import { ProcessLine } from '@/components/marketing/home/ProcessLine'
+import { ProofStrip } from '@/components/marketing/home/ProofStrip'
+import { ScrollRail } from '@/components/marketing/home/ScrollRail'
+import { WorkStack } from '@/components/marketing/home/WorkStack'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
-import { btn, localePath, WHATSAPP, Wrap } from '@/components/marketing/site'
+import { WHATSAPP } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
@@ -21,7 +29,7 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 }
 
 export default async function HomePage() {
-  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  const t = await getTranslations('marketing')
   // What search engines may show about the business. Only facts the page already shows publicly.
   const businessData = {
     '@context': 'https://schema.org',
@@ -35,53 +43,23 @@ export default async function HomePage() {
   }
 
   return (
-    <>
+    <div className="vz-home">
       {/* "<" is escaped so no text in the data can close the script tag */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(businessData) }}
       />
-      {/* Signed in: a profile icon that opens My projects */}
-      <ProfileIcon />
-      {/* Page title */}
-      <div className="mx-auto flex max-w-6xl justify-center px-5 pt-20 text-center md:pt-28">
-        <h1 className="vz-title vz-hero-title max-w-5xl bg-linear-to-b from-(--vz-title-start) to-(--vz-title-end) bg-clip-text text-5xl text-balance text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
-          {t('hero.title')}
-        </h1>
-      </div>
-      <p className="text-fg/85 mx-auto mt-6 max-w-2xl px-5 text-center text-base text-pretty md:text-lg">{t('hero.subtitle')}</p>
-
-      {/* Our newest project, glowing */}
-      <Wrap className="pb-0 md:pb-0">
-        <NewProjectSpotlight />
-      </Wrap>
-
-      {/* Project call to action */}
-      <Wrap>
-        <div className="relative overflow-hidden rounded-3xl border border-fg/10 px-6 py-16 text-center md:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 -bottom-32 h-64 rounded-[100%] bg-[radial-gradient(closest-side,rgb(46_91_255/0.5),transparent)] blur-2xl"
-          />
-          <h2 className="relative text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t('cta.title')}</h2>
-          <p className="relative mx-auto mt-4 max-w-md text-fg/60">{t('cta.subtitle')}</p>
-          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            {/* To the services: pick one, see its examples, then request it. */}
-            <a href={localePath(locale, '/services#work')} className={btn.primary}>
-              {t('cta.request')}
-              <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-            </a>
-          </div>
-          <a
-            href={APK_URL}
-            download
-            className="text-fg/65 hover:text-fg relative mt-6 inline-flex items-center gap-2 py-2 text-sm underline underline-offset-4"
-          >
-            <Smartphone className="size-4" aria-hidden="true" />
-            {t('cta.android')}
-          </a>
-        </div>
-      </Wrap>
-    </>
+      {/* A long, cinematic page in eight chapters (src/components/marketing/home). */}
+      <HeroFilm />
+      <Manifesto />
+      <CraftsStory />
+      <ProofStrip />
+      <WorkStack />
+      <ProcessLine />
+      <PricingTeaser />
+      <ClosingScene apkUrl={APK_URL} />
+      <ScrollRail label={t('home.nav')} chapters={CHAPTERS.map((id) => ({ id, label: t(`home.chapters.${id}`) }))} />
+      <CinemaCursor />
+    </div>
   )
 }

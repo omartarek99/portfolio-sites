@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { btn, localePath, SectionHead, Wrap } from './site'
 
 /** One-time prices in Qatari riyals. Each is paid once per product: no monthly or yearly plans. */
-const PRODUCTS = [
+export const PRODUCTS = [
   { key: 'presentation', price: 100 },
   { key: 'video', price: 200 },
   { key: 'website', price: 500 },

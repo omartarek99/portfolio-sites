@@ -394,6 +394,8 @@
   /* Big page titles: solid black in light mode (no fade), a white-to-grey fade in dark mode. */
   --vz-title-start: #000;
   --vz-title-end: #000;
+  --vz-mesh-o: 0.45;
+  --vz-grain-o: 0.035;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -403,6 +405,8 @@
     --vz-danger: #ef4444;
     --vz-title-start: #fff;
     --vz-title-end: rgb(255 255 255 / 0.55);
+    --vz-mesh-o: 0.7;
+    --vz-grain-o: 0.06;
   }
 }
 :root[data-theme='dark'] {
@@ -412,6 +416,8 @@
   --vz-danger: #ef4444;
   --vz-title-start: #fff;
   --vz-title-end: rgb(255 255 255 / 0.55);
+  --vz-mesh-o: 0.7;
+  --vz-grain-o: 0.06;
 }
 /* Dashboard charts: three categorical colours, checked for colour-blind separation on both backgrounds.
    Light orange and aqua sit under 3:1, so every chart value is also written out as text. */
@@ -658,4 +664,386 @@ html[lang='ar'] .vz-hero-title {
 html[lang='ar'] .vz-card-font {
   font-family: var(--font-vz-ar), sans-serif;
   letter-spacing: normal;
+}
+
+/* ───────────── Home page: a long, cinematic scroll (src/components/marketing/home) ───────────── */
+.vz {
+  --vz-head: 5rem;
+}
+@media (min-width: 768px) {
+  .vz {
+    --vz-head: 6rem;
+  }
+}
+/* The hero has its own entrance, so the page fade is skipped here (it would also shift fixed parts). */
+.vz #main:has(> .vz-home) {
+  animation: none;
+}
+/* Clips sideways overflow (slanted type, slide-ins) without breaking the sticky scenes. */
+.vz-home {
+  overflow-x: clip;
+}
+/* Arabic display type is taller and wider: a smaller size keeps the same weight on screen. */
+html[lang='ar'] .vz-hero .vz-hero-title {
+  font-size: clamp(2.75rem, min(8vw, 11svh), 7.5rem);
+  line-height: 1.3;
+}
+html[lang='ar'] .vz-manifesto-text {
+  font-size: clamp(1.9rem, min(4.4vw, 6.2svh), 4rem);
+  line-height: 1.4;
+}
+/* One screen under the sticky header. */
+.vz-stage {
+  position: relative;
+  height: calc(100svh - var(--vz-head));
+  min-height: 34rem;
+}
+
+/* Soft moving gradient (transform only), a vignette into the page colour, and film grain. */
+.vz-mesh {
+  position: absolute;
+  inset: 0;
+}
+.vz-mesh span {
+  position: absolute;
+  width: 62vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: var(--vz-mesh-o);
+  animation: vz-drift 18s ease-in-out infinite alternate;
+}
+.vz-mesh span:nth-child(1) {
+  --c: rgb(46 91 255 / 0.55);
+  top: -28%;
+  left: -14%;
+}
+.vz-mesh span:nth-child(2) {
+  --c: rgb(139 92 246 / 0.5);
+  bottom: -34%;
+  right: -16%;
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+.vz-mesh span:nth-child(3) {
+  --c: rgb(34 211 238 / 0.32);
+  top: 30%;
+  left: 38%;
+  width: 40vmax;
+  animation-duration: 27s;
+}
+@keyframes vz-drift {
+  to {
+    transform: translate3d(9%, 7%, 0) scale(1.15);
+  }
+}
+.vz-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, var(--vz-bg) 100%);
+}
+.vz-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--vz-grain-o);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Outlined numerals behind the chapters. */
+.vz-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--vz-fg) 22%, transparent);
+}
+
+/* Stacked work cards: each sticks a little lower than the last, so the edges peek like a deck. */
+.vz-stack-card {
+  position: sticky;
+  top: calc(var(--vz-head) + 1.25rem + var(--i) * 0.7rem);
+  height: min(calc(100svh - var(--vz-head) - 5rem), 46rem);
+  margin-bottom: 10svh;
+}
+.vz-stack-card:last-child {
+  margin-bottom: 0;
+}
+.vz-stack-card > div {
+  height: 100%;
+}
+
+/* The trailing cursor ring (CinemaCursor). */
+.vz-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.vz-cursor[data-visible='true'] {
+  opacity: 1;
+}
+.vz-cursor > span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  translate: -50% -50%;
+  border: 1.5px solid color-mix(in oklab, var(--vz-fg) 55%, transparent);
+  border-radius: 999px;
+  font-size: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s,
+    border-color 0.35s,
+    font-size 0.2s;
+}
+.vz-cursor[data-active='true'] > span {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-color: transparent;
+  background: var(--vz-fg);
+  color: var(--vz-bg);
+  font-size: 0.8rem;
+}
+
+/* Default (no scroll-driven animation, or reduced motion): plain stacked sections. */
+.vz-manifesto .vz-pin {
+  min-height: calc(100svh - var(--vz-head));
+}
+.vz-crafts-track {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero words settle into place on load. Transform only: the title paints at once. */
+  .vz-word {
+    animation: vz-word-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+  .vz-rise {
+    animation: vz-rise 0.9s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .vz-bob {
+    animation: vz-bob 1.8s ease-in-out infinite;
+  }
+}
+@keyframes vz-word-in {
+  from {
+    transform: translateY(0.3em);
+  }
+}
+@keyframes vz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes vz-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vz-mesh span {
+    animation: none;
+  }
+}
+
+/* Scroll-driven scenes, only where the browser supports them and motion is welcome. */
+@property --vz-n {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reveal on entry. */
+    .vz-reveal {
+      animation: vz-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .vz-reveal-side {
+      animation: vz-reveal-side linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    @media (max-width: 767px) {
+      .vz-reveal-side {
+        animation-name: vz-reveal;
+      }
+    }
+    [dir='rtl'] .vz-reveal-side {
+      --flip: -1;
+    }
+
+    /* Manifesto: pinned, the words light up one by one. */
+    .vz-manifesto {
+      height: 230svh;
+      view-timeline: --manifesto block;
+    }
+    .vz-manifesto .vz-pin {
+      position: sticky;
+      top: var(--vz-head);
+      height: calc(100svh - var(--vz-head));
+      min-height: 0;
+    }
+    .vz-mword {
+      animation: vz-mword linear both;
+      animation-timeline: --manifesto;
+      animation-range: contain var(--a) contain var(--b);
+    }
+
+    /* Counters count up. */
+    .vz-count {
+      counter-reset: vz-n var(--vz-n);
+      animation: vz-count linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    .vz-count > span {
+      display: none;
+    }
+    .vz-count::after {
+      content: counter(vz-n);
+    }
+
+    /* Process line draws itself. */
+    .vz-process {
+      view-timeline: --process block;
+    }
+    .vz-process-fill {
+      animation: vz-grow-y linear both;
+      animation-timeline: --process;
+      animation-range: cover 15% cover 75%;
+    }
+
+    /* Rail fills with the page. */
+    .vz-rail-fill {
+      animation: vz-grow-y linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @media (min-width: 768px) {
+      /* Hero: pinned, the copy scales up and fades as you scroll on. */
+      .vz-hero {
+        height: 175svh;
+        view-timeline: --hero block;
+      }
+      .vz-hero .vz-stage {
+        position: sticky;
+        top: var(--vz-head);
+      }
+      .vz-hero-copy {
+        animation: vz-hero-out linear both;
+        animation-timeline: --hero;
+        animation-range: contain 0% contain 100%;
+      }
+      .vz-hero .vz-mesh {
+        animation: vz-mesh-out linear both;
+        animation-timeline: --hero;
+        animation-range: contain 0% contain 100%;
+      }
+
+      /* Crafts: pinned, vertical scroll slides the three panels sideways. */
+      .vz-crafts {
+        height: 330svh;
+        view-timeline: --crafts block;
+      }
+      .vz-crafts-stage {
+        position: sticky;
+        top: var(--vz-head);
+        display: flex;
+        flex-direction: column;
+        height: calc(100svh - var(--vz-head));
+        overflow: hidden;
+      }
+      .vz-crafts-track {
+        flex: 1;
+        flex-direction: row;
+        width: 300%;
+        animation: vz-track linear both;
+        animation-timeline: --crafts;
+        animation-range: contain 8% contain 92%;
+      }
+      [dir='rtl'] .vz-crafts-track {
+        animation-name: vz-track-rtl;
+      }
+      .vz-crafts-track > li {
+        flex: none;
+        width: calc(100% / 3);
+        max-width: none;
+        padding-block: 0;
+        padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
+      }
+      .vz-crafts-bar span {
+        animation: vz-grow-x linear both;
+        animation-timeline: --crafts;
+        animation-range: contain 8% contain 92%;
+      }
+    }
+  }
+}
+@keyframes vz-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+@keyframes vz-reveal-side {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--side, 1) * var(--flip, 1) * 3.5rem));
+  }
+}
+@keyframes vz-mword {
+  from {
+    opacity: 0.14;
+  }
+}
+@keyframes vz-count {
+  from {
+    --vz-n: 0;
+  }
+  to {
+    --vz-n: var(--to);
+  }
+}
+@keyframes vz-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes vz-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes vz-hero-out {
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.14) translateY(-5%);
+  }
+}
+@keyframes vz-mesh-out {
+  to {
+    transform: translateY(-12%) scale(1.1);
+  }
+}
+@keyframes vz-track {
+  to {
+    transform: translateX(calc(-100% * 2 / 3));
+  }
+}
+@keyframes vz-track-rtl {
+  to {
+    transform: translateX(calc(100% * 2 / 3));
+  }
 }

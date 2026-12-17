@@ -89,7 +89,50 @@ export async function createProject(form: FormData) {
   return go(`/portal/${id}`)
 }
 
-export type RequestState = { error?: 'invalid' | 'limit' | 'contact' } | undefined
+/**
+ * The same request from a visitor without an account. Nothing is tied to an account: it reaches the
+ * team's Requests as a website enquiry, with the project, contact details, budget, deadline and files.
+ */
+export async function requestAsGuest(_: RequestState, form: FormData): Promise<RequestState> {
+  // Honeypot: people never see this field, so only bots fill it.
+  if (text(form, 'website', 100)) return { sent: true }
+  const brief = await getTranslations('marketing.enquiry.form')
+  const person = text(form, 'person', 80)
+  const name = text(form, 'name', 100)
+  const service = SERVICES.find((s) => s === text(form, 'service', 20))
+  const budget = (brief.raw('budgets') as string[])[Number(text(form, 'budget', 2))]
+  const deadline = (brief.raw('deadlines') as string[])[Number(text(form, 'deadline', 2))]
+  const phone = cleanPhone(text(form, 'phone', 30))
+  const email = cleanEmail(text(form, 'email', 120))
+  if (!person || !name || !service || !budget || !deadline) return { error: 'invalid' }
+  if (!phone || !email) return { error: 'contact' }
+  const names = form.getAll('fileName').map(String)
+  const files = form
+    .getAll('fileUrl')
+    .map(String)
+    .slice(0, 3)
+    .flatMap((url, i) =>
+      url.length < 500 && isUploadUrl(url) ? [`- ${(names[i] ?? '').slice(0, 80)}: ${url}`] : [],
+    )
+  const details = [
+    `${brief(`services.${service}`)}: ${name}`,
+    `${brief('budget')}: ${budget} · ${brief('deadline')}: ${deadline}`,
+    text(form, 'details', 1200),
+    files.length > 0 ? `${brief('files')}:\n${files.join('\n')}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+  const sql = await db()
+  // The same global hourly cap as the short enquiry form.
+  const [row] = await sql`
+    insert into leads (id, name, contact, details)
+    select ${nanoid()}, ${person}, ${`${phone} · ${email}`}, ${details}
+    where (select count(*) from leads where created > now() - interval '1 hour') < 20
+    returning id`
+  return row ? { sent: true } : { error: 'busy' }
+}
+
+export type RequestState = { error?: 'invalid' | 'limit' | 'contact' | 'busy'; sent?: boolean } | undefined
 
 /** A signed-in client asks for a project; it waits as 'requested' until the admin answers. */
 export async function requestProject(_: RequestState, form: FormData): Promise<RequestState> {

@@ -8,6 +8,9 @@ const handleUpload = vi.fn()
 vi.mock('@vercel/blob/client', () => ({ handleUpload: (options: unknown) => handleUpload(options) }))
 const currentUser = vi.fn()
 vi.mock('@/lib/portal/auth', () => ({ currentUser: () => currentUser() }))
+// Visitor requests in the last hour, as the database would count them.
+let recentLeads = 0
+vi.mock('@/lib/portal/db', () => ({ db: async () => async () => [{ n: recentLeads }] }))
 
 import { POST } from '@/app/api/upload/route'
 
@@ -78,9 +81,29 @@ describe('POST /api/upload', () => {
     )
   })
 
-  it('refuses a visitor who is not signed in', async () => {
+  it('lets a visitor upload request files, with the same types and size limit', async () => {
     currentUser.mockResolvedValue(null)
+    recentLeads = 0
     const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
+    expect(response.status).toBe(200)
+    const { token } = (await response.json()) as {
+      token: { allowedContentTypes: string[]; maximumSizeInBytes: number }
+    }
+    expect(token.allowedContentTypes).toEqual(UPLOAD_TYPES)
+    expect(token.maximumSizeInBytes).toBe(UPLOAD_MAX_BYTES)
+  })
+
+  it('stops visitor uploads once the hourly request cap is reached', async () => {
+    currentUser.mockResolvedValue(null)
+    recentLeads = 20
+    const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })
+  })
+
+  it('refuses a visitor anywhere but enquiries/', async () => {
+    currentUser.mockResolvedValue(null)
+    const response = await post(JSON.stringify({ pathname: 'showcase/a.png' }))
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: 'Sign in to upload files.' })
   })

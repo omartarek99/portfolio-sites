@@ -113,13 +113,16 @@
     "decline": "Decline",
     "form": {
       "title": "Request a project",
+      "person": "Your name",
       "name": "Project name",
       "submit": "Send by website",
       "sending": "Sending…",
+      "sent": "Thank you. We got your request and will contact you within 24 hours.",
       "errors": {
         "invalid": "Fill in the project name and try again.",
         "limit": "You already have 3 requests waiting. Send a message on one of them instead.",
-        "contact": "Add a phone number with its country code and a valid email."
+        "contact": "Add a phone number with its country code and a valid email.",
+        "busy": "We can't take more requests right now. Please send it by WhatsApp."
       },
       "phone": "Phone / WhatsApp",
       "phoneHint": "+974 5555 1234",

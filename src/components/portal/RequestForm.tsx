@@ -3,7 +3,7 @@
 import { upload } from '@vercel/blob/client'
 import { useActionState, useRef, useState, useTransition, type FormEvent } from 'react'
 import { btn } from '@/components/marketing/site'
-import { requestProject, type RequestState } from '@/lib/portal/actions'
+import { requestAsGuest, requestProject, type RequestState } from '@/lib/portal/actions'
 import { SERVICES } from '@/lib/portal/request'
 import { UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, UPLOAD_MAX_FILES } from '@/lib/uploads'
 import { field } from './ui'
@@ -28,6 +28,7 @@ export type BriefLabels = {
 
 export type RequestLabels = {
   title: string
+  person: string
   name: string
   phone: string
   phoneHint: string
@@ -36,12 +37,13 @@ export type RequestLabels = {
   whatsapp: string
   whatsappHello: string
   sending: string
-  errors: { invalid: string; limit: string; contact: string }
+  sent: string
+  errors: { invalid: string; limit: string; contact: string; busy: string }
 }
 
 /**
- * The "request a project" form for a logged-in customer: sent through the website it becomes a project in their
- * account; "Send by WhatsApp" opens a chat with the same details instead (files are then shared in the chat).
+ * The "request a project" form. For a logged-in customer, sent through the website it becomes a project in their
+ * account; for a visitor (`guest`) the same form reaches the team as a website enquiry; "Send by WhatsApp" opens a chat with the same details instead (files are then shared in the chat).
  */
 export function RequestForm({
   labels,
@@ -49,6 +51,7 @@ export function RequestForm({
   uploads,
   service,
   email,
+  guest = false,
 }: {
   labels: RequestLabels
   brief: BriefLabels
@@ -58,6 +61,8 @@ export function RequestForm({
   service?: (typeof SERVICES)[number]
   /** The account's email, filled in for the customer to keep or change. */
   email?: string
+  /** A visitor without an account: asks their name too, and sends an enquiry instead of a project. */
+  guest?: boolean
 }) {
   const [problem, setProblem] = useState('')
   const [sending, start] = useTransition()
@@ -69,6 +74,7 @@ export function RequestForm({
     const chosen = value('service') as (typeof SERVICES)[number]
     sendOnWhatsApp(form.current, labels.whatsappHello, [
       [brief.service, brief.services[chosen] ?? ''],
+      [labels.person, value('person')],
       [labels.name, value('name')],
       [labels.phone, value('phone')],
       [labels.email, value('email')],
@@ -93,7 +99,7 @@ export function RequestForm({
       setProblem(brief.uploadError)
       return previous
     }
-    return requestProject(previous, data)
+    return (guest ? requestAsGuest : requestProject)(previous, data)
   }, undefined)
 
   // Submitted by hand rather than through `action`, which would empty the form after an error.
@@ -109,6 +115,13 @@ export function RequestForm({
 
   const error = problem || (state?.error && labels.errors[state.error])
 
+  if (state?.sent)
+    return (
+      <p role="status" className="border-fg/10 rounded-2xl border p-5 text-sm">
+        {labels.sent}
+      </p>
+    )
+
   return (
     <form
       ref={form}
@@ -116,6 +129,16 @@ export function RequestForm({
       className={service ? 'space-y-3' : 'border-fg/10 space-y-3 self-start rounded-2xl border p-5'}
     >
       {!service && <h2 className="font-medium">{labels.title}</h2>}
+      {guest && (
+        <>
+          <label className="block text-sm">
+            {labels.person}
+            <input name="person" required maxLength={80} autoComplete="name" className={field} />
+          </label>
+          {/* Honeypot: hidden from people, so only bots fill it. */}
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+        </>
+      )}
       <label className="block text-sm">
         {labels.name}
         <input name="name" required maxLength={100} className={field} />

@@ -1,6 +1,7 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { NextResponse } from 'next/server'
 import { currentUser } from '@/lib/portal/auth'
+import { isBot } from '@/lib/portal/bot'
 import { db } from '@/lib/portal/db'
 import { SHOWCASE_MEDIA_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
@@ -13,6 +14,7 @@ class UploadRejected extends Error {}
  * straight to Vercel Blob (BLOB_READ_WRITE_TOKEN). The limits are enforced by Blob itself.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (await isBot()) return NextResponse.json({ error: 'Access denied' }, { status: 403 })
   try {
     const body = (await request.json()) as HandleUploadBody
     const result = await handleUpload({

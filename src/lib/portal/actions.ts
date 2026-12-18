@@ -7,6 +7,7 @@ import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
+import { isBot } from './bot'
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from './auth'
 import { db, STATUSES, type Status, type User } from './db'
 import { cleanEmail, cleanPhone, isUploadUrl, MAX_PENDING, SERVICES } from './request'
@@ -39,6 +40,7 @@ async function admin(): Promise<User> {
 }
 
 export async function register(_: AuthState, form: FormData): Promise<AuthState> {
+  if (await isBot()) return { error: 'slow' }
   const [name, email, password] = [
     text(form, 'name', 80),
     text(form, 'email', 120).toLowerCase(),
@@ -58,6 +60,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
 }
 
 export async function login(_: AuthState, form: FormData): Promise<AuthState> {
+  if (await isBot()) return { error: 'slow' }
   const sql = await db()
   const email = text(form, 'email', 120).toLowerCase()
   // Password guessing is capped per visitor and email. Only a hash is stored, so no addresses are kept.
@@ -94,6 +97,7 @@ export async function createProject(form: FormData) {
  * team's Requests as a website enquiry, with the project, contact details, budget, deadline and files.
  */
 export async function requestAsGuest(_: RequestState, form: FormData): Promise<RequestState> {
+  if (await isBot()) return { error: 'busy' }
   // Honeypot: people never see this field, so only bots fill it.
   if (text(form, 'website', 100)) return { sent: true }
   const brief = await getTranslations('marketing.enquiry.form')
@@ -136,6 +140,7 @@ export type RequestState = { error?: 'invalid' | 'limit' | 'contact' | 'busy'; s
 
 /** A signed-in client asks for a project; it waits as 'requested' until the admin answers. */
 export async function requestProject(_: RequestState, form: FormData): Promise<RequestState> {
+  if (await isBot()) return { error: 'busy' }
   const user = await member()
   const brief = await getTranslations('marketing.enquiry.form')
   const name = text(form, 'name', 100)
@@ -259,6 +264,7 @@ export type LeadState = { error?: 'invalid' | 'busy'; sent?: boolean } | undefin
 
 /** An enquiry from a visitor without an account. The admin reads it in the portal. */
 export async function sendLead(_: LeadState, form: FormData): Promise<LeadState> {
+  if (await isBot()) return { error: 'busy' }
   // Honeypot: people never see this field, so only bots fill it.
   if (text(form, 'website', 100)) return { sent: true }
   const [name, contact, details] = [

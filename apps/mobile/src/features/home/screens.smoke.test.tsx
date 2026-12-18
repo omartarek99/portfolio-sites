@@ -77,20 +77,20 @@ it('unknown service slug → not found state', async () => {
   mockSlug.current = 'website';
 });
 
-describe('Home terminal', () => {
+describe('Services terminal', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     await act(async () => void (await i18next.changeLanguage('en')));
   });
 
   it('a showcase chip types its answer out', async () => {
-    await render(<HomeScreen />, { wrapper: Wrap });
+    await render(<ServicesScreen />, { wrapper: Wrap });
     await fireEvent.press(screen.getByRole('button', { name: 'Run command whoami' }));
     expect(await screen.findByText('The Vizo team: we build websites, web apps, videos and presentations.')).toBeOnTheScreen();
   });
 
   it('contact opens the Contact tab, hire opens the request form, unknown is "command not found"', async () => {
-    await render(<HomeScreen />, { wrapper: Wrap });
+    await render(<ServicesScreen />, { wrapper: Wrap });
     await fireEvent.press(screen.getByRole('button', { name: 'Run command contact' }));
     expect(mockRouter.navigate).toHaveBeenCalledWith('/(tabs)/contact');
     await fireEvent.press(screen.getByRole('button', { name: 'Run command hire' }));

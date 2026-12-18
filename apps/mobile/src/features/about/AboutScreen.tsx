@@ -6,50 +6,39 @@ import { useOpen } from '@/features/home/useOpen';
 import { useTranslation } from '@/i18n';
 import { routes } from '@/lib/routes';
 import { useStyles, type Theme } from '@/theme';
-import { Button, Card, GradientTitle, Icon, Logo, Reveal, Screen, SectionHeader, Text, type IconName } from '@/ui';
+import { Button, Card, GradientTitle, Reveal, Screen, Text } from '@/ui';
 
-/** The website's About page: who we are, what we do, how we work, then a request. */
-const WHAT: readonly { key: 'web' | 'video' | 'decks'; icon: IconName }[] = [
-  { key: 'web', icon: 'globe' },
-  { key: 'video', icon: 'film' },
-  { key: 'decks', icon: 'presentation' },
-];
-const HOW: readonly { key: 'bilingual' | 'fast' | 'clear' | 'support'; icon: IconName }[] = [
-  { key: 'bilingual', icon: 'globe' },
-  { key: 'fast', icon: 'clock' },
-  { key: 'clear', icon: 'board' },
-  { key: 'support', icon: 'message' },
-];
+/** The website's About page: who we are and three facts, what we do (numbered cards, the middle one inverted), how we work, then a request. */
+const WHAT = ['web', 'video', 'decks'] as const;
+const STATS = ['languages', 'crafts', 'speed'] as const;
+const HOW = ['bilingual', 'fast', 'clear', 'support'] as const;
 
 const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
-    page: { gap: 32 },
-    hero: { gap: 16 },
-    copy: { gap: 16 },
+    page: { gap: 40 },
     section: { gap: 16 },
-    list: { gap: 12 },
-    item: { flexDirection: 'row', alignItems: 'flex-start', gap: 16 },
-    well: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surfaceRaised, borderWidth: 1, borderColor: c.border },
-    itemText: { flex: 1, gap: 4 },
+    pill: { alignSelf: 'flex-start', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+    stats: { gap: 24 },
+    card: { gap: 12, padding: 28, borderRadius: 40, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+    lead: { backgroundColor: c.fg, borderColor: 'transparent' },
+    top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+    tag: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, backgroundColor: c.fg },
+    leadTag: { backgroundColor: c.bg },
+    onLead: { color: c.bg },
+    onLeadMuted: { color: c.bg, opacity: 0.7 },
+    onTag: { color: c.bg },
+    onLeadTag: { color: c.fg },
     cta: { gap: 12 },
     center: { textAlign: 'center' },
     actions: { gap: 12, marginTop: 4 },
   });
 
-function Item({ icon, title, body }: { icon: IconName; title: string; body: string }) {
+function Pill({ children }: { children: string }) {
   const s = useStyles(makeStyles);
   return (
-    <Card style={s.item}>
-      <View style={s.well} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Icon name={icon} size={22} />
-      </View>
-      <View style={s.itemText}>
-        <Text variant="label">{title}</Text>
-        <Text variant="small" muted>
-          {body}
-        </Text>
-      </View>
-    </Card>
+    <View style={s.pill}>
+      <Text variant="label">{children.toUpperCase()}</Text>
+    </View>
   );
 }
 
@@ -64,42 +53,74 @@ export default function AboutScreen() {
       <StackHeader title={t('nav.about')} />
       <Screen edges={['bottom']}>
         <View style={s.page}>
-          <View style={s.hero}>
+          <View style={s.section}>
             <Reveal>
-              <Logo size={40} />
+              <Pill>{t('about.eyebrow')}</Pill>
             </Reveal>
             <Reveal index={1}>
-              <Text variant="small" muted>
-                {t('about.eyebrow')}
-              </Text>
               <GradientTitle variant="title">{t('about.title')}</GradientTitle>
             </Reveal>
-          </View>
-          <Reveal index={2}>
-            <Card large style={s.copy}>
-              <Text variant="body">{t('about.p1')}</Text>
+            <Reveal index={2}>
               <Text variant="body" muted>
-                {t('about.p2')}
+                {t('about.p1')}
               </Text>
-            </Card>
-          </Reveal>
+            </Reveal>
+            <Text variant="body" muted>
+              {t('about.p2')}
+            </Text>
+          </View>
 
-          <View style={s.section}>
-            <SectionHeader title={t('about.what.title')} subtitle={t('about.what.subtitle')} />
-            <View style={s.list} accessibilityRole="list">
-              {WHAT.map(({ key, icon }) => (
-                <Item key={key} icon={icon} title={t(`about.what.items.${key}.title`)} body={t(`about.what.items.${key}.body`)} />
-              ))}
-            </View>
+          <View style={s.stats}>
+            {STATS.map((key) => (
+              <View key={key} accessible accessibilityLabel={`${t(`about.stats.${key}.value`)} ${t(`about.stats.${key}.label`)}`}>
+                <GradientTitle variant="title">{t(`about.stats.${key}.value`)}</GradientTitle>
+                <Text variant="small" muted>
+                  {t(`about.stats.${key}.label`)}
+                </Text>
+              </View>
+            ))}
           </View>
 
           <View style={s.section}>
-            <SectionHeader title={t('about.how.title')} />
-            <View style={s.list} accessibilityRole="list">
-              {HOW.map(({ key, icon }) => (
-                <Item key={key} icon={icon} title={t(`about.how.items.${key}.title`)} body={t(`about.how.items.${key}.body`)} />
-              ))}
-            </View>
+            <Pill>{t('about.what.title')}</Pill>
+            {WHAT.map((key, i) => {
+              const lead = i === 1;
+              return (
+                <View key={key} style={[s.card, lead && s.lead]}>
+                  <View style={s.top}>
+                    <Text variant="body" style={lead ? s.onLeadMuted : undefined} muted={!lead}>
+                      0{i + 1}
+                    </Text>
+                    <View style={[s.tag, lead && s.leadTag]}>
+                      <Text variant="small" style={lead ? s.onLeadTag : s.onTag}>
+                        {t(`about.what.items.${key}.tag`)}
+                      </Text>
+                    </View>
+                  </View>
+                  <Text variant="h2" style={lead ? s.onLead : undefined}>
+                    {t(`about.what.items.${key}.title`)}
+                  </Text>
+                  <Text variant="body" style={lead ? s.onLeadMuted : undefined} muted={!lead}>
+                    {t(`about.what.items.${key}.body`)}
+                  </Text>
+                </View>
+              );
+            })}
+          </View>
+
+          <View style={s.section}>
+            <Pill>{t('about.how.title')}</Pill>
+            {HOW.map((key, i) => (
+              <View key={key} style={s.card}>
+                <Text variant="mono" muted>
+                  0{i + 1}
+                </Text>
+                <Text variant="h3">{t(`about.how.items.${key}.title`)}</Text>
+                <Text variant="small" muted>
+                  {t(`about.how.items.${key}.body`)}
+                </Text>
+              </View>
+            ))}
           </View>
 
           <Card glow large style={s.cta}>

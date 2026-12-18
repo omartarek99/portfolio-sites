@@ -85,7 +85,7 @@ const light: Palette = {
   overlay: 'rgba(11,13,20,0.45)',
   whatsapp: '#25d366',
   terminal: { bg: '#0b0d14', text: '#f7f8fb', muted: '#abadb1', border: '#3a3c42' },
-  heroGradient: ['#0b0d14', hexAlpha('#0b0d14', 0.55)],
+  heroGradient: ['#000000', '#000000'], // site: solid black page titles in light mode
   glow: hexAlpha('#2e5bff', 0.22),
 };
 

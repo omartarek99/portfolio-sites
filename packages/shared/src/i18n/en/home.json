@@ -1,7 +1,4 @@
 {
-  "hero": {
-    "cta": "Request a project"
-  },
   "project": {
     "open": "Open project",
     "tasksDone": "Tasks done: {{done}} of {{total}}",
@@ -18,28 +15,5 @@
     "hire": "Opening your client portal…",
     "notFound": "command not found: {{cmd}}",
     "run": "Run command {{cmd}}"
-  },
-  "services": {
-    "title": "What we make",
-    "subtitle": "Four ways Vizo can help.",
-    "all": "All services"
-  },
-  "work": {
-    "all": "See all work"
-  },
-  "why": {
-    "title": "Why Vizo",
-    "owner": {
-      "title": "Built by one person",
-      "body": "You talk directly to the Vizo team, who design and build your project. No middlemen, no handoffs."
-    },
-    "bilingual": {
-      "title": "Arabic and English, done right",
-      "body": "Every website and video works in both languages, with proper right-to-left layouts."
-    },
-    "fast": {
-      "title": "Fast turnaround",
-      "body": "A polished first version quickly, then we refine it together."
-    }
   }
 }

@@ -47,8 +47,11 @@ export default function PricingScreen() {
             const features = t(`pricing.items.${id}.features`, { returnObjects: true }) as unknown as string[];
             return (
               <Reveal key={id} index={i + 2}>
-                <Card large style={s.card} accessibilityLabel={`${t(`pricing.items.${id}.name`)}, ${t('pricing.cur')} ${qar}, ${t('pricing.once')}`}>
+                <Card large style={s.card} accessibilityLabel={`${t(`pricing.items.${id}.name`)}, ${t('pricing.from')} ${t('pricing.cur')} ${qar}`}>
                   <Text variant="h3">{t(`pricing.items.${id}.name`)}</Text>
+                  <Text variant="small" muted>
+                    {t('pricing.from')}
+                  </Text>
                   <View style={s.priceRow}>
                     <Text variant="label" style={s.cur}>
                       {t('pricing.cur')}
@@ -57,9 +60,6 @@ export default function PricingScreen() {
                       {qar}
                     </Text>
                   </View>
-                  <Text variant="small" muted>
-                    {t('pricing.once')}
-                  </Text>
                   {features.map((feature) => (
                     <View key={feature} style={s.feature}>
                       <Icon name="check" size={18} color={c.accent} />

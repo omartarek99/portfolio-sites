@@ -7,7 +7,8 @@
     "about": "About"
   },
   "hero": {
-    "title": "Your brand, built beautifully"
+    "title": "Your Brand, Boldly Envisioned",
+    "subtitle": "We create exceptional services that give your business a strong identity"
   },
   "cta": {
     "title": "Have a project in mind?",
@@ -59,7 +60,6 @@
     "nav": "Pricing",
     "title": "Simple, one-time pricing",
     "subtitle": "Building and previewing are free. You pay once, per product, when you publish or export. No monthly or yearly plans.",
-    "once": "one-time payment",
     "cur": "QAR",
     "pay": "Pay with PayPal",
     "soon": "Payments open soon",
@@ -97,12 +97,8 @@
     "help": {
       "title": "Questions?",
       "body": "Not sure which one you need? Tell us about your project and we will point you the right way."
-    }
-  },
-  "newest": {
-    "label": "Our newest project",
-    "explore": "Explore the site",
-    "body": "A 3D tour of the twin towers in Lusail, Qatar. Scroll from the street through the lobby doors and walk the furnished rooms at eye level, open any floor plan, orbit the towers and search every room in both towers, then finish with the project details and a photo gallery. In English and Arabic."
+    },
+    "from": "Starts at"
   },
   "work": {
     "title": "Recent work",
@@ -110,6 +106,8 @@
     "explainer": "Explainer video",
     "visit": "Visit",
     "items": {
+      "lusail": "A 3D tour of the twin towers in Lusail, Qatar. Scroll from the street through the lobby doors and walk the furnished rooms at eye level, open any floor plan, orbit the towers and search every room in both towers, then finish with the project details and a photo gallery. In English and Arabic.",
+      "dohaskyline": "An interactive tour of 13 landmarks along the Doha and Lusail waterfront. Fly through the city at golden hour, sunset or night, step inside a tower, pick a floor and walk its rooms, and compare building heights side by side. Arabic and English.",
       "anees": "A learning platform that feels like a game: short lesson reels in a swipe feed, quizzes that earn XP, a 50-level adventure map with boss battles, practice worksheets and a studio for teachers. Arabic and English, light and dark.",
       "datebook": "A live city events calendar. Events update automatically from a live feed, on the web and in an Android app.",
       "partscout": "Helps first-time builders choose PC parts. Compare processors, graphics cards, RAM, SSDs, cases and laptops side by side with plain-English notes, check that parts fit together, see prices in 8 currencies, and build the PC in 3D.",
@@ -166,19 +164,21 @@
     "p2": "We also produce explainer videos and presentations, so a business can get its website, its story and its pitch from one team that understands both English and Arabic audiences.",
     "what": {
       "title": "What we do",
-      "subtitle": "Three crafts, one team.",
       "items": {
         "web": {
           "title": "Web development",
-          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily."
+          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily.",
+          "tag": "Websites"
         },
         "video": {
           "title": "Explainer videos",
-          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute."
+          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute.",
+          "tag": "Videos"
         },
         "decks": {
           "title": "Presentations",
-          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share."
+          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share.",
+          "tag": "Slides"
         }
       }
     },
@@ -206,6 +206,20 @@
     "cta": {
       "title": "Let's build something together",
       "body": "Tell us about your project and we'll reply with ideas and a quote."
+    },
+    "stats": {
+      "languages": {
+        "value": "2",
+        "label": "Languages, English and Arabic, from day one"
+      },
+      "crafts": {
+        "value": "3",
+        "label": "Crafts in one team: websites, videos and presentations"
+      },
+      "speed": {
+        "value": "100",
+        "label": "PageSpeed score in all four categories"
+      }
     }
   },
   "footer": {
@@ -224,5 +238,32 @@
       "menus": "Digital menus"
     }
   },
-  "whatsappGreeting": "Hi Vizo! I'd like to talk about a project."
+  "whatsappGreeting": "Hi Vizo! I'd like to talk about a project.",
+  "home": {
+    "manifesto": "We are {{app}}, a team of developers and designers in Doha. We build *websites*, *videos* and *presentations* that speak English and Arabic, and look like your brand from day one.",
+    "chapters": {
+      "intro": "Intro",
+      "manifesto": "Who we are",
+      "crafts": "What we make",
+      "proof": "Proof",
+      "work": "Work",
+      "process": "Process",
+      "pricing": "Pricing",
+      "close": "Start"
+    },
+    "work": {
+      "eyebrow": "Selected work",
+      "title": "Live sites we built",
+      "subtitle": "Every card opens the real website."
+    },
+    "new": "New project",
+    "pricing": {
+      "eyebrow": "Pricing",
+      "cta": "See pricing"
+    },
+    "close": {
+      "title": "Let's build yours",
+      "top": "Back to top"
+    }
+  }
 }

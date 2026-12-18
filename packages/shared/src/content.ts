@@ -19,15 +19,19 @@ export const HOURS = { tz: 'Asia/Qatar', days: [0, 1, 2, 3, 4], from: '09:00', t
 export type WorkCategory = 'websites' | 'videos' | 'presentations';
 
 export interface WebsiteWork {
-  id: 'anees' | 'datebook' | 'partscout' | 'dayslip' | 'skillsignal' | 'bozo';
+  id: 'lusail' | 'dohaskyline' | 'anees' | 'datebook' | 'partscout' | 'dayslip' | 'skillsignal' | 'bozo';
   /** brand names are not translated; descriptions are (site:work.<id>) */
   name: { en: string; ar: string };
   url: string;
   image: string;
+  /** the newest: leads Home's work deck with a glow and a "New project" badge */
+  isNew?: boolean;
 }
 
 /** Real, shipped work — straight from the site's "Recent work" page. */
 export const WEBSITES: readonly WebsiteWork[] = [
+  { id: 'lusail', name: { en: 'Lusail Marina Twin Towers', ar: 'برجا مارينا لوسيل التوأم' }, url: 'https://lusail-twin-towers.vercel.app/', image: `${SITE_URL}/showcase/lusail.jpg`, isNew: true },
+  { id: 'dohaskyline', name: { en: 'Doha Skyline', ar: 'أفق الدوحة' }, url: 'https://doha-skyline.vercel.app/', image: `${SITE_URL}/showcase/doha-skyline.jpg` },
   { id: 'anees', name: { en: 'Anees', ar: 'أنيس' }, url: 'https://anees-qa.site/', image: `${SITE_URL}/showcase/anees.jpg` },
   { id: 'datebook', name: { en: 'Doha Datebook', ar: 'دفتر الدوحة' }, url: 'https://doha-datebook.vercel.app/', image: `${SITE_URL}/showcase/datebook.jpg` },
   { id: 'partscout', name: { en: 'PartScout', ar: 'PartScout' }, url: 'https://partscout-blond.vercel.app/#build', image: `${SITE_URL}/showcase/partscout.jpg` },
@@ -66,13 +70,8 @@ export const PRICES = [
 ] as const;
 export type PriceId = (typeof PRICES)[number]['id'];
 
-/** The newest project: shown only as the glowing card on Home, not in Recent work (as on the site). */
-export const NEWEST = {
-  id: 'lusail',
-  name: { en: 'Lusail Marina Twin Towers', ar: 'برجا مارينا لوسيل التوأم' },
-  url: 'https://lusail-twin-towers.vercel.app/',
-  image: `${SITE_URL}/showcase/lusail.jpg`,
-} as const;
+/** The site's "Purple Desert" still, behind Home's first and last chapters. */
+export const DESERT = `${SITE_URL}/home/desert.webp`;
 
 /** Service pages in the app (the plan's 4 cards). `brief` is the brief-form service each pre-selects. */
 export const SERVICE_CARDS = [

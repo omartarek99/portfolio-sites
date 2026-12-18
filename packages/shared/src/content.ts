@@ -10,12 +10,6 @@ export const CONTACT = {
   tel: '+97477418054',
 } as const;
 
-/**
- * ASSUMPTION — confirm with Omar before launch (the plan asks for working hours + reply time on Contact).
- * Qatar works Sun–Thu; hours below are a placeholder.
- */
-export const HOURS = { tz: 'Asia/Qatar', days: [0, 1, 2, 3, 4], from: '09:00', to: '18:00' } as const;
-
 export type WorkCategory = 'websites' | 'videos' | 'presentations';
 
 export interface WebsiteWork {

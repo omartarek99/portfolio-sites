@@ -1,0 +1,93 @@
+/* Palettes from the user's colour-palette set. See COLORS.md. */
+:root {
+  --glacier-blue-ink: #0A1F44;
+  --glacier-blue-deep: #0D3E7C;
+  --glacier-blue-core: #1579E6;
+  --glacier-blue-bright: #5BAFF9;
+  --glacier-blue-soft: #B9DEFF;
+  --glacier-blue-mist: #EAF6FF;
+
+  --cherry-cola-ink: #2B010B;
+  --cherry-cola-deep: #540012;
+  --cherry-cola-core: #8F001A;
+  --cherry-cola-bright: #D4193C;
+  --cherry-cola-soft: #FF6B7A;
+  --cherry-cola-mist: #FFE7EA;
+
+  --pistachio-ink: #1B3B1A;
+  --pistachio-deep: #2E5D2C;
+  --pistachio-core: #5B8F43;
+  --pistachio-bright: #8FCF6A;
+  --pistachio-soft: #C7E9A5;
+  --pistachio-mist: #F3FBE6;
+
+  --lavender-ink: #4B2E83;
+  --lavender-deep: #6C44D9;
+  --lavender-core: #9671F6;
+  --lavender-bright: #BCA6FF;
+  --lavender-soft: #DDD0FF;
+  --lavender-mist: #F5F2FF;
+
+  --tropical-aqua-ink: #004D4D;
+  --tropical-aqua-deep: #007E7A;
+  --tropical-aqua-core: #00B3A6;
+  --tropical-aqua-bright: #34DCC7;
+  --tropical-aqua-soft: #A6F4EA;
+  --tropical-aqua-mist: #E8FFFB;
+
+  --ruby-red-ink: #5B0A14;
+  --ruby-red-deep: #8F0417;
+  --ruby-red-core: #E11D3A;
+  --ruby-red-bright: #FF4757;
+  --ruby-red-soft: #FFA3AE;
+  --ruby-red-mist: #FFE8EB;
+
+  --desert-sand-ink: #3E2A1F;
+  --desert-sand-deep: #6B4426;
+  --desert-sand-core: #A0673A;
+  --desert-sand-bright: #D9A870;
+  --desert-sand-soft: #F4D9B6;
+  --desert-sand-mist: #FFF6E8;
+
+  --electric-cyan-ink: #001F2E;
+  --electric-cyan-deep: #003E5C;
+  --electric-cyan-core: #007EA7;
+  --electric-cyan-bright: #00C2FF;
+  --electric-cyan-soft: #7BEFFF;
+  --electric-cyan-mist: #E6FCFF;
+
+  --olive-luxe-ink: #2B3A0A;
+  --olive-luxe-deep: #4D6B17;
+  --olive-luxe-core: #7A9F2A;
+  --olive-luxe-bright: #B4D658;
+  --olive-luxe-soft: #D9EC9A;
+  --olive-luxe-mist: #F5FAE6;
+
+  --peach-sorbet-ink: #7A2E1E;
+  --peach-sorbet-deep: #C24D33;
+  --peach-sorbet-core: #FF7A59;
+  --peach-sorbet-bright: #FFA98A;
+  --peach-sorbet-soft: #FFD6C2;
+  --peach-sorbet-mist: #FFF4EF;
+
+  --rosewood-ink: #4B0D1E;
+  --rosewood-deep: #7A1F3D;
+  --rosewood-core: #C2396B;
+  --rosewood-bright: #E96B98;
+  --rosewood-soft: #F7B6C9;
+  --rosewood-mist: #FFF1F5;
+
+  --ice-lavender-ink: #2A1B4D;
+  --ice-lavender-deep: #5B3FCB;
+  --ice-lavender-core: #8A6FFF;
+  --ice-lavender-bright: #B9A9FF;
+  --ice-lavender-soft: #E1D8FF;
+  --ice-lavender-mist: #F7F5FF;
+
+  --indigo-ink: #1E1B4B;
+  --indigo-deep: #4338CA;
+  --indigo-core: #6366F1;
+  --indigo-bright: #A5B4FC;
+  --indigo-soft: #E0E7FF;
+  --indigo-mist: #F8FAFF;
+}

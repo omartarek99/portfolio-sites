@@ -1,0 +1,132 @@
+{
+  "glacier-blue": {
+    "name": "Glacier Blue",
+    "mood": "cool blue",
+    "ink": "#0A1F44",
+    "deep": "#0D3E7C",
+    "core": "#1579E6",
+    "bright": "#5BAFF9",
+    "soft": "#B9DEFF",
+    "mist": "#EAF6FF"
+  },
+  "cherry-cola": {
+    "name": "Cherry Cola",
+    "mood": "dark red",
+    "ink": "#2B010B",
+    "deep": "#540012",
+    "core": "#8F001A",
+    "bright": "#D4193C",
+    "soft": "#FF6B7A",
+    "mist": "#FFE7EA"
+  },
+  "pistachio": {
+    "name": "Pistachio",
+    "mood": "green",
+    "ink": "#1B3B1A",
+    "deep": "#2E5D2C",
+    "core": "#5B8F43",
+    "bright": "#8FCF6A",
+    "soft": "#C7E9A5",
+    "mist": "#F3FBE6"
+  },
+  "lavender": {
+    "name": "Lavender",
+    "mood": "soft purple",
+    "ink": "#4B2E83",
+    "deep": "#6C44D9",
+    "core": "#9671F6",
+    "bright": "#BCA6FF",
+    "soft": "#DDD0FF",
+    "mist": "#F5F2FF"
+  },
+  "tropical-aqua": {
+    "name": "Tropical Aqua",
+    "mood": "aqua",
+    "ink": "#004D4D",
+    "deep": "#007E7A",
+    "core": "#00B3A6",
+    "bright": "#34DCC7",
+    "soft": "#A6F4EA",
+    "mist": "#E8FFFB"
+  },
+  "ruby-red": {
+    "name": "Ruby Red",
+    "mood": "bold red",
+    "ink": "#5B0A14",
+    "deep": "#8F0417",
+    "core": "#E11D3A",
+    "bright": "#FF4757",
+    "soft": "#FFA3AE",
+    "mist": "#FFE8EB"
+  },
+  "desert-sand": {
+    "name": "Desert Sand",
+    "mood": "warm earthy",
+    "ink": "#3E2A1F",
+    "deep": "#6B4426",
+    "core": "#A0673A",
+    "bright": "#D9A870",
+    "soft": "#F4D9B6",
+    "mist": "#FFF6E8"
+  },
+  "electric-cyan": {
+    "name": "Electric Cyan",
+    "mood": "bold cyan",
+    "ink": "#001F2E",
+    "deep": "#003E5C",
+    "core": "#007EA7",
+    "bright": "#00C2FF",
+    "soft": "#7BEFFF",
+    "mist": "#E6FCFF"
+  },
+  "olive-luxe": {
+    "name": "Olive Luxe",
+    "mood": "rich olive",
+    "ink": "#2B3A0A",
+    "deep": "#4D6B17",
+    "core": "#7A9F2A",
+    "bright": "#B4D658",
+    "soft": "#D9EC9A",
+    "mist": "#F5FAE6"
+  },
+  "peach-sorbet": {
+    "name": "Peach Sorbet",
+    "mood": "soft peach",
+    "ink": "#7A2E1E",
+    "deep": "#C24D33",
+    "core": "#FF7A59",
+    "bright": "#FFA98A",
+    "soft": "#FFD6C2",
+    "mist": "#FFF4EF"
+  },
+  "rosewood": {
+    "name": "Rosewood",
+    "mood": "rich rose",
+    "ink": "#4B0D1E",
+    "deep": "#7A1F3D",
+    "core": "#C2396B",
+    "bright": "#E96B98",
+    "soft": "#F7B6C9",
+    "mist": "#FFF1F5"
+  },
+  "ice-lavender": {
+    "name": "Ice Lavender",
+    "mood": "soft lavender",
+    "ink": "#2A1B4D",
+    "deep": "#5B3FCB",
+    "core": "#8A6FFF",
+    "bright": "#B9A9FF",
+    "soft": "#E1D8FF",
+    "mist": "#F7F5FF"
+  },
+  "indigo": {
+    "name": "Indigo (untitled in source)",
+    "mood": "indigo",
+    "ink": "#1E1B4B",
+    "deep": "#4338CA",
+    "core": "#6366F1",
+    "bright": "#A5B4FC",
+    "soft": "#E0E7FF",
+    "mist": "#F8FAFF"
+  }
+}

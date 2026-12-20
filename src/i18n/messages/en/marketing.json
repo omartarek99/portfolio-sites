@@ -111,13 +111,13 @@
         "value": "2",
         "label": "Languages, English and Arabic, from day one"
       },
-      "crafts": {
-        "value": "3",
-        "label": "Crafts in one team: websites, videos and presentations"
-      },
       "speed": {
         "value": "100",
         "label": "PageSpeed score in all four categories"
+      },
+      "projects": {
+        "value": "8",
+        "label": "Live websites and apps you can open and try"
       }
     }
   },
@@ -259,7 +259,7 @@
     "details": "What do you need?",
     "submit": "Send by website",
     "sending": "Sending…",
-    "sent": "Thanks, we have your request and will reply soon.",
+    "sent": "Thanks, we have your request. We'll reply on the email or WhatsApp number you gave.",
     "errors": {
       "invalid": "Please fill in all three fields.",
       "busy": "We can't take more requests through the site right now. Please message us on WhatsApp."

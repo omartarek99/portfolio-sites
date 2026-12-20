@@ -6,6 +6,8 @@ import { display, Mesh } from './parts'
 /** Chapter 8: the closing scene, an echo of the hero with the call to action and the Android app. */
 export async function ClosingScene({ apkUrl }: { apkUrl: string }) {
   const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  // The version is in the file's address (…/android-v0.3.9/…).
+  const version = /android-v([\d.]+)\//.exec(apkUrl)?.[1]
   return (
     <section id="close" data-chapter={t('home.chapters.close')} className="relative isolate overflow-hidden">
       <Mesh />
@@ -15,13 +17,14 @@ export async function ClosingScene({ apkUrl }: { apkUrl: string }) {
         </h2>
         <p className="text-fg/80 mt-8 max-w-md text-lg text-pretty">{t('cta.subtitle')}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={localePath(locale, '/services#work')} className={`${btn.primary} px-6 py-3 text-base`}>
+          <a href={localePath(locale, '/request')} className={`${btn.primary} px-6 py-3 text-base`}>
             {t('cta.request')}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>
           <a href={apkUrl} download className={`${btn.ghost} px-6 py-3 text-base`}>
             <Smartphone className="size-4" aria-hidden="true" />
             {t('cta.android')}
+            {version ? <span className="text-fg/55 font-normal">v{version}</span> : null}
           </a>
         </div>
         <a

@@ -13,16 +13,12 @@ export const pad = (n: number) => String(n).padStart(2, '0')
 export const display =
   'vz-title from-(--vz-title-start) to-(--vz-title-end) bg-linear-to-b bg-clip-text text-transparent'
 
-/** Small rounded label above each chapter's title. */
+/** Small numbered label above each chapter's title: plain text, no box. */
 export function Eyebrow({ index, children, className }: { index: number; children: ReactNode; className?: string }) {
   return (
-    <p
-      className={cn(
-        'border-fg/15 bg-fg/[0.04] inline-flex items-center gap-3 rounded-full border px-5 py-2.5 text-sm tracking-wide uppercase',
-        className,
-      )}
-    >
+    <p className={cn('text-fg/70 inline-flex items-center gap-3 text-sm tracking-[0.18em] uppercase', className)}>
       <span className="text-fg/45 font-mono">{pad(index)}</span>
+      <span aria-hidden="true" className="bg-fg/30 h-px w-8" />
       {children}
     </p>
   )

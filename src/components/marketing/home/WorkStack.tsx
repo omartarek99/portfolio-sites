@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 import { FEATURED } from '../featured'
@@ -21,7 +22,7 @@ export async function WorkStack() {
           const name = t(`showcase.featured.${project.key}.name`)
           return (
             <li key={project.key} className="vz-stack-card" style={{ '--i': i } as CSSProperties}>
-              <div className={project.isNew ? 'vz-aura relative origin-top rounded-[2.5rem]' : 'relative origin-top'}>
+              <div className="relative origin-top">
                 <a
                   href={project.url}
                   target="_blank"
@@ -29,14 +30,13 @@ export async function WorkStack() {
                   data-cursor={t('home.cursor.view')}
                   className="group border-fg/10 relative block h-full overflow-hidden rounded-[2.5rem] border bg-black"
                 >
-                  <img
+                  <Image
                     src={project.image}
                     alt=""
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+                    fill
+                    sizes="(min-width: 1152px) 1112px, 100vw"
+                    quality={75}
+                    className="object-cover object-top transition duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-black/10" />
                   <div className="absolute inset-x-0 top-0 flex items-center justify-between p-6 md:p-8">

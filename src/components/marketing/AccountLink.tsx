@@ -51,7 +51,7 @@ async function AccountPanel() {
       <div className="flex items-center gap-3 px-3 py-3">
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] font-semibold text-white"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-[#2e5bff] font-semibold text-white"
         >
           {user.name.slice(0, 1).toUpperCase()}
         </span>
@@ -144,7 +144,7 @@ async function ProfileLink() {
         href={localePath(locale, isStaff(user) ? '/dashboard' : '/portal')}
         aria-label={label}
         title={label}
-        className="focus-visible:outline-fg grid size-11 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-white shadow-sm transition hover:scale-105 hover:shadow-md"
+        className="focus-visible:outline-fg grid size-11 place-items-center rounded-full bg-[#2e5bff] text-white shadow-sm transition hover:scale-105 hover:shadow-md"
       >
         <User className="size-5" aria-hidden="true" />
       </a>

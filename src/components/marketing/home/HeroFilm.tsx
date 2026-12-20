@@ -34,7 +34,7 @@ export async function HeroFilm() {
             ))}
           </h1>
           <p className="vz-rise text-fg/85 mt-8 max-w-2xl text-base text-pretty md:text-xl">{t('hero.subtitle')}</p>
-          <a href={localePath(locale, '/services#work')} className={`vz-rise mt-10 ${btn.primary} px-6 py-3 text-base`}>
+          <a href={localePath(locale, '/request')} className={`vz-rise mt-10 ${btn.primary} px-6 py-3 text-base`}>
             {t('cta.request')}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>

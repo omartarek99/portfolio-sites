@@ -43,16 +43,16 @@ export async function PricingSection() {
       </Wrap>
 
       <Wrap className="pt-0 md:pt-0">
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="border-fg/15 grid border-t md:grid-cols-3 md:gap-10">
           {NOTES.map((key) => (
-            <li key={key} className="border-fg/10 rounded-2xl border p-6">
+            <li key={key} className="border-fg/15 border-b py-6 md:border-b-0">
               <h3 className="text-lg font-semibold">{t(`notes.${key}.title`)}</h3>
               <p className="text-fg/60 mt-2 text-sm text-pretty">{t(`notes.${key}.body`)}</p>
             </li>
           ))}
         </ul>
         <div className="mt-10 flex justify-center">
-          <a href={localePath(locale, '/services#work')} className={btn.primary}>
+          <a href={localePath(locale, '/request')} className={btn.primary}>
             {t('cta')}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>

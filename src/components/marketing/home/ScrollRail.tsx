@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { pad } from './parts'
 
 /**
- * Wide screens only: a thin rail on the end edge with one dot per chapter (each a link, its name shown
+ * Wide screens: a thin rail (from 1280px) on the end edge with one dot per chapter (each a link, its name shown
  * on hover or focus), a line that fills as the page scrolls (CSS, .vz-rail-fill), and a
  * "03 / 08" counter in the bottom corner.
  */
@@ -50,7 +50,7 @@ export function ScrollRail({ label, chapters }: { label: string; chapters: { id:
           ))}
         </div>
       </nav>
-      <p aria-hidden="true" className="text-fg/60 fixed start-6 bottom-6 z-30 hidden text-xs uppercase xl:block">
+      <p aria-hidden="true" className="text-fg/60 fixed start-6 bottom-6 z-30 hidden text-xs uppercase lg:block">
         <span className="font-mono tracking-widest"><span className="text-fg">{pad(active + 1)}</span> / {pad(chapters.length)}</span> · {chapters[active]?.label}
       </p>
     </>

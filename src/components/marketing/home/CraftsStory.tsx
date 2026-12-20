@@ -1,4 +1,5 @@
 import { Play } from 'lucide-react'
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { display, Eyebrow, pad } from './parts'
 
@@ -46,13 +47,13 @@ export async function CraftsStory() {
                   </div>
                 ) : null}
                 <div className="relative overflow-hidden rounded-[1.5rem]">
-                  <img
+                  <Image
                     src={image}
                     alt=""
                     width={1440}
                     height={900}
-                    loading="lazy"
-                    decoding="async"
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    quality={75}
                     className="aspect-[16/10] w-full object-cover"
                   />
                   {frame === 'video' ? (

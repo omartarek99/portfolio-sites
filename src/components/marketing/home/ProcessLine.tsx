@@ -16,7 +16,7 @@ export async function ProcessLine() {
       <h2 className={`${display} mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]`}>{t('about.how.title')}</h2>
       <ol className="vz-process relative mt-20">
         <span aria-hidden="true" className="bg-fg/15 absolute inset-y-0 start-4 w-px md:start-1/2">
-          <span className="vz-process-fill block size-full origin-top bg-[linear-gradient(#2e5bff,#8b5cf6)]" />
+          <span className="vz-process-fill block size-full origin-top bg-[#2e5bff]" />
         </span>
         {STEPS.map((key, i) => {
           const even = i % 2 === 0

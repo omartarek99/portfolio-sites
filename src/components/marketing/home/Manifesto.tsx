@@ -24,7 +24,7 @@ export async function Manifesto() {
             return (
               <span key={i}>
                 <span
-                  className={`vz-mword inline-block ${marked ? 'bg-[linear-gradient(120deg,#2e5bff,#8b5cf6)] bg-clip-text px-[0.04em] text-transparent' : ''}`}
+                  className={`vz-mword inline-block ${marked ? 'text-[#2e5bff]' : ''}`}
                   style={style as CSSProperties}
                 >
                   {word}

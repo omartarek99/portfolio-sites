@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Readex_Pro, Space_Grotesk } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getLocale } from 'next-intl/server'
+import { getLocale, getMessages } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { dirOf, type Locale } from '@/schemas/fields'
@@ -50,10 +50,16 @@ export const viewport: Viewport = {
 
 export default async function PlatformLayout({ children }: { children: ReactNode }) {
   const locale = (await getLocale()) as Locale
+  // Only the client components' text is sent to the browser (the sign-in forms, the account page and
+  // the error page). Sending every message was about 100 KB of every page.
+  const portal = (await getMessages()).portal as Record<string, unknown>
+  const clientMessages = {
+    portal: Object.fromEntries(['auth', 'login', 'register', 'err', 'account', 'failed'].map((key) => [key, portal[key]])),
+  }
   return (
     <html suppressHydrationWarning lang={locale} dir={dirOf(locale)} className={`${platformFont.variable} ${platformArabicFont.variable} h-full`}>
       <body className="platform min-h-full bg-white text-ink antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
         <Analytics />
       </body>
     </html>

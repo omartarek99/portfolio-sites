@@ -9,6 +9,7 @@ import { ServiceRequest } from './ServiceRequest'
 import { ShowcaseMedia } from './ShowcaseMedia'
 import { fileKind } from '@/lib/uploads'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
+import { FEATURED } from './featured'
 import { SlideParagraph } from './SlideParagraph'
 import { btn, localePath, SectionHead, Wrap } from './site'
 import { WorkCategories, type WorkCategory } from './WorkCategories'
@@ -130,7 +131,7 @@ export async function StepsSection() {
 export async function AboutSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
   const crafts = ['web', 'video', 'decks'] as const
-  const stats = ['languages', 'crafts', 'speed'] as const
+  const stats = ['languages', 'projects', 'speed'] as const
   const values = ['bilingual', 'fast', 'clear', 'support'] as const
   const pill =
     'border-fg/15 bg-fg/[0.04] inline-flex items-center rounded-full border px-6 py-3 text-sm tracking-wide uppercase'
@@ -148,7 +149,7 @@ export async function AboutSection() {
           <dl className="mt-12 space-y-8 lg:mt-auto lg:pt-16">
             {stats.map((key) => (
               <div key={key}>
-                <dt className="vz-title text-5xl md:text-6xl">{t(`about.stats.${key}.value`)}</dt>
+                <dt className="vz-title text-5xl md:text-6xl">{key === 'projects' ? FEATURED.length : t(`about.stats.${key}.value`)}</dt>
                 <dd className="text-fg/70 mt-2 max-w-xs text-sm">{t(`about.stats.${key}.label`)}</dd>
               </div>
             ))}

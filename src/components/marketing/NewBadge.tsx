@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** "New project" pill with a pulsing dot, laid over the newest project's image. */
+/** "New project" pill with a small dot, laid over the newest project's image. */
 export function NewBadge({ label, className }: { label: string; className?: string }) {
   return (
     <span
@@ -9,10 +9,7 @@ export function NewBadge({ label, className }: { label: string; className?: stri
         className,
       )}
     >
-      <span className="relative flex size-2" aria-hidden="true">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#f5c46b] opacity-75 motion-reduce:animate-none" />
-        <span className="relative inline-flex size-2 rounded-full bg-[#f5c46b]" />
-      </span>
+      <span aria-hidden="true" className="size-2 rounded-full bg-[#f5c46b]" />
       {label}
     </span>
   )

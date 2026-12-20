@@ -4,17 +4,16 @@ import Constants from 'expo-constants';
 import { Stack, useRouter } from 'expo-router';
 import { SITE_URL, isRetryable, type Locale } from '@vizo/shared';
 import { reloadApp, setLanguage, useTranslation } from '@/i18n';
-import { useFmt } from '@/i18n/format';
 import { useApi } from '@/lib/api';
 import { openExternal } from '@/lib/links';
-import { usePrefs, type Digits, type ThemeMode } from '@/lib/prefs';
+import { usePrefs, type ThemeMode } from '@/lib/prefs';
 import { routes } from '@/lib/routes';
 import { session, useActiveProject, useSession, type LinkedProject } from '@/lib/session';
-import { useStyles, useTheme, type Theme } from '@/theme';
+import { useStyles, useTheme } from '@/theme';
 import { Button, Card, Divider, Icon, Screen, SectionHeader, SegmentedControl, Sheet, StatusChip, Text, Touchable, toast, type IconName } from '@/ui';
 import { NotificationSettings } from './NotificationSettings';
 
-const makeStyles = ({ c }: Theme) =>
+const makeStyles = () =>
   StyleSheet.create({
     page: { gap: 24 },
     section: { gap: 12 },
@@ -23,7 +22,6 @@ const makeStyles = ({ c }: Theme) =>
     grow: { flex: 1, gap: 2 },
     project: { gap: 8 },
     actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-    preview: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: 12, borderRadius: 8, backgroundColor: c.surfaceRaised },
     version: { textAlign: 'center', writingDirection: 'ltr' },
   });
 
@@ -58,11 +56,9 @@ export default function SettingsScreen() {
   const { t: tc } = useTranslation('common');
   const s = useStyles(makeStyles);
   const { c, f, lang } = useTheme();
-  const fmt = useFmt();
   const router = useRouter();
   const api = useApi();
   const mode = usePrefs((p) => p.mode);
-  const digits = usePrefs((p) => p.digits);
   const projects = useSession((p) => p.projects);
   const active = useActiveProject();
   // The project a confirm sheet is about is captured when it opens, so the sheet's text survives the list changing under it.
@@ -127,24 +123,6 @@ export default function SettingsScreen() {
                 { value: 'dark', label: t('theme.dark'), icon: 'moon' },
               ]}
             />
-          </Section>
-
-          <Section title={t('digits.title')}>
-            <SegmentedControl<Digits>
-              accessibilityLabel={t('digits.title')}
-              value={digits}
-              onChange={(d) => usePrefs.getState().set({ digits: d })}
-              options={[
-                { value: 'western', label: t('digits.western') },
-                { value: 'arabic', label: t('digits.arabic') },
-              ]}
-            />
-            <View style={s.preview} accessibilityLiveRegion="polite">
-              <Text variant="small" muted>
-                {t('digits.preview')}
-              </Text>
-              <Text variant="label">{`${fmt.num(1234567)} · ${fmt.pct(75)} · ${fmt.clock(125)}`}</Text>
-            </View>
           </Section>
 
           {/* Both are about projects linked by code; with none there is nothing to set or to list. */}

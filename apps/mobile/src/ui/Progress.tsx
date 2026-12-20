@@ -33,11 +33,10 @@ function useProgress(value: number) {
 
 function useProgressA11y(v: number, label?: string) {
   const { t } = useTranslation();
-  const fmt = useFmt();
   return {
     accessible: true,
     accessibilityRole: 'progressbar' as const,
-    accessibilityLabel: label ?? t('a11y.percentComplete', { pct: fmt.digits(String(Math.round(v))) }),
+    accessibilityLabel: label ?? t('a11y.percentComplete', { pct: Math.round(v) }),
     accessibilityValue: { min: 0, max: 100, now: Math.round(v) },
   };
 }

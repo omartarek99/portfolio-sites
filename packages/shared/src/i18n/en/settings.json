@@ -7,12 +7,6 @@
     "note": "Switching between English and Arabic restarts the app to flip the layout."
   },
   "theme": { "title": "Theme", "system": "System", "light": "Light", "dark": "Dark" },
-  "digits": {
-    "title": "Digits",
-    "western": "Western (0–9)",
-    "arabic": "Arabic-Indic (٠–٩)",
-    "preview": "Preview"
-  },
   "notifications": {
     "title": "Notifications",
     "forProject": "For {{project}}",

@@ -1,7 +1,6 @@
 import { StyleSheet, Switch, View } from 'react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { isRetryable, type NotificationPrefs } from '@vizo/shared';
-import { useFmt } from '@/i18n/format';
 import { useTranslation } from '@/i18n';
 import { useApi } from '@/lib/api';
 import { qk, useNotifPrefs } from '@/lib/queries';
@@ -54,7 +53,6 @@ export function NotificationSettings({ projectId }: { projectId: string }) {
   const { t } = useTranslation('settings');
   const { t: tc } = useTranslation('common');
   const s = useStyles(makeStyles);
-  const fmt = useFmt();
   const api = useApi();
   const qc = useQueryClient();
   const key = qk.prefs(projectId);
@@ -105,7 +103,7 @@ export function NotificationSettings({ projectId }: { projectId: string }) {
       <ToggleRow title={t('notifications.digest.title')} body={t('notifications.digest.body')} value={p.digest} onChange={(digest) => set({ digest })} />
       <ToggleRow
         title={t('notifications.quiet.title')}
-        body={t('notifications.quiet.body', { from: fmt.digits(p.quietHours.from), to: fmt.digits(p.quietHours.to) })}
+        body={t('notifications.quiet.body', { from: p.quietHours.from, to: p.quietHours.to })}
         value={p.quietHours.enabled}
         onChange={(enabled) => set({ quietHours: { ...p.quietHours, enabled } })}
       />

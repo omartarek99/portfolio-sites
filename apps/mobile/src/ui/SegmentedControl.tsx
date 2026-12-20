@@ -28,7 +28,7 @@ const makeStyles = ({ c }: Theme) =>
     label: { flexShrink: 1, textAlign: 'center' },
   });
 
-/** Equal-width single-choice control (theme, digits). Wraps long labels instead of clipping them. */
+/** Equal-width single-choice control (theme, language). Wraps long labels instead of clipping them. */
 export function SegmentedControl<T extends string>({ options, value, onChange, accessibilityLabel, style }: SegmentedControlProps<T>) {
   const s = useStyles(makeStyles);
   const { c } = useTheme();

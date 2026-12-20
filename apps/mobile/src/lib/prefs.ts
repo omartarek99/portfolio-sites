@@ -1,4 +1,4 @@
-/** Device preferences: language, theme, digits, onboarding. Persisted; `hydrated` gates the splash screen. */
+/** Device preferences: language, theme, onboarding. Persisted; `hydrated` gates the splash screen. */
 import { getLocales } from 'expo-localization';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -6,16 +6,14 @@ import type { Locale } from '@vizo/shared';
 import { jsonStorage } from './storage';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type Digits = 'western' | 'arabic';
 
 interface PrefsState {
   /** null until the user picks one on the language screen */
   lang: Locale | null;
   mode: ThemeMode;
-  digits: Digits;
   onboarded: boolean;
   hydrated: boolean;
-  set: (p: Partial<Pick<PrefsState, 'lang' | 'mode' | 'digits' | 'onboarded'>>) => void;
+  set: (p: Partial<Pick<PrefsState, 'lang' | 'mode' | 'onboarded'>>) => void;
 }
 
 export const usePrefs = create<PrefsState>()(
@@ -23,7 +21,6 @@ export const usePrefs = create<PrefsState>()(
     (set) => ({
       lang: null,
       mode: 'system',
-      digits: 'western',
       onboarded: false,
       hydrated: false,
       set: (p) => set(p),
@@ -31,7 +28,7 @@ export const usePrefs = create<PrefsState>()(
     {
       name: 'vizo.prefs.v1',
       storage: jsonStorage,
-      partialize: ({ lang, mode, digits, onboarded }) => ({ lang, mode, digits, onboarded }),
+      partialize: ({ lang, mode, onboarded }) => ({ lang, mode, onboarded }),
       onRehydrateStorage: () => () => usePrefs.setState({ hydrated: true }),
     },
   ),

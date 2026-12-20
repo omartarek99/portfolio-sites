@@ -1,4 +1,4 @@
-import { FolderKanban, LayoutDashboard, LogOut, User } from 'lucide-react'
+import { FolderKanban, LayoutDashboard, LogOut, Settings, User } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cache, Suspense } from 'react'
 import { logout } from '@/lib/portal/actions'
@@ -68,6 +68,10 @@ async function AccountPanel() {
             <FolderKanban className="size-4" aria-hidden="true" />
           )}
           {staff ? t('account.dashboard') : t('account.projects')}
+        </a>
+        <a href={localePath(locale, '/account')} className={row}>
+          <Settings className="size-4" aria-hidden="true" />
+          {t('account.settings')}
         </a>
         <form action={logout}>
           <button type="submit" className={`${row} hover:text-vz-danger`}>

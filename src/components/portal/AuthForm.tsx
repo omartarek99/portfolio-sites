@@ -48,7 +48,7 @@ export function AuthForm({
           name="password"
           type="password"
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-          minLength={mode === 'register' ? 8 : undefined}
+          minLength={mode === 'register' ? 10 : undefined}
           required
           dir="ltr"
           className={field}

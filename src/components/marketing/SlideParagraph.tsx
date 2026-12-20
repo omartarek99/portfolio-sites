@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 /** A paragraph whose lines slide in from the side, skewed, one after another, when it scrolls into view. */
-export function OmarBio({ text, className = 'mt-4' }: { text: string; className?: string }) {
+export function SlideParagraph({ text, className = 'mt-4' }: { text: string; className?: string }) {
   const paragraphRef = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {

@@ -9,7 +9,7 @@ import { ServiceRequest } from './ServiceRequest'
 import { ShowcaseMedia } from './ShowcaseMedia'
 import { fileKind } from '@/lib/uploads'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
-import { OmarBio } from './OmarBio'
+import { SlideParagraph } from './SlideParagraph'
 import { btn, localePath, SectionHead, Wrap } from './site'
 import { WorkCategories, type WorkCategory } from './WorkCategories'
 
@@ -143,8 +143,8 @@ export async function AboutSection() {
         <div className="flex flex-col">
           <p className={`${pill} self-start`}>{t('about.eyebrow')}</p>
           <h1 className="vz-title mt-8 text-4xl md:text-6xl">{t('about.title')}</h1>
-          <OmarBio text={t('about.body1')} className="text-fg/75 mt-5 max-w-xl" />
-          <OmarBio text={t('about.body2')} className="text-fg/75 mt-3 max-w-xl" />
+          <SlideParagraph text={t('about.body1')} className="text-fg/75 mt-5 max-w-xl" />
+          <SlideParagraph text={t('about.body2')} className="text-fg/75 mt-3 max-w-xl" />
           <dl className="mt-12 space-y-8 lg:mt-auto lg:pt-16">
             {stats.map((key) => (
               <div key={key}>

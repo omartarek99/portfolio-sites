@@ -16,10 +16,11 @@
   },
   "err": {
     "invalid": "Check your name and email and try again.",
-    "short": "The password needs at least 8 characters.",
+    "short": "The password needs at least 10 characters.",
     "taken": "That email is already registered.",
     "login": "Wrong email or password.",
-    "slow": "Too many attempts. Wait 15 minutes and try again."
+    "slow": "Too many attempts. Wait 15 minutes and try again.",
+    "common": "That password is too easy to guess. Choose another."
   },
   "home": {
     "title": "Projects",
@@ -347,5 +348,25 @@
     "projects": "Your projects",
     "progress": "{value}% done",
     "new": "Request a new project"
+  },
+  "account": {
+    "title": "Your account",
+    "password": {
+      "title": "Change password",
+      "current": "Current password",
+      "next": "New password (at least 10 characters)",
+      "submit": "Change password",
+      "done": "Password changed. Your other devices were signed out.",
+      "err": {
+        "wrong": "The current password is wrong.",
+        "short": "The new password needs at least 10 characters.",
+        "common": "That password is too easy to guess. Choose another."
+      }
+    },
+    "everywhere": {
+      "title": "Sign out everywhere",
+      "body": "Ends every session on every device, including any you no longer use. You stay signed in here.",
+      "button": "Sign out of all devices"
+    }
   }
 }

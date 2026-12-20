@@ -6,6 +6,24 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const APP_NAME = process.env.APP_NAME ?? 'Vizo'
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN ?? 'localhost:3000'
 
+// A content policy in report-only mode: browsers log what it would block (see the console) and block
+// nothing. Scripts still allow 'unsafe-inline' (the theme script and JSON-LD are inline); moving
+// them to nonces is what would let this be enforced. Until then it already shows any stray origin.
+const CONTENT_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https://*.public.blob.vercel-storage.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.vercel-storage.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com https://www.figma.com https://w.soundcloud.com https://view.officeapps.live.com',
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ')
+
 const nextConfig: NextConfig = {
   // The showcase page was folded into Services (Recent work).
   async redirects() {
@@ -61,10 +79,12 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+          { key: 'Content-Security-Policy-Report-Only', value: CONTENT_POLICY },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
         ],

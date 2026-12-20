@@ -56,6 +56,10 @@ export async function db() {
     // How the customer wants to be reached about this request.
     await sql`alter table projects add column if not exists phone text`
     await sql`alter table projects add column if not exists email text`
+    // Raised to end every session of an account at once (password change, sign out everywhere).
+    await sql`alter table users add column if not exists session_version int not null default 0`
+    // One row per file token issued to a visitor, to cap uploads per hour.
+    await sql`create table if not exists upload_log (at timestamptz not null default now())`
   })().catch((error) => {
     ready = undefined
     throw error

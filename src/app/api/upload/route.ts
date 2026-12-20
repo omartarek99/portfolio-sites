@@ -26,11 +26,16 @@ export async function POST(request: Request): Promise<NextResponse> {
           // A visitor's request files: allowed while the site still takes visitor requests this hour.
           if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Sign in to upload files.')
           const sql = await db()
-          const [{ n }] =
-            (await sql`select count(*)::int as n from leads where created > now() - interval '1 hour'`) as {
-              n: number
-            }[]
-          if (n >= 20) throw new UploadRejected('Too many requests right now. Try again later.')
+          // One cap on files, one on requests: a flood of files with no request behind them is stopped too.
+          await sql`delete from upload_log where at < now() - interval '1 day'`
+          const [counts] = (await sql`
+            select (select count(*) from leads where created > now() - interval '1 hour')::int as leads,
+                   (select count(*) from upload_log where at > now() - interval '1 hour')::int as files`) as {
+            leads: number
+            files: number
+          }[]
+          if (counts.leads >= 20 || counts.files >= 60) throw new UploadRejected('Too many requests right now. Try again later.')
+          await sql`insert into upload_log default values`
           return {
             allowedContentTypes: UPLOAD_TYPES,
             maximumSizeInBytes: UPLOAD_MAX_BYTES,

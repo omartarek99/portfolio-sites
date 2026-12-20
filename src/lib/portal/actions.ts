@@ -8,13 +8,18 @@ import { notFound, redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
 import { isBot } from './bot'
-import { checkPassword, currentUser, endSession, hashPassword, startSession } from './auth'
+import { checkPassword, currentUser, decoyHash, endSession, hashPassword, isCommonPassword, startSession } from './auth'
 import { db, STATUSES, type Status, type User } from './db'
 import { cleanEmail, cleanPhone, isUploadUrl, MAX_PENDING, SERVICES } from './request'
 
 export type AuthState = { error?: string } | undefined
 
 const MAX_LOGIN_TRIES = 10
+// Per email alone, whatever the visitor's address: slows a guesser who rotates addresses.
+const MAX_EMAIL_TRIES = 30
+const MIN_PASSWORD = 10
+/** The only address that may become the admin by registering, when ADMIN_EMAIL is set. Unset: the first account is the admin. */
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim().toLowerCase()
 
 const text = (form: FormData, key: string, max: number) =>
   String(form.get(key) ?? '')
@@ -47,12 +52,15 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
     text(form, 'password', 200),
   ]
   if (!name || !/^\S+@\S+\.\S+$/.test(email)) return { error: 'invalid' }
-  if (password.length < 8) return { error: 'short' }
+  if (password.length < MIN_PASSWORD) return { error: 'short' }
+  if (isCommonPassword(password, email)) return { error: 'common' }
   const sql = await db()
-  // The first account becomes the admin; everyone after is a client.
+  // With ADMIN_EMAIL set only that address becomes the admin. Without it, the first account does.
   const [row] = await sql`
     insert into users (id, email, name, pass, role)
-    values (${nanoid()}, ${email}, ${name}, ${await hashPassword(password)}, case when exists (select 1 from users) then 'client' else 'admin' end)
+    values (${nanoid()}, ${email}, ${name}, ${await hashPassword(password)},
+      case when ${ADMIN_EMAIL ?? null}::text is not null then (case when ${email} = ${ADMIN_EMAIL ?? null}::text then 'admin' else 'client' end)
+           when exists (select 1 from users) then 'client' else 'admin' end)
     on conflict (email) do nothing returning id`
   if (!row) return { error: 'taken' }
   await startSession(row.id as string)
@@ -63,20 +71,48 @@ export async function login(_: AuthState, form: FormData): Promise<AuthState> {
   if (await isBot()) return { error: 'slow' }
   const sql = await db()
   const email = text(form, 'email', 120).toLowerCase()
-  // Password guessing is capped per visitor and email. Only a hash is stored, so no addresses are kept.
+  // Password guessing is capped per visitor and email, and per email alone. Only hashes are stored, so no addresses are kept.
   const visitor = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
-  const key = createHash('sha256').update(`${visitor}|${email}`).digest('base64url')
+  const hash = (value: string) => createHash('sha256').update(value).digest('base64url')
+  const key = hash(`${visitor}|${email}`)
+  const emailKey = `e:${hash(email)}`
   // The attempt is recorded before the password is checked, so parallel guesses cannot slip past the cap.
   await sql`delete from login_attempts where at < now() - interval '15 minutes'`
-  await sql`insert into login_attempts (key) values (${key})`
-  const [tries] = await sql`select count(*)::int as n from login_attempts where key = ${key}`
-  if ((tries?.n as number) > MAX_LOGIN_TRIES) return { error: 'slow' }
+  await sql`insert into login_attempts (key) values (${key}), (${emailKey})`
+  const [tries] = await sql`select count(*) filter (where key = ${key})::int as n, count(*) filter (where key = ${emailKey})::int as by_email from login_attempts`
+  if ((tries?.n as number) > MAX_LOGIN_TRIES || (tries?.by_email as number) > MAX_EMAIL_TRIES) return { error: 'slow' }
   const [row] = await sql`select id, pass from users where email = ${email}`
-  if (!row || !(await checkPassword(text(form, 'password', 200), row.pass as string)))
-    return { error: 'login' }
+  // An unknown email still pays for one password check, so the answer takes the same time.
+  const ok = await checkPassword(text(form, 'password', 200), (row?.pass as string | undefined) ?? (await decoyHash()))
+  if (!row || !ok) return { error: 'login' }
   await sql`delete from login_attempts where key = ${key}`
   await startSession(row.id as string)
   return go(afterAuth(form))
+}
+
+export type PasswordState = { error?: 'wrong' | 'short' | 'common'; done?: boolean } | undefined
+
+/** A signed-in person changes their password. Every other session of the account ends; this one stays. */
+export async function changePassword(_: PasswordState, form: FormData): Promise<PasswordState> {
+  const user = await member()
+  const sql = await db()
+  const next = text(form, 'next', 200)
+  const [row] = await sql`select pass from users where id = ${user.id}`
+  if (!row || !(await checkPassword(text(form, 'current', 200), row.pass as string))) return { error: 'wrong' }
+  if (next.length < MIN_PASSWORD) return { error: 'short' }
+  if (isCommonPassword(next, user.email)) return { error: 'common' }
+  await sql`update users set pass = ${await hashPassword(next)}, session_version = session_version + 1 where id = ${user.id}`
+  await startSession(user.id)
+  return { done: true }
+}
+
+/** Ends every session of the account on every device, then signs this one back in. */
+export async function signOutEverywhere() {
+  const user = await member()
+  const sql = await db()
+  await sql`update users set session_version = session_version + 1 where id = ${user.id}`
+  await startSession(user.id)
+  return go('/account')
 }
 
 export async function logout() {

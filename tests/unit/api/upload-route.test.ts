@@ -10,7 +10,10 @@ const currentUser = vi.fn()
 vi.mock('@/lib/portal/auth', () => ({ currentUser: () => currentUser() }))
 // Visitor requests in the last hour, as the database would count them.
 let recentLeads = 0
-vi.mock('@/lib/portal/db', () => ({ db: async () => async () => [{ n: recentLeads }] }))
+let recentFiles = 0
+vi.mock('@/lib/portal/db', () => ({
+  db: async () => async () => [{ n: recentLeads, leads: recentLeads, files: recentFiles }],
+}))
 
 import { POST } from '@/app/api/upload/route'
 
@@ -28,6 +31,8 @@ const post = (body: string) =>
 describe('POST /api/upload', () => {
   beforeEach(() => {
     handleUpload.mockReset()
+    recentLeads = 0
+    recentFiles = 0
     currentUser.mockResolvedValue({ id: 'u1', role: 'client' })
     handleUpload.mockImplementation(async ({ body, onBeforeGenerateToken }: Options) => ({
       type: 'blob.generate-client-token',
@@ -96,6 +101,14 @@ describe('POST /api/upload', () => {
   it('stops visitor uploads once the hourly request cap is reached', async () => {
     currentUser.mockResolvedValue(null)
     recentLeads = 20
+    const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })
+  })
+
+  it('stops visitor uploads once the hourly file cap is reached, even with no requests', async () => {
+    currentUser.mockResolvedValue(null)
+    recentFiles = 60
     const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })

@@ -12,7 +12,6 @@ import { ProofStrip } from '@/components/marketing/home/ProofStrip'
 import { ScrollRail } from '@/components/marketing/home/ScrollRail'
 import { WorkStack } from '@/components/marketing/home/WorkStack'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
-import { WHATSAPP } from '@/components/marketing/site'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
 
@@ -37,7 +36,6 @@ export default async function HomePage() {
     name: APP_NAME,
     url: APP_URL,
     description: t('meta.description'),
-    telephone: `+${WHATSAPP}`,
     knowsLanguage: ['en', 'ar'],
     serviceType: ['Website design', 'Web app development', 'Explainer videos', 'Presentations'],
   }

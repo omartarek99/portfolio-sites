@@ -22,6 +22,20 @@ export async function listClients() {
   }[]
 }
 
+/**
+ * A schema change that several server processes may make at the same moment (a build prerenders pages in
+ * parallel) can lose the race on its first run ("tuple concurrently updated"). Try again once, then
+ * accept that another process finished it.
+ */
+async function settle(change: () => PromiseLike<unknown>) {
+  try {
+    await change()
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    await change()
+  }
+}
+
 let client: NeonQueryFunction<false, false> | undefined
 let ready: Promise<void> | undefined
 
@@ -57,9 +71,9 @@ export async function db() {
     await sql`alter table projects add column if not exists phone text`
     await sql`alter table projects add column if not exists email text`
     // Raised to end every session of an account at once (password change, sign out everywhere).
-    await sql`alter table users add column if not exists session_version int not null default 0`
+    await settle(() => sql`alter table users add column if not exists session_version int not null default 0`)
     // One row per file token issued to a visitor, to cap uploads per hour.
-    await sql`create table if not exists upload_log (at timestamptz not null default now())`
+    await settle(() => sql`create table if not exists upload_log (at timestamptz not null default now())`)
   })().catch((error) => {
     ready = undefined
     throw error

@@ -6,9 +6,10 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const APP_NAME = process.env.APP_NAME ?? 'Vizo'
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN ?? 'localhost:3000'
 
-// A content policy in report-only mode: browsers log what it would block (see the console) and block
-// nothing. Scripts still allow 'unsafe-inline' (the theme script and JSON-LD are inline); moving
-// them to nonces is what would let this be enforced. Until then it already shows any stray origin.
+// The content policy, enforced. Scripts still allow 'unsafe-inline': Next adds inline scripts to every
+// page, and per-request nonces would stop the pages being prerendered. Everything else is locked down:
+// no plugins, no foreign frames, forms and requests only to this site and Vercel storage, images only
+// over https. So a script injected by mistake still could not send data to another site.
 const CONTENT_POLICY = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
@@ -83,8 +84,7 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
-          { key: 'Content-Security-Policy-Report-Only', value: CONTENT_POLICY },
+          { key: 'Content-Security-Policy', value: CONTENT_POLICY },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
         ],

@@ -12,8 +12,7 @@ export const PRODUCTS = [
 const NOTES = ['free', 'once', 'help'] as const
 
 /**
- * The pricing page. The PayPal buttons are placeholders (disabled) until PayPal is linked:
- * replace each <button> with the PayPal button for that product.
+ * The pricing page: starting prices for the team's work. When online payment exists, add its button to each card.
  */
 export async function PricingSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing.pricing'), getLocale()])
@@ -38,15 +37,6 @@ export async function PricingSection() {
                   </li>
                 ))}
               </ul>
-              {/* Placeholder until PayPal is linked. */}
-              <button
-                type="button"
-                disabled
-                className={`${btn.primary} mt-8 w-full cursor-not-allowed opacity-50`}
-              >
-                {t('pay')}
-              </button>
-              <p className="text-fg/60 mt-2 text-center text-xs">{t('soon')}</p>
             </li>
           ))}
         </ul>

@@ -18,10 +18,11 @@ const makeStyles = ({ c }: Theme) =>
     cur: { color: c.accent },
     feature: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     featureText: { flex: 1 },
-    center: { textAlign: 'center' },
+    notes: { borderTopWidth: 1, borderColor: c.border },
+    note: { gap: 6, paddingVertical: 20, borderBottomWidth: 1, borderColor: c.border },
   });
 
-/** Root-stack screen: one-time prices in QAR per product. The PayPal buttons are placeholders until PayPal is linked. */
+/** Root-stack screen: starting prices in QAR for the team's work, paid once per product. */
 export default function PricingScreen() {
   const { t } = useTranslation('site');
   const s = useStyles(makeStyles);
@@ -68,26 +69,21 @@ export default function PricingScreen() {
                       </Text>
                     </View>
                   ))}
-                  {/* Placeholder until PayPal is linked: replace with the PayPal button for this product. */}
-                  <Button variant="secondary" fullWidth disabled>
-                    {t('pricing.pay')}
-                  </Button>
-                  <Text variant="small" muted style={s.center}>
-                    {t('pricing.soon')}
-                  </Text>
                 </Card>
               </Reveal>
             );
           })}
 
-          {(['free', 'help'] as const).map((key) => (
-            <Card key={key} style={s.card}>
-              <Text variant="label">{t(`pricing.${key}.title`)}</Text>
-              <Text variant="small" muted>
-                {t(`pricing.${key}.body`)}
-              </Text>
-            </Card>
-          ))}
+          <View style={s.notes}>
+            {(['free', 'once', 'help'] as const).map((key) => (
+              <View key={key} style={s.note}>
+                <Text variant="label">{t(`pricing.notes.${key}.title`)}</Text>
+                <Text variant="small" muted>
+                  {t(`pricing.notes.${key}.body`)}
+                </Text>
+              </View>
+            ))}
+          </View>
 
           <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
             {t('cta.request')}

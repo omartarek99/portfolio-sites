@@ -29,7 +29,8 @@ const makeStyles = ({ c, f }: Theme) =>
     chapter: { gap: 20 },
     scene: { marginHorizontal: -space.gutter, paddingHorizontal: space.gutter, paddingVertical: 72, gap: 20, alignItems: 'center', overflow: 'hidden' },
     center: { textAlign: 'center' },
-    eyebrow: { flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+    eyebrow: { flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 12 },
+    dash: { width: 32, height: 1, backgroundColor: c.borderStrong },
     big: { fontSize: 34, lineHeight: 38 },
     marked: { color: c.accent },
     craft: { gap: 16 },
@@ -46,7 +47,8 @@ const makeStyles = ({ c, f }: Theme) =>
     faintWhite: { color: 'rgba(255,255,255,0.8)' },
     pill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, backgroundColor: '#fff' },
     pillText: { color: '#000' },
-    newBadge: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: c.accent },
+    newBadge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'rgba(0,0,0,0.6)' },
+    newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#f5c46b' },
     line: { borderStartWidth: 1, borderColor: c.border, marginStart: 6, gap: 40 },
     step: { paddingStart: 28, gap: 8 },
     dot: { position: 'absolute', start: -7, top: 10, width: 13, height: 13, borderRadius: 7, borderWidth: 2, borderColor: c.fg, backgroundColor: c.bg },
@@ -58,7 +60,7 @@ const makeStyles = ({ c, f }: Theme) =>
     cur: { color: c.accent },
   });
 
-/** Small rounded label above each chapter's title: "02  WHO WE ARE". */
+/** Small numbered label above each chapter's title, no box: "02 — WHO WE ARE". */
 function Eyebrow({ index, children }: { index: number; children: string }) {
   const s = useStyles(makeStyles);
   return (
@@ -66,7 +68,10 @@ function Eyebrow({ index, children }: { index: number; children: string }) {
       <Text variant="mono" muted>
         {pad(index)}
       </Text>
-      <Text variant="label">{children.toUpperCase()}</Text>
+      <View style={s.dash} />
+      <Text variant="small" muted>
+        {children.toUpperCase()}
+      </Text>
     </View>
   );
 }
@@ -120,7 +125,7 @@ export default function HomeScreen() {
         <View style={s.chapter}>
           <Eyebrow index={2}>{t('home.chapters.manifesto')}</Eyebrow>
           <Text variant="title" style={s.big}>
-            {/* Words wrapped in *stars* get the accent colour, like the site's gradient words. */}
+            {/* Words wrapped in *stars* get the accent colour, like the site's blue words. */}
             {t('home.manifesto', { app: t('brand') })
               .split(/(\*[^*]+\*)/)
               .map((part, i) =>
@@ -182,7 +187,7 @@ export default function HomeScreen() {
             {t('home.work.subtitle')}
           </Text>
           {WEBSITES.map((w, i) => (
-            <Card key={w.id} glow={w.isNew} padded={false} onPress={() => router.push(routes.site(w.id))} accessibilityLabel={`${w.name[lang]}. ${t('work.visit')}`}>
+            <Card key={w.id} padded={false} onPress={() => router.push(routes.site(w.id))} accessibilityLabel={`${w.name[lang]}. ${t('work.visit')}`}>
               <View style={s.work}>
                 <Image source={{ uri: w.image }} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" recyclingKey={w.id} accessible={false} />
                 <LinearGradient colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0.85)']} style={StyleSheet.absoluteFill} />
@@ -192,6 +197,7 @@ export default function HomeScreen() {
                   </Text>
                   {w.isNew ? (
                     <View style={s.newBadge}>
+                      <View style={s.newDot} />
                       <Text variant="xs" style={s.white}>
                         {t('home.new')}
                       </Text>

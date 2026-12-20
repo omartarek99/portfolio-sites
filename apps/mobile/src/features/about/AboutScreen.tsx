@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { WEBSITES } from '@vizo/shared';
 import { SiteFooter } from '@/features/home/SiteFooter';
 import { StackHeader } from '@/features/home/StackHeader';
 import { useOpen } from '@/features/home/useOpen';
@@ -10,7 +11,7 @@ import { Button, Card, GradientTitle, Reveal, Screen, Text } from '@/ui';
 
 /** The website's About page: who we are and three facts, what we do (numbered cards, the middle one inverted), how we work, then a request. */
 const WHAT = ['web', 'video', 'decks'] as const;
-const STATS = ['languages', 'crafts', 'speed'] as const;
+const STATS = ['languages', 'projects', 'speed'] as const;
 const HOW = ['bilingual', 'fast', 'clear', 'support'] as const;
 
 const makeStyles = ({ c }: Theme) =>
@@ -71,14 +72,17 @@ export default function AboutScreen() {
           </View>
 
           <View style={s.stats}>
-            {STATS.map((key) => (
-              <View key={key} accessible accessibilityLabel={`${t(`about.stats.${key}.value`)} ${t(`about.stats.${key}.label`)}`}>
-                <GradientTitle variant="title">{t(`about.stats.${key}.value`)}</GradientTitle>
-                <Text variant="small" muted>
-                  {t(`about.stats.${key}.label`)}
-                </Text>
-              </View>
-            ))}
+            {STATS.map((key) => {
+              const value = key === 'projects' ? String(WEBSITES.length) : t(`about.stats.${key}.value`);
+              return (
+                <View key={key} accessible accessibilityLabel={`${value} ${t(`about.stats.${key}.label`)}`}>
+                  <GradientTitle variant="title">{value}</GradientTitle>
+                  <Text variant="small" muted>
+                    {t(`about.stats.${key}.label`)}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
 
           <View style={s.section}>

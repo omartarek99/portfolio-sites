@@ -38,6 +38,7 @@
     "unlinkTitle": "Unlink this project?",
     "unlinkBody": "{{project}} will disappear from this device and you'll need its project code to link it again. Nothing is deleted."
   },
+  "account": { "title": "Your account", "link": "Account settings" },
   "privacy": {
     "title": "Privacy",
     "policy": "Privacy policy",

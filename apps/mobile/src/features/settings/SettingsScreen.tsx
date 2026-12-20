@@ -197,6 +197,10 @@ export default function SettingsScreen() {
             </>
           ) : null}
 
+          <Section title={t('account.title')}>
+            <LinkRow icon="user" label={t('account.link')} onPress={() => router.push(routes.account())} />
+          </Section>
+
           <Section title={t('privacy.title')}>
             <LinkRow external icon="shield" label={t('privacy.policy')} onPress={() => void open('/legal/privacy')} />
             <LinkRow external icon="file" label={t('privacy.terms')} onPress={() => void open('/legal/terms')} />

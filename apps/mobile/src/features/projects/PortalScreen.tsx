@@ -24,7 +24,7 @@ const HIDE_SITE_CHROME = `(function(){function a(){try{var r=document.head||docu
 /** The website's service keys; anything else from a route param is dropped. */
 const SITE_SERVICES = ['websites', 'videos', 'presentations', 'invitations', 'games', 'menus'];
 
-export function PortalScreen({ path = '/portal', service }: { path?: '/portal' | '/request'; service?: string }) {
+export function PortalScreen({ path = '/portal', service }: { path?: '/portal' | '/request' | '/account'; service?: string }) {
   const { t } = useTranslation('common');
   const { c, lang } = useTheme();
   const web = useRef<WebView>(null);

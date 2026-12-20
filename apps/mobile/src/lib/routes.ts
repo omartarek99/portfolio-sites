@@ -16,6 +16,8 @@ export const routes = {
   settings: (): Href => '/settings',
   about: (): Href => '/about',
   pricing: (): Href => '/pricing',
+  /** the site's account page (change password, sign out everywhere); visitors get the login page */
+  account: (): Href => '/account',
   /** the site's request form; `service` is the website's key (websites, videos, presentations, …) */
   request: (service?: string): Href => (service ? { pathname: '/request', params: { service } } : '/request'),
   service: (slug: string): Href => ({ pathname: '/services/[slug]', params: { slug } }),

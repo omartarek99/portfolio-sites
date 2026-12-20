@@ -8,11 +8,11 @@
   },
   "hero": {
     "title": "Your Brand, Boldly Envisioned",
-    "subtitle": "We create exceptional services that give your business a strong identity"
+    "subtitle": "We design websites, videos and presentations that give your business a clear identity."
   },
   "cta": {
     "title": "Have a project in mind?",
-    "body": "Tell us what you need and we'll reply with ideas and a quote. No account needed.",
+    "body": "Tell us what you need and we'll reply with ideas and a quote. No account required.",
     "whatsapp": "Message on WhatsApp",
     "email": "Email us",
     "request": "Request a project"
@@ -22,7 +22,7 @@
     "inputLabel": "Type a command",
     "prompt": "vizo ~ $",
     "hint": "Try: help · contact · hire",
-    "whoami": "The Vizo team: we build websites, web apps, videos and presentations.",
+    "whoami": "The Vizo team: websites, web apps, videos and presentations.",
     "ls": "websites/  videos/  presentations/",
     "cat": "websites · web apps · explainer videos · presentations"
   },
@@ -51,24 +51,22 @@
     "name": "Your name",
     "optional": "(optional)",
     "details": "Project details",
-    "detailsPlaceholder": "What is it for, and what do you already have (logo, text, examples)?",
+    "detailsPlaceholder": "What is it for, and what do you already have (logo, copy, references)?",
     "addFiles": "Add files",
     "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
     "sendWhatsApp": "Send on WhatsApp"
   },
   "pricing": {
     "nav": "Pricing",
-    "title": "Simple, one-time pricing",
-    "subtitle": "Building and previewing are free. You pay once, per product, when you publish or export. No monthly or yearly plans.",
+    "title": "Discover our packages",
+    "subtitle": "Starting prices for work done by our team, paid once per product. No subscriptions. Your final quote comes after we read your brief.",
     "cur": "QAR",
-    "pay": "Pay with PayPal",
-    "soon": "Payments open soon",
     "link": "See pricing",
     "items": {
       "presentation": {
         "name": "Presentation",
         "features": [
-          "PDF and PowerPoint export",
+          "PDF and PowerPoint files",
           "No watermark",
           "Pay once, keep it forever"
         ]
@@ -76,7 +74,7 @@
       "video": {
         "name": "Video",
         "features": [
-          "HD export",
+          "HD video file",
           "No watermark",
           "Pay once, keep it forever"
         ]
@@ -90,15 +88,21 @@
         ]
       }
     },
-    "free": {
-      "title": "Free to build",
-      "body": "Design and preview as much as you like. Nothing is charged until you publish or export."
-    },
-    "help": {
-      "title": "Questions?",
-      "body": "Not sure which one you need? Tell us about your project and we will point you the right way."
-    },
-    "from": "Starts at"
+    "from": "Starts at",
+    "notes": {
+      "free": {
+        "title": "Free to start",
+        "body": "Send your brief and we reply with ideas and a quote before you pay anything."
+      },
+      "once": {
+        "title": "Paid once per product",
+        "body": "One price per presentation, video or website. No monthly or yearly plans."
+      },
+      "help": {
+        "title": "Questions?",
+        "body": "Not sure which one you need? Tell us about your project and we'll point you the right way."
+      }
+    }
   },
   "work": {
     "title": "Recent work",
@@ -106,14 +110,14 @@
     "explainer": "Explainer video",
     "visit": "Visit",
     "items": {
-      "lusail": "A 3D tour of the twin towers in Lusail, Qatar. Scroll from the street through the lobby doors and walk the furnished rooms at eye level, open any floor plan, orbit the towers and search every room in both towers, then finish with the project details and a photo gallery. In English and Arabic.",
-      "dohaskyline": "An interactive tour of 13 landmarks along the Doha and Lusail waterfront. Fly through the city at golden hour, sunset or night, step inside a tower, pick a floor and walk its rooms, and compare building heights side by side. Arabic and English.",
-      "anees": "A learning platform that feels like a game: short lesson reels in a swipe feed, quizzes that earn XP, a 50-level adventure map with boss battles, practice worksheets and a studio for teachers. Arabic and English, light and dark.",
-      "datebook": "A live city events calendar. Events update automatically from a live feed, on the web and in an Android app.",
-      "partscout": "Helps first-time builders choose PC parts. Compare processors, graphics cards, RAM, SSDs, cases and laptops side by side with plain-English notes, check that parts fit together, see prices in 8 currencies, and build the PC in 3D.",
-      "dayslip": "A day planner that plans for you. Write everything on your mind in one brain dump and it becomes a schedule, reading days, times, lengths, #tags and ! for important. Finish your tasks and it prints a day receipt — tasks done, focus time and your streak — ready to style and print.",
-      "skillsignal": "A searchable radar of 1,000 AI agent skills published on GitHub. Browse by topic or ecosystem, sort by date or stars, follow new releases on a live activity chart, and bookmark the tools you use.",
-      "bozo": "A tiny pixel-art robot that lives on your desktop. He wanders, naps, chats with you, reads replies aloud and dances to your music. The website introduces him with animated sprites and a one-click Windows download."
+      "lusail": "A 3D walkthrough of the Lusail Marina twin towers. Move from the street through the lobby into furnished rooms, open any floor plan, orbit the towers and search every room. English and Arabic.",
+      "dohaskyline": "An interactive tour of 13 landmarks on the Doha and Lusail waterfront. See the skyline at golden hour, sunset or night, step inside a tower and compare building heights. English and Arabic.",
+      "anees": "A learning platform built like a game: short lesson reels, quizzes that earn XP, a 50-level map with boss battles, worksheets and a studio for teachers. English and Arabic, light and dark.",
+      "datebook": "A live events calendar for the city, updated automatically, on the web and as an Android app.",
+      "partscout": "A guide for first-time PC builders. Compare parts side by side with plain-English notes, check they fit together, see prices in 8 currencies and preview the build in 3D.",
+      "dayslip": "A day planner that writes the schedule for you. Put everything on your mind in one note; it reads days, times, lengths, #tags and ! for important. At the end of the day it prints a receipt: tasks done, focus time and your streak.",
+      "skillsignal": "A searchable index of 1,000 AI agent skills published on GitHub. Browse by topic or ecosystem, sort by date or stars, follow new releases and bookmark the ones you use.",
+      "bozo": "A small pixel-art robot that lives on your desktop. He wanders, naps, chats, reads replies aloud and dances to your music. The site introduces him with animated sprites and a one-click Windows download."
     },
     "categories": {
       "websites": "Websites",
@@ -135,7 +139,7 @@
   },
   "speed": {
     "title": "Fast by design",
-    "body": "This site, tested with Google PageSpeed Insights on desktop: full marks in every category.",
+    "body": "This site, scored by Google PageSpeed Insights on desktop: 100 in all four categories.",
     "performance": "Performance",
     "accessibility": "Accessibility",
     "bestPractices": "Best practices",
@@ -145,39 +149,39 @@
   "steps": {
     "1": {
       "title": "Tell us what you need",
-      "body": "Request your project in the client portal with your idea, your goal and any examples you like."
+      "body": "Send us your idea, your goal and any references you like, through the client portal."
     },
     "2": {
       "title": "We create it",
-      "body": "We design and build a polished first version for you, quickly."
+      "body": "We design and build a first version and show it to you early."
     },
     "3": {
       "title": "Refine and receive",
-      "body": "We adjust it together, then you get your live website or the final video."
+      "body": "We refine it together, then hand over your live website or final video."
     },
     "title": "From a request to finished work"
   },
   "about": {
     "eyebrow": "About us",
     "title": "We're the Vizo team",
-    "p1": "Vizo is a team of developers and designers based in Doha, Qatar. We design and build professional bilingual websites and web apps, from focused landing pages to interactive 3D tours and online tools.",
-    "p2": "We also produce explainer videos and presentations, so a business can get its website, its story and its pitch from one team that understands both English and Arabic audiences.",
+    "p1": "Vizo is a small team of developers and designers in Doha. We design and build websites and web apps, from single-page launches to interactive 3D tours.",
+    "p2": "We also make explainer videos and presentation decks, so your site, your story and your pitch come from one team that works in both English and Arabic.",
     "what": {
       "title": "What we do",
       "items": {
         "web": {
           "title": "Web development",
-          "body": "Custom websites and web apps built with modern tools, fully bilingual with proper right-to-left Arabic, and set up so you can run them easily.",
+          "body": "Websites and web apps built around your brand, in English and Arabic with true right-to-left layouts, and simple enough to run yourself.",
           "tag": "Websites"
         },
         "video": {
           "title": "Explainer videos",
-          "body": "Animated explainers and short videos that make a product or an idea clear in about a minute.",
+          "body": "Short animated explainers that put a product or an idea across in about a minute.",
           "tag": "Videos"
         },
         "decks": {
           "title": "Presentations",
-          "body": "Clean, on-brand slide decks for pitches, reports and events, ready to present or share.",
+          "body": "On-brand slide decks for pitches, reports and events, ready to present or send.",
           "tag": "Slides"
         }
       }
@@ -187,34 +191,33 @@
       "items": {
         "bilingual": {
           "title": "Bilingual from day one",
-          "body": "Every project is planned in English and Arabic, with right-to-left layouts built in, not a translation added at the end."
+          "body": "We plan every project in English and Arabic from the first sketch. Right-to-left is part of the design, not a translation added at the end."
         },
         "fast": {
           "title": "Fast and accessible",
-          "body": "We test speed, phones and accessibility before launch, so your site loads quickly and works for everyone."
+          "body": "We check speed, mobile and accessibility before launch, so the site loads quickly and works for everyone."
         },
         "clear": {
           "title": "A clear process",
-          "body": "You follow your project in the client portal: milestones, progress and messages in one place."
+          "body": "Follow your project in the client portal: milestones, progress and messages in one place."
         },
         "support": {
           "title": "With you after launch",
-          "body": "We stay available for changes, updates and new features once your project is live."
+          "body": "After launch we are still here for changes, updates and new features."
         }
       }
     },
     "cta": {
       "title": "Let's build something together",
-      "body": "Tell us about your project and we'll reply with ideas and a quote."
+      "body": "Tell us about your project. We'll reply with ideas and a quote."
     },
     "stats": {
       "languages": {
         "value": "2",
         "label": "Languages, English and Arabic, from day one"
       },
-      "crafts": {
-        "value": "3",
-        "label": "Crafts in one team: websites, videos and presentations"
+      "projects": {
+        "label": "Live websites and apps you can open and try"
       },
       "speed": {
         "value": "100",
@@ -240,7 +243,7 @@
   },
   "whatsappGreeting": "Hi Vizo! I'd like to talk about a project.",
   "home": {
-    "manifesto": "We are {{app}}, a team of developers and designers in Doha. We build *websites*, *videos* and *presentations* that speak English and Arabic, and look like your brand from day one.",
+    "manifesto": "We are {{app}}, a team of developers and designers in Doha. We build *websites*, *videos* and *presentations* in English and Arabic that look like your brand from the first day.",
     "chapters": {
       "intro": "Intro",
       "manifesto": "Who we are",

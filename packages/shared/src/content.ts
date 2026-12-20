@@ -1,7 +1,7 @@
 /** Locale-neutral content: URLs, numbers, ids. All user-visible TEXT lives in i18n (`site` namespace). */
 
 /** Override at build time with EXPO_PUBLIC_SITE_URL once the custom domain exists. */
-export const SITE_URL = 'https://portfolio-site-ten-tau-45.vercel.app';
+export const SITE_URL = 'https://viz0.vercel.app';
 
 export const CONTACT = {
   /** wa.me number, digits only (verified from the live site) */
@@ -18,7 +18,7 @@ export interface WebsiteWork {
   name: { en: string; ar: string };
   url: string;
   image: string;
-  /** the newest: leads Home's work deck with a glow and a "New project" badge */
+  /** the newest: leads Home's work deck with a "New project" badge */
   isNew?: boolean;
 }
 

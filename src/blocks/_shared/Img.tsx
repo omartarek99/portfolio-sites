@@ -6,8 +6,8 @@ import type { BlockContext } from '../types'
 
 export interface ImgProps {
   ctx: BlockContext
-  /** @deprecated Unused: it addressed the field for the editor, which has been removed. */
-  path: string
+  /** @deprecated Unused (it addressed the field for an editor that no longer exists). Safe to omit. */
+  path?: string
   value: ImageRef | undefined
   /** Classes for the <img>. It fills its container by default (`site-img`). */
   className?: string
@@ -35,7 +35,7 @@ export interface ImgProps {
  * Wrap it in a sized container — the image fills it:
  *
  *   <div className="site-media aspect-[4/3]">
- *     <Img ctx={ctx} path="image" value={content.image} sizes="(min-width: 1024px) 50vw, 100vw" />
+ *     <Img ctx={ctx} value={content.image} sizes="(min-width: 1024px) 50vw, 100vw" />
  *   </div>
  *
  * Renders nothing when there is no image: check
@@ -72,7 +72,7 @@ export function Img({ ctx, value, className, sizes = '100vw', maxWidth = 1920, p
   return rendered
 }
 
-/** True when there is an image to show in this context (always true in the editor, which shows a placeholder). */
+/** True when there is an image to show in this context. */
 export function hasImage(_ctx: BlockContext, value: ImageRef | undefined): boolean {
   return Boolean(value?.url)
 }

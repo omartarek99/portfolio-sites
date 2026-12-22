@@ -129,7 +129,7 @@ export async function StepsSection() {
 
 /** The About page: who the team is, what it makes, and how it works. The heading uses the page-title font. */
 export async function AboutSection() {
-  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  const t = await getTranslations('marketing')
   const crafts = ['web', 'video', 'decks'] as const
   const stats = ['languages', 'projects', 'speed'] as const
   const values = ['bilingual', 'fast', 'clear', 'support'] as const
@@ -149,7 +149,9 @@ export async function AboutSection() {
           <dl className="mt-12 space-y-8 lg:mt-auto lg:pt-16">
             {stats.map((key) => (
               <div key={key}>
-                <dt className="vz-title text-5xl md:text-6xl">{key === 'projects' ? FEATURED.length : t(`about.stats.${key}.value`)}</dt>
+                <dt className="vz-title text-5xl md:text-6xl">
+                  {key === 'projects' ? FEATURED.length : t(`about.stats.${key}.value`)}
+                </dt>
                 <dd className="text-fg/70 mt-2 max-w-xs text-sm">{t(`about.stats.${key}.label`)}</dd>
               </div>
             ))}
@@ -168,7 +170,9 @@ export async function AboutSection() {
                   className={`${card} vz-card-font ${lead ? 'bg-fg text-vz-bg border-transparent' : plain}`}
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/50'}`}>0{i + 1}</span>
+                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/50'}`}>
+                      0{i + 1}
+                    </span>
                     <span
                       className={`rounded-full px-4 py-2 text-sm ${lead ? 'bg-vz-bg text-fg' : 'bg-fg text-vz-bg'}`}
                     >
@@ -194,22 +198,34 @@ export async function AboutSection() {
           {values.map((key, i) => (
             <li key={key} className={`${card} ${plain}`}>
               <span className="text-fg/50 font-mono text-lg">0{i + 1}</span>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight">{t(`about.how.items.${key}.title`)}</h3>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">
+                {t(`about.how.items.${key}.title`)}
+              </h3>
               <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <div className="border-fg/10 mt-24 flex flex-col items-start justify-between gap-6 rounded-[2.5rem] border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
-          <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
-        </div>
-        <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
-          {t('about.cta.button')}
-        </a>
-      </div>
+      <RequestCta className="mt-24" />
     </Wrap>
+  )
+}
+
+/** The closing call to action of the About and Services pages: one line and the request form. */
+export async function RequestCta({ className = '' }: { className?: string }) {
+  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  return (
+    <div
+      className={`border-fg/10 flex flex-col items-start justify-between gap-6 rounded-[2.5rem] border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10 ${className}`}
+    >
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
+        <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
+      </div>
+      <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
+        {t('about.cta.button')}
+      </a>
+    </div>
   )
 }

@@ -192,20 +192,6 @@
       ]
     }
   },
-  "terminal": {
-    "title": "Terminal — تعرّف على {app}",
-    "input": "اكتب أمرًا",
-    "hint": "جرّب:",
-    "available": "الأوامر: {list}",
-    "notFound": "الأمر غير موجود: {command}. اكتب help.",
-    "output": {
-      "whoami": "فريق {app}: مواقع وتطبيقات ويب وفيديوهات وعروض تقديمية.",
-      "services": "websites/  videos/  presentations/",
-      "work": "مواقع · تطبيقات ويب · فيديوهات شرح · عروض تقديمية",
-      "contact": "واتساب أو البريد الإلكتروني: فريق {app}",
-      "hire": "اضغط «اطلب مشروعًا» بالأعلى وسنرد عليك بأفكار وعرض سعر."
-    }
-  },
   "enquiry": {
     "form": {
       "service": "الخدمة",

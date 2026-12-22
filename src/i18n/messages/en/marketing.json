@@ -192,20 +192,6 @@
       ]
     }
   },
-  "terminal": {
-    "title": "Terminal — meet {app}",
-    "input": "Type a command",
-    "hint": "Try:",
-    "available": "Commands: {list}",
-    "notFound": "Command not found: {command}. Type help.",
-    "output": {
-      "whoami": "The {app} team: websites, web apps, videos and presentations.",
-      "services": "websites/  videos/  presentations/",
-      "work": "websites · web apps · explainer videos · presentations",
-      "contact": "WhatsApp or email: the {app} team",
-      "hire": "Use “Request a project” above and we'll reply with ideas and a quote."
-    }
-  },
   "enquiry": {
     "form": {
       "service": "Service",

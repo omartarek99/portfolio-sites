@@ -28,6 +28,7 @@ jest.mock('react-native-pager-view', () => {
 const mockSlug = { current: 'website' as string | undefined };
 const mockRouter = { push: jest.fn(), navigate: jest.fn(), replace: jest.fn() };
 jest.mock('expo-router', () => ({
+  useScrollToTop: () => {},
   useRouter: () => mockRouter,
   useFocusEffect: jest.fn(),
   useLocalSearchParams: () => ({ slug: mockSlug.current }),

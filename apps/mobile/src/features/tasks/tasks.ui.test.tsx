@@ -18,7 +18,7 @@ import { ltr } from './taskLogic';
 
 jest.mock('react-native-reanimated', () => require('@/ui/reanimated.mock'));
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }), Stack: { Screen: () => null } }));
+jest.mock('expo-router', () => ({ useScrollToTop: () => {}, useRouter: () => ({ push: mockPush }), Stack: { Screen: () => null } }));
 
 const metrics = { frame: { x: 0, y: 0, width: 360, height: 800 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
 const Wrap = ({ children }: { children: ReactNode }) => (

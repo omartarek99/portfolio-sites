@@ -65,6 +65,9 @@ async function reloadOnce(): Promise<boolean> {
   return true;
 }
 
+/** A deep link or notification opens its screen on top of the tabs, so back goes somewhere instead of closing the app. */
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
 function RootStack() {
   const { c, name } = useTheme();
   usePushBoot(); // cold-start notification taps + device registration, whatever tab is open

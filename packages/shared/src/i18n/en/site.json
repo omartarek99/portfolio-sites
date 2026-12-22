@@ -27,34 +27,7 @@
     "cat": "websites · web apps · explainer videos · presentations"
   },
   "form": {
-    "title": "Tell us what you need",
-    "service": "Service",
-    "services": {
-      "website": "Website",
-      "video": "Video",
-      "presentation": "Presentation"
-    },
-    "budget": "Budget",
-    "budgets": {
-      "unsure": "Not sure yet",
-      "lt500": "Under 500 QAR",
-      "500-1000": "500–1,000 QAR",
-      "1000-2000": "1,000–2,000 QAR"
-    },
-    "deadline": "Deadline",
-    "deadlines": {
-      "flexible": "Flexible",
-      "month": "Within a month",
-      "2weeks": "Within 2 weeks",
-      "asap": "As soon as possible"
-    },
-    "name": "Your name",
-    "optional": "(optional)",
-    "details": "Project details",
-    "detailsPlaceholder": "What is it for, and what do you already have (logo, copy, references)?",
-    "addFiles": "Add files",
-    "filesHint": "Images, PDF, Word or PowerPoint · up to 3 files, 10 MB each",
-    "sendWhatsApp": "Send on WhatsApp"
+    "optional": "(optional)"
   },
   "pricing": {
     "nav": "Pricing",

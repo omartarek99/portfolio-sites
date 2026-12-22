@@ -9,7 +9,7 @@ import OnboardingScreen from './OnboardingScreen';
 jest.mock('react-native-reanimated', () => require('@/ui/reanimated.mock'));
 const mockReplace = jest.fn();
 // expo-router's navigator stack is ESM-only; the screen only needs a router.
-jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace, push: jest.fn() }), Stack: { Screen: () => null } }));
+jest.mock('expo-router', () => ({ useScrollToTop: () => {}, useRouter: () => ({ replace: mockReplace, push: jest.fn() }), Stack: { Screen: () => null } }));
 
 const metrics = { frame: { x: 0, y: 0, width: 360, height: 800 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
 const Wrap = ({ children }: { children: ReactNode }) => (

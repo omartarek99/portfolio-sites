@@ -1,5 +1,6 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useRef, type ComponentRef, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native';
+import { useScrollToTop } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { space } from '@vizo/shared';
 import { useStyles, type Theme } from '@/theme';
@@ -33,12 +34,15 @@ export function Screen({ children, scroll = true, edges = [], gutter = true, foo
   const s = useStyles(makeStyles);
   const ins = useSafeAreaInsets();
   const fab = useContext(ScreenInsetContext);
+  const ref = useRef<ComponentRef<typeof ScrollView>>(null);
+  useScrollToTop(ref as Parameters<typeof useScrollToTop>[0]); // tapping the tab you're already on scrolls back up
   const top = edges.includes('top') ? ins.top : 0;
   const bottom = edges.includes('bottom') ? ins.bottom : 0;
   return (
     <View style={[s.root, { paddingTop: top }]}>
       {scroll ? (
         <ScrollView
+          ref={ref}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           {...p}

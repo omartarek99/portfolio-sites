@@ -8,7 +8,7 @@ import { outbox, useOutbox, useOutboxFailed } from '@/lib/outbox';
 import { useOverview, useTasks } from '@/lib/queries';
 import { routes } from '@/lib/routes';
 import { useActiveProject } from '@/lib/session';
-import { useStyles, type Theme } from '@/theme';
+import { useStyles } from '@/theme';
 import { Button, EmptyState, ErrorState, OfflineBanner, SegmentedControl, Skeleton, toast } from '@/ui';
 import { RequestSheet } from './RequestSheet';
 import { TaskBoard } from './TaskBoard';
@@ -18,7 +18,7 @@ import { retryRequest } from './requests';
 import { REQUEST_KIND, buildRequests, type FilterKey, type SortKey } from './taskLogic';
 import { useTasksView, type TasksView } from './useTasksView';
 
-const makeStyles = ({ c }: Theme) =>
+const makeStyles = () =>
   StyleSheet.create({
     root: { flex: 1 },
     bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, paddingHorizontal: space.gutter, paddingVertical: space.md },

@@ -7,7 +7,6 @@ import { useOverview } from '@/lib/queries';
 import { usePrefs } from '@/lib/prefs';
 import { routes } from '@/lib/routes';
 import { useActiveProject } from '@/lib/session';
-import { useTheme } from '@/theme';
 import { AppHeader, Badge, ScreenInsetContext, TabBar, TAB_BAR_HEIGHT, WhatsAppFab } from '@/ui';
 
 const FAB_GAP = 12;
@@ -29,7 +28,6 @@ const renderBadge = (name: string) => (name === 'projects' ? <ProjectsBadge /> :
 
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { c } = useTheme();
   const { bottom } = useSafeAreaInsets();
   // '/' is this group's index; first launch goes through onboarding (language, value screen) first.
   if (!usePrefs((s) => s.onboarded)) return <Redirect href={routes.onboarding()} />;

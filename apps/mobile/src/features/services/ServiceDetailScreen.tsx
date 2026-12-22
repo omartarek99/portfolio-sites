@@ -27,10 +27,11 @@ const makeStyles = ({ c }: Theme) =>
     time: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     note: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     noteText: { flex: 1, gap: 4 },
+    priceLink: { alignSelf: 'flex-start', marginTop: 8 },
   });
 
 function Detail({ card }: { card: ServiceCardData }) {
-  const { t } = useTranslation('services');
+  const { t } = useTranslation(['services', 'site']);
   const s = useStyles(makeStyles);
   const { c } = useTheme();
   const router = useRouter();
@@ -105,6 +106,9 @@ function Detail({ card }: { card: ServiceCardData }) {
               <Text variant="small" muted>
                 {t('detail.price.body')}
               </Text>
+              <Button variant="secondary" icon="chevron-end" onPress={() => router.push(routes.pricing())} style={s.priceLink}>
+                {t('site:pricing.link')}
+              </Button>
             </View>
           </Card>
         </View>

@@ -14,7 +14,7 @@ import SettingsScreen from './SettingsScreen';
 
 jest.mock('react-native-reanimated', () => require('@/ui/reanimated.mock'));
 // expo-router's navigator stack is ESM-only; the screen only needs a header slot and a router.
-jest.mock('expo-router', () => ({ Stack: { Screen: () => null }, useRouter: () => ({ push: jest.fn(), navigate: jest.fn() }) }));
+jest.mock('expo-router', () => ({ useScrollToTop: () => {}, Stack: { Screen: () => null }, useRouter: () => ({ push: jest.fn(), navigate: jest.fn() }) }));
 
 const metrics = { frame: { x: 0, y: 0, width: 360, height: 800 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
 const Wrap = ({ children }: { children: ReactNode }) => (

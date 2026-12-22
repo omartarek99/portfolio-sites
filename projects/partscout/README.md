@@ -5,7 +5,10 @@ Compare PC parts and build your first PC in 3D. Made for first-time builders.
 - **Compare**: processors, graphics cards, laptops, cases, SSDs and RAM side by side, with spec winners, value scores, starter picks, plain-English tips and 8 currencies.
 - **3D Builder**: pick a CPU, cooler, motherboard, RAM, GPU, storage, PSU and case, and watch them go into a three.js case. It checks CPU socket, RAM type, board-to-case fit, GPU length and PSU wattage, and can auto-build a starter PC for a budget.
 
-No build step and no backend: two static files (`index.html`, `builder.js`).
+- **Share**: the builder's 🔗 Share button copies a link that rebuilds your exact PC for anyone (each part is a short fingerprint of its specs), and 📋 Copy list copies a plain-text parts list with prices.
+- **Photos**: every part card and menu row shows a small photo (see below).
+
+No build step and no backend: static files only (`index.html`, `photos.js`, `builder.js`, `photos/`).
 
 ## Run it
 

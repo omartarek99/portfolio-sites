@@ -198,7 +198,7 @@ export function WorkShowcase() {
             key={key}
             accessibilityRole="button"
             accessibilityState={{ selected: open === key }}
-            onPress={() => setOpen(key)}
+            onPress={() => setOpen(open === key ? null : key)}
             style={[s.tile, open === key && s.tileOn]}
           >
             <Text variant="h3" style={[s.center, { fontFamily: TITLE_FONT[lang] }]}>

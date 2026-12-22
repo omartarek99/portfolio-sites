@@ -44,5 +44,5 @@
     "deleteDone": "Deletion requested. The project was unlinked from this device."
   },
   "about": { "title": "About", "link": "About Vizo", "version": "Version {{version}}" },
-  "demo": "Demo mode — you're seeing sample data stored on this device."
+  "demo": "Demo mode: you're seeing sample data stored on this device."
 }

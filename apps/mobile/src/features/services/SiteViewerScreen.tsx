@@ -8,7 +8,9 @@ import { WEBSITES, space } from '@vizo/shared';
 import { useTranslation } from '@/i18n';
 import { openExternal, sameSite } from '@/lib/links';
 import { useTheme } from '@/theme';
-import { EmptyState, ErrorState, Icon, Text, Touchable } from '@/ui';
+import { StackHeader } from '@/features/home/StackHeader';
+import { routes } from '@/lib/routes';
+import { EmptyState, ErrorState, Icon, Screen, Text, Touchable } from '@/ui';
 
 /**
  * Showcase sites open INSIDE the app. Only the six known portfolio sites can be loaded (looked up by id, never a raw URL
@@ -50,7 +52,16 @@ export default function SiteViewerScreen() {
     [site],
   );
 
-  if (!site) return <EmptyState icon="globe" title={t('common:errors.notFound')} style={{ flex: 1, paddingTop: top }} />;
+  // Unknown id (a stale or mistyped link): same layout as an unknown service, with a way back.
+  if (!site)
+    return (
+      <>
+        <StackHeader title={t('common:app.name')} />
+        <Screen edges={['bottom']}>
+          <EmptyState icon="globe" title={t('common:errors.notFound')} action={{ label: t('common:tabs.home'), onPress: () => router.navigate(routes.home()) }} />
+        </Screen>
+      </>
+    );
   const name = site.name[lang];
   const host = new URL(site.url).host;
 

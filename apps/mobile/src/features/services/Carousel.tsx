@@ -1,5 +1,5 @@
-import { useRef, useState, type ComponentType, type ReactNode, type Ref } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { useEffect, useRef, useState, type ComponentType, type ReactNode, type Ref } from 'react';
+import { Animated, ScrollView, StyleSheet, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import type { PagerViewProps, PagerViewOnPageSelectedEvent } from 'react-native-pager-view';
 import { space } from '@vizo/shared';
 import { useTranslation } from '@/i18n';
@@ -51,6 +51,22 @@ const makeStyles = ({ c }: Theme) =>
     off: { opacity: 0.35 },
   });
 
+/** The page's content pops up (grows and fades in) each time the page becomes the visible one. */
+function Pop({ active, reduce, children }: { active: boolean; reduce: boolean; children: ReactNode }) {
+  const v = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!active || reduce) return;
+    v.setValue(0);
+    Animated.spring(v, { toValue: 1, friction: 7, tension: 60, useNativeDriver: true }).start();
+  }, [active, reduce, v]);
+  const style = {
+    flex: 1,
+    opacity: v.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }),
+    transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.86, 1] }) }],
+  };
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
 /** Snap-paged carousel with previous/next buttons (the arrows mirror in RTL; "next" is always toward the end side). */
 export function Carousel({ count, aspect, renderPage, pageLabel, counter, caption }: CarouselProps) {
   const { t } = useTranslation('services');
@@ -71,7 +87,9 @@ export function Carousel({ count, aspect, renderPage, pageLabel, counter, captio
 
   const pages = Array.from({ length: count }, (_, i) => (
     <View key={i} style={s.page} accessible accessibilityRole="image" accessibilityLabel={pageLabel(i)}>
-      {renderPage(i, Math.abs(i - index) <= 1)}
+      <Pop active={i === index} reduce={reduce}>
+        {renderPage(i, Math.abs(i - index) <= 1)}
+      </Pop>
     </View>
   ));
 

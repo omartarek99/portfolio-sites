@@ -38,6 +38,9 @@ export default async function HomePage() {
     description: t('meta.description'),
     knowsLanguage: ['en', 'ar'],
     serviceType: ['Website design', 'Web app development', 'Explainer videos', 'Presentations'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' },
+    areaServed: 'Qatar',
+    logo: `${APP_URL}/icon.svg`,
   }
 
   return (

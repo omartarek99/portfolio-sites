@@ -206,7 +206,7 @@ export async function AboutSection() {
           <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
           <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
         </div>
-        <a href={localePath(locale, '/services#work')} className={`${btn.primary} shrink-0`}>
+        <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
           {t('about.cta.button')}
         </a>
       </div>

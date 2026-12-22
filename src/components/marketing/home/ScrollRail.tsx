@@ -29,7 +29,7 @@ export function ScrollRail({ label, chapters }: { label: string; chapters: { id:
   return (
     <>
       <nav aria-label={label} className="fixed inset-y-0 end-5 z-30 hidden items-center xl:flex">
-        <div className="relative flex flex-col gap-5 py-1">
+        <div className="relative flex flex-col gap-1 py-1">
           <span aria-hidden="true" className="bg-fg/15 absolute inset-y-0 left-1/2 w-px -translate-x-1/2">
             <span className="vz-rail-fill bg-fg block size-full origin-top" />
           </span>
@@ -38,12 +38,12 @@ export function ScrollRail({ label, chapters }: { label: string; chapters: { id:
               key={chapter.id}
               href={`#${chapter.id}`}
               aria-current={i === active ? 'step' : undefined}
-              className="group relative grid size-3 place-items-center"
+              className="group relative grid size-6 place-items-center"
             >
               <span
                 className={`block rounded-full transition-all ${i === active ? 'bg-fg size-3' : 'bg-vz-bg border-fg/40 size-2 border'}`}
               />
-              <span className="bg-fg text-vz-bg pointer-events-none absolute end-6 rounded-full px-3 py-1 text-xs whitespace-nowrap opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="bg-fg text-vz-bg pointer-events-none absolute end-8 rounded-full px-3 py-1 text-xs whitespace-nowrap opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                 {chapter.label}
               </span>
             </a>

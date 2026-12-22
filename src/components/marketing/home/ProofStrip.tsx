@@ -37,7 +37,7 @@ export async function ProofStrip() {
         href={REPORT.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-vz-accent mt-12 inline-flex items-center gap-1 text-sm font-medium hover:underline"
+        className="text-vz-accent mt-10 inline-flex items-center gap-1 py-2 text-sm font-medium hover:underline"
       >
         {t('perf.link')}
         <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />

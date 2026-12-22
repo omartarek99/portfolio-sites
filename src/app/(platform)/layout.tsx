@@ -36,7 +36,7 @@ const platformArabicFont = Readex_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: { default: APP_NAME, template: `%s — ${APP_NAME}` },
-  description: `${APP_NAME} creates professional, beautifully designed websites, videos and presentations that load fast and get results.`,
+  description: `${APP_NAME} is a Doha studio that designs bilingual websites, explainer videos and presentations.`,
   applicationName: APP_NAME,
   // Large share previews; the image is opengraph-image.png / twitter-image.png next to this file.
   twitter: { card: 'summary_large_image' },

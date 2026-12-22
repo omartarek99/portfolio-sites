@@ -544,6 +544,14 @@
   letter-spacing: 0.01em;
   line-height: 1.02;
 }
+/* A long slanted paragraph drifts sideways as it grows (the skew pivots on its centre), so on
+   phones its last lines left the screen. Slant each word instead; the slant looks the same. */
+.vz-manifesto-text {
+  transform: none;
+}
+html:not([lang='ar']) .vz-manifesto-text .vz-mword {
+  transform: skewX(-8deg);
+}
 html[lang='ar'] .vz-title {
   font-family: var(--font-vz-ar-heading), var(--font-vz), sans-serif;
   font-weight: 800;

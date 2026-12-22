@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react'
  * getlayers.ai, re-encoded in public/home) over its own still, so nothing flashes while it loads.
  * Portrait screens get a centre crop at full sharpness and about 40% fewer bytes, since a phone
  * only ever shows that middle strip. The video plays only while it is on screen, so the two
- * scenes never decode at once. Light mode brightens it and lays a pale wash on top (--vz-d-* in
+ * scenes never decode at once, and each one downloads only when it first scrolls into view. Light mode brightens it and lays a pale wash on top (--vz-d-* in
  * globals.css). Under reduced motion the video is hidden and only the still shows.
  */
 export function Desert() {
@@ -29,11 +29,10 @@ export function Desert() {
       <video
         ref={ref}
         className="vz-desert-video size-full object-cover"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
       >

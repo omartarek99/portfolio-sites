@@ -5,7 +5,16 @@ import { plan, rollOver } from '../features/planner/schedule';
 import { detectLang, localeFor } from '../lib/i18n';
 import { localeWeekStart, nextOccurrence, nextWorkDay, nowIn, weekday } from '../lib/dates';
 import { storage } from '../lib/storage';
-import type { ISODate, Minutes, ParsedTask, Priority, ScheduleMode, Settings, Task, Weekday } from '../types';
+import type {
+  ISODate,
+  Minutes,
+  ParsedTask,
+  Priority,
+  ScheduleMode,
+  Settings,
+  Task,
+  Weekday,
+} from '../types';
 
 export const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -302,7 +311,11 @@ export const useStore = create<Data & Actions>()(
             firstDay: d.firstDay ?? get().firstDay,
             rolled: d.rolled ?? {},
             lastPlan: null,
+            // Imported tasks may be from days that have passed (an older backup, or another
+            // device's copy): roll them forward now, or they'd sit unseen in the past until tomorrow.
+            lastSeen: '',
           });
+          get().newDay(useClock.getState().today);
           return true;
         } catch {
           return false;

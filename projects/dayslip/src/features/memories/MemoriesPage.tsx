@@ -11,7 +11,8 @@ import { useClock, useLocale } from '../../store';
 import { firebaseConfigured, useAccount } from '../../store/account';
 import { notify } from '../../store/notice';
 import { receiptPng, shareOrDownload } from '../receipt/export';
-import { collage, MemoryShow, MIN_PHOTOS, Print, STYLES, type ShowStyle } from './Showcase';
+import { MemoryShow, Print } from './Showcase';
+import { collage, MIN_PHOTOS, STYLES, type ShowStyle } from './styles';
 import { useMemories } from './store';
 
 export default function MemoriesPage() {
@@ -24,9 +25,29 @@ export default function MemoriesPage() {
   const { items, loaded, load, add, setCaption, remove } = useMemories();
   const [busy, setBusy] = useState(false);
   const [style, setStyle] = useState<ShowStyle>('spin');
+  // Whether this day is on your board already (null: unknown, or signed out)
+  const [pinned, setPinned] = useState<boolean | null>(null);
+  const user = useAccount((s) => s.user);
   const capture = useRef<HTMLDivElement>(null);
 
   useEffect(() => void load(), [load]);
+
+  useEffect(() => {
+    setPinned(null);
+    if (!firebaseConfigured || !user) return;
+    let live = true;
+    import('../../lib/board')
+      .then((m) => m.pinnedStyle(date))
+      .then((s) => {
+        if (!live) return;
+        setPinned(!!s);
+        if (s) setStyle(s);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [date, user]);
 
   const day = items.filter((m) => m.date === date).sort((a, b) => a.createdAt - b.createdAt);
   const otherDays = [...new Set(items.map((m) => m.date))]
@@ -52,7 +73,21 @@ export default function MemoriesPage() {
       if (!useAccount.getState().user) await (await import('../../lib/sync')).signIn();
       const { pinMemories } = await import('../../lib/board');
       const n = await pinMemories(date, pickedStyle, day);
+      setPinned(true);
       notify(n < day.length ? t('memories.boardSome', { count: n }) : t('memories.boardAdded'));
+    } catch {
+      notify(t('board.error'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const offBoard = async () => {
+    setBusy(true);
+    try {
+      await (await import('../../lib/board')).unpinMemories(date);
+      setPinned(false);
+      notify(t('board.removed'));
     } catch {
       notify(t('board.error'));
     } finally {
@@ -225,7 +260,9 @@ export default function MemoriesPage() {
           {firebaseConfigured && (
             <section className="space-y-3 border-y border-rule py-4">
               <h2 className="text-lg font-semibold">{t('memories.boardTitle')}</h2>
-              <p className="max-w-measure text-sm text-graphite-soft">{t('memories.boardHint')}</p>
+              <p className="max-w-measure text-sm text-graphite-soft">
+                {pinned ? t('memories.boardOn') : t('memories.boardHint')}
+              </p>
               <Choice
                 name="show-style"
                 legend={t('memories.boardStyle')}
@@ -235,8 +272,13 @@ export default function MemoriesPage() {
               />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Button variant="primary" disabled={busy} onClick={() => void toBoard()}>
-                  {t('board.add')}
+                  {pinned ? t('memories.boardUpdate') : t('board.add')}
                 </Button>
+                {pinned && (
+                  <Button variant="danger" disabled={busy} onClick={() => void offBoard()}>
+                    {t('memories.boardRemove')}
+                  </Button>
+                )}
                 <Link
                   to="/board"
                   className="inline-flex min-h-11 items-center text-sm underline decoration-rule underline-offset-4"

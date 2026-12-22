@@ -10,7 +10,7 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import type { Paper, ReceiptData } from '../features/receipt/buildReceipt';
-import type { ShowStyle } from '../features/memories/Showcase';
+import type { ShowStyle } from '../features/memories/styles';
 import type { ISODate, Lang, SecondaryCalendar } from '../types';
 import { auth, db } from './sync';
 
@@ -111,6 +111,12 @@ export async function pinMemories(
     addedAt: Date.now(),
   });
   return out.length;
+}
+
+/** The animation a day is shown in on your board, or null when it isn't there. */
+export async function pinnedStyle(date: ISODate) {
+  const snap = await getDoc(doc(memoriesOf(uid()), date));
+  return snap.exists() ? (snap.data() as BoardMemories).style : null;
 }
 
 export const unpinMemories = (date: ISODate) => deleteDoc(doc(memoriesOf(uid()), date));

@@ -342,7 +342,10 @@
       "fan": "Flip through",
       "spin": "Spin the reel",
       "wheel": "Photo wheel"
-    }
+    },
+    "boardUpdate": "Update on my board",
+    "boardRemove": "Take off my board",
+    "boardOn": "This day is on your board."
   },
   "board": {
     "title": "My showcase",

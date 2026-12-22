@@ -68,7 +68,13 @@ export default function BoardPage() {
     if (open) dialog.current?.showModal();
   }, [open]);
 
-  if (!firebaseConfigured) return <p className="text-lg">{t('board.error')}</p>;
+  if (!firebaseConfigured)
+    return (
+      <div className="space-y-6">
+        <h1 className="font-display text-xl">{t('board.title')}</h1>
+        <p className="text-lg">{t('board.error')}</p>
+      </div>
+    );
 
   const board = state.status === 'ready' ? state.board : null;
   const receipts = state.status === 'ready' ? state.receipts : [];

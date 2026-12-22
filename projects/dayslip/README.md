@@ -2,7 +2,7 @@
 
 **Dump it. We'll plan it.** A lazy task manager and day planner. Write down everything on your mind; Dayslip turns it into a realistic plan for today, and at the end of the day prints a receipt of what you got done.
 
-English and Arabic (full right-to-left), installable as a PWA, no account, data stays on the device. Design system: [DESIGN.md](DESIGN.md).
+English and Arabic (full right-to-left), installable as a PWA. Works without an account (data stays on the device); signing in with Google syncs it and gives you a public showcase of receipts and memories. Live: https://dayslip-self.vercel.app. Design system: [DESIGN.md](DESIGN.md).
 
 ## Run it
 
@@ -11,7 +11,7 @@ Needs Node 18+ (built and tested on Node 24).
 ```powershell
 npm install
 npm run dev        # http://localhost:5173 (Arabic entry: /ar/)
-npm test           # 89 tests: parser (33 English, 33 Arabic, 2 whole-dump), planner, rollover, dates, receipt
+npm test           # 96 tests: parser (English, Arabic, whole dumps), planner, rollover, dates, receipt, tab titles, store
 npm run lint
 npm run build      # type-check + production build into dist/
 npm run preview    # serve dist/ locally
@@ -51,13 +51,16 @@ src/
   features/planner/     schedule.ts (plan, rollOver, topThree)
   features/today/       timeline, drag to reorder, task editor
   features/week/        load per day
-  features/receipt/     buildReceipt.ts, Receipt (the paper), export.ts (PNG, share, print)
+  features/receipt/     buildReceipt.ts, Receipt (the paper), export.ts (PNG, share, print), Archive
+  features/memories/    photo slip (IndexedDB store), Showcase (collage and carousels)
+  features/board/       the showcase page: receipts and memories, /board and /board/<uid>
   features/settings/
-  lib/                  dates (date-fns + Intl), storage (the one data layer), i18n
+  lib/                  dates (date-fns + Intl), storage, i18n, sync (Firebase), board (showcase data)
   components/ui/        Button, Icon, Choice, Field, Notice
   store/                Zustand + persist
   locales/              en.json, ar.json
   styles/               tokens.css, print.css
+animations/             motion pieces recreated from annnimate.com (catalogue in animations/README.md)
 ```
 
 - **Adding a language:** add `locales/<lang>.json`, a `rules/<lang>.ts` parser file, and an entry in `LANGS` (`lib/i18n.ts`) and `RULES` (`parser.ts`).
@@ -85,9 +88,9 @@ Lines the rules can't read stay as you wrote them, as plain tasks for today.
 
 ## Five ideas for Pro
 
-1. **Sync across devices** with an account (the storage layer is ready for it).
+1. **Shared household days:** one receipt for a team or family (who did which chores). Sync across devices is already in.
 2. **Calendar import:** meetings from Google or Outlook become fixed blocks automatically.
-3. **Receipt book:** every day's receipt archived, monthly stats, and a printable year-end booklet.
+3. **Receipt book:** monthly stats and a printable year-end booklet, built on Past receipts.
 4. **Your own paper:** custom header, logo or photo on the receipt, seasonal papers, and receipts for a team or household (who did which chores).
 5. **Voice and AI dump:** speak the brain dump, with an AI fallback for lines the rules can't read.
 
@@ -99,7 +102,8 @@ Lines the rules can't read stay as you wrote them, as plain tasks for today.
 - **Repeats:** the next one is created when you finish this one. A missed repeat moves ahead without counting as a rollover.
 - **Rollover offers** (do it today / break it down / delete) reset the count once you choose.
 - **The week view** uses the current schedule mode's hours for every day.
-- **The receipt texture was cut** (see DESIGN.md). Paper tone, torn edge and shadow carry the look.
+- **The receipt texture** is one generated crumpled-paper JPEG (`scripts/paper-texture.py`), not SVG, so PNG export keeps the paper colour.
 - **Arabic receipts** use proportional Kufi, not monospace. Digits follow the browser's Intl data for the language.
 - **Print** prints black on white whatever the paper style, because printers bring their own paper. The 80 mm roll's page length is computed from the receipt's height.
+- **Memories on the showcase** are small JPEGs inside one Firestore document per day (about 12 photos), because Firebase Storage needs the paid plan.
 - **Not verified in this build:** the print dialog output (A4, Letter, 80 mm) and the Web Share sheet on a phone. Both need a real printer or device. PNG export, RTL rendering in the PNG, and the share-card images were checked.

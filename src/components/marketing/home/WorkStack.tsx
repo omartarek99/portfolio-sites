@@ -5,19 +5,26 @@ import type { CSSProperties } from 'react'
 import { FEATURED } from '../featured'
 import { NewBadge } from '../NewBadge'
 import { display, Eyebrow, pad } from './parts'
+import { WorkSnap } from './WorkSnap'
 
 /**
  * Chapter 5: every featured website as a near full-screen card. The cards stick under the header
- * and each one slides over the last, like a deck. The newest (`isNew`) leads, with its glow.
+ * and each one slides over the last, like a deck; one scroll step brings in the next site (WorkSnap). The newest (`isNew`) leads, with its glow.
  */
 export async function WorkStack() {
   const t = await getTranslations('marketing')
   return (
-    <section id="work" data-chapter={t('home.chapters.work')} className="mx-auto max-w-6xl px-5 py-24 md:py-32">
+    <section
+      id="work"
+      data-chapter={t('home.chapters.work')}
+      className="mx-auto max-w-6xl px-5 py-24 md:py-32"
+    >
       <Eyebrow index={5}>{t('home.work.eyebrow')}</Eyebrow>
-      <h2 className={`${display} mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]`}>{t('home.work.title')}</h2>
+      <h2 className={`${display} mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]`}>
+        {t('home.work.title')}
+      </h2>
       <p className="text-fg/70 mt-6 max-w-xl text-lg">{t('home.work.subtitle')}</p>
-      <ul className="vz-stack mt-16" style={{ '--n': FEATURED.length } as CSSProperties}>
+      <ul id="work-deck" className="vz-stack mt-16" style={{ '--n': FEATURED.length } as CSSProperties}>
         {FEATURED.map((project, i) => {
           const name = t(`showcase.featured.${project.key}.name`)
           return (
@@ -38,7 +45,10 @@ export async function WorkStack() {
                     quality={75}
                     className="object-cover object-top transition duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
-                  <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-black/10" />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-black/10"
+                  />
                   <div className="absolute inset-x-0 top-0 flex items-center justify-between p-6 md:p-8">
                     <span className="font-mono text-sm text-white/75">
                       {pad(i + 1)} / {pad(FEATURED.length)}
@@ -63,6 +73,7 @@ export async function WorkStack() {
           )
         })}
       </ul>
+      <WorkSnap listId="work-deck" />
     </section>
   )
 }

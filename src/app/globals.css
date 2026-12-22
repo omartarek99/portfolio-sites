@@ -925,6 +925,12 @@ html[lang='ar'] .vz-manifesto-text {
       animation-timeline: --work;
       animation-range: contain calc((var(--i) - 0.25) * 100% / var(--n)) contain calc((var(--i) + 0.75) * 100% / var(--n));
     }
+    /* ...and each site pops up into its card as it arrives. */
+    .vz-stack-card:not(:first-child) > div > a {
+      animation: vz-pop ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
 
     /* Process line draws itself. */
     .vz-process {
@@ -1025,6 +1031,12 @@ html[lang='ar'] .vz-manifesto-text {
   }
   to {
     --vz-n: var(--to);
+  }
+}
+@keyframes vz-pop {
+  from {
+    transform: translateY(14%) scale(0.86);
+    opacity: 0.3;
   }
 }
 @keyframes vz-sink {

@@ -15,6 +15,7 @@
 <meta property="og:description" content="Compare processors, graphics cards, laptops, cases, SSDs and RAM, then build your PC in 3D with compatibility checks. Made for first-time builders.">
 <meta property="og:url" content="https://partscout-blond.vercel.app/">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PartScout", "url": "https://partscout-blond.vercel.app/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Compare PC parts side by side and build a PC in 3D with compatibility checks. Made for first-time builders.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -25,7 +26,7 @@
 :root{
   --bg:#0f0f10;--bg2:#131315;--panel:#17181a;--panel2:#1d1e21;--line:#232428;--line2:#303136;
   --text:#e3e4e8;--muted:#9a9b9f;--dim:#7f8086;
-  --accent:#e5197e;--accent-h:#f0329a;--accent-soft:rgba(229,25,126,.14);
+  --accent:#d4136f;--accent-h:#f0329a;--accent-soft:rgba(229,25,126,.14);
   --good:#4ade80;--good-bg:#0f2a17;--good-line:#1d4d2c;--warn:#fbbf24;--bad:#f87171;
   --r:6px;--top:56px;--side:236px;
 }
@@ -71,6 +72,9 @@ main{margin-left:var(--side);min-width:0}
 /* compare hero */
 .crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
 .crumb b{color:var(--text);font-weight:500}
+.snapsm{display:block;color:var(--dim);font-size:11px;font-weight:400;font-style:normal}
+.snapsm i{font-style:normal}
+.tag.stale{color:var(--warn);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.35)}
 .tag{display:inline-block;font-size:12.5px;font-weight:500;color:var(--good);background:var(--good-bg);border:1px solid var(--good-line);padding:3px 9px;border-radius:4px}
 h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
 .lead{color:var(--muted);max-width:720px;margin:0 0 18px;font-size:15px}
@@ -131,7 +135,9 @@ h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;font-weight:600;letter-spaci
 .value{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
 .meter{flex:1;height:5px;border-radius:5px;background:var(--bg2);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),#ff7ac1)}
-.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.acts{display:flex;gap:6px;margin-left:auto}
+.btn.sm{padding:6px 10px;font-size:12.5px}
 .price{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .more{grid-column:1/-1;justify-self:center}
 .skel{height:240px;border-radius:8px;background:linear-gradient(90deg,var(--panel) 0,var(--panel2) 50%,var(--panel) 100%);background-size:200% 100%;animation:sh 1.2s infinite}
@@ -171,8 +177,8 @@ footer.foot-note a{color:var(--muted)}
 .bctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bgrid{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:12px;height:calc(100vh - var(--top) - 190px);min-height:560px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.panel>h3{margin:0;padding:12px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.panel>h3 span{color:var(--muted);font-weight:500}
+.panel>h2{margin:0;padding:12px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel>h2 span{color:var(--muted);font-weight:500}
 .scroll{overflow-y:auto;min-height:0;flex:1}
 .slot{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background .15s}
 .slot:hover{background:var(--panel2)}
@@ -185,6 +191,10 @@ footer.foot-note a{color:var(--muted)}
 .slot em{font-style:normal;color:var(--muted);font-size:12px}
 .slot .pr{font-size:13px;font-weight:600;white-space:nowrap}
 .slot.empty b{color:var(--muted)}
+.slotwrap{position:relative}
+.slot.filled{padding-right:44px}
+.slotx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:5px;background:none;color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+.slotx:hover{background:var(--panel2);color:var(--bad)}
 .slot.flash{animation:flash .9s ease}
 @keyframes flash{30%{background:var(--accent-soft)}}
 .stage{position:relative;background:radial-gradient(120% 90% at 50% 30%,#1b1c20 0,#0d0d0f 70%);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:0}
@@ -266,13 +276,13 @@ footer.foot-note a{color:var(--muted)}
   <a class="nav" href="#build" data-route="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D Builder<span class="pill">New</span></a>
   <h4>Categories</h4>
   <div id="sidecats"></div>
-  <div class="note">Part data: <a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">pc-part-dataset</a> (PCPartPicker snapshot, US prices) · Laptops: <a href="https://dummyjson.com" target="_blank" rel="noopener">DummyJSON</a> sample data · FX: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>. Prices are indicative.</div>
+  <div class="note">Part data: <a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">pc-part-dataset</a> (PCPartPicker scrape from <span data-snap>July 2025</span>, US prices) · Laptops: <a href="https://dummyjson.com" target="_blank" rel="noopener">DummyJSON</a> sample data · FX: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>. Prices are indicative.</div>
 </aside>
 
 <main id="main" tabindex="-1">
 <div class="page" id="view-compare">
   <div class="crumb">PartScout / <b>Compare parts</b></div>
-  <span class="tag">Live data snapshot</span>
+  <span class="tag" id="snapTag">Prices from <span data-snap>July 2025</span> snapshot</span>
   <h1>PC part comparison for first-time builders</h1>
   <p class="lead">Compare processors, graphics cards, laptops, cases, SSDs and RAM side by side. Pick up to 4 parts and we'll highlight the winner in every spec, with plain-English notes so you know what actually matters.</p>
   <div class="cta"><a class="btn primary lg" href="#parts">Compare PC parts →</a><a class="btn ghost lg" href="#build">Build it in 3D</a></div>
@@ -300,7 +310,7 @@ footer.foot-note a{color:var(--muted)}
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   </div>
-  <footer class="foot-note">Prices come from a recent PCPartPicker data snapshot and can differ from live store prices. Always check the retailer before buying.</footer>
+  <footer class="foot-note">Prices come from a PCPartPicker data snapshot from <b data-snap>July 2025</b> (US prices) and have very likely changed since, especially RAM and SSDs. No free source offers live prices for every part, so always check the retailer before buying.</footer>
 </div>
 
 <div class="page" id="view-build" hidden>
@@ -321,7 +331,7 @@ footer.foot-note a{color:var(--muted)}
     </div>
   </div>
   <div class="bgrid">
-    <div class="panel"><h3>Your build <span id="pcount">0 / 8</span></h3><div class="scroll" id="slots"></div></div>
+    <div class="panel"><h2>Your build <span id="pcount">0 / 8</span></h2><div class="scroll" id="slots"></div></div>
     <div class="stage" id="stage">
       <canvas id="scene" aria-label="3D view of your PC build. Drag to rotate, scroll to zoom."></canvas>
       <div class="hint3d" id="hint3d">Loading 3D engine…</div>
@@ -336,10 +346,10 @@ footer.foot-note a{color:var(--muted)}
       <div class="stat"><div><small>Total</small><b class="mono" id="sTotal">—</b></div><div><small>Est. power</small><b class="mono" id="sWatts">—</b></div></div>
     </div>
     <div class="panel sum">
-      <h3>Checks <span id="cstat"></span></h3>
+      <h2>Checks <span id="cstat"></span></h2>
       <div class="pwr"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Power draw</span><b class="mono" id="pw">—</b></div><div class="bar"><i id="pwbar" style="width:0"></i></div><p id="pwtxt">Add a CPU and graphics card to estimate.</p></div>
       <ul class="checks scroll" id="checks"></ul>
-      <div class="total"><span>Build total</span><b class="mono" id="total">—</b></div>
+      <div class="total"><span>Build total<small class="snapsm">snapshot prices, <i data-snap>July 2025</i></small></span><b class="mono" id="total">—</b></div>
     </div>
   </div>
 </div>
@@ -522,6 +532,27 @@ const keyVal = (c, p, label) => {
 
 const $ = id => document.getElementById(id);
 const state = {cat: 'cpu', q: '', brand: '', sort: 'value', max: null, starter: true, shown: 48, sel: {}, data: {}, fx: {USD: 1}, cur: 'USD'};
+// The part data is a scrape that its maintainer stopped updating, so say how old it is. The date comes from
+// the dataset's last commit (cached for a day); if that lookup fails the date below is used.
+const SNAP_FALLBACK = '2025-07-23T19:00:00Z', SNAP_KEY = 'partscout-snapshot';
+let snapDate = new Date(SNAP_FALLBACK);
+const snapLabel = () => snapDate.toLocaleDateString('en', {month: 'long', year: 'numeric'});
+function showSnap() {
+  document.querySelectorAll('[data-snap]').forEach(e => { e.textContent = snapLabel(); });
+  $('snapTag').classList.toggle('stale', Date.now() - snapDate > 90 * 864e5);
+}
+(async () => {
+  try {
+    const c = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if (c && Date.now() - c.t < 864e5) snapDate = new Date(c.d);
+    else {
+      const j = await fetchJSON('https://api.github.com/repos/docyx/pc-part-dataset/commits?path=data/json&per_page=1');
+      snapDate = new Date(j[0].commit.committer.date);
+      localStorage.setItem(SNAP_KEY, JSON.stringify({t: Date.now(), d: snapDate.toISOString()}));
+    }
+  } catch {}   // keep the fallback date
+  showSnap();
+})();
 const moneyFmt = {};
 const fmtMoney = (usd, d) => {
   const cur = state.fx[state.cur] ? state.cur : 'USD';
@@ -549,7 +580,7 @@ async function fetchCat(cat) {
   rows.filter(p => starterOk(cat, p) && isFinite(p._v)).sort((a, b) => b._v - a._v).slice(0, 3).forEach(p => p._pick = 1);
   state.data[cat] = rows;
   liveOk++;
-  setLive(`Fetched ${new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} · ${rows.length.toLocaleString()} ${noun(cat)}${c.api ? ' (sample data)' : ''}`, 'on');
+  setLive(`Prices from ${snapLabel()} · ${rows.length.toLocaleString()} ${noun(cat)}${c.api ? ' (sample data)' : ''}`, 'on');
   return rows;
 }
 
@@ -600,6 +631,18 @@ function setupFilters() {
   $('maxOut').textContent = state.max == null ? 'Any' : fmtMoney(state.max);
 }
 
+// compare category -> builder slot. Putting a part in the build writes the saved build (the builder reads it
+// on load) and tells an already-open builder to re-read it.
+const SLOT_OF = {cpu: 'cpu', gpu: 'gpu', ram: 'ram', ssd: 'ssd', case: 'case'};
+function addToBuild(p) {
+  const slot = SLOT_OF[state.cat]; let b = {};
+  try { b = JSON.parse(localStorage.getItem('partscout-build-v1')) || {}; } catch {}
+  const {_id, _v, _pick, ...part} = p;   // keep only the part's own fields
+  b[slot] = part;
+  try { localStorage.setItem('partscout-build-v1', JSON.stringify(b)); } catch {}
+  dispatchEvent(new CustomEvent('buildchange', {detail: slot}));
+  location.hash = '#build';
+}
 function card(p) {
   const c = CATS[state.cat], on = !!state.sel[state.cat]?.[p._id], max = state.vmax || 1;
   return `<article class="card${on ? ' picked' : ''}">
@@ -611,7 +654,7 @@ function card(p) {
     <div class="specs">${c.key.map(k => `<div class="spec"><small>${k}</small><span>${esc(keyVal(state.cat, p, k))}</span></div>`).join('')}</div>
     <div class="value" title="Performance per dollar, relative to the parts shown">Value<div class="meter"><i style="width:${Math.max(4, Math.min(100, p._v / max * 100)).toFixed(0)}%"></i></div></div>
     <div class="foot"><div class="price mono">${fmtMoney(p.price)}</div>
-      <button class="btn${on ? ' on' : ''}" data-pick="${p._id}" aria-pressed="${on}">${on ? '✓ Added' : '+ Compare'}</button></div>
+      <div class="acts"><button class="btn sm${on ? ' on' : ''}" data-pick="${p._id}" aria-pressed="${on}">${on ? '✓ Added' : '+ Compare'}</button>${SLOT_OF[state.cat] ? `<button class="btn sm" data-build="${p._id}" title="Put this part in your 3D build" aria-label="Add ${esc(p.name)} to your 3D build">→ Build</button>` : ''}</div></div>
   </article>`;
 }
 
@@ -696,6 +739,8 @@ $('cur').onchange = e => { state.cur = e.target.value; if (state.data[state.cat]
 $('grid').onclick = e => {
   if (e.target.id === 'more') { state.shown += 48; renderGrid(); return; }
   const r = e.target.closest('[data-retry]'); if (r) { switchCat(r.dataset.retry); return; }
+  const bb = e.target.closest('[data-build]');
+  if (bb) { addToBuild(state.data[state.cat].find(p => p._id === bb.dataset.build)); return; }
   const b = e.target.closest('[data-pick]'); if (!b) return;
   const s = state.sel[state.cat] ||= {}, id = b.dataset.pick;
   if (s[id]) delete s[id];
@@ -723,7 +768,7 @@ function applyRoute() {
   document.querySelectorAll('[data-route]').forEach(a => { a.classList.toggle('on', a.dataset.route === r); a.toggleAttribute('aria-current', a.dataset.route === r); });
   renderTabs(); renderTray();
   if (r === 'build') {
-    builder ||= import('./builder.js?v=19').catch(e => { $('hint3d').textContent = 'Could not load the 3D engine: ' + e.message; });
+    builder ||= import('./builder.js?v=23').catch(e => { $('hint3d').textContent = 'Could not load the 3D engine: ' + e.message; });
     builder.then(m => m?.show());
   } else builder?.then(m => m?.hide());
   if (location.hash === '#parts') $('parts').scrollIntoView({behavior: 'smooth'});

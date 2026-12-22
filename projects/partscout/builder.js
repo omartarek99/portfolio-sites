@@ -82,10 +82,10 @@ addEventListener('photokey', () => { renderSlots(); if ($('pick').open) renderPi
 function renderSlots(flash) {
   $('slots').innerHTML = SLOTS.map(s => {
     const p = build[s.k];
-    return `<button class="slot ${p ? 'filled' : 'empty'}${flash === s.k ? ' flash' : ''}" data-slot="${s.k}">
+    return `<div class="slotwrap"><button class="slot ${p ? 'filled' : 'empty'}${flash === s.k ? ' flash' : ''}" data-slot="${s.k}">
       <span class="ic"${p ? ` data-photo="${photoAttr(s.k, p)}"` : ''}>${s.icon}</span>
       <span class="tx"><small>${s.label}</small><b>${p ? esc(p.name) : '+ Choose ' + s.label.toLowerCase()}</b>${p ? `<em>${esc(s.sub(p))}</em>` : ''}</span>
-      ${p ? `<span class="pr mono">${fmtMoney(p.price)}</span>` : ''}</button>`;
+      ${p ? `<span class="pr mono">${fmtMoney(p.price)}</span>` : ''}</button>${p ? `<button class="slotx" data-clear="${s.k}" aria-label="Remove ${esc(p.name)} from the build" title="Remove">✕</button>` : ''}</div>`;
   }).join('');
   hydratePhotos($('slots'));
   const have = SLOTS.filter(s => build[s.k]).length;
@@ -154,7 +154,16 @@ $('pstarter').onchange = $('pall').onchange = () => { pickShown = 60; renderPick
 $('pclose').onclick = () => $('pick').close();
 $('pick').addEventListener('close', () => $('slots').querySelector(`[data-slot="${pickSlot}"]`)?.focus());
 $('pick').onclick = e => { if (e.target === $('pick')) $('pick').close(); };
-$('slots').onclick = e => { const b = e.target.closest('[data-slot]'); if (b) openPicker(b.dataset.slot); };
+$('slots').onclick = e => {
+  const x = e.target.closest('[data-clear]');
+  if (x) { const k = x.dataset.clear; delete build[k]; changed(k); $('slots').querySelector(`[data-slot="${k}"]`)?.focus(); return; }
+  const b = e.target.closest('[data-slot]'); if (b) openPicker(b.dataset.slot);
+};
+// the compare page put a part in the saved build: re-read it
+addEventListener('buildchange', e => {
+  try { build = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  changed(e.detail);
+});
 
 /* ---------------- auto build ---------------- */
 const BUDGETS = [600, 800, 1000, 1300, 1800];
@@ -693,7 +702,7 @@ async function copyText(btn, text) {
 $('share').onclick = e => copyText(e.currentTarget, shareURL());
 $('copyList').onclick = e => {
   const lines = SLOTS.filter(s => build[s.k]).map(s => `${s.label}: ${build[s.k].name} (${fmtMoney(build[s.k].price)})`);
-  copyText(e.currentTarget, `My PC build, ${$('total').textContent}\n${lines.join('\n')}\n${shareURL()}`);
+  copyText(e.currentTarget, `My PC build, ${$('total').textContent} (prices from ${snapLabel()})\n${lines.join('\n')}\n${shareURL()}`);
 };
 async function loadShared() {
   const m = location.hash.match(/^#build\?b=(.+)$/); if (!m) return;

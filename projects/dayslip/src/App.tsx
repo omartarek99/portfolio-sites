@@ -8,7 +8,7 @@ import { nowIn } from './lib/dates';
 import { applyDocument } from './lib/i18n';
 import { navKeyFor } from './lib/routeTitle';
 import { useClock, useStore } from './store';
-import { firebaseConfigured } from './store/account';
+import { firebaseConfigured, hadAccount } from './store/account';
 
 const ReceiptOg = lazy(() =>
   import('./features/receipt/ReceiptPage').then((m) => ({ default: m.ReceiptOg })),
@@ -92,7 +92,12 @@ export default function App() {
 
   // Accounts: the Firebase SDK loads after the app is up, and only when it is configured.
   useEffect(() => {
-    if (firebaseConfigured) void import('./lib/sync').then((m) => m.startSync());
+    // Firebase (about 110 KB) loads only for people who have signed in on this device;
+    // everyone else gets it when they choose to sign in.
+    if (firebaseConfigured)
+      void hadAccount().then((yes) => {
+        if (yes) void import('./lib/sync').then((m) => m.startSync());
+      });
   }, []);
 
   // N opens the add line from anywhere you are not already typing.

@@ -8,10 +8,10 @@ import {
 } from 'firebase/auth';
 import { doc, getFirestore, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { exportData, useStore } from '../store';
-import { useAccount } from '../store/account';
+import { rememberAccount, useAccount } from '../store/account';
 import type { Task } from '../types';
 
-// Loaded only when Firebase is configured (see App.tsx), so the SDK stays out of the first download.
+// Loaded only for people who sign in (see App.tsx), so the SDK stays out of everyone else's download.
 const app = initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -24,6 +24,7 @@ export const db = getFirestore(app);
 const device = crypto.randomUUID();
 
 export const signIn = async () => {
+  startSync();
   await signInWithPopup(auth, new GoogleAuthProvider());
 };
 export const signOut = () => firebaseSignOut(auth);
@@ -53,6 +54,7 @@ export function startSync() {
   onAuthStateChanged(auth, (user) => {
     stop.forEach((f) => f());
     stop = [];
+    rememberAccount(!!user);
     if (!user) {
       useAccount.setState({ user: null, status: 'idle' });
       return;

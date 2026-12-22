@@ -19,7 +19,7 @@ npm run preview    # serve dist/ locally
 
 ## Accounts (Google sign-in + Firestore)
 
-Signing in is optional; without Firebase config the app runs fully local. Firebase project: `dayslip-680cf` (Spark plan, Firestore in europe-west1).
+Signing in is optional; without Firebase config the app runs fully local. The Firebase SDK (about 110 KB) loads only on devices that have signed in (`dayslip-account` in localStorage) or when someone chooses to sign in, and stays out of the offline precache. Firebase project: `dayslip-680cf` (Spark plan, Firestore in europe-west1).
 
 - Copy `.env.example` to `.env.local` and fill in the web app config (Firebase console > Project settings > Your apps). These values are public by design.
 - Each person's data is one document, `users/{uid}`, holding the same JSON as "Save a backup". `firestore.rules` lets a signed-in person read and write only their own document. To redeploy rules: `npx firebase-tools deploy --only firestore:rules --project dayslip-680cf`.

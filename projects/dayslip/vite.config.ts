@@ -23,7 +23,19 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
+        // jpg: the receipt's paper texture, so receipts keep their look offline
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,jpg}'],
+        // Firebase is for people who sign in, and the share images are for other sites:
+        // neither belongs in every visitor's install.
+        globIgnores: ['**/assets/sync-*.js', '**/assets/board-*.js', 'og-*.png'],
+        runtimeCaching: [
+          {
+            // Hashed file names never change, so once fetched they're kept for offline use
+            urlPattern: /\/assets\/(sync|board)-[\w-]+\.js$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'dayslip-account', expiration: { maxEntries: 8 } },
+          },
+        ],
         navigateFallbackDenylist: [/^\/ar(\/|$)/],
       },
     }),

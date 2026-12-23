@@ -27,7 +27,7 @@ export async function CraftsStory() {
         </div>
         <ul className="vz-crafts-track">
           {CRAFTS.map(({ key, image, frame }, i) => (
-            <li key={key} className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-28 md:grid-cols-[1.05fr_1fr]">
+            <li key={key} className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-24 md:py-32 md:grid-cols-[1.05fr_1fr]">
               <div className="relative">
                 <span aria-hidden="true" className="vz-outline vz-title pointer-events-none absolute -top-28 -start-2 text-[clamp(7rem,16vw,14rem)] leading-none">
                   {pad(i + 1)}
@@ -38,7 +38,7 @@ export async function CraftsStory() {
                 </h2>
                 <p className="text-fg/75 relative mt-6 max-w-md text-lg text-pretty">{t(`about.what.items.${key}.body`)}</p>
               </div>
-              <div className="border-fg/10 bg-fg/[0.04] overflow-hidden rounded-[2rem] border p-2 shadow-2xl shadow-black/10">
+              <div className="border-fg/10 bg-fg/[0.04] overflow-hidden rounded-4xl border p-2 shadow-2xl shadow-black/10">
                 {frame === 'browser' ? (
                   <div aria-hidden="true" className="flex gap-1.5 px-3 py-2.5">
                     <span className="bg-fg/20 size-2.5 rounded-full" />
@@ -46,7 +46,7 @@ export async function CraftsStory() {
                     <span className="bg-fg/20 size-2.5 rounded-full" />
                   </div>
                 ) : null}
-                <div className="relative overflow-hidden rounded-[1.5rem]">
+                <div className="relative overflow-hidden rounded-3xl">
                   <Image
                     src={image}
                     alt=""

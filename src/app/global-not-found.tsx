@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 const button =
-  'rounded-btn bg-ink inline-flex items-center px-[35px] py-5 text-[1.25rem] leading-7 text-white'
+  'rounded-btn bg-ink inline-flex items-center px-9 py-5 text-xl text-white'
 
 export default function GlobalNotFound() {
   return (

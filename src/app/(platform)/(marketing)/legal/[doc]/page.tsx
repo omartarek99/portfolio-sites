@@ -30,7 +30,7 @@ export async function generateMetadata(
 export default async function LegalPage({ params }: { params: Promise<{ doc: string }> }) {
   const [doc, t] = await Promise.all([resolve(params), getTranslations('marketing')])
   return (
-    <article className="mx-auto max-w-2xl px-5 py-20 md:py-28">
+    <article className="mx-auto max-w-2xl px-5 py-16 md:py-24">
       <h1 className="vz-title text-4xl md:text-5xl">{t(`legal.${doc}.title`)}</h1>
       {(t.raw(`legal.${doc}.body`) as string[]).map((paragraph) => (
         <p key={paragraph} className="mt-5 leading-relaxed text-pretty text-fg/70">

@@ -20,7 +20,7 @@ export type AnalyticsData = {
   workload: { name: string; open: number; done: number }[]
 }
 
-const bar = 'rounded-[4px] transition-opacity hover:opacity-80'
+const bar = 'rounded-sm transition-opacity hover:opacity-80'
 
 /** The admin's figures: everything is counted live from the site's own tables. */
 export async function Analytics({ data }: { data: AnalyticsData }) {
@@ -138,7 +138,7 @@ export async function Analytics({ data }: { data: AnalyticsData }) {
             <p className="text-fg/60 text-sm">{t('empty')}</p>
           ) : (
             <>
-              <div className="flex h-4 gap-[2px] overflow-hidden rounded-[4px]">
+              <div className="flex h-4 gap-0.5 overflow-hidden rounded-sm">
                 {statuses
                   .filter((s) => s.count > 0)
                   .map((s) => (
@@ -180,7 +180,7 @@ export async function Analytics({ data }: { data: AnalyticsData }) {
                 className="grid grid-cols-[minmax(0,10rem)_1fr_2rem] items-center gap-3 text-sm"
               >
                 <span className="truncate">{s.label}</span>
-                <span className="bg-fg/5 block h-2.5 overflow-hidden rounded-[4px]">
+                <span className="bg-fg/5 block h-2.5 overflow-hidden rounded-sm">
                   <span
                     title={`${s.label}: ${s.count}`}
                     className={`${bar} block h-full bg-[var(--viz-1)]`}
@@ -208,7 +208,7 @@ export async function Analytics({ data }: { data: AnalyticsData }) {
                       {t('workload.open', { count: w.open })} · {t('workload.done', { count: w.done })}
                     </span>
                   </span>
-                  <span className="bg-fg/5 block h-2.5 overflow-hidden rounded-[4px]">
+                  <span className="bg-fg/5 block h-2.5 overflow-hidden rounded-sm">
                     <span
                       title={`${w.name}: ${t('workload.open', { count: w.open })}`}
                       className={`${bar} block h-full bg-[var(--viz-1)]`}

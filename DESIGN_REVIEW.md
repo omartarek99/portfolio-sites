@@ -20,7 +20,7 @@ Scope: the website. The Android app was only reviewed on paper (see the end); no
 
 1. **Gradient fade on the big titles** (`--vz-title-start` to `--vz-title-end`). It is subtle, and it is part of the big-type identity you asked me to keep. If you want zero gradients, set both variables to the same colour in `globals.css`.
 2. **The desert video backdrop** on the hero and closing scene. You chose it, so it stays.
-3. **Spacing scale.** Sections use Tailwind's spacing steps, but there are one-off sizes such as `rounded-[2.5rem]`, `rounded-[2rem]` and `gap-5`. A clean-up needs a visual pass on every page, so it is better as its own task.
+3. **Spacing scale and corners.** Checked, and tidied on this branch (see the section below).
 4. **Frosted glass** on the dashboard and the customer project page. It is contained to those pages. A flat, bordered card style would look plainer and more serious.
 
 ## Android app (suggestions only, nothing touched)
@@ -29,3 +29,14 @@ Scope: the website. The Android app was only reviewed on paper (see the end); no
 - Use the same copy as the site: the new slogan, "Starts at" prices, "Discover our packages".
 - Check text contrast on small grey labels, and give every tappable item at least a 48dp target.
 - Testing on an emulator or a device is waiting for your approval. I have not run any.
+
+## Spacing and corners check
+
+Spacing was already close to one scale: only four one-off values existed across the components and pages.
+Corners were the real mix. What the check found and what changed:
+
+- **Section padding.** Inner pages use `py-16 md:py-24` (`Wrap`). The home chapters use `py-24 md:py-32`. Three pages broke their own rule: the legal pages (`py-20 md:py-28`), the home Proof chapter (`py-28 md:py-40`) and the home "What we make" scenes (`py-28`). They now follow the two standard steps.
+- **Corners written as raw values** now use named steps with the same size, so nothing changes shape: `rounded-[4px]` to `rounded-sm`, `rounded-[1.5rem]` to `rounded-3xl`, `rounded-[2rem]` to `rounded-4xl`. Checked in the browser: 4px, 24px and 32px as before.
+- **The 2.5rem corner** (About cards, work deck, request card) is now one named step, `rounded-5xl`, defined once in `globals.css`. Checked: still 40px.
+- **Other one-offs:** `gap-[2px]` to `gap-0.5`; the 404 button's `px-[35px]` and `text-[1.25rem]` to `px-9` and `text-xl`.
+- **Not changed:** the frosted-glass corners (`.vz-glass`: 1.25rem, 0.9rem, 0.7rem). They sit on the dashboard and customer pages, which need a login and the real database to check, so I left them for a visual pass in the preview.

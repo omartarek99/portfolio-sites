@@ -12,7 +12,7 @@ export async function ProofStrip() {
   const t = await getTranslations('marketing')
   const keys = Object.keys(REPORT.scores) as (keyof typeof REPORT.scores)[]
   return (
-    <section id="proof" data-chapter={t('home.chapters.proof')} className="mx-auto max-w-6xl px-5 py-28 md:py-40">
+    <section id="proof" data-chapter={t('home.chapters.proof')} className="mx-auto max-w-6xl px-5 py-24 md:py-32">
       <Eyebrow index={4}>{t('home.chapters.proof')}</Eyebrow>
       <h2 className={`${display} mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]`}>{t('perf.title')}</h2>
       <p className="text-fg/70 mt-6 max-w-xl text-lg text-pretty">{t('perf.subtitle')}</p>

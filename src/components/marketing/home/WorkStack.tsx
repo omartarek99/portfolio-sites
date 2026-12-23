@@ -35,7 +35,7 @@ export async function WorkStack() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor={t('home.cursor.view')}
-                  className="group border-fg/10 relative block h-full overflow-hidden rounded-[2.5rem] border bg-black"
+                  className="group border-fg/10 relative block h-full overflow-hidden rounded-5xl border bg-black"
                 >
                   <Image
                     src={project.image}

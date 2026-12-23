@@ -47,6 +47,8 @@
   --radius-btn: 14px;
   --radius-panel: 24px;
   --radius-card: 45px;
+  /* The large corner for big content cards (About cards, work deck): rounded-5xl. */
+  --radius-5xl: 2.5rem;
 
   /* Platform shadows */
   --shadow-hard: 0 5px 0 0 #191a23;

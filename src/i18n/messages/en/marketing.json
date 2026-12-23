@@ -302,7 +302,33 @@
         "body": "Not sure which one you need? Tell us about your project and we'll point you the right way."
       }
     },
-    "cta": "Request a project"
+    "cta": "Request a project",
+    "request": "Request a quote",
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "How does pricing work?",
+          "a": "The prices shown are starting prices, paid once per product. We give you a final quote after we read your brief."
+        },
+        {
+          "q": "Do I pay to get started?",
+          "a": "No. Send us your brief and we reply with ideas and a quote before you pay anything."
+        },
+        {
+          "q": "Are there monthly or hosting fees?",
+          "a": "No. There are no monthly or yearly plans, and a website is paid once with no hosting plan."
+        },
+        {
+          "q": "Which languages do you work in?",
+          "a": "English and Arabic. We build websites, videos and presentations in both."
+        },
+        {
+          "q": "I'm not sure which one I need.",
+          "a": "Tell us about your project and we'll point you the right way."
+        }
+      ]
+    }
   },
   "home": {
     "scroll": "Scroll",

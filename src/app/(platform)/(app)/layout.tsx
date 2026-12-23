@@ -9,7 +9,7 @@ import { db, isStaff } from '@/lib/portal/db'
 
 /**
  * Frame of the team dashboard: an app of its own, without the website's menu and footer.
- * A glass side bar on the left, the same colours and glow as the site.
+ * A glass side bar on the left, the same colours as the site.
  */
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const [t, locale, user] = await Promise.all([getTranslations('portal'), getLocale(), currentUser()])

@@ -161,7 +161,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
             <div className="mb-5 flex items-center gap-3">
               <span className="bg-fg/10 block h-2.5 flex-1 overflow-hidden rounded-full">
                 <span
-                  className="block h-full bg-[linear-gradient(90deg,#2e5bff,#8b5cf6)] transition-all"
+                  className="block h-full bg-[#2e5bff] transition-all"
                   style={{ width: `${project.progress}%` }}
                 />
               </span>
@@ -271,7 +271,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-lg font-semibold text-white"
+                  className="grid size-12 shrink-0 place-items-center rounded-full bg-[#2e5bff] text-lg font-semibold text-white"
                 >
                   {project.client.slice(0, 1).toUpperCase()}
                 </span>

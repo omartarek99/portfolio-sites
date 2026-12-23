@@ -31,7 +31,7 @@ function Avatar({ name, admin }: { name: string; admin?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-sm font-semibold text-white"
+      className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[#2e5bff] text-sm font-semibold text-white"
     >
       {name.slice(0, 1).toUpperCase()}
       {admin && (

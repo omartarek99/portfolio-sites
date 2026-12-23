@@ -120,7 +120,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] font-semibold text-white"
+                    className="grid size-11 shrink-0 place-items-center rounded-full bg-[#2e5bff] font-semibold text-white"
                   >
                     {(r.client ?? r.name).slice(0, 1).toUpperCase()}
                   </span>
@@ -156,7 +156,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                       <span className="mt-2 flex items-center gap-2">
                         <span className="bg-fg/10 block h-1.5 flex-1 overflow-hidden rounded-full">
                           <span
-                            className="block h-full bg-[linear-gradient(90deg,#2e5bff,#8b5cf6)]"
+                            className="block h-full bg-[#2e5bff]"
                             style={{ width: `${r.progress}%` }}
                           />
                         </span>

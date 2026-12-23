@@ -196,7 +196,7 @@ export default async function TeamDashboardPage() {
                     <>
                       <span className="bg-fg/10 mt-3 block h-1.5 overflow-hidden rounded-full">
                         <span
-                          className="block h-full bg-[linear-gradient(90deg,#2e5bff,#8b5cf6)]"
+                          className="block h-full bg-[#2e5bff]"
                           style={{ width: `${p.total ? (p.done / p.total) * 100 : 0}%` }}
                         />
                       </span>

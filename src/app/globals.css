@@ -76,33 +76,10 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --animate-marquee: platform-marquee 36s linear infinite;
-  --animate-marquee-rtl: platform-marquee-rtl 36s linear infinite;
-  --animate-float: platform-float 7s ease-in-out infinite;
-  --animate-spin-slow: spin 22s linear infinite;
   --animate-pop-in: platform-pop-in 220ms var(--ease-out-expo) both;
   --animate-fade-in: platform-fade-in 200ms ease-out both;
   --animate-slide-up: platform-slide-up 500ms var(--ease-out-expo) both;
 
-  @keyframes platform-marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes platform-marquee-rtl {
-    to {
-      transform: translateX(50%);
-    }
-  }
-  @keyframes platform-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
   @keyframes platform-pop-in {
     from {
       opacity: 0;
@@ -569,82 +546,12 @@ html[lang='ar'] .vz-hero-title {
   }
 }
 
-/* The newest project's glowing aura: a turning gradient ring plus a soft blurred halo behind the card. */
-@property --vz-aura-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-.vz-aura {
-  isolation: isolate;
-  --vz-aura-colors: #2e5bff, #8b5cf6, #f5c46b, #22d3ee, #2e5bff;
-}
-.vz-aura::before,
-.vz-aura::after {
-  content: '';
-  position: absolute;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(from var(--vz-aura-angle), var(--vz-aura-colors));
-  animation: vz-aura-turn 6s linear infinite;
-}
-/* A 2px ring drawn around the card. */
-.vz-aura::before {
-  inset: -2px;
-  padding: 2px;
-  z-index: 1;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-/* The halo. */
-.vz-aura::after {
-  inset: -10px;
-  z-index: -1;
-  filter: blur(26px);
-  opacity: 0.55;
-  animation:
-    vz-aura-turn 6s linear infinite,
-    vz-aura-breathe 3s ease-in-out infinite alternate;
-}
-@keyframes vz-aura-turn {
-  to {
-    --vz-aura-angle: 360deg;
-  }
-}
-@keyframes vz-aura-breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.7;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vz-aura::before,
-  .vz-aura::after {
-    animation: none;
-  }
-}
-
 /* ---- Team dashboard only (/dashboard): frosted glass over soft colour light ----
  * Scoped to .vz-app so no other page picks it up. Glass tints come from --vz-fg, so
  * the same rules work in light and dark mode. */
 .vz-app {
   position: relative;
   isolation: isolate;
-}
-/* The glow stays put behind the dashboard while it scrolls, and never widens the page. */
-.vz-app::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(38rem 24rem at 12% 8%, rgb(46 91 255 / 0.3), transparent 65%),
-    radial-gradient(30rem 22rem at 88% 28%, rgb(139 92 246 / 0.26), transparent 65%),
-    radial-gradient(34rem 20rem at 45% 96%, rgb(34 211 238 / 0.2), transparent 65%);
 }
 .vz-glass {
   border: 1px solid color-mix(in oklab, var(--vz-fg) 12%, transparent);

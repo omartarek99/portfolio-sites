@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server'
  * straight to the real site. Add one: an entry here, a 1440×900
  * screenshot in public/showcase/, and its copy under
  * `showcase.featured.<key>` in both marketing.json files. Mark the newest with
- * `isNew`: it leads the home page's work deck with a glow
+ * `isNew`: it leads the home page's work deck
  * (`home/WorkStack`); in Recent work it is a card like the others.
  */
 export const FEATURED: { key: string; url: string; image: string; isNew?: boolean }[] = [

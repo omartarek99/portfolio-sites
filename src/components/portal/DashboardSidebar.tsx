@@ -80,7 +80,7 @@ export function DashboardSidebar({
                   {badge > 0 && (
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[0.7rem] leading-none tabular-nums md:absolute md:-end-1 md:-top-1 lg:static lg:ms-auto ${
-                        current ? 'bg-vz-bg/20' : 'bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-white'
+                        current ? 'bg-vz-bg/20' : 'bg-[#2e5bff] text-white'
                       }`}
                     >
                       {badge}
@@ -105,7 +105,7 @@ export function DashboardSidebar({
         <div className="border-fg/10 hidden items-center gap-3 border-t px-2 pt-4 lg:flex">
           <span
             aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2e5bff,#8b5cf6)] text-sm font-semibold text-white"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-[#2e5bff] text-sm font-semibold text-white"
           >
             {user.name.slice(0, 1).toUpperCase()}
           </span>

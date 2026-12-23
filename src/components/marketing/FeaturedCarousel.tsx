@@ -15,7 +15,7 @@ export type Project = {
   image?: string
   visit?: string
   media?: ReactNode
-  /** Set on the newest project: a glowing aura and this label on the card. */
+  /** Set on the newest project: this label on the card. */
   badge?: string
 }
 
@@ -88,8 +88,8 @@ export function FeaturedCarousel({
                     transformOrigin: side > 0 ? 'left center' : 'right center',
                   }}
                   className={`relative rounded-3xl transition duration-500 ease-out motion-reduce:transition-none ${
-                    project.badge ? 'vz-aura' : ''
-                  } ${front ? '' : 'opacity-45'}`}
+                    front ? '' : 'opacity-45'
+                  }`}
                 >
                 <article className="border-fg/10 bg-vz-bg relative overflow-hidden rounded-3xl border shadow-2xl shadow-black/20">
                   {project.badge && <NewBadge label={project.badge} className="absolute start-4 top-4 z-10" />}

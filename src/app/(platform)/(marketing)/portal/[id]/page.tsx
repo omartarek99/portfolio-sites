@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 className="bg-fg/10 h-2.5 flex-1 overflow-hidden rounded-full"
               >
                 <div
-                  className="h-full rounded-full bg-[linear-gradient(90deg,#2e5bff,#8b5cf6)] transition-all"
+                  className="h-full rounded-full bg-[#2e5bff] transition-all"
                   style={{ width: `${percent}%` }}
                 />
               </div>

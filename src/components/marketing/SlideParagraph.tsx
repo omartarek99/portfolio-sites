@@ -23,6 +23,7 @@ export function SlideParagraph({ text, className = 'mt-4' }: { text: string; cla
       gsap.registerPlugin(SplitText)
       split = SplitText.create(paragraph, {
         type: 'lines',
+        aria: 'none',
         mask: 'lines',
         tag: 'span',
         autoSplit: true,

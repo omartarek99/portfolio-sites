@@ -170,7 +170,7 @@ export async function AboutSection() {
                   className={`${card} vz-card-font ${lead ? 'bg-fg text-vz-bg border-transparent' : plain}`}
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/50'}`}>
+                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/65'}`}>
                       0{i + 1}
                     </span>
                     <span
@@ -197,7 +197,7 @@ export async function AboutSection() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {values.map((key, i) => (
             <li key={key} className={`${card} ${plain}`}>
-              <span className="text-fg/50 font-mono text-lg">0{i + 1}</span>
+              <span className="text-fg/65 font-mono text-lg">0{i + 1}</span>
               <h3 className="mt-6 text-xl font-semibold tracking-tight">
                 {t(`about.how.items.${key}.title`)}
               </h3>

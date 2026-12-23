@@ -17,7 +17,7 @@ export const display =
 export function Eyebrow({ index, children, className }: { index: number; children: ReactNode; className?: string }) {
   return (
     <p className={cn('text-fg/70 inline-flex items-center gap-3 text-sm tracking-[0.18em] uppercase', className)}>
-      <span className="text-fg/45 font-mono">{pad(index)}</span>
+      <span className="text-fg/65 font-mono">{pad(index)}</span>
       <span aria-hidden="true" className="bg-fg/30 h-px w-8" />
       {children}
     </p>

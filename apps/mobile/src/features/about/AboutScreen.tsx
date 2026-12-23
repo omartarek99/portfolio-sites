@@ -3,8 +3,8 @@ import { useRouter } from 'expo-router';
 import { WEBSITES } from '@vizo/shared';
 import { SiteFooter } from '@/features/home/SiteFooter';
 import { StackHeader } from '@/features/home/StackHeader';
-import { useOpen } from '@/features/home/useOpen';
 import { useTranslation } from '@/i18n';
+import { RequestCta } from './RequestCta';
 import { routes } from '@/lib/routes';
 import { useStyles, type Theme } from '@/theme';
 import { Button, Card, GradientTitle, Reveal, Screen, Text } from '@/ui';
@@ -29,9 +29,6 @@ const makeStyles = ({ c }: Theme) =>
     onLeadMuted: { color: c.bg, opacity: 0.7 },
     onTag: { color: c.bg },
     onLeadTag: { color: c.fg },
-    cta: { gap: 12 },
-    center: { textAlign: 'center' },
-    actions: { gap: 12, marginTop: 4 },
   });
 
 function Pill({ children }: { children: string }) {
@@ -48,7 +45,6 @@ export default function AboutScreen() {
   const { t } = useTranslation('site');
   const s = useStyles(makeStyles);
   const router = useRouter();
-  const open = useOpen();
   return (
     <>
       <StackHeader title={t('nav.about')} />
@@ -127,22 +123,7 @@ export default function AboutScreen() {
             ))}
           </View>
 
-          <Card glow large style={s.cta}>
-            <Text variant="h2" style={s.center}>
-              {t('about.cta.title')}
-            </Text>
-            <Text variant="body" muted style={s.center}>
-              {t('about.cta.body')}
-            </Text>
-            <View style={s.actions}>
-              <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
-                {t('cta.request')}
-              </Button>
-              <Button variant="secondary" icon="mail" fullWidth onPress={open.mail}>
-                {t('cta.email')}
-              </Button>
-            </View>
-          </Card>
+          <RequestCta />
           <SiteFooter />
         </View>
       </Screen>

@@ -78,27 +78,12 @@ it('unknown service slug → not found state', async () => {
   mockSlug.current = 'website';
 });
 
-describe('Services terminal', () => {
-  beforeEach(async () => {
-    jest.clearAllMocks();
-    await act(async () => void (await i18next.changeLanguage('en')));
-  });
-
-  it('a showcase chip types its answer out', async () => {
-    await render(<ServicesScreen />, { wrapper: Wrap });
-    await fireEvent.press(screen.getByRole('button', { name: 'Run command whoami' }));
-    expect(await screen.findByText('The Vizo team: websites, web apps, videos and presentations.')).toBeOnTheScreen();
-  });
-
-  it('contact opens the Contact tab, hire opens the request form, unknown is "command not found"', async () => {
-    await render(<ServicesScreen />, { wrapper: Wrap });
-    await fireEvent.press(screen.getByRole('button', { name: 'Run command contact' }));
-    expect(mockRouter.navigate).toHaveBeenCalledWith('/(tabs)/contact');
-    await fireEvent.press(screen.getByRole('button', { name: 'Run command hire' }));
-    expect(mockRouter.push).toHaveBeenCalledWith('/request');
-    const input = screen.getByLabelText('Type a command');
-    await fireEvent.changeText(input, 'sudo');
-    await fireEvent(input, 'submitEditing');
-    expect(await screen.findByText('command not found: sudo')).toBeOnTheScreen();
-  });
+it('Services ends with the shared request card, which opens the request form', async () => {
+  jest.clearAllMocks();
+  await act(async () => void (await i18next.changeLanguage('en')));
+  await render(<ServicesScreen />, { wrapper: Wrap });
+  expect(screen.getByText("Let's build something together")).toBeOnTheScreen();
+  const buttons = screen.getAllByRole('button', { name: 'Request a project' });
+  await fireEvent.press(buttons[buttons.length - 1]);
+  expect(mockRouter.push).toHaveBeenCalledWith('/request');
 });

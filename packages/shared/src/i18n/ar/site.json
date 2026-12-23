@@ -17,15 +17,6 @@
     "email": "راسلنا بالبريد",
     "request": "اطلب مشروعًا"
   },
-  "terminal": {
-    "title": "Terminal — تعرّف على Vizo",
-    "inputLabel": "اكتب أمرًا",
-    "prompt": "vizo ~ $",
-    "hint": "جرّب: help · contact · hire",
-    "whoami": "فريق Vizo: مواقع وتطبيقات ويب وفيديوهات وعروض تقديمية.",
-    "ls": "websites/  videos/  presentations/",
-    "cat": "مواقع · تطبيقات ويب · فيديوهات شرح · عروض تقديمية"
-  },
   "form": {
     "optional": "(اختياري)"
   },

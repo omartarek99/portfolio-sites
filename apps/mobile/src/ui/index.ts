@@ -15,7 +15,6 @@ export { AppHeader } from './AppHeader';
 export { ThemeSwitch, LangSwitch } from './Switches';
 export { WhatsAppFab } from './WhatsAppFab';
 export { TabBar, TAB_BAR_HEIGHT, type TabBarProps } from './TabBar';
-export { Terminal, type TerminalEntry, type TerminalProps } from './Terminal';
 export { ProgressRing, ProgressBar, type ProgressRingProps, type ProgressBarProps } from './Progress';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
 export { StatusChip, Badge, Avatar, type StatusChipProps, type BadgeProps, type Tone } from './Status';

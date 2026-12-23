@@ -8,12 +8,5 @@
       "paused": "متوقف مؤقتًا",
       "delivered": "تم التسليم"
     }
-  },
-  "terminal": {
-    "help": "الأوامر: whoami · ls services · cat work.txt · contact · hire · clear",
-    "contact": "جارٍ فتح صفحة التواصل…",
-    "hire": "جارٍ فتح بوابة العملاء…",
-    "notFound": "الأمر غير موجود: {{cmd}}",
-    "run": "تنفيذ الأمر {{cmd}}"
   }
 }

@@ -53,7 +53,7 @@ export const useToast = () => toast;
 const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
     host: { position: 'absolute', start: space.lg, end: space.lg, alignItems: 'center' },
-    // Inverted like the terminal card: always high-contrast against either theme.
+    // Inverted: always high-contrast against either theme.
     toast: { flexDirection: 'row', alignItems: 'center', gap: 10, maxWidth: 480, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, backgroundColor: c.fg, elevation: 8, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
     text: { flexShrink: 1 },
   });

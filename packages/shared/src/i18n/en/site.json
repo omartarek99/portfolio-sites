@@ -17,15 +17,6 @@
     "email": "Email us",
     "request": "Request a project"
   },
-  "terminal": {
-    "title": "Terminal — meet Vizo",
-    "inputLabel": "Type a command",
-    "prompt": "vizo ~ $",
-    "hint": "Try: help · contact · hire",
-    "whoami": "The Vizo team: websites, web apps, videos and presentations.",
-    "ls": "websites/  videos/  presentations/",
-    "cat": "websites · web apps · explainer videos · presentations"
-  },
   "form": {
     "optional": "(optional)"
   },

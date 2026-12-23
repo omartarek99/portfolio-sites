@@ -10,7 +10,6 @@ import { Chip } from './Chip';
 import { Field } from './Field';
 import { Icon } from './Icon';
 import { TabBar, type TabBarProps } from './TabBar';
-import { Terminal } from './Terminal';
 import { Text } from './Text';
 
 const Wrap = ({ children }: { children: ReactNode }) => <ThemeProvider>{children}</ThemeProvider>;
@@ -58,30 +57,6 @@ describe('Chip', () => {
 
     await show(<Chip label="Video" />);
     expect(screen.getByRole('button', { name: 'Video' })).not.toBeSelected();
-  });
-});
-
-describe('Terminal', () => {
-  it('stays left-to-right in Arabic and submits the trimmed command', async () => {
-    await arabic();
-    const onSubmit = jest.fn();
-    await show(<Terminal entries={[{ cmd: 'help', out: 'contact · hire' }]} onSubmit={onSubmit} />);
-    expect(flat(screen.toJSON()?.props.style).direction).toBe('ltr');
-
-    const input = screen.getByLabelText('اكتب أمرًا');
-    await fireEvent.changeText(input, '  hire  ');
-    await fireEvent(input, 'submitEditing');
-    expect(onSubmit).toHaveBeenCalledWith('hire');
-    expect(input).toHaveDisplayValue('');
-  });
-
-  it('ignores an empty command', async () => {
-    const onSubmit = jest.fn();
-    await show(<Terminal entries={[]} onSubmit={onSubmit} />);
-    const input = screen.getByLabelText('Type a command');
-    await fireEvent.changeText(input, '   ');
-    await fireEvent(input, 'submitEditing');
-    expect(onSubmit).not.toHaveBeenCalled();
   });
 });
 

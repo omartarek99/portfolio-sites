@@ -8,12 +8,5 @@
       "paused": "Paused",
       "delivered": "Delivered"
     }
-  },
-  "terminal": {
-    "help": "Commands: whoami · ls services · cat work.txt · contact · hire · clear",
-    "contact": "Opening the Contact tab…",
-    "hire": "Opening your client portal…",
-    "notFound": "command not found: {{cmd}}",
-    "run": "Run command {{cmd}}"
   }
 }

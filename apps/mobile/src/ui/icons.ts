@@ -71,5 +71,5 @@ export type IconName = keyof typeof ICONS;
 /** Solid glyphs: 'fill' = fill only, 'both' = fill + round stroke. Everything else is stroked. */
 export const FILLED: Partial<Record<IconName, 'fill' | 'both'>> = { whatsapp: 'fill', play: 'both' };
 
-/** Icons whose meaning follows reading direction → mirrored automatically in RTL (logos/media/terminal are not). */
+/** Icons whose meaning follows reading direction → mirrored automatically in RTL (logos and media are not). */
 export const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron-start', 'chevron-end', 'arrow-up-right', 'send']);

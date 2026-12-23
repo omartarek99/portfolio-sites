@@ -33,7 +33,6 @@ export interface Palette {
   surfaceRaised: string; // fg @ 6%
   overlay: string;
   whatsapp: string;
-  terminal: { bg: string; text: string; muted: string; border: string };
   /** hero gradient text: top → bottom */
   heroGradient: [string, string];
   /** soft glow at the bottom of the CTA card */
@@ -62,7 +61,6 @@ const dark: Palette = {
   surfaceRaised: hexAlpha('#ffffff', 0.06),
   overlay: 'rgba(0,0,0,0.6)',
   whatsapp: '#25d366',
-  terminal: { bg: '#ffffff', text: '#08090d', muted: '#57585a', border: '#cecece' },
   heroGradient: ['#ffffff', hexAlpha('#ffffff', 0.55)],
   glow: hexAlpha('#2e5bff', 0.35),
 };
@@ -84,7 +82,6 @@ const light: Palette = {
   surfaceRaised: hexAlpha('#0b0d14', 0.06),
   overlay: 'rgba(11,13,20,0.45)',
   whatsapp: '#25d366',
-  terminal: { bg: '#0b0d14', text: '#f7f8fb', muted: '#abadb1', border: '#3a3c42' },
   heroGradient: ['#000000', '#000000'], // site: solid black page titles in light mode
   glow: hexAlpha('#2e5bff', 0.22),
 };
@@ -105,7 +102,7 @@ export const fonts = {
   arText: 'NotoSansArabic_400Regular',
   arMedium: 'NotoSansArabic_500Medium',
   arSemibold: 'NotoSansArabic_600SemiBold',
-  /** codes, terminal, status lines only */
+  /** codes and status lines only */
   mono: 'monospace',
 } as const;
 
@@ -115,7 +112,6 @@ export const radii = {
   /** buttons, chips, inputs */
   btn: 8,
   md: 12,
-  terminal: 20,
   /** cards / panels (site: --radius-panel 24) */
   panel: 24,
   card: 28,

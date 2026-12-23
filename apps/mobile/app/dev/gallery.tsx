@@ -8,8 +8,8 @@ import { Redirect } from 'expo-router';
 import { useStyles, type Theme } from '@/theme';
 import {
   AppHeader, Avatar, Badge, Button, Card, Chip, Divider, EmptyState, ErrorState, Field, GradientTitle, Icon, Logo, OfflineBanner,
-  ProgressBar, ProgressRing, Reveal, Screen, SectionHeader, SegmentedControl, Sheet, Skeleton, StatusChip, Terminal, Text, Touchable,
-  WhatsAppFab, toast, type ButtonVariant, type IconName, type TerminalEntry, type TextVariant, type Tone,
+  ProgressBar, ProgressRing, Reveal, Screen, SectionHeader, SegmentedControl, Sheet, Skeleton, StatusChip, Text, Touchable,
+  WhatsAppFab, toast, type ButtonVariant, type IconName, type TextVariant, type Tone,
 } from '@/ui';
 import { ICONS } from '@/ui/icons';
 
@@ -44,7 +44,6 @@ function Gallery() {
   const [seg, setSeg] = useState<'a' | 'b' | 'c'>('a');
   const [chip, setChip] = useState(true);
   const [sheet, setSheet] = useState(false);
-  const [entries, setEntries] = useState<TerminalEntry[]>([{ cmd: 'help', out: 'whoami · ls · cat · contact · hire' }]);
   return (
     <>
       <AppHeader />
@@ -110,10 +109,6 @@ function Gallery() {
             <Field label="Your name" optional placeholder="Omar" />
             <Field label="Details" multiline placeholder="What is it for?" />
             <Field label="Email" error="Enter a valid email" defaultValue="nope" />
-          </Block>
-
-          <Block title="Terminal">
-            <Terminal typewriter entries={entries} onSubmit={(cmd) => setEntries((e) => [...e, { cmd, out: `command not found: ${cmd}` }])} />
           </Block>
 
           <Block title="Progress">

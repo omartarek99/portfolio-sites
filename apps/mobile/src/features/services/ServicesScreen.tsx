@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { PAGESPEED, SERVICE_CARDS, space } from '@vizo/shared';
-import { HomeTerminal } from '@/features/home/HomeTerminal';
+import { RequestCta } from '@/features/about/RequestCta';
 import { SiteFooter } from '@/features/home/SiteFooter';
 import { SpeedScores } from '@/features/home/SpeedScores';
 import { useOpen } from '@/features/home/useOpen';
@@ -23,7 +23,7 @@ const s = StyleSheet.create({
   cta: { gap: 12, alignItems: 'center' },
 });
 
-/** Services tab: the four services, the real work, PageSpeed, the process, the intro terminal (moved here from Home, as on the site) and a nudge to request a project. */
+/** Services tab: the four services, the real work, PageSpeed, the process and the call to request a project (as on the site). */
 export default function ServicesScreen() {
   const { t } = useTranslation(['services', 'site']);
   const router = useRouter();
@@ -94,19 +94,7 @@ export default function ServicesScreen() {
           <Steps />
         </View>
 
-        <HomeTerminal />
-
-        <Card glow large style={s.cta}>
-          <Text variant="h2" style={s.center}>
-            {t('site:cta.title')}
-          </Text>
-          <Text variant="body" muted style={s.center}>
-            {t('site:cta.body')}
-          </Text>
-          <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
-            {t('site:cta.request')}
-          </Button>
-        </Card>
+        <RequestCta />
 
         <SiteFooter />
       </View>

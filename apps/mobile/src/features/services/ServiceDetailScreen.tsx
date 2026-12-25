@@ -6,7 +6,6 @@ import { useTranslation } from '@/i18n';
 import { routes } from '@/lib/routes';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { Button, Card, EmptyState, GradientTitle, Icon, Reveal, Screen, SectionHeader, Text } from '@/ui';
-import { Steps } from './Steps';
 import { useWeeks } from './useWeeks';
 import type { ServiceCardData } from './ServiceCard';
 
@@ -25,9 +24,6 @@ const makeStyles = ({ c }: Theme) =>
     bullet: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     grow: { flex: 1 },
     time: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    note: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-    noteText: { flex: 1, gap: 4 },
-    priceLink: { alignSelf: 'flex-start', marginTop: 8 },
   });
 
 function Detail({ card }: { card: ServiceCardData }) {
@@ -94,23 +90,12 @@ function Detail({ card }: { card: ServiceCardData }) {
             </Card>
           </View>
 
-          <View style={s.section}>
-            <SectionHeader level={3} title={t('detail.process')} />
-            <Steps />
-          </View>
-
-          <Card style={s.note}>
-            <Icon name="info" size={22} />
-            <View style={s.noteText}>
-              <Text variant="label">{t('detail.price.title')}</Text>
-              <Text variant="small" muted>
-                {t('detail.price.body')}
-              </Text>
-              <Button variant="secondary" icon="chevron-end" onPress={() => router.push(routes.pricing())} style={s.priceLink}>
-                {t('site:pricing.link')}
-              </Button>
-            </View>
-          </Card>
+          {/* Only websites have listed prices; everything else is quoted per project. */}
+          {card.brief === 'website' ? (
+            <Button variant="secondary" fullWidth onPress={() => router.push(routes.pricing())}>
+              {t('site:pricing.link')}
+            </Button>
+          ) : null}
         </View>
       </Screen>
     </>

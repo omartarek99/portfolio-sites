@@ -1,32 +1,24 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { PRICES } from '@vizo/shared';
+import { PRICES, priceRange } from '@vizo/shared';
 import { SiteFooter } from '@/features/home/SiteFooter';
 import { StackHeader } from '@/features/home/StackHeader';
 import { useTranslation } from '@/i18n';
 import { routes } from '@/lib/routes';
-import { useStyles, useTheme, type Theme } from '@/theme';
-import { Button, Card, GradientTitle, Icon, Reveal, Screen, Text } from '@/ui';
+import { Button, Card, GradientTitle, Reveal, Screen, SectionHeader, Text } from '@/ui';
 
-const makeStyles = ({ c }: Theme) =>
-  StyleSheet.create({
-    page: { gap: 24 },
-    intro: { gap: 12 },
-    card: { gap: 12 },
-    priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-    price: { fontSize: 44, lineHeight: 52 },
-    cur: { color: c.accent },
-    feature: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-    featureText: { flex: 1 },
-    notes: { borderTopWidth: 1, borderColor: c.border },
-    note: { gap: 6, paddingVertical: 20, borderBottomWidth: 1, borderColor: c.border },
-  });
+const s = StyleSheet.create({
+  page: { gap: 40 },
+  intro: { gap: 12 },
+  group: { gap: 12 },
+  card: { gap: 8 },
+  price: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
+  range: { fontSize: 28, lineHeight: 36 },
+});
 
-/** Root-stack screen: starting prices in QAR for the team's work, paid once per product. */
+/** Root-stack screen, same as the site's /pricing: website prices, then monthly maintenance. Prices appear on this screen only. */
 export default function PricingScreen() {
   const { t } = useTranslation('site');
-  const s = useStyles(makeStyles);
-  const { c } = useTheme();
   const router = useRouter();
   return (
     <>
@@ -44,50 +36,46 @@ export default function PricingScreen() {
             </Reveal>
           </View>
 
-          {PRICES.map(({ id, qar }, i) => {
-            const features = t(`pricing.items.${id}.features`, { returnObjects: true }) as unknown as string[];
-            return (
-              <Reveal key={id} index={i + 2}>
-                <Card large style={s.card} accessibilityLabel={`${t(`pricing.items.${id}.name`)}, ${t('pricing.from')} ${t('pricing.cur')} ${qar}`}>
-                  <Text variant="h3">{t(`pricing.items.${id}.name`)}</Text>
-                  <Text variant="small" muted>
-                    {t('pricing.from')}
-                  </Text>
-                  <View style={s.priceRow}>
-                    <Text variant="label" style={s.cur}>
-                      {t('pricing.cur')}
-                    </Text>
-                    <Text variant="h2" style={s.price}>
-                      {qar}
-                    </Text>
-                  </View>
-                  {features.map((feature) => (
-                    <View key={feature} style={s.feature}>
-                      <Icon name="check" size={18} color={c.accent} />
-                      <Text variant="small" style={s.featureText}>
-                        {feature}
+          {PRICES.map(({ id: group, monthly, plans }) => (
+            <View key={group} style={s.group}>
+              <SectionHeader level={3} title={t(`pricing.${group}.title`)} subtitle={t(`pricing.${group}.body`)} />
+              {plans.map((plan) => {
+                // TypeScript can't pair a plan with its own group; the smoke test fails on any missing key.
+                const key = `pricing.${group}.plans.${plan.id}` as 'pricing.websites.plans.simple';
+                const name = t(`${key}.name`);
+                const body = t(`${key}.body`);
+                const range = priceRange(plan);
+                const per = monthly ? t('pricing.month') : '';
+                return (
+                  <Card key={plan.id} large style={s.card} accessibilityLabel={`${name}, ${range} ${per}. ${body}`}>
+                    <Text variant="label">{name}</Text>
+                    <View style={s.price}>
+                      <Text variant="h2" style={s.range}>
+                        {range}
                       </Text>
+                      {monthly ? (
+                        <Text variant="small" muted>
+                          {per}
+                        </Text>
+                      ) : null}
                     </View>
-                  ))}
-                </Card>
-              </Reveal>
-            );
-          })}
+                    <Text variant="small" muted>
+                      {body}
+                    </Text>
+                  </Card>
+                );
+              })}
+            </View>
+          ))}
 
-          <View style={s.notes}>
-            {(['free', 'once', 'help'] as const).map((key) => (
-              <View key={key} style={s.note}>
-                <Text variant="label">{t(`pricing.notes.${key}.title`)}</Text>
-                <Text variant="small" muted>
-                  {t(`pricing.notes.${key}.body`)}
-                </Text>
-              </View>
-            ))}
+          <View style={s.intro}>
+            <Text variant="body" muted>
+              {t('pricing.other')}
+            </Text>
+            <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
+              {t('pricing.cta')}
+            </Button>
           </View>
-
-          <Button icon="send" fullWidth onPress={() => router.push(routes.request())}>
-            {t('cta.request')}
-          </Button>
           <SiteFooter />
         </View>
       </Screen>

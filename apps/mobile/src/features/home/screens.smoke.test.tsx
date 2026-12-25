@@ -78,12 +78,12 @@ it('unknown service slug → not found state', async () => {
   mockSlug.current = 'website';
 });
 
-it('Services ends with the shared request card, which opens the request form', async () => {
+it('Services has one way to ask for a project and one to the prices', async () => {
   jest.clearAllMocks();
   await act(async () => void (await i18next.changeLanguage('en')));
   await render(<ServicesScreen />, { wrapper: Wrap });
-  expect(screen.getByText("Let's build something together")).toBeOnTheScreen();
-  const buttons = screen.getAllByRole('button', { name: 'Request a project' });
-  await fireEvent.press(buttons[buttons.length - 1]);
-  expect(mockRouter.push).toHaveBeenCalledWith('/request');
+  await fireEvent.press(screen.getByRole('button', { name: 'Request a project' }));
+  expect(mockRouter.push).toHaveBeenLastCalledWith('/request');
+  await fireEvent.press(screen.getByRole('button', { name: 'See pricing' }));
+  expect(mockRouter.push).toHaveBeenLastCalledWith('/pricing');
 });

@@ -14,7 +14,7 @@ const makeStyles = ({ c }: Theme) =>
     text: { flex: 1, gap: 4 },
   });
 
-/** "From a message to finished work": the site's three steps (Services tab and every service detail). */
+/** "From a request to finished work": the site's three steps (Services tab). */
 export function Steps() {
   const { t } = useTranslation('site');
   const s = useStyles(makeStyles);

@@ -18,13 +18,11 @@ export interface WebsiteWork {
   name: { en: string; ar: string };
   url: string;
   image: string;
-  /** the newest: leads Home's work deck with a "New project" badge */
-  isNew?: boolean;
 }
 
 /** Real, shipped work — straight from the site's "Recent work" page. */
 export const WEBSITES: readonly WebsiteWork[] = [
-  { id: 'lusail', name: { en: 'Lusail Marina Twin Towers', ar: 'برجا مارينا لوسيل التوأم' }, url: 'https://lusail-twin-towers.vercel.app/', image: `${SITE_URL}/showcase/lusail.jpg`, isNew: true },
+  { id: 'lusail', name: { en: 'Lusail Marina Twin Towers', ar: 'برجا مارينا لوسيل التوأم' }, url: 'https://lusail-twin-towers.vercel.app/', image: `${SITE_URL}/showcase/lusail.jpg` },
   { id: 'dohaskyline', name: { en: 'Doha Skyline', ar: 'أفق الدوحة' }, url: 'https://doha-skyline.vercel.app/', image: `${SITE_URL}/showcase/doha-skyline.jpg` },
   { id: 'anees', name: { en: 'Anees', ar: 'أنيس' }, url: 'https://anees-qa.site/', image: `${SITE_URL}/showcase/anees.jpg` },
   { id: 'datebook', name: { en: 'Doha Datebook', ar: 'دفتر الدوحة' }, url: 'https://doha-datebook.vercel.app/', image: `${SITE_URL}/showcase/datebook.jpg` },
@@ -46,7 +44,7 @@ export const DECK = {
   thumb: (n: number) => `${SITE_URL}/showcase/deck/thumb-${String(n).padStart(2, '0')}.webp`,
 } as const;
 
-/** "Fast by design" — PageSpeed Insights, desktop (the site's Services page shows the same report). */
+/** "Fast by design" — PageSpeed Insights, desktop (the site's home page shows the same report). */
 export const PAGESPEED = {
   performance: 100,
   accessibility: 100,
@@ -56,15 +54,34 @@ export const PAGESPEED = {
     'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/y4y91iyotw6dqbzourvb69?form_factor=desktop',
 } as const;
 
-/** One-time prices in Qatari riyals, per product (no monthly or yearly plans). Same as the site's /pricing page. */
+/** Price ranges in US dollars, same as the site's /pricing page: websites are paid once, maintenance monthly. `plus` = "and up". */
 export const PRICES = [
-  { id: 'presentation', qar: 100 },
-  { id: 'video', qar: 200 },
-  { id: 'website', qar: 500 },
+  {
+    id: 'websites',
+    monthly: false,
+    plans: [
+      { id: 'simple', min: 500, max: 1250, plus: false },
+      { id: 'business', min: 1750, max: 4000, plus: false },
+      { id: 'shop', min: 1900, max: 6000, plus: true },
+    ],
+  },
+  {
+    id: 'maintenance',
+    monthly: true,
+    plans: [
+      { id: 'basic', min: 60, max: 115, plus: false },
+      { id: 'business', min: 115, max: 290, plus: false },
+      { id: 'shop', min: 290, max: 700, plus: true },
+    ],
+  },
 ] as const;
-export type PriceId = (typeof PRICES)[number]['id'];
 
-/** The site's "Purple Desert" still, behind Home's first and last chapters. */
+const usd = (n: number) => `$${String(n).replace(/\B(?=(\d{3})+$)/g, ',')}`;
+
+/** "$500–$1,250", "$1,900–$6,000+". Wrapped in a left-to-right isolate so the range never flips inside Arabic text. */
+export const priceRange = (p: { min: number; max: number; plus: boolean }) => `\u2066${usd(p.min)}–${usd(p.max)}${p.plus ? '+' : ''}\u2069`;
+
+/** The site's "Purple Desert" still, behind Home's hero. */
 export const DESERT = `${SITE_URL}/home/desert.webp`;
 
 /** Service pages in the app (the plan's 4 cards). `brief` is the brief-form service each pre-selects. */

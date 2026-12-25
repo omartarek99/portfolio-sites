@@ -3,7 +3,7 @@ import {
   Activity, ApiError, BriefInput, FileItem, MilestoneFeedback, Message, Project, Task, TaskAction,
   DEMO_CODE, briefMessage, createHttpApi, demoData, inQuietHours, isProjectCode, makeCode, makeRefCode,
   milestoneLabelKey, normalizeCode, parseMentions, resources, summarize, waUrl, REF_CODE_RE, PROJECT_CODE_RE,
-  isWaitingOnClient, currentStep,
+  isWaitingOnClient, currentStep, PRICES, priceRange,
 } from '../src';
 
 describe('codes', () => {
@@ -110,6 +110,14 @@ describe('helpers', () => {
     expect(m).toContain('Ref: VZ-ABCDEF');
     expect(m).toContain('Name: Fatima');
     expect(m.length).toBeLessThan(900);
+  });
+});
+
+describe('prices', () => {
+  it('match the website, in dollars, and stay left to right in Arabic', () => {
+    const shown = PRICES.flatMap((g) => g.plans.map(priceRange));
+    expect(shown.map((r) => r.slice(1, -1))).toEqual(['$500–$1,250', '$1,750–$4,000', '$1,900–$6,000+', '$60–$115', '$115–$290', '$290–$700+']);
+    expect(shown.every((r) => r.startsWith('\u2066') && r.endsWith('\u2069'))).toBe(true);
   });
 });
 

@@ -34,8 +34,8 @@ export const usePrefs = create<PrefsState>()(
   ),
 );
 
-/** Device language → app language (Arabic only if the device says so). */
+/** The phone's language, only to suggest a card on the first-run language screen. */
 export const deviceLocale = (): Locale => (getLocales()[0]?.languageCode === 'ar' ? 'ar' : 'en');
 
-/** Effective language right now (picker pre-selection falls back to the device). */
-export const currentLang = (): Locale => usePrefs.getState().lang ?? deviceLocale();
+/** Effective language right now: English until the user chooses, as on the website. */
+export const currentLang = (): Locale => usePrefs.getState().lang ?? 'en';

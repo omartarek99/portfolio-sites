@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { fonts } from '@vizo/shared';
 import { reloadApp, setLanguage, useTranslation } from '@/i18n';
 import { usePrefs } from '@/lib/prefs';
 import { useStyles, useTheme, type Theme } from '@/theme';
@@ -11,8 +12,10 @@ const makeStyles = ({ c }: Theme) =>
   StyleSheet.create({
     hit: { alignItems: 'center', justifyContent: 'center' },
     disc: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceRaised },
-    code: { fontSize: 13, lineHeight: 18, includeFontPadding: false },
-    ain: { fontSize: 18, lineHeight: 24, includeFontPadding: false },
+    pill: { height: 40, borderRadius: 20, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.borderStrong },
+    // Each language is written in its own script and font, whatever the app is in.
+    english: { fontFamily: fonts.semibold },
+    arabic: { fontFamily: fonts.arSemibold },
   });
 
 /** One header control: a 40dp disc in a 48dp touch target, so neighbours always sit 8dp apart. */
@@ -36,7 +39,7 @@ export function ThemeSwitch() {
   );
 }
 
-/** Shows the language a tap switches to. Direction changes need a JS reload on Android; that's handled here. */
+/** Names the language a tap switches to, in full, so a new user can find theirs. Direction changes need a JS reload on Android; that's handled here. */
 export function LangSwitch() {
   const { t } = useTranslation();
   const s = useStyles(makeStyles);
@@ -52,10 +55,12 @@ export function LangSwitch() {
     }
   };
   return (
-    <HeaderButton label={t(ar ? 'a11y.switchToEnglish' : 'a11y.switchToArabic')} onPress={() => void onPress()}>
-      <Text variant="label" style={ar ? s.code : s.ain} maxFontSizeMultiplier={1} importantForAccessibility="no">
-        {ar ? 'EN' : 'ع'}
-      </Text>
-    </HeaderButton>
+    <Touchable onPress={() => void onPress()} accessibilityLabel={t(ar ? 'a11y.switchToEnglish' : 'a11y.switchToArabic')} style={s.hit}>
+      <View style={s.pill}>
+        <Text variant="small" style={ar ? s.english : s.arabic} maxFontSizeMultiplier={1.1} importantForAccessibility="no">
+          {ar ? 'English' : 'العربية'}
+        </Text>
+      </View>
+    </Touchable>
   );
 }

@@ -1,6 +1,5 @@
 {
   "brand": "Vizo",
-  "tagline": "Professional websites, videos and presentations.",
   "nav": {
     "home": "Home",
     "services": "Services",
@@ -11,62 +10,56 @@
     "subtitle": "We design websites, videos and presentations that give your business a clear identity."
   },
   "cta": {
-    "title": "Have a project in mind?",
-    "body": "Tell us what you need and we'll reply with ideas and a quote. No account required.",
-    "whatsapp": "Message on WhatsApp",
-    "email": "Email us",
-    "request": "Request a project"
+    "request": "Request a project",
+    "work": "See our work"
   },
   "form": {
     "optional": "(optional)"
   },
   "pricing": {
     "nav": "Pricing",
-    "title": "Discover our packages",
-    "subtitle": "Starting prices for work done by our team, paid once per product. No subscriptions. Your final quote comes after we read your brief.",
-    "cur": "QAR",
     "link": "See pricing",
-    "items": {
-      "presentation": {
-        "name": "Presentation",
-        "features": [
-          "PDF and PowerPoint files",
-          "No watermark",
-          "Pay once, keep it forever"
-        ]
-      },
-      "video": {
-        "name": "Video",
-        "features": [
-          "HD video file",
-          "No watermark",
-          "Pay once, keep it forever"
-        ]
-      },
-      "website": {
-        "name": "Whole website",
-        "features": [
-          "Live on your own domain",
-          "No badge",
-          "Pay once, no hosting plans"
-        ]
+    "title": "Discover our packages",
+    "subtitle": "Prices are in US dollars. Your exact quote comes after we read your brief.",
+    "month": "per month",
+    "websites": {
+      "title": "Websites",
+      "body": "Paid once, for the design and the build.",
+      "plans": {
+        "simple": {
+          "name": "Simple website",
+          "body": "A small site that introduces you, your work or an idea."
+        },
+        "business": {
+          "name": "Business website",
+          "body": "A fuller site for a company and the services it offers."
+        },
+        "shop": {
+          "name": "Online shop",
+          "body": "A site that sells your products online."
+        }
       }
     },
-    "from": "Starts at",
-    "notes": {
-      "free": {
-        "title": "Free to start",
-        "body": "Send your brief and we reply with ideas and a quote before you pay anything."
-      },
-      "once": {
-        "title": "Paid once per product",
-        "body": "One price per presentation, video or website. No monthly or yearly plans."
-      },
-      "help": {
-        "title": "Questions?",
-        "body": "Not sure which one you need? Tell us about your project and we'll point you the right way."
+    "maintenance": {
+      "title": "Monthly maintenance",
+      "body": "Looking after your site once it is live.",
+      "plans": {
+        "basic": {
+          "name": "Basic",
+          "body": "For a simple website."
+        },
+        "business": {
+          "name": "Business",
+          "body": "For a business website."
+        },
+        "shop": {
+          "name": "Shop or platform",
+          "body": "For an online shop or a larger web platform."
+        }
       }
-    }
+    },
+    "other": "Need a video, a presentation or something else? Tell us what it is for and we'll send you a quote.",
+    "cta": "Get a quote"
   },
   "work": {
     "title": "Recent work",
@@ -103,7 +96,7 @@
   },
   "speed": {
     "title": "Fast by design",
-    "body": "This site, scored by Google PageSpeed Insights on desktop: 100 in all four categories.",
+    "body": "Our website, scored by Google PageSpeed Insights on desktop: 100 in all four categories.",
     "performance": "Performance",
     "accessibility": "Accessibility",
     "bestPractices": "Best practices",
@@ -113,7 +106,7 @@
   "steps": {
     "1": {
       "title": "Tell us what you need",
-      "body": "Send us your idea, your goal and any references you like, through the client portal."
+      "body": "Send us your idea, your goal and any references you like."
     },
     "2": {
       "title": "We create it",
@@ -126,111 +119,36 @@
     "title": "From a request to finished work"
   },
   "about": {
-    "eyebrow": "About us",
     "title": "We're the Vizo team",
-    "p1": "Vizo is a small team of developers and designers in Doha. We design and build websites and web apps, from single-page launches to interactive 3D tours.",
-    "p2": "We also make explainer videos and presentation decks, so your site, your story and your pitch come from one team that works in both English and Arabic.",
-    "what": {
-      "title": "What we do",
-      "items": {
-        "web": {
-          "title": "Web development",
-          "body": "Websites and web apps built around your brand, in English and Arabic with true right-to-left layouts, and simple enough to run yourself.",
-          "tag": "Websites"
-        },
-        "video": {
-          "title": "Explainer videos",
-          "body": "Short animated explainers that put a product or an idea across in about a minute.",
-          "tag": "Videos"
-        },
-        "decks": {
-          "title": "Presentations",
-          "body": "On-brand slide decks for pitches, reports and events, ready to present or send.",
-          "tag": "Slides"
-        }
-      }
-    },
-    "how": {
-      "title": "How we work",
-      "items": {
-        "bilingual": {
-          "title": "Bilingual from day one",
-          "body": "We plan every project in English and Arabic from the first sketch. Right-to-left is part of the design, not a translation added at the end."
-        },
-        "fast": {
-          "title": "Fast and accessible",
-          "body": "We check speed, mobile and accessibility before launch, so the site loads quickly and works for everyone."
-        },
-        "clear": {
-          "title": "A clear process",
-          "body": "Follow your project in the client portal: milestones, progress and messages in one place."
-        },
-        "support": {
-          "title": "With you after launch",
-          "body": "After launch we are still here for changes, updates and new features."
-        }
-      }
-    },
-    "cta": {
-      "title": "Let's build something together",
-      "body": "Tell us about your project. We'll reply with ideas and a quote."
-    },
-    "stats": {
-      "languages": {
-        "value": "2",
-        "label": "Languages, English and Arabic, from day one"
+    "body": "Vizo is a small team of developers and designers in Doha. Our projects run from single-page launches to interactive 3D tours.",
+    "cta": "Work with us",
+    "values": {
+      "team": {
+        "title": "One team",
+        "body": "Your site, your story and your pitch come from the same people, so they look and sound like one brand."
       },
-      "projects": {
-        "label": "Live websites and apps you can open and try"
+      "bilingual": {
+        "title": "Bilingual from day one",
+        "body": "We plan every project in English and Arabic from the first sketch. Right-to-left is part of the design, not a translation added at the end."
       },
-      "speed": {
-        "value": "100",
-        "label": "PageSpeed score in all four categories"
+      "clear": {
+        "title": "A clear process",
+        "body": "Follow your project in the client portal: milestones, progress and messages in one place."
       }
     }
   },
   "footer": {
-    "email": "Email",
-    "rights": "© Vizo. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
-    "about": "Vizo designs and builds bilingual websites and web apps, explainer videos and presentations for businesses in Qatar and beyond. Polished, fast and easy to run.",
-    "location": "Doha, Qatar",
-    "services": "Services",
-    "items": {
-      "websites": "Websites & web apps",
-      "videos": "Explainer videos",
-      "presentations": "Presentations",
-      "invitations": "Event invitations",
-      "menus": "Digital menus"
-    }
+    "location": "Doha, Qatar"
   },
   "whatsappGreeting": "Hi Vizo! I'd like to talk about a project.",
   "home": {
-    "manifesto": "We are {{app}}, a team of developers and designers in Doha. We build *websites*, *videos* and *presentations* in English and Arabic that look like your brand from the first day.",
-    "chapters": {
-      "intro": "Intro",
-      "manifesto": "Who we are",
-      "crafts": "What we make",
-      "proof": "Proof",
-      "work": "Work",
-      "process": "Process",
-      "pricing": "Pricing",
-      "close": "Start"
-    },
-    "work": {
-      "eyebrow": "Selected work",
-      "title": "Live sites we built",
-      "subtitle": "Every card opens the real website."
-    },
-    "new": "New project",
-    "pricing": {
-      "eyebrow": "Pricing",
-      "cta": "See pricing"
-    },
-    "close": {
-      "title": "Let's build yours",
-      "top": "Back to top"
+    "crafts": {
+      "title": "What we make",
+      "web": "Websites",
+      "video": "Explainer videos",
+      "decks": "Presentations"
     }
   }
 }

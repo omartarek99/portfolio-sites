@@ -1,4 +1,4 @@
-import { FolderKanban, LayoutDashboard, LogOut, Settings, User } from 'lucide-react'
+import { FolderKanban, LayoutDashboard, LogOut, Settings } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cache, Suspense } from 'react'
 import { logout } from '@/lib/portal/actions'
@@ -30,7 +30,7 @@ async function LoginLink() {
   return (
     <a
       href={localePath(locale, '/login')}
-      className="border-fg/25 text-fg hover:bg-fg hover:text-vz-bg focus-visible:outline-fg inline-flex min-h-10 items-center rounded-full border px-5 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200"
+      className="border-fg/25 text-fg hover:bg-fg hover:text-vz-bg focus-visible:outline-fg inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm sm:px-5 font-medium tracking-wide whitespace-nowrap transition-colors duration-200"
     >
       {t('login')}
     </a>
@@ -122,32 +122,5 @@ export function AccountLink({ variant = 'bar' }: { variant?: 'bar' | 'mobile' | 
     <Suspense fallback={<span className="inline-block size-10" aria-hidden="true" />}>
       {variant === 'bar' ? <BarAccount /> : <MobileAccount />}
     </Suspense>
-  )
-}
-
-/** The signed-in visitor's profile icon at the top of the home page: one click opens My projects (the team dashboard for staff). */
-export function ProfileIcon() {
-  return (
-    <Suspense fallback={null}>
-      <ProfileLink />
-    </Suspense>
-  )
-}
-
-async function ProfileLink() {
-  const [t, locale, user] = await Promise.all([getTranslations('nav'), getLocale(), sessionUser()])
-  if (!user) return null
-  const label = isStaff(user) ? t('account.dashboard') : t('account.projects')
-  return (
-    <div className="mx-auto flex max-w-6xl justify-end px-5 pt-6">
-      <a
-        href={localePath(locale, isStaff(user) ? '/dashboard' : '/portal')}
-        aria-label={label}
-        title={label}
-        className="focus-visible:outline-fg grid size-11 place-items-center rounded-full bg-[#2e5bff] text-white shadow-sm transition hover:scale-105 hover:shadow-md"
-      >
-        <User className="size-5" aria-hidden="true" />
-      </a>
-    </div>
   )
 }

@@ -2,7 +2,7 @@ import { cookies, headers } from 'next/headers'
 import { getRequestConfig } from 'next-intl/server'
 import { isLocale, type Locale } from '@/schemas/fields'
 import { DEFAULT_TIMEZONE } from '@/lib/config'
-import { LOCALE_COOKIE, LOCALE_HEADER, negotiateLocale } from './config'
+import { LOCALE_COOKIE, LOCALE_HEADER, DEFAULT_LOCALE } from './config'
 import { loadMessages } from './messages'
 
 /** Resolve the platform locale for the current request (see ./config.ts). */
@@ -12,7 +12,8 @@ export async function resolveRequestLocale(): Promise<Locale> {
   if (isLocale(fromHeader)) return fromHeader
   const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value
   if (isLocale(fromCookie)) return fromCookie
-  return negotiateLocale(requestHeaders.get('accept-language'))
+  // English for every new visitor, whatever the browser's language; the header switch changes it.
+  return DEFAULT_LOCALE
 }
 
 export default getRequestConfig(async ({ locale: override }) => {

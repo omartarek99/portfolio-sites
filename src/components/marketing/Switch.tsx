@@ -1,7 +1,4 @@
-import type { ReactNode } from 'react'
-
-// The switches from Anees (the "Toggle Buttons" Figma file): the Sky switch (moon <-> sun) for
-// light/dark and the 3D switch for the language. Graphic only (aria-hidden); the button around it
+// The Sky switch (moon <-> sun) from Anees (the "Toggle Buttons" Figma file), for light/dark. Graphic only (aria-hidden); the button around it
 // carries the label. Styles: src/styles/switch.css. Art: public/images/switch.
 const DIR = '/images/switch'
 
@@ -21,14 +18,11 @@ const CLOUDS = [
   ['33.33% 48.5% 47.45% 37.5%', 'cloud-3'],
 ] as const
 
-/** `on` = knob at the right: the sun (light) for `sky`, the green state for `flat`. */
-export function Switch({ kind, on, children }: { kind: 'sky' | 'flat'; on: boolean; children?: ReactNode }) {
-  const [offKnob, onKnob] = kind === 'sky' ? ['moon-knob', 'sun'] : ['knob-off', 'knob-on']
+/** `on` = knob at the right: the sun (light). */
+export function Switch({ on }: { on: boolean }) {
   return (
-    <span className={`switch switch--${kind}${on ? ' is-on' : ''}`} aria-hidden="true">
+    <span className={`switch switch--sky${on ? ' is-on' : ''}`} aria-hidden="true">
       <span className="switch-body" />
-      {kind === 'sky' && (
-        <>
           {STARS.map(([inset, w, h, rot, file]) => (
             <span key={file} className="sw-deco sw-star" style={{ inset }}>
               <span style={{ width: w, height: h, transform: `rotate(${rot}deg)` }}>
@@ -41,12 +35,9 @@ export function Switch({ kind, on, children }: { kind: 'sky' | 'flat'; on: boole
               <img src={`${DIR}/${file}.svg`} alt="" />
             </span>
           ))}
-        </>
-      )}
       <span className="switch-knob">
-        <img className="k-off" src={`${DIR}/${offKnob}.svg`} alt="" />
-        <img className="k-on" src={`${DIR}/${onKnob}.svg`} alt="" />
-        {children && <span className="switch-knob-text">{children}</span>}
+        <img className="k-off" src={`${DIR}/moon-knob.svg`} alt="" />
+        <img className="k-on" src={`${DIR}/sun.svg`} alt="" />
       </span>
     </span>
   )

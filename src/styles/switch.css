@@ -36,17 +36,6 @@
   opacity: 1;
 }
 
-/* Flat 3D: grey off, green on. */
-.switch--flat .switch-body {
-  background: #efefef;
-  box-shadow: inset 0 calc(6 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.1);
-  transition: background-color var(--t), box-shadow var(--t);
-}
-.switch--flat.is-on .switch-body {
-  background: #76ee59;
-  box-shadow: inset 0 calc(6 * var(--u)) calc(8 * var(--u)) 0 rgba(0, 0, 0, 0.1);
-}
-
 /* Stars (night) and clouds (day) cross-fade with the body. */
 .sw-deco {
   position: absolute;
@@ -105,15 +94,6 @@
 .switch.is-on .k-on {
   opacity: 1;
 }
-.switch-knob-text {
-  position: relative;
-  font-size: calc(26 * var(--u));
-  font-weight: 800;
-  line-height: 1;
-  color: #3a3a3a;
-  user-select: none;
-}
-
 /* The clickable wrapper used wherever the switch stands alone (corner toggles). */
 .switch-btn {
   display: inline-flex;

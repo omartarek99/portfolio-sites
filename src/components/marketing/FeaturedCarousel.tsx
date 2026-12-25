@@ -3,7 +3,6 @@
 import useEmblaCarousel from 'embla-carousel-react'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { NewBadge } from './NewBadge'
 import { btn } from './site'
 
 /** A card: a website (image, link) or any other piece of work shown by `media` (a video, a deck). */
@@ -15,8 +14,6 @@ export type Project = {
   image?: string
   visit?: string
   media?: ReactNode
-  /** Set on the newest project: this label on the card. */
-  badge?: string
 }
 
 /**
@@ -92,7 +89,6 @@ export function FeaturedCarousel({
                   }`}
                 >
                 <article className="border-fg/10 bg-vz-bg relative overflow-hidden rounded-3xl border shadow-2xl shadow-black/20">
-                  {project.badge && <NewBadge label={project.badge} className="absolute start-4 top-4 z-10" />}
                   {project.media ?? (
                     <a
                       href={project.url}

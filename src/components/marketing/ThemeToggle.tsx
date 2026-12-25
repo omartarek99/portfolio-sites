@@ -47,7 +47,7 @@ export function ThemeToggle({ labels }: { labels: { light: string; dark: string 
       title={next === 'dark' ? labels.dark : labels.light}
       className="switch-btn"
     >
-      <Switch kind="sky" on={theme === 'light'} />
+      <Switch on={theme === 'light'} />
     </button>
   )
 }

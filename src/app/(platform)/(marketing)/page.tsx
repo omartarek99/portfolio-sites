@@ -2,15 +2,9 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { CinemaCursor } from '@/components/marketing/home/CinemaCursor'
 import { ClosingScene } from '@/components/marketing/home/ClosingScene'
-import { CraftsStory } from '@/components/marketing/home/CraftsStory'
+import { Crafts } from '@/components/marketing/home/Crafts'
 import { HeroFilm } from '@/components/marketing/home/HeroFilm'
-import { Manifesto } from '@/components/marketing/home/Manifesto'
-import { CHAPTERS } from '@/components/marketing/home/parts'
-import { PricingTeaser } from '@/components/marketing/home/PricingTeaser'
-import { ProcessLine } from '@/components/marketing/home/ProcessLine'
 import { ProofStrip } from '@/components/marketing/home/ProofStrip'
-import { ScrollRail } from '@/components/marketing/home/ScrollRail'
-import { WorkStack } from '@/components/marketing/home/WorkStack'
 import { alternatesFor, inheritedImages, openGraphFor } from '@/components/marketing/page-meta'
 import { APP_NAME, APP_URL } from '@/lib/config'
 import { jsonLd } from '@/lib/json-ld'
@@ -50,16 +44,11 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(businessData) }}
       />
-      {/* A long, cinematic page in eight chapters (src/components/marketing/home). */}
+      {/* Short on purpose: work and process are on Services, prices on Pricing, the team on About. */}
       <HeroFilm />
-      <Manifesto />
-      <CraftsStory />
+      <Crafts />
       <ProofStrip />
-      <WorkStack />
-      <ProcessLine />
-      <PricingTeaser />
       <ClosingScene apkUrl={APK_URL} />
-      <ScrollRail label={t('home.nav')} chapters={CHAPTERS.map((id) => ({ id, label: t(`home.chapters.${id}`) }))} />
       <CinemaCursor />
     </div>
   )

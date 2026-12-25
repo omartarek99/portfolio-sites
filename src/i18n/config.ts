@@ -3,7 +3,7 @@
  *
  * The platform locale is NOT a URL segment. It is resolved per request from,
  * in order: an explicit override, the `x-sc-locale` header that the proxy sets
- * for `/ar/...` marketing URLs, the NEXT_LOCALE cookie, then Accept-Language.
+ * for `/ar/...` marketing URLs, the NEXT_LOCALE cookie (the visitor's own choice), then English.
  *
  * User sites do not use next-intl at all: their locale comes from the site
  * URL (`/ar/...`) and block UI strings come from `src/blocks/_shared/strings`.
@@ -29,22 +29,3 @@ export const NAMESPACES = [
   'portal', // login, registration, client portal
 ] as const
 export type Namespace = (typeof NAMESPACES)[number]
-
-/** Pick a supported locale from an Accept-Language header. */
-export function negotiateLocale(acceptLanguage: string | null | undefined): Locale {
-  if (!acceptLanguage) return DEFAULT_LOCALE
-  const preferred = acceptLanguage
-    .split(',')
-    .map((part) => {
-      const [tag, q] = part.trim().split(';q=')
-      return { tag: tag.toLowerCase(), q: q ? Number(q) : 1 }
-    })
-    .filter((entry) => !Number.isNaN(entry.q))
-    .sort((a, b) => b.q - a.q)
-  for (const { tag } of preferred) {
-    const base = tag.split('-')[0]
-    const match = LOCALES.find((l) => l === base)
-    if (match) return match
-  }
-  return DEFAULT_LOCALE
-}

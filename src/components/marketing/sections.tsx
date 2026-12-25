@@ -9,12 +9,11 @@ import { ServiceRequest } from './ServiceRequest'
 import { ShowcaseMedia } from './ShowcaseMedia'
 import { fileKind } from '@/lib/uploads'
 import { FeaturedCarousel, type Project } from './FeaturedCarousel'
-import { FEATURED } from './featured'
 import { SlideParagraph } from './SlideParagraph'
 import { btn, localePath, SectionHead, Wrap } from './site'
 import { WorkCategories, type WorkCategory } from './WorkCategories'
 
-/** Sections shared by the Vizo pages (home, services, about). */
+/** Sections of the Services and About pages. */
 
 /** Recent work: six categories; picking one shows its work as a carousel. */
 export async function WorkSection() {
@@ -127,105 +126,37 @@ export async function StepsSection() {
   )
 }
 
-/** The About page: who the team is, what it makes, and how it works. The heading uses the page-title font. */
+/** The About page: who the team is, how it works, and the way to get in touch. */
 export async function AboutSection() {
-  const t = await getTranslations('marketing')
-  const crafts = ['web', 'video', 'decks'] as const
-  const stats = ['languages', 'projects', 'speed'] as const
-  const values = ['bilingual', 'fast', 'clear', 'support'] as const
-  const pill =
-    'border-fg/15 bg-fg/[0.04] inline-flex items-center rounded-full border px-6 py-3 text-sm tracking-wide uppercase'
-  const card = 'rounded-5xl border p-7 md:p-8'
-  const plain = 'border-fg/10 bg-fg/[0.04]'
+  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
+  const values = ['team', 'bilingual', 'clear'] as const
   return (
     <Wrap id="about">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left: who we are, then three facts */}
-        <div className="flex flex-col">
-          <p className={`${pill} self-start`}>{t('about.eyebrow')}</p>
-          <h1 className="vz-title mt-8 text-4xl md:text-6xl">{t('about.title')}</h1>
-          <SlideParagraph text={t('about.body1')} className="text-fg/75 mt-5 max-w-xl" />
-          <SlideParagraph text={t('about.body2')} className="text-fg/75 mt-3 max-w-xl" />
-          <dl className="mt-12 space-y-8 lg:mt-auto lg:pt-16">
-            {stats.map((key) => (
-              <div key={key}>
-                <dt className="vz-title text-5xl md:text-6xl">
-                  {key === 'projects' ? FEATURED.length : t(`about.stats.${key}.value`)}
-                </dt>
-                <dd className="text-fg/70 mt-2 max-w-xs text-sm">{t(`about.stats.${key}.label`)}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h1 className="vz-title text-4xl md:text-6xl">{t('about.title')}</h1>
+          <SlideParagraph text={t('about.body')} className="text-fg/75 mt-6 max-w-xl text-lg" />
+          <a href={localePath(locale, '/request')} className={`${btn.primary} mt-8`}>
+            {t('about.cta')}
+          </a>
         </div>
-
-        {/* Right: what we do, as three numbered cards (the middle one stands out) */}
-        <div>
-          <p className={pill}>{t('about.what.title')}</p>
-          <ul className="mt-6 space-y-4">
-            {crafts.map((key, i) => {
-              const lead = i === 1
-              return (
-                <li
-                  key={key}
-                  className={`${card} vz-card-font ${lead ? 'bg-fg text-vz-bg border-transparent' : plain}`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className={`text-lg font-light ${lead ? 'text-vz-bg/60' : 'text-fg/65'}`}>
-                      0{i + 1}
-                    </span>
-                    <span
-                      className={`rounded-full px-4 py-2 text-sm ${lead ? 'bg-vz-bg text-fg' : 'bg-fg text-vz-bg'}`}
-                    >
-                      {t(`about.what.items.${key}.tag`)}
-                    </span>
-                  </div>
-                  <h2 className="mt-8 text-3xl font-medium">{t(`about.what.items.${key}.title`)}</h2>
-                  <p className={`mt-3 text-base leading-relaxed ${lead ? 'text-vz-bg/75' : 'text-fg/70'}`}>
-                    {t(`about.what.items.${key}.body`)}
-                  </p>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      </div>
-
-      <section className="mt-24" aria-labelledby="about-how">
-        <h2 id="about-how" className={pill}>
-          {t('about.how.title')}
-        </h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {values.map((key, i) => (
-            <li key={key} className={`${card} ${plain}`}>
-              <span className="text-fg/65 font-mono text-lg">0{i + 1}</span>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight">
-                {t(`about.how.items.${key}.title`)}
-              </h3>
-              <p className="text-fg/70 mt-2 text-sm leading-relaxed">{t(`about.how.items.${key}.body`)}</p>
-            </li>
-          ))}
+        <ul className="space-y-4">
+          {values.map((key, i) => {
+            const lead = i === 1
+            return (
+              <li
+                key={key}
+                className={`vz-card-font rounded-5xl border p-7 md:p-8 ${lead ? 'bg-fg text-vz-bg border-transparent' : 'border-fg/10 bg-fg/[0.04]'}`}
+              >
+                <h2 className="text-3xl font-medium">{t(`about.values.${key}.title`)}</h2>
+                <p className={`mt-3 text-base leading-relaxed ${lead ? 'text-vz-bg/75' : 'text-fg/70'}`}>
+                  {t(`about.values.${key}.body`)}
+                </p>
+              </li>
+            )
+          })}
         </ul>
-      </section>
-
-      <RequestCta className="mt-24" />
-    </Wrap>
-  )
-}
-
-/** The closing call to action of the About and Services pages: one line and the request form. */
-export async function RequestCta({ className = '' }: { className?: string }) {
-  const [t, locale] = await Promise.all([getTranslations('marketing'), getLocale()])
-  return (
-    <div
-      className={`border-fg/10 flex flex-col items-start justify-between gap-6 rounded-5xl border bg-[linear-gradient(135deg,rgb(46_91_255/0.12),rgb(139_92_246/0.1))] p-8 md:flex-row md:items-center md:p-10 ${className}`}
-    >
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight">{t('about.cta.title')}</h2>
-        <p className="text-fg/70 mt-2">{t('about.cta.body')}</p>
       </div>
-      <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
-        {t('about.cta.button')}
-      </a>
-    </div>
+    </Wrap>
   )
 }

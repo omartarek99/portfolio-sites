@@ -1,9 +1,8 @@
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { siWhatsapp } from 'simple-icons'
 import { Logo } from '@/components/brand/Logo'
-import { APP_NAME } from '@/lib/config'
 import { whatsappUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import { HeaderMenu } from './HeaderMenu'
@@ -103,29 +102,26 @@ export async function SiteHeader({
     <header className="bg-vz-bg/70 sticky top-0 z-40 backdrop-blur-lg">
       {/* Logo left, links centred, menu right, a hairline beneath. */}
       <div className="mx-auto max-w-6xl px-5">
-        <nav className="border-fg/20 relative flex h-20 items-center gap-6 border-b md:h-24">
+        <nav className="border-fg/20 relative flex h-20 items-center gap-2 sm:gap-6 border-b md:h-24">
           <a href={localePath(locale, '/')} className="rounded-md">
             <Logo className="text-fg" size={30} />
           </a>
-          <ul className="text-fg/80 absolute start-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm lg:flex xl:gap-14 xl:text-base rtl:translate-x-1/2">
+          <ul className="text-fg/80 mx-auto hidden items-center gap-7 text-sm lg:flex xl:gap-12 xl:text-base">
             <NavLinks links={links} variant="bar" />
           </ul>
-          <div className="ms-auto hidden shrink-0 items-center gap-4 text-sm lg:flex">
-            <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
+          <div className="hidden shrink-0 items-center gap-4 text-sm lg:flex">
+            <LangLink locale={locale} label={t('languageLabel')} />
             <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
             {account}
           </div>
-          <div className="ms-auto flex shrink-0 items-center gap-2 lg:hidden">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+            <LangLink locale={locale} label={t('languageLabel')} />
             {accountMobile}
             <HeaderMenu label={t('options')}>
               <ul className="border-fg/10 mb-2 border-b pb-2">
                 <NavLinks links={links} variant="menu" />
               </ul>
-              <div className="space-y-2 p-2">
-                <div className="flex min-h-11 items-center justify-between gap-4">
-                  <span>{t('languageLabel')}</span>
-                  <LangLink to={locale === 'ar' ? 'en' : 'ar'} label={t('language')} />
-                </div>
+              <div className="p-2">
                 <div className="flex min-h-11 items-center justify-between gap-4">
                   <span>{t('theme.label')}</span>
                   <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
@@ -140,70 +136,30 @@ export async function SiteHeader({
   )
 }
 
+/** One row: contact details and the legal pages. WhatsApp is the floating button, so it is not repeated here. */
 export async function SiteFooter() {
-  const [t, locale, wa] = await Promise.all([getTranslations('nav'), getLocale(), waHref()])
-  const services = ['websites', 'videos', 'presentations', 'invitations', 'menus'] as const
-  const heading = 'text-fg mb-4 text-xs font-semibold tracking-[0.14em] uppercase'
-  const link = 'text-fg/65 hover:text-fg inline-flex min-h-9 items-center gap-2 text-sm transition'
+  const [t, locale] = await Promise.all([getTranslations('nav'), getLocale()])
+  const link = 'hover:text-fg inline-flex min-h-9 items-center gap-2 transition'
   return (
     <footer className="border-fg/10 border-t">
-      <div className="mx-auto grid max-w-6xl gap-x-6 gap-y-10 px-5 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr] lg:gap-12">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <Logo className="text-fg" size={28} />
-          <p className="text-fg/70 mt-4 max-w-sm text-sm leading-relaxed">{t('footer.about')}</p>
-        </div>
-
-        <nav aria-label={t('footer.services.title')}>
-          <h2 className={heading}>{t('footer.services.title')}</h2>
-          <ul>
-            {services.map((s) => (
-              <li key={s}>
-                <a href={localePath(locale, '/services#work')} className={link}>
-                  {t(`footer.services.${s}`)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className={heading}>{t('footer.contact.title')}</h2>
-          <ul>
-            <li>
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('whatsapp')}
-                className={link}
-              >
-                <WhatsAppIcon className="text-[#25D366]" />
-                <span>{APP_NAME}</span>
-                <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${EMAIL}`} aria-label={t('email')} className={`${link} max-w-full`}>
-                <Mail className="text-vz-accent size-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">{APP_NAME}</span>
-              </a>
-            </li>
-            <li className="text-fg/65 flex min-h-9 items-center gap-2 text-sm">
-              <MapPin className="size-4 shrink-0 opacity-70" aria-hidden="true" />
-              {t('footer.contact.location')}
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-fg/10 text-fg/60 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-5 py-5 text-xs">
-        <p>
-          © {APP_NAME}. {t('footer.rights')}
+      {/* The end padding keeps the floating WhatsApp button off the links. */}
+      <div className="text-fg/70 mx-auto flex max-w-6xl flex-col gap-x-8 gap-y-2 px-5 py-8 pe-24 text-sm md:flex-row md:items-center">
+        <p className="flex items-center gap-3">
+          <Logo className="text-fg" size={24} />
         </p>
-        <div className="flex gap-5">
-          <a href={localePath(locale, '/legal/privacy')} className="hover:text-fg/70 inline-block py-2">
+        <p className="flex items-center gap-2">
+          <MapPin className="size-4 shrink-0 opacity-70" aria-hidden="true" />
+          {t('footer.location')}
+        </p>
+        <a href={`mailto:${EMAIL}`} className={link}>
+          <Mail className="size-4 shrink-0 opacity-70" aria-hidden="true" />
+          {t('email')}
+        </a>
+        <div className="flex gap-6 md:ms-auto">
+          <a href={localePath(locale, '/legal/privacy')} className={link}>
             {t('footer.privacy')}
           </a>
-          <a href={localePath(locale, '/legal/terms')} className="hover:text-fg/70 inline-block py-2">
+          <a href={localePath(locale, '/legal/terms')} className={link}>
             {t('footer.terms')}
           </a>
         </div>

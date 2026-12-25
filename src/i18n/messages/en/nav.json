@@ -6,34 +6,19 @@
     "about": "About"
   },
   "languageLabel": "Language",
-  "language": "التبديل إلى العربية",
   "options": "Options",
   "whatsapp": "Chat on WhatsApp",
   "footer": {
-    "tagline": "Professional websites, videos and presentations.",
-    "rights": "All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
-    "about": "{app} designs and builds bilingual websites and web apps, explainer videos and presentations for businesses in Qatar and beyond. Polished, fast and easy to run.",
-    "services": {
-      "title": "Services",
-      "websites": "Websites & web apps",
-      "videos": "Explainer videos",
-      "presentations": "Presentations",
-      "invitations": "Event invitations",
-      "menus": "Digital menus"
-    },
-    "contact": {
-      "title": "Contact",
-      "location": "Doha, Qatar"
-    }
+    "location": "Doha, Qatar"
   },
   "theme": {
     "label": "Theme",
     "light": "Switch to light mode",
     "dark": "Switch to dark mode"
   },
-  "email": "Email",
+  "email": "Email us",
   "login": "Log in",
   "account": {
     "title": "Account",

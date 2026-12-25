@@ -1,63 +1,70 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { btn, localePath, SectionHead, Wrap } from './site'
 
-/** One-time prices in Qatari riyals. Each is paid once per product: no monthly or yearly plans. */
-export const PRODUCTS = [
-  { key: 'presentation', price: 100 },
-  { key: 'video', price: 200 },
-  { key: 'website', price: 500 },
+/** Price ranges in US dollars. `max` with `plus` means "and up". Prices appear on this page only. */
+const GROUPS = [
+  {
+    key: 'websites',
+    monthly: false,
+    plans: [
+      { key: 'simple', min: 500, max: 1250, plus: false },
+      { key: 'business', min: 1750, max: 4000, plus: false },
+      { key: 'shop', min: 1900, max: 6000, plus: true },
+    ],
+  },
+  {
+    key: 'maintenance',
+    monthly: true,
+    plans: [
+      { key: 'basic', min: 60, max: 115, plus: false },
+      { key: 'business', min: 115, max: 290, plus: false },
+      { key: 'shop', min: 290, max: 700, plus: true },
+    ],
+  },
 ] as const
 
-const NOTES = ['free', 'once', 'help'] as const
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 
-/**
- * The pricing page: starting prices for the team's work. When online payment exists, add its button to each card.
- */
+/** The pricing page: what a website costs to build, then what it costs to look after each month. */
 export async function PricingSection() {
   const [t, locale] = await Promise.all([getTranslations('marketing.pricing'), getLocale()])
   return (
-    <>
-      <Wrap>
-        <SectionHead display as="h1" title={t('title')} subtitle={t('subtitle')} />
-        <ul className="grid gap-5 md:grid-cols-3">
-          {PRODUCTS.map(({ key, price }) => (
-            <li key={key} className="border-fg/10 bg-fg/[0.03] flex flex-col rounded-3xl border p-7">
-              <h2 className="text-xl font-semibold">{t(`items.${key}.name`)}</h2>
-              <p className="text-fg/70 mt-5 text-sm">{t('from')}</p>
-              <p className="mt-1 flex items-baseline gap-2">
-                <span className="text-vz-accent text-sm font-medium">{t('cur')}</span>
-                <span className="text-5xl font-semibold tracking-tight tabular-nums">{price}</span>
-              </p>
-              <ul className="mt-6 flex-1 space-y-3 text-sm">
-                {(t.raw(`items.${key}.features`) as string[]).map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <Check className="text-vz-accent mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Wrap>
-
-      <Wrap className="pt-0 md:pt-0">
-        <ul className="border-fg/15 grid border-t md:grid-cols-3 md:gap-10">
-          {NOTES.map((key) => (
-            <li key={key} className="border-fg/15 border-b py-6 md:border-b-0">
-              <h3 className="text-lg font-semibold">{t(`notes.${key}.title`)}</h3>
-              <p className="text-fg/60 mt-2 text-sm text-pretty">{t(`notes.${key}.body`)}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 flex justify-center">
-          <a href={localePath(locale, '/request')} className={btn.primary}>
-            {t('cta')}
-            <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          </a>
-        </div>
-      </Wrap>
-    </>
+    <Wrap>
+      <SectionHead display as="h1" title={t('title')} subtitle={t('subtitle')} />
+      <div className="space-y-14">
+        {GROUPS.map(({ key: group, monthly, plans }) => (
+          <section key={group} aria-labelledby={`pricing-${group}`}>
+            <h2 id={`pricing-${group}`} className="text-2xl font-semibold tracking-tight">
+              {t(`${group}.title`)}
+            </h2>
+            <p className="text-fg/70 mt-1">{t(`${group}.body`)}</p>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {plans.map(({ key, min, max, plus }) => (
+                <li key={key} className="border-fg/10 bg-fg/[0.03] rounded-3xl border p-7">
+                  <h3 className="text-lg font-semibold">{t(`${group}.plans.${key}.name`)}</h3>
+                  <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
+                    {/* Left to right in Arabic too, so the range never flips. */}
+                    <span dir="ltr" className="text-3xl font-semibold tracking-tight whitespace-nowrap tabular-nums">
+                      {usd(min)}–{usd(max)}
+                      {plus ? '+' : ''}
+                    </span>
+                    {monthly ? <span className="text-fg/70 text-sm">{t('month')}</span> : null}
+                  </p>
+                  <p className="text-fg/70 mt-4 text-sm text-pretty">{t(`${group}.plans.${key}.body`)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div className="border-fg/15 mt-14 flex flex-col items-start justify-between gap-6 border-t pt-8 md:flex-row md:items-center">
+        <p className="text-fg/70 max-w-xl text-pretty">{t('other')}</p>
+        <a href={localePath(locale, '/request')} className={`${btn.primary} shrink-0`}>
+          {t('cta')}
+          <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+        </a>
+      </div>
+    </Wrap>
   )
 }

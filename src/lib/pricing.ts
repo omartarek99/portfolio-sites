@@ -1,5 +1,5 @@
 /**
- * The packages on /pricing: ranges in US dollars. `plus` means "and up"; `featured` is the dark middle card.
+ * The packages on /pricing: ranges in US dollars. `plus` means "and up"; `featured` is the framed "Most popular" card.
  * Names and descriptions are in marketing.json under `pricing.<group>.plans.<key>`.
  */
 export const PRICING = [
@@ -17,7 +17,7 @@ export const PRICING = [
     monthly: true,
     plans: [
       { key: 'basic', min: 60, max: 115, plus: false, featured: false },
-      { key: 'business', min: 115, max: 290, plus: false, featured: true },
+      { key: 'business', min: 115, max: 290, plus: false, featured: false },
       { key: 'shop', min: 290, max: 700, plus: true, featured: false },
     ],
   },

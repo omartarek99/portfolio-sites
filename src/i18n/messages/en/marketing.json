@@ -217,15 +217,37 @@
       "plans": {
         "simple": {
           "name": "Simple website",
-          "body": "A small site that introduces you, your work or an idea."
+          "body": "A small site that introduces you, your work or an idea.",
+          "features": [
+            "Custom design that fits your brand",
+            "Looks right on every phone",
+            "Arabic and English, right-to-left included",
+            "Fast loading, with search basics set up",
+            "Contact form or WhatsApp button",
+            "Hosting setup and a simple handover"
+          ]
         },
         "business": {
           "name": "Business website",
-          "body": "A fuller site for a company and the services it offers."
+          "body": "A fuller site for a company and the services it offers.",
+          "plus": "Everything in Simple website, plus",
+          "features": [
+            "A page for each of your services",
+            "Pages for your team and past work",
+            "Photo galleries and video",
+            "Enquiry forms that reach your inbox"
+          ]
         },
         "shop": {
           "name": "Online shop",
-          "body": "A site that sells your products online."
+          "body": "A site that sells your products online.",
+          "plus": "Everything in Business website, plus",
+          "features": [
+            "Product pages and categories",
+            "Cart and checkout",
+            "Orders sent to your inbox",
+            "A private area to add and edit products"
+          ]
         }
       }
     },
@@ -235,22 +257,41 @@
       "plans": {
         "basic": {
           "name": "Basic",
-          "body": "For a simple website."
+          "body": "For a simple website.",
+          "features": [
+            "Text and picture changes",
+            "Software and security updates",
+            "Regular checks that the site is working",
+            "Fixes when something breaks"
+          ]
         },
         "business": {
           "name": "Business",
-          "body": "For a business website."
+          "body": "For a business website.",
+          "plus": "Everything in Basic, plus",
+          "features": [
+            "New sections and pages",
+            "Speed and search checks",
+            "Help with forms and enquiries"
+          ]
         },
         "shop": {
           "name": "Shop or platform",
-          "body": "For an online shop or a larger web platform."
+          "body": "For an online shop or a larger web platform.",
+          "plus": "Everything in Business, plus",
+          "features": [
+            "Product and price updates",
+            "Checkout and order checks",
+            "Changes to accounts and features"
+          ]
         }
       }
     },
     "other": "Need a video, a presentation or something else?",
     "cta": "Get a quote",
     "to": "to {max}",
-    "otherLink": "Tell us about it"
+    "otherLink": "Tell us about it",
+    "popular": "Most popular"
   },
   "home": {
     "crafts": {

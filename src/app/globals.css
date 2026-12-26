@@ -580,7 +580,7 @@ html[lang='ar'] .vz-hero-title {
 }
 
 /* The large numbers on the pricing cards. Digits are Latin in both languages. */
-.vz p.vz-price {
+.vz .vz-price {
   font-family: var(--font-vz-price), var(--font-vz), sans-serif;
   font-weight: 800;
   letter-spacing: -0.02em;

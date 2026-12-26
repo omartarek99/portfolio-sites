@@ -1,36 +1,40 @@
-import Image from 'next/image'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { SERVICES } from '@/lib/portal/request'
+import { dirOf, type Locale } from '@/schemas/fields'
+import { FeaturedCarousel } from '../FeaturedCarousel'
+import { localePath } from '../site'
 import { display } from './parts'
 
-const CRAFTS = [
-  { key: 'web', image: '/showcase/lusail.jpg' },
-  { key: 'video', image: '/showcase/explainer-poster.webp' },
-  { key: 'decks', image: '/showcase/deck/slide-01.webp' },
-] as const
-
-/** What we make: websites, videos and presentations side by side, all visible at once. */
+/**
+ * What we make: the six categories of Recent work as cards that turn by themselves until the
+ * visitor takes over. The pictures (public/home/make) are demonstrations drawn for this section,
+ * never client work; each card opens its category on Services, where the real work is.
+ */
 export async function Crafts() {
-  const t = await getTranslations('marketing')
+  const [t, a11y, locale] = await Promise.all([
+    getTranslations('marketing'),
+    getTranslations('common.a11y'),
+    getLocale() as Promise<Locale>,
+  ])
   return (
     <section id="crafts" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
       <h2 className={`${display} text-[clamp(2.5rem,6vw,5rem)] leading-none`}>{t('home.crafts.title')}</h2>
-      <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
-        {CRAFTS.map(({ key, image }) => (
-          <li key={key}>
-            <Image
-              src={image}
-              alt=""
-              width={1440}
-              height={900}
-              sizes="(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw"
-              quality={75}
-              className="border-fg/10 aspect-[16/10] w-full rounded-3xl border object-cover"
-            />
-            <h3 className="mt-5 text-xl font-semibold tracking-tight">{t(`home.crafts.items.${key}.title`)}</h3>
-            <p className="text-fg/70 mt-2 text-pretty">{t(`home.crafts.items.${key}.body`)}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-6">
+        <FeaturedCarousel
+          as="h3"
+          dir={dirOf(locale)}
+          labels={{ previous: a11y('previous'), next: a11y('next') }}
+          autoplay={{ pause: t('home.crafts.pause'), play: t('home.crafts.play') }}
+          projects={SERVICES.map((key) => ({
+            key,
+            name: t(`work.categories.${key}`),
+            body: t(`home.crafts.items.${key}`),
+            image: `/home/make/${key}.webp`,
+            url: localePath(locale, `/services#work-${key}`),
+            visit: t('home.crafts.explore'),
+          }))}
+        />
+      </div>
     </section>
   )
 }

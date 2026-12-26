@@ -16,6 +16,19 @@ export function WorkCategories({ categories }: { categories: WorkCategory[] }) {
   const panel = useRef<HTMLDivElement>(null)
   const current = categories.find((c) => c.key === open)
 
+  // The home page links to one category (/services#work-games): open it and bring it into view.
+  useEffect(() => {
+    const fromHash = () => {
+      const wanted = categories.find((c) => `#work-${c.key}` === window.location.hash)
+      if (!wanted) return
+      setOpen(wanted.key)
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'start' }))
+    }
+    fromHash()
+    window.addEventListener('hashchange', fromHash)
+    return () => window.removeEventListener('hashchange', fromHash)
+  }, [categories])
+
   // On a phone the work appears below the fold, so bring it into view.
   useEffect(() => {
     if (open) panel.current?.scrollIntoView({ block: 'nearest' })

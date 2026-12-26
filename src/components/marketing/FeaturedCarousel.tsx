@@ -1,9 +1,19 @@
 'use client'
 
 import useEmblaCarousel from 'embla-carousel-react'
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react'
 import { btn } from './site'
+
+/** How long a card stays in front before the carousel moves on by itself. */
+const REST_MS = 4500
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
+function onMotionChange(change: () => void) {
+  const media = reducedMotion()
+  media.addEventListener('change', change)
+  return () => media.removeEventListener('change', change)
+}
 
 /** A card: a website (image, link) or any other piece of work shown by `media` (a video, a deck). */
 export type Project = {
@@ -18,16 +28,25 @@ export type Project = {
 
 /**
  * Front-view carousel: the selected card faces the viewer, its neighbours turn
- * away and shrink behind it. Embla handles drag, snapping and looping.
+ * away and shrink behind it. Embla handles drag, snapping and looping; a sideways trackpad
+ * scroll moves one card. With `autoplay` it also moves on by itself while nobody is using it:
+ * it waits during a hover, a drag or keyboard focus, off screen and in a hidden tab, has a pause
+ * button, and stays still for visitors who ask for less motion.
  */
 export function FeaturedCarousel({
   projects,
   dir,
   labels,
+  autoplay,
+  as: Heading = 'h2',
 }: {
   projects: Project[]
   dir: 'ltr' | 'rtl'
   labels: { previous: string; next: string }
+  /** Turns the automatic movement on; the two names of its button. */
+  autoplay?: { pause: string; play: string }
+  /** The level of the card titles. */
+  as?: 'h2' | 'h3'
 }) {
   const many = projects.length > 1
   // A lone card must not be draggable: the drag belongs to what is inside it (a video, a slider).
@@ -36,7 +55,10 @@ export function FeaturedCarousel({
     loop: many,
     align: 'center',
     watchDrag: many,
+    // Longer than Embla's 25, so a card that moves by itself glides instead of snapping.
+    duration: autoplay ? 42 : 25,
   })
+  const root = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState(0)
 
   useEffect(() => {
@@ -47,6 +69,74 @@ export function FeaturedCarousel({
       embla.off('select', sync)
     }
   }, [embla])
+
+  const reduced = useSyncExternalStore(onMotionChange, () => reducedMotion().matches, () => true)
+  const [choice, setChoice] = useState<boolean | null>(null)
+  const playing = Boolean(autoplay) && (choice ?? !reduced)
+
+  useEffect(() => {
+    const el = root.current
+    if (!embla || !el || !playing) return
+    // Everything that keeps the carousel waiting right now.
+    const held = new Set<string>(['offscreen'])
+    let timer = 0
+    const rest = () => {
+      window.clearTimeout(timer)
+      if (held.size === 0) timer = window.setTimeout(() => embla.scrollNext(), REST_MS)
+    }
+    const hold = (why: string) => (held.add(why), rest())
+    const release = (why: string) => (held.delete(why), rest())
+
+    const enter = (e: PointerEvent) => e.pointerType === 'mouse' && hold('hover')
+    const leave = () => release('hover')
+    // Keyboard focus only: a clicked arrow keeps focus and would hold the carousel for good.
+    const focusIn = (e: FocusEvent) => (e.target as Element).matches(':focus-visible') && hold('focus')
+    const focusOut = () => release('focus')
+    const down = () => hold('drag')
+    const up = () => release('drag')
+    const tab = () => (document.hidden ? hold('tab') : release('tab'))
+    const seen = new IntersectionObserver(([entry]) => (entry.isIntersecting ? release : hold)('offscreen'), {
+      threshold: 0.4,
+    })
+
+    seen.observe(el)
+    el.addEventListener('pointerenter', enter)
+    el.addEventListener('pointerleave', leave)
+    el.addEventListener('focusin', focusIn)
+    el.addEventListener('focusout', focusOut)
+    document.addEventListener('visibilitychange', tab)
+    embla.on('select', rest).on('pointerDown', down).on('pointerUp', up)
+    return () => {
+      window.clearTimeout(timer)
+      seen.disconnect()
+      el.removeEventListener('pointerenter', enter)
+      el.removeEventListener('pointerleave', leave)
+      el.removeEventListener('focusin', focusIn)
+      el.removeEventListener('focusout', focusOut)
+      document.removeEventListener('visibilitychange', tab)
+      embla.off('select', rest).off('pointerDown', down).off('pointerUp', up)
+    }
+  }, [embla, playing])
+
+  // A sideways trackpad scroll turns one card per gesture; vertical scrolling is never touched.
+  useEffect(() => {
+    const el = root.current
+    if (!embla || !el || !many) return
+    let quietAt = 0
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+      e.preventDefault()
+      const now = performance.now()
+      const fresh = now > quietAt
+      quietAt = Math.max(quietAt, now + 160) // the tail of a gesture is not a new one
+      if (!fresh || Math.abs(e.deltaX) < 4) return
+      quietAt = now + 500
+      if (e.deltaX > 0 !== (dir === 'rtl')) embla.scrollNext()
+      else embla.scrollPrev()
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [embla, many, dir])
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (!many || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
@@ -60,8 +150,11 @@ export function FeaturedCarousel({
     'absolute top-[30%] z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75 md:top-1/2'
 
   return (
-    <div role="region" aria-roledescription="carousel" onKeyDown={onKeyDown} className="relative">
-      <div ref={viewportRef} className="overflow-hidden py-6 [perspective:1400px]">
+    <div ref={root} role="region" aria-roledescription="carousel" onKeyDown={onKeyDown} className="relative">
+      <div
+        ref={viewportRef}
+        className={`overflow-hidden py-6 [perspective:1400px] ${many ? 'md:[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]' : ''}`}
+      >
         <div className="flex touch-pan-y">
           {projects.map((project, i) => {
             // Signed distance from the selected card, wrapped for the loop.
@@ -69,6 +162,9 @@ export function FeaturedCarousel({
             if (offset > n / 2) offset -= n
             const front = offset === 0
             const side = Math.sign(offset) * (dir === 'rtl' ? -1 : 1)
+            // Work opens in a new tab; a page of this site opens here.
+            const away = project.url?.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' }
+            const Arrow = project.url?.startsWith('/') ? ArrowRight : ArrowUpRight
             return (
               <div
                 key={project.key}
@@ -84,7 +180,7 @@ export function FeaturedCarousel({
                     transform: front ? 'none' : `rotateY(${side * -28}deg) scale(0.86)`,
                     transformOrigin: side > 0 ? 'left center' : 'right center',
                   }}
-                  className={`relative rounded-3xl transition duration-500 ease-out motion-reduce:transition-none ${
+                  className={`relative rounded-3xl transition duration-700 ease-out motion-reduce:transition-none ${
                     front ? '' : 'opacity-45'
                   }`}
                 >
@@ -92,8 +188,7 @@ export function FeaturedCarousel({
                   {project.media ?? (
                     <a
                       href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...away}
                       tabIndex={-1}
                       aria-hidden="true"
                       className="group block overflow-hidden"
@@ -110,18 +205,17 @@ export function FeaturedCarousel({
                     </a>
                   )}
                   <div className="flex flex-col gap-3 p-6 md:p-8">
-                    <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{project.name}</h2>
+                    <Heading className="text-2xl font-semibold tracking-tight md:text-3xl">{project.name}</Heading>
                     {project.body && <p className="text-fg/70 text-pretty">{project.body}</p>}
                     {project.url && (
                       <a
                         href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...away}
                         aria-label={`${project.visit}: ${project.name}`}
                         className={`${btn.primary} self-start`}
                       >
                         {project.visit}
-                        <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                        <Arrow className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -152,7 +246,17 @@ export function FeaturedCarousel({
             <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
           </button>
 
-          <div className="mt-2 flex justify-center gap-2">
+          <div className="mt-2 flex items-center justify-center gap-2">
+            {autoplay && (
+              <button
+                type="button"
+                onClick={() => setChoice(!playing)}
+                aria-label={playing ? autoplay.pause : autoplay.play}
+                className="border-fg/20 text-fg/75 hover:text-fg hover:border-fg/50 me-3 grid size-9 place-items-center rounded-full border transition"
+              >
+                {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4 translate-x-px" aria-hidden="true" />}
+              </button>
+            )}
             {projects.map((project, i) => (
               <button
                 key={project.key}

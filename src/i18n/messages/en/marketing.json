@@ -255,19 +255,16 @@
   "home": {
     "crafts": {
       "title": "What we make",
+      "explore": "Explore",
+      "pause": "Stop the cards from moving",
+      "play": "Let the cards move",
       "items": {
-        "web": {
-          "title": "Websites",
-          "body": "Websites and web apps built around your brand, and simple enough to run yourself."
-        },
-        "video": {
-          "title": "Explainer videos",
-          "body": "Short animated explainers that put a product or an idea across in about a minute."
-        },
-        "decks": {
-          "title": "Presentations",
-          "body": "On-brand slide decks for pitches, reports and events, ready to present or send."
-        }
+        "websites": "Websites and web apps built around your brand, and simple enough to run yourself.",
+        "presentations": "On-brand slide decks for pitches, reports and events, ready to present or send.",
+        "videos": "Short animated explainers that put a product or an idea across in about a minute.",
+        "invitations": "Online invitations for weddings and events, ready to share with your guests.",
+        "games": "Small games that open in the browser, for a brand, an event or a night with friends.",
+        "menus": "Menu pages your guests can open and read on their phones."
       }
     },
     "app": {

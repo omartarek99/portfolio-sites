@@ -16,7 +16,7 @@ const LANGUAGES = [
 export function LangLink({ locale, label }: { locale: string; label: string }) {
   const path = usePathname().replace(/^\/ar(?=\/|$)/, '') || '/'
   return (
-    <div role="group" aria-label={label} className="border-fg/25 inline-flex shrink-0 rounded-full border p-0.5">
+    <div role="group" aria-label={label} className="border-fg/25 inline-flex h-10 shrink-0 rounded-full border p-0.5 lg:h-9">
       {LANGUAGES.map(({ code, name }) => {
         const current = code === locale
         return (
@@ -26,7 +26,7 @@ export function LangLink({ locale, label }: { locale: string; label: string }) {
             lang={code}
             hrefLang={code}
             aria-current={current ? 'true' : undefined}
-            className={`min-h-9 items-center rounded-full px-3 text-sm whitespace-nowrap transition-colors ${
+            className={`h-full items-center rounded-full px-3 text-sm whitespace-nowrap transition-colors ${
               current ? 'bg-fg text-vz-bg hidden font-medium sm:inline-flex' : 'text-fg/75 hover:text-fg inline-flex'
             }`}
             onClick={() => {

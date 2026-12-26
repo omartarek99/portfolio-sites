@@ -100,16 +100,17 @@ export async function SiteHeader({
 
   return (
     <header className="bg-vz-bg/70 sticky top-0 z-40 backdrop-blur-lg">
-      {/* Logo left, links centred, menu right, a hairline beneath. */}
+      {/* Logo at the start, controls at the end, a hairline beneath. The two outer columns are always
+          equally wide, so the links sit in the exact middle whatever the controls measure. */}
       <div className="mx-auto max-w-6xl px-5">
-        <nav className="border-fg/20 relative flex h-20 items-center gap-2 sm:gap-6 border-b md:h-24">
-          <a href={localePath(locale, '/')} className="rounded-md">
+        <nav className="border-fg/20 relative flex h-20 items-center gap-2 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 border-b md:h-24">
+          <a href={localePath(locale, '/')} className="rounded-md lg:justify-self-start">
             <Logo className="text-fg" size={30} />
           </a>
-          <ul className="text-fg/80 mx-auto hidden items-center gap-7 text-sm lg:flex xl:gap-12 xl:text-base">
+          <ul className="text-fg/80 hidden items-center gap-5 text-sm lg:flex xl:gap-10 xl:text-base">
             <NavLinks links={links} variant="bar" />
           </ul>
-          <div className="hidden shrink-0 items-center gap-4 text-sm lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 text-sm lg:flex lg:justify-self-end">
             <LangLink locale={locale} label={t('languageLabel')} />
             <ThemeToggle labels={{ light: t('theme.light'), dark: t('theme.dark') }} />
             {account}

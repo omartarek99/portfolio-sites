@@ -30,7 +30,7 @@ async function LoginLink() {
   return (
     <a
       href={localePath(locale, '/login')}
-      className="border-fg/25 text-fg hover:bg-fg hover:text-vz-bg focus-visible:outline-fg inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm sm:px-5 font-medium tracking-wide whitespace-nowrap transition-colors duration-200"
+      className="border-fg/25 text-fg hover:bg-fg hover:text-vz-bg focus-visible:outline-fg inline-flex min-h-10 items-center rounded-full border px-3.5 lg:min-h-9 text-sm sm:px-5 font-medium tracking-wide whitespace-nowrap transition-colors duration-200"
     >
       {t('login')}
     </a>

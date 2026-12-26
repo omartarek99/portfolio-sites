@@ -70,6 +70,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
+      // Work added from /dashboard/showcase. Only this site's own store, and only that folder.
+      { protocol: 'https', hostname: 'zy9vkdfzz9vktsme.public.blob.vercel-storage.com', pathname: '/showcase/**' },
     ],
   },
 

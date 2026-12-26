@@ -586,16 +586,6 @@ html[lang='ar'] .vz-hero-title {
   letter-spacing: -0.02em;
 }
 
-/* Rounded, tight geometric type for the About page's right-hand cards. */
-.vz-card-font {
-  font-family: var(--font-vz-card), var(--font-vz-ar), sans-serif;
-  letter-spacing: -0.02em;
-}
-html[lang='ar'] .vz-card-font {
-  font-family: var(--font-vz-ar), sans-serif;
-  letter-spacing: normal;
-}
-
 /* ───────────── Home page (src/components/marketing/home) ───────────── */
 .vz {
   --vz-head: 5rem;

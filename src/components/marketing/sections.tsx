@@ -146,9 +146,9 @@ export async function AboutSection() {
             return (
               <li
                 key={key}
-                className={`vz-card-font rounded-5xl border p-7 md:p-8 ${lead ? 'bg-fg text-vz-bg border-transparent' : 'border-fg/10 bg-fg/[0.04]'}`}
+                className={`rounded-5xl border p-7 md:p-8 ${lead ? 'bg-fg text-vz-bg border-transparent' : 'border-fg/10 bg-fg/[0.04]'}`}
               >
-                <h2 className="text-3xl font-medium">{t(`about.values.${key}.title`)}</h2>
+                <h2 className="text-2xl leading-tight font-semibold">{t(`about.values.${key}.title`)}</h2>
                 <p className={`mt-3 text-base leading-relaxed ${lead ? 'text-vz-bg/75' : 'text-fg/70'}`}>
                   {t(`about.values.${key}.body`)}
                 </p>

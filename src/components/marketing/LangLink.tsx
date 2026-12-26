@@ -3,15 +3,14 @@
 import { usePathname } from 'next/navigation'
 import { LOCALE_COOKIE } from '@/i18n/config'
 
-/** Each language is written in its own script, so anyone can find theirs whatever the page is in. */
+/** Shown as two-letter codes; the full name, in the language itself, is the tooltip and what screen readers say. */
 const LANGUAGES = [
   { code: 'en', name: 'English' },
   { code: 'ar', name: 'العربية' },
 ] as const
 
 /**
- * The language choice: both languages by name, the current one filled in. Remembers it and opens the
- * same page. A phone has room for one, so it shows only the language to switch to.
+ * The language choice: EN and AR, the current one filled in. Remembers it and opens the same page.
  */
 export function LangLink({ locale, label }: { locale: string; label: string }) {
   const path = usePathname().replace(/^\/ar(?=\/|$)/, '') || '/'
@@ -25,15 +24,17 @@ export function LangLink({ locale, label }: { locale: string; label: string }) {
             href={code === 'ar' ? `/ar${path === '/' ? '' : path}` : path}
             lang={code}
             hrefLang={code}
+            title={name}
+            aria-label={`${name} (${code.toUpperCase()})`}
             aria-current={current ? 'true' : undefined}
-            className={`h-full items-center rounded-full px-3 text-sm whitespace-nowrap transition-colors ${
-              current ? 'bg-fg text-vz-bg hidden font-medium sm:inline-flex' : 'text-fg/75 hover:text-fg inline-flex'
+            className={`inline-flex h-full w-10 items-center justify-center sm:w-11 rounded-full text-sm font-medium transition-colors ${
+              current ? 'bg-fg text-vz-bg' : 'text-fg/75 hover:text-fg'
             }`}
             onClick={() => {
               document.cookie = `${LOCALE_COOKIE}=${code};path=/;max-age=31536000;samesite=lax`
             }}
           >
-            {name}
+            {code.toUpperCase()}
           </a>
         )
       })}

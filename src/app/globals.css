@@ -356,6 +356,7 @@
  * (stored in localStorage, applied as <html data-theme> before first paint). */
 @theme inline {
   --color-vz-bg: var(--vz-bg);
+  --color-vz-card: var(--vz-card);
   --color-fg: var(--vz-fg);
   --color-vz-accent: var(--vz-accent);
   --color-vz-danger: var(--vz-danger);
@@ -366,6 +367,8 @@
 }
 :root {
   --vz-bg: #f7f8fb;
+  /* A raised card: white on the light page, slightly lifted on the dark one. */
+  --vz-card: #ffffff;
   --vz-fg: #0b0d14;
   --vz-accent: #2e5bff;
   /* Error text: 6.1:1 on the light background (the old fixed red-500 was 3.5:1). */
@@ -390,6 +393,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --vz-bg: #08090d;
+    --vz-card: #101116;
     --vz-fg: #ffffff;
     --vz-accent: #ffcf3f;
     --vz-danger: #ef4444;
@@ -407,6 +411,7 @@
 }
 :root[data-theme='dark'] {
   --vz-bg: #08090d;
+  --vz-card: #101116;
   --vz-fg: #ffffff;
   --vz-accent: #ffcf3f;
   --vz-danger: #ef4444;
@@ -509,14 +514,6 @@
   letter-spacing: 0.01em;
   line-height: 1.02;
 }
-/* A long slanted paragraph drifts sideways as it grows (the skew pivots on its centre), so on
-   phones its last lines left the screen. Slant each word instead; the slant looks the same. */
-.vz-manifesto-text {
-  transform: none;
-}
-html:not([lang='ar']) .vz-manifesto-text .vz-mword {
-  transform: skewX(-8deg);
-}
 html[lang='ar'] .vz-title {
   font-family: var(--font-vz-ar-heading), var(--font-vz), sans-serif;
   font-weight: 800;
@@ -580,6 +577,13 @@ html[lang='ar'] .vz-hero-title {
   .vz-glass {
     background: var(--vz-bg);
   }
+}
+
+/* The large numbers on the pricing cards. Digits are Latin in both languages. */
+.vz p.vz-price {
+  font-family: var(--font-vz-price), var(--font-vz), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 /* Rounded, tight geometric type for the About page's right-hand cards. */

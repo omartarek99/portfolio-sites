@@ -6,6 +6,7 @@ import { LeadForm, type LeadLabels } from '@/components/portal/LeadForm'
 import { RequestForm, type BriefLabels, type RequestLabels } from '@/components/portal/RequestForm'
 import { currentUser } from '@/lib/portal/auth'
 import { SERVICES } from '@/lib/portal/request'
+import { findPlan } from '@/lib/pricing'
 
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('marketing')])
@@ -18,25 +19,32 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
 }
 
 /**
- * Request a project. `?service=<key>` picks the service (the app's service screens open it this way).
+ * Request a project. `?service=<key>` picks the service (the app's service screens open it this way);
+ * `?plan=<group>.<plan>` is a package from /pricing, which names the request for the visitor and the team.
  * A signed-in customer gets the full request form (phone, email, budget, files); a visitor the enquiry form.
  */
-export default async function RequestPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
-  const [t, portal, locale, user, { service: wanted }] = await Promise.all([
+export default async function RequestPage({ searchParams }: { searchParams: Promise<{ service?: string; plan?: string }> }) {
+  const [t, portal, locale, user, { service: wanted, plan: wantedPlan }] = await Promise.all([
     getTranslations('marketing'),
     getTranslations('portal'),
     getLocale(),
     currentUser(),
     searchParams,
   ])
-  const service = SERVICES.find((key) => key === wanted)
+  const plan = findPlan(wantedPlan)
+  const service = plan ? 'websites' : SERVICES.find((key) => key === wanted)
+  // "Business website", or "Monthly maintenance: Business" where the plan's name alone says too little.
+  const planName = plan && t(`pricing.${plan.group}.plans.${plan.plan as 'business'}.name`)
+  const chosen = plan
+    ? plan.group === 'maintenance' ? `${t('pricing.maintenance.title')}: ${planName}` : planName
+    : service && t(`work.categories.${service}`)
   if (user)
     return (
       <Wrap className="max-w-md">
         {/* Without a chosen service the form has its own title and service question. */}
-        {service && (
+        {chosen && (
           <h1 className="mb-8 text-center text-3xl font-semibold tracking-tight">
-            {t('work.request.title', { service: t(`work.categories.${service}`) })}
+            {t('work.request.title', { service: chosen })}
           </h1>
         )}
         <div>
@@ -45,6 +53,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
             brief={t.raw('enquiry.form') as BriefLabels}
             uploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
             service={service}
+            project={plan && chosen ? chosen : undefined}
             email={user.email}
           />
         </div>
@@ -52,11 +61,13 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
     )
   return (
     <Wrap className="max-w-md">
-      <h1 className="text-center text-3xl font-semibold tracking-tight">{t('lead.title')}</h1>
+      <h1 className="text-center text-3xl font-semibold tracking-tight text-balance">
+        {chosen ? t('work.request.title', { service: chosen }) : t('lead.title')}
+      </h1>
       <p className="text-fg/65 mt-3 mb-8 text-center">{t('lead.subtitle')}</p>
       <LeadForm
         labels={t.raw('lead') as LeadLabels}
-        topic={service ? t(`work.categories.${service}`) : undefined}
+        topic={chosen || undefined}
       />
       {/* Chat and milestone updates live in the client portal, which needs an account. */}
       <p className="text-fg/65 mt-8 text-center text-sm">

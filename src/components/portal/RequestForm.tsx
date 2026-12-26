@@ -50,6 +50,7 @@ export function RequestForm({
   brief,
   uploads,
   service,
+  project,
   email,
   guest = false,
 }: {
@@ -59,6 +60,8 @@ export function RequestForm({
   uploads: boolean
   /** A service chosen beforehand (the portal's service cards): the form then asks no service question. */
   service?: (typeof SERVICES)[number]
+  /** A first name for the project (the package chosen on /pricing), for the customer to keep or change. */
+  project?: string
   /** The account's email, filled in for the customer to keep or change. */
   email?: string
   /** A visitor without an account: asks their name too, and sends an enquiry instead of a project. */
@@ -141,7 +144,7 @@ export function RequestForm({
       )}
       <label className="block text-sm">
         {labels.name}
-        <input name="name" required maxLength={100} className={field} />
+        <input name="name" required maxLength={100} defaultValue={project} className={field} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-sm">

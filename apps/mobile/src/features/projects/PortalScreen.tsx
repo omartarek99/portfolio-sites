@@ -3,7 +3,7 @@ import { ActivityIndicator, BackHandler, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import RNWebView, { type WebViewNavigation } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
-import { SITE_URL } from '@vizo/shared';
+import { PRICES, SITE_URL } from '@vizo/shared';
 import { useTranslation } from '@/i18n';
 import { openExternal, sameSite } from '@/lib/links';
 import { useTheme } from '@/theme';
@@ -24,13 +24,16 @@ const HIDE_SITE_CHROME = `(function(){function a(){try{var r=document.head||docu
 /** The website's service keys; anything else from a route param is dropped. */
 const SITE_SERVICES = ['websites', 'videos', 'presentations', 'invitations', 'games', 'menus'];
 
-export function PortalScreen({ path = '/portal', service }: { path?: '/portal' | '/request' | '/account'; service?: string }) {
+/** The website's package names ("websites.business"), from the same list as the pricing screen. */
+const SITE_PLANS: string[] = PRICES.flatMap((g) => g.plans.map((p) => `${g.id}.${p.id}`));
+
+export function PortalScreen({ path = '/portal', service, plan }: { path?: '/portal' | '/request' | '/account'; service?: string; plan?: string }) {
   const { t } = useTranslation('common');
   const { c, lang } = useTheme();
   const web = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [failed, setFailed] = useState(false);
-  const query = service && SITE_SERVICES.includes(service) ? `?service=${service}` : '';
+  const query = plan && SITE_PLANS.includes(plan) ? `?plan=${plan}` : service && SITE_SERVICES.includes(service) ? `?service=${service}` : '';
   const url = `${SITE_URL}${lang === 'ar' ? '/ar' : ''}${path}${query}`;
 
   // Only while this screen is in front: tabs stay mounted, and the portal must not eat Back on the other tabs.

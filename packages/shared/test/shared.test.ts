@@ -3,7 +3,7 @@ import {
   Activity, ApiError, BriefInput, FileItem, MilestoneFeedback, Message, Project, Task, TaskAction,
   DEMO_CODE, briefMessage, createHttpApi, demoData, inQuietHours, isProjectCode, makeCode, makeRefCode,
   milestoneLabelKey, normalizeCode, parseMentions, resources, summarize, waUrl, REF_CODE_RE, PROJECT_CODE_RE,
-  isWaitingOnClient, currentStep, PRICES, priceRange,
+  isWaitingOnClient, currentStep, PRICES, usd,
 } from '../src';
 
 describe('codes', () => {
@@ -114,10 +114,10 @@ describe('helpers', () => {
 });
 
 describe('prices', () => {
-  it('match the website, in dollars, and stay left to right in Arabic', () => {
-    const shown = PRICES.flatMap((g) => g.plans.map(priceRange));
-    expect(shown.map((r) => r.slice(1, -1))).toEqual(['$500–$1,250', '$1,750–$4,000', '$1,900–$6,000+', '$60–$115', '$115–$290', '$290–$700+']);
-    expect(shown.every((r) => r.startsWith('\u2066') && r.endsWith('\u2069'))).toBe(true);
+  it('match the website, in dollars, with one featured package per group', () => {
+    const shown = PRICES.flatMap((g) => g.plans.map((p) => `${usd(p.min)}-${usd(p.max)}${p.plus ? '+' : ''}`));
+    expect(shown).toEqual(['$500-$1,250', '$1,750-$4,000', '$1,900-$6,000+', '$60-$115', '$115-$290', '$290-$700+']);
+    expect(PRICES.map((g) => g.plans.filter((p) => p.featured).length)).toEqual([1, 1]);
   });
 });
 

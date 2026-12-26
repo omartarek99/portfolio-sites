@@ -54,32 +54,33 @@ export const PAGESPEED = {
     'https://pagespeed.web.dev/analysis/https-portfolio-site-ten-tau-45-vercel-app/y4y91iyotw6dqbzourvb69?form_factor=desktop',
 } as const;
 
-/** Price ranges in US dollars, same as the site's /pricing page: websites are paid once, maintenance monthly. `plus` = "and up". */
+/** Price ranges in US dollars, same as the site's /pricing page: websites are paid once, maintenance monthly. `plus` = "and up", `featured` = the inverted card. */
 export const PRICES = [
   {
     id: 'websites',
     monthly: false,
     plans: [
-      { id: 'simple', min: 500, max: 1250, plus: false },
-      { id: 'business', min: 1750, max: 4000, plus: false },
-      { id: 'shop', min: 1900, max: 6000, plus: true },
+      { id: 'simple', min: 500, max: 1250, plus: false, featured: false },
+      { id: 'business', min: 1750, max: 4000, plus: false, featured: true },
+      { id: 'shop', min: 1900, max: 6000, plus: true, featured: false },
     ],
   },
   {
     id: 'maintenance',
     monthly: true,
     plans: [
-      { id: 'basic', min: 60, max: 115, plus: false },
-      { id: 'business', min: 115, max: 290, plus: false },
-      { id: 'shop', min: 290, max: 700, plus: true },
+      { id: 'basic', min: 60, max: 115, plus: false, featured: false },
+      { id: 'business', min: 115, max: 290, plus: false, featured: true },
+      { id: 'shop', min: 290, max: 700, plus: true, featured: false },
     ],
   },
 ] as const;
 
-const usd = (n: number) => `$${String(n).replace(/\B(?=(\d{3})+$)/g, ',')}`;
+/** "$1,250" */
+export const usd = (n: number) => `$${String(n).replace(/\B(?=(\d{3})+$)/g, ',')}`;
 
-/** "$500–$1,250", "$1,900–$6,000+". Wrapped in a left-to-right isolate so the range never flips inside Arabic text. */
-export const priceRange = (p: { min: number; max: number; plus: boolean }) => `\u2066${usd(p.min)}–${usd(p.max)}${p.plus ? '+' : ''}\u2069`;
+/** Wraps a price in a left-to-right isolate, so "$" and "+" never change sides inside Arabic text. */
+export const isolate = (price: string) => `\u2066${price}\u2069`;
 
 /** The site's "Purple Desert" still, behind Home's hero. */
 export const DESERT = `${SITE_URL}/home/desert.webp`;

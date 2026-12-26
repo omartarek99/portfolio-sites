@@ -16,6 +16,8 @@ export type ThemeName = 'dark' | 'light';
 
 export interface Palette {
   bg: string;
+  /** a raised card, solid: white on the light page */
+  card: string;
   fg: string;
   /** selected / primary-interactive blue (same in both themes) */
   accent: string;
@@ -46,6 +48,7 @@ const hexAlpha = (hex: string, a: number) => {
 
 const dark: Palette = {
   bg: '#08090d',
+  card: '#101116',
   fg: '#ffffff',
   accent: '#2e5bff',
   onAccent: '#ffffff',
@@ -67,6 +70,7 @@ const dark: Palette = {
 
 const light: Palette = {
   bg: '#f7f8fb',
+  card: '#ffffff',
   fg: '#0b0d14',
   accent: '#2e5bff',
   onAccent: '#ffffff',
@@ -96,6 +100,8 @@ export const fonts = {
   medium: 'Poppins_500Medium',
   semibold: 'Poppins_600SemiBold',
   bold: 'Poppins_700Bold',
+  /** the large numbers on the pricing cards only */
+  extraBold: 'Poppins_800ExtraBold',
   /** Arabic: Almarai for headings (800), Noto Sans Arabic for body — same pairing as the site */
   arTitle: 'Almarai_800ExtraBold',
   arHeading: 'Almarai_700Bold',

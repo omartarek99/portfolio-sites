@@ -87,3 +87,11 @@ it('Services has one way to ask for a project and one to the prices', async () =
   await fireEvent.press(screen.getByRole('button', { name: 'See pricing' }));
   expect(mockRouter.push).toHaveBeenLastCalledWith('/pricing');
 });
+
+it('each package opens the request form for that package', async () => {
+  jest.clearAllMocks();
+  await act(async () => void (await i18next.changeLanguage('en')));
+  await render(<PricingScreen />, { wrapper: Wrap });
+  await fireEvent.press(screen.getByRole('button', { name: 'Get a quote: Shop or platform' }));
+  expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/request', params: { plan: 'maintenance.shop' } });
+});

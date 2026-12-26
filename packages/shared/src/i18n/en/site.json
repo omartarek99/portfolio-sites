@@ -58,8 +58,10 @@
         }
       }
     },
-    "other": "Need a video, a presentation or something else? Tell us what it is for and we'll send you a quote.",
-    "cta": "Get a quote"
+    "other": "Need a video, a presentation or something else?",
+    "cta": "Get a quote",
+    "to": "to {{max}}",
+    "otherLink": "Tell us about it"
   },
   "work": {
     "title": "Recent work",

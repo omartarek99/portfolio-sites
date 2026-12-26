@@ -4,6 +4,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react'
 import { btn } from './site'
+import { WorkCover, type Cover } from './WorkCover'
 
 /** How long a card stays in front before the carousel moves on by itself. */
 const REST_MS = 4500
@@ -22,6 +23,8 @@ export type Project = {
   body?: string
   url?: string
   image?: string
+  /** Several pictures instead of `image`. */
+  cover?: Cover
   visit?: string
   media?: ReactNode
 }
@@ -60,6 +63,15 @@ export function FeaturedCarousel({
   })
   const root = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState(0)
+  // Covers load as the carousel comes near, not with the page.
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    if (!root.current) return
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '400px' })
+    observer.observe(root.current)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!embla) return
@@ -193,15 +205,19 @@ export function FeaturedCarousel({
                       aria-hidden="true"
                       className="group block overflow-hidden"
                     >
-                      <img
-                        src={project.image}
-                        alt=""
-                        width={1440}
-                        height={900}
-                        draggable={false}
-                        loading={Math.abs(offset) <= 1 ? 'eager' : 'lazy'}
-                        className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      />
+                      {project.cover ? (
+                        <WorkCover cover={project.cover} ready={near && Math.abs(offset) <= 1} />
+                      ) : (
+                        <img
+                          src={project.image}
+                          alt=""
+                          width={1440}
+                          height={900}
+                          draggable={false}
+                          loading={Math.abs(offset) <= 1 ? 'eager' : 'lazy'}
+                          className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
+                      )}
                     </a>
                   )}
                   <div className="flex flex-col gap-3 p-6 md:p-8">

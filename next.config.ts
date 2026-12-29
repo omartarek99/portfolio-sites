@@ -68,15 +68,14 @@ const nextConfig: NextConfig = {
     qualities: [60, 75, 85],
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'res.cloudinary.com' },
       // Work added from /dashboard/showcase. Only this site's own store, and only that folder.
       { protocol: 'https', hostname: 'zy9vkdfzz9vktsme.public.blob.vercel-storage.com', pathname: '/showcase/**' },
     ],
   },
 
-  // Baseline security headers on every response (HSTS comes from Vercel).
-  // No script-src CSP: Next's inline bootstrap and the theme script would need nonces.
+  poweredByHeader: false,
+
+  // Baseline security headers on every response.
   async headers() {
     return [
       {

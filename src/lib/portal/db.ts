@@ -50,6 +50,8 @@ export async function db() {
     await sql`create table if not exists messages (id text primary key, project_id text not null references projects(id) on delete cascade, milestone_id text references milestones(id) on delete set null, author_id text not null references users(id), body text not null, created timestamptz not null default now())`
     await sql`alter table messages add column if not exists event text`
     await sql`create table if not exists login_attempts (key text not null, at timestamptz not null default now())`
+    // Also holds every other cap (limits.ts), so it is looked up often.
+    await settle(() => sql`create index if not exists login_attempts_key on login_attempts (key, at)`)
     // Enquiries from people without an account.
     await sql`create table if not exists leads (id text primary key, name text not null, contact text not null, details text not null, created timestamptz not null default now())`
     // 'requested' (sent by a client, unanswered), 'active' or 'declined'.

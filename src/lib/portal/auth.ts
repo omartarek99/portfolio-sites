@@ -1,25 +1,36 @@
 import 'server-only'
-import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto'
 import { promisify } from 'node:util'
 import { cookies } from 'next/headers'
 import { connection } from 'next/server'
 import { db, type User } from './db'
 
-const derive = promisify(scrypt) as (password: string, salt: Buffer, length: number) => Promise<Buffer>
+const derive = promisify(scrypt) as (
+  password: string,
+  salt: Buffer,
+  length: number,
+  options: ScryptOptions,
+) => Promise<Buffer>
 const COOKIE = 'vz_session'
 const DAYS = 30
 
-// Cookies are signed with SESSION_SECRET. Until that is set, the key comes from the database URL, and
-// once it is set the old key still verifies, so nobody is signed out by the change.
+// Cookies are signed with SESSION_SECRET. Until that is set the key comes from the database URL. Once
+// it is set only it counts, so a leaked database address cannot be used to forge a session (setting it
+// signs everyone out once). With neither there is no key at all, and no cookie is ever valid.
 const keyFrom = (secret: string, label: string) => createHash('sha256').update(`${label}:${secret}`).digest()
-const KEYS = [
-  process.env.SESSION_SECRET ? keyFrom(process.env.SESSION_SECRET, 'vizo-session-v2') : null,
-  keyFrom(process.env.DATABASE_URL ?? '', 'vizo-session'),
-].filter((key) => key !== null)
-const sign = (value: string, key = KEYS[0]) => createHmac('sha256', key).update(value).digest('base64url')
+const KEY = process.env.SESSION_SECRET
+  ? keyFrom(process.env.SESSION_SECRET, 'vizo-session-v2')
+  : process.env.DATABASE_URL
+    ? keyFrom(process.env.DATABASE_URL, 'vizo-session')
+    : null
+/** A keyed hash: nobody without the key can make one or work back from it. */
+export function mac(value: string): string {
+  if (!KEY) throw new Error('No SESSION_SECRET or DATABASE_URL to sign with')
+  return createHmac('sha256', KEY).update(value).digest('base64url')
+}
 const same = (a: string, b: string) =>
   a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
-const validSignature = (payload: string, signature: string) => KEYS.some((key) => same(sign(payload, key), signature))
+const validSignature = (payload: string, signature: string) => KEY !== null && same(mac(payload), signature)
 
 /**
  * Cookie format: `id.expires.version.signature`. The version is the account's `session_version`:
@@ -35,27 +46,53 @@ function readCookie(raw: string) {
   return { id, version: Number(version) || 0 }
 }
 
+// scrypt at the cost OWASP recommends (32 MB, three passes). Hashes made before it was raised have no
+// `s2.` in front and Node's default cost; `needsRehash` finds them so a login can replace them.
+const STRONG: ScryptOptions = { N: 2 ** 15, r: 8, p: 3, maxmem: 64 * 2 ** 20 }
+const FIRST: ScryptOptions = { N: 2 ** 14, r: 8, p: 1 }
+const PREFIX = 's2.'
+
 export async function hashPassword(password: string) {
   const salt = randomBytes(16)
-  return `${salt.toString('base64url')}.${(await derive(password, salt, 64)).toString('base64url')}`
+  return `${PREFIX}${salt.toString('base64url')}.${(await derive(password, salt, 64, STRONG)).toString('base64url')}`
 }
 
 export async function checkPassword(password: string, stored: string) {
-  const [salt, hash] = stored.split('.')
-  return same((await derive(password, Buffer.from(salt, 'base64url'), 64)).toString('base64url'), hash)
+  const strong = stored.startsWith(PREFIX)
+  const [salt = '', hash = ''] = (strong ? stored.slice(PREFIX.length) : stored).split('.')
+  const made = await derive(password, Buffer.from(salt, 'base64url'), 64, strong ? STRONG : FIRST)
+  return same(made.toString('base64url'), hash)
 }
+
+export const needsRehash = (stored: string) => !stored.startsWith(PREFIX)
 
 export async function startSession(userId: string) {
   const sql = await db()
   const [row] = await sql`select session_version from users where id = ${userId}`
   const payload = `${userId}.${Date.now() + DAYS * 864e5}.${Number(row?.session_version ?? 0)}`
-  ;(await cookies()).set(COOKIE, `${payload}.${sign(payload)}`, {
+  ;(await cookies()).set(COOKIE, `${payload}.${mac(payload)}`, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: DAYS * 86400,
   })
+}
+
+// A browser that has signed in to an account before carries proof of it. Strangers failing to log in
+// can use up the account's tries, but never those of its owner on their own browser.
+const KNOWN = 'vz_known'
+export async function rememberBrowser(email: string) {
+  ;(await cookies()).set(KNOWN, mac(`known:${email}`), {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 365 * 86400,
+  })
+}
+export async function knownBrowser(email: string): Promise<boolean> {
+  return same((await cookies()).get(KNOWN)?.value ?? '', mac(`known:${email}`))
 }
 
 export async function endSession() {

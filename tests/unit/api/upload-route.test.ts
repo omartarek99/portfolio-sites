@@ -15,6 +15,10 @@ vi.mock('@/lib/portal/db', () => ({
   db: async () => async () => [{ n: recentLeads, leads: recentLeads, files: recentFiles }],
 }))
 
+// The per-visitor cap has its own tests (portal-attacks); here it is simply over or not.
+let over = false
+vi.mock('@/lib/portal/limits', () => ({ overLimit: async () => over }))
+
 import { POST } from '@/app/api/upload/route'
 
 type Options = { body: { pathname: string }; onBeforeGenerateToken: (pathname: string) => Promise<unknown> }
@@ -33,6 +37,7 @@ describe('POST /api/upload', () => {
     handleUpload.mockReset()
     recentLeads = 0
     recentFiles = 0
+    over = false
     currentUser.mockResolvedValue({ id: 'u1', role: 'client' })
     handleUpload.mockImplementation(async ({ body, onBeforeGenerateToken }: Options) => ({
       type: 'blob.generate-client-token',
@@ -98,9 +103,18 @@ describe('POST /api/upload', () => {
     expect(token.maximumSizeInBytes).toBe(UPLOAD_MAX_BYTES)
   })
 
+  it('stops one visitor, or one account, that uploads too much', async () => {
+    over = true
+    for (const user of [null, { id: 'u1', role: 'client' }]) {
+      currentUser.mockResolvedValue(user)
+      const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
+      expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })
+    }
+  })
+
   it('stops visitor uploads once the hourly request cap is reached', async () => {
     currentUser.mockResolvedValue(null)
-    recentLeads = 20
+    recentLeads = 60
     const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })
@@ -108,7 +122,7 @@ describe('POST /api/upload', () => {
 
   it('stops visitor uploads once the hourly file cap is reached, even with no requests', async () => {
     currentUser.mockResolvedValue(null)
-    recentFiles = 60
+    recentFiles = 180
     const response = await post(JSON.stringify({ pathname: 'enquiries/brief.pdf' }))
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: 'Too many requests right now. Try again later.' })

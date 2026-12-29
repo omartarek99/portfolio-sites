@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { currentUser } from '@/lib/portal/auth'
 import { isBot } from '@/lib/portal/bot'
 import { db } from '@/lib/portal/db'
+import { overLimit } from '@/lib/portal/limits'
 import { SHOWCASE_MEDIA_TYPES, UPLOAD_MAX_BYTES, UPLOAD_TYPES } from '@/lib/uploads'
 
 /** A refusal whose reason is safe, and useful, to show the caller. */
@@ -25,6 +26,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         if (!user) {
           // A visitor's request files: allowed while the site still takes visitor requests this hour.
           if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Sign in to upload files.')
+          // A few requests' worth of files each, so one visitor cannot use up the shared cap below.
+          if (await overLimit('upload', 15, 60)) throw new UploadRejected('Too many requests right now. Try again later.')
           const sql = await db()
           // One cap on files, one on requests: a flood of files with no request behind them is stopped too.
           await sql`delete from upload_log where at < now() - interval '1 day'`
@@ -34,7 +37,7 @@ export async function POST(request: Request): Promise<NextResponse> {
             leads: number
             files: number
           }[]
-          if (counts.leads >= 20 || counts.files >= 60) throw new UploadRejected('Too many requests right now. Try again later.')
+          if (counts.leads >= 60 || counts.files >= 180) throw new UploadRejected('Too many requests right now. Try again later.')
           await sql`insert into upload_log default values`
           return {
             allowedContentTypes: UPLOAD_TYPES,
@@ -49,6 +52,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           return { allowedContentTypes: SHOWCASE_MEDIA_TYPES, addRandomSuffix: true }
         }
         if (!pathname.startsWith('enquiries/')) throw new UploadRejected('Uploads go to enquiries/ only.')
+        if (await overLimit('upload', 40, 60, user.id)) throw new UploadRejected('Too many requests right now. Try again later.')
         return {
           allowedContentTypes: UPLOAD_TYPES,
           maximumSizeInBytes: UPLOAD_MAX_BYTES,

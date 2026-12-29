@@ -1,24 +1,43 @@
 'use server'
 
-import { createHash } from 'node:crypto'
 import { nanoid } from 'nanoid'
 import { revalidatePath } from 'next/cache'
-import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localePath } from '@/components/marketing/site'
 import { isBot } from './bot'
-import { checkPassword, currentUser, decoyHash, endSession, hashPassword, isCommonPassword, startSession } from './auth'
+import {
+  checkPassword,
+  currentUser,
+  decoyHash,
+  endSession,
+  hashPassword,
+  isCommonPassword,
+  knownBrowser,
+  needsRehash,
+  rememberBrowser,
+  startSession,
+} from './auth'
 import { db, STATUSES, type Status, type User } from './db'
+import { clearLimit, overLimit, visitorAnd } from './limits'
 import { cleanEmail, cleanPhone, isUploadUrl, MAX_PENDING, SERVICES } from './request'
 
 export type AuthState = { error?: string } | undefined
 
 const MAX_LOGIN_TRIES = 10
+// Per visitor over all accounts: stops one password being tried on many of them.
+const MAX_VISITOR_TRIES = 40
 // Per email alone, whatever the visitor's address: slows a guesser who rotates addresses.
 const MAX_EMAIL_TRIES = 30
+// Enquiries per hour: from one visitor, and from everyone together.
+const MAX_LEADS_EACH = 5
+const MAX_LEADS_ALL = 60
 const MIN_PASSWORD = 10
-/** The only address that may become the admin by registering, when ADMIN_EMAIL is set. Unset: the first account is the admin. */
+/**
+ * The only address that may become the admin by registering, when ADMIN_EMAIL is set. Unset: the first
+ * account is the admin. Either way only while there is no admin yet: addresses are not verified, so a
+ * site that has its admin never makes another one from the public form.
+ */
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim().toLowerCase()
 
 const text = (form: FormData, key: string, max: number) =>
@@ -54,15 +73,18 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
   if (!name || !/^\S+@\S+\.\S+$/.test(email)) return { error: 'invalid' }
   if (password.length < MIN_PASSWORD) return { error: 'short' }
   if (isCommonPassword(password, email)) return { error: 'common' }
+  if (await overLimit('register', 8, 60)) return { error: 'slow' }
   const sql = await db()
   // With ADMIN_EMAIL set only that address becomes the admin. Without it, the first account does.
   const [row] = await sql`
     insert into users (id, email, name, pass, role)
     values (${nanoid()}, ${email}, ${name}, ${await hashPassword(password)},
-      case when ${ADMIN_EMAIL ?? null}::text is not null then (case when ${email} = ${ADMIN_EMAIL ?? null}::text then 'admin' else 'client' end)
+      case when exists (select 1 from users where role = 'admin') then 'client'
+           when ${ADMIN_EMAIL ?? null}::text is not null then (case when ${email} = ${ADMIN_EMAIL ?? null}::text then 'admin' else 'client' end)
            when exists (select 1 from users) then 'client' else 'admin' end)
     on conflict (email) do nothing returning id`
   if (!row) return { error: 'taken' }
+  await rememberBrowser(email)
   await startSession(row.id as string)
   return go(afterAuth(form))
 }
@@ -71,32 +93,37 @@ export async function login(_: AuthState, form: FormData): Promise<AuthState> {
   if (await isBot()) return { error: 'slow' }
   const sql = await db()
   const email = text(form, 'email', 120).toLowerCase()
-  // Password guessing is capped per visitor and email, and per email alone. Only hashes are stored, so no addresses are kept.
-  const visitor = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
-  const hash = (value: string) => createHash('sha256').update(value).digest('base64url')
-  const key = hash(`${visitor}|${email}`)
-  const emailKey = `e:${hash(email)}`
-  // The attempt is recorded before the password is checked, so parallel guesses cannot slip past the cap.
-  await sql`delete from login_attempts where at < now() - interval '15 minutes'`
-  await sql`insert into login_attempts (key) values (${key}), (${emailKey})`
-  const [tries] = await sql`select count(*) filter (where key = ${key})::int as n, count(*) filter (where key = ${emailKey})::int as by_email from login_attempts`
-  if ((tries?.n as number) > MAX_LOGIN_TRIES || (tries?.by_email as number) > MAX_EMAIL_TRIES) return { error: 'slow' }
+  // Three caps in 15 minutes: this visitor on this account, this visitor on any account, and this account
+  // from anywhere. The last does not apply to a browser its owner has used, so strangers cannot lock them out.
+  const pair = await visitorAnd(email)
+  const slow = [
+    await overLimit('login', MAX_LOGIN_TRIES, 15, pair),
+    await overLimit('visitor', MAX_VISITOR_TRIES, 15),
+    (await overLimit('email', MAX_EMAIL_TRIES, 15, email)) && !(await knownBrowser(email)),
+  ]
+  if (slow.includes(true)) return { error: 'slow' }
   const [row] = await sql`select id, pass from users where email = ${email}`
   // An unknown email still pays for one password check, so the answer takes the same time.
-  const ok = await checkPassword(text(form, 'password', 200), (row?.pass as string | undefined) ?? (await decoyHash()))
+  const password = text(form, 'password', 200)
+  const ok = await checkPassword(password, (row?.pass as string | undefined) ?? (await decoyHash()))
   if (!row || !ok) return { error: 'login' }
-  await sql`delete from login_attempts where key = ${key}`
+  await clearLimit('login', pair)
+  // A hash from before the cost was raised is replaced now, while the password is at hand.
+  if (needsRehash(row.pass as string)) await sql`update users set pass = ${await hashPassword(password)} where id = ${row.id}`
+  await rememberBrowser(email)
   await startSession(row.id as string)
   return go(afterAuth(form))
 }
 
-export type PasswordState = { error?: 'wrong' | 'short' | 'common'; done?: boolean } | undefined
+export type PasswordState = { error?: 'wrong' | 'short' | 'common' | 'slow'; done?: boolean } | undefined
 
 /** A signed-in person changes their password. Every other session of the account ends; this one stays. */
 export async function changePassword(_: PasswordState, form: FormData): Promise<PasswordState> {
   const user = await member()
   const sql = await db()
   const next = text(form, 'next', 200)
+  // A session left open on a shared computer must not become a way to guess the password.
+  if (await overLimit('password', 10, 15, user.id)) return { error: 'slow' }
   const [row] = await sql`select pass from users where id = ${user.id}`
   if (!row || !(await checkPassword(text(form, 'current', 200), row.pass as string))) return { error: 'wrong' }
   if (next.length < MIN_PASSWORD) return { error: 'short' }
@@ -162,12 +189,13 @@ export async function requestAsGuest(_: RequestState, form: FormData): Promise<R
   ]
     .filter(Boolean)
     .join('\n\n')
+  // The same hourly caps as the short enquiry form.
+  if (await overLimit('lead', MAX_LEADS_EACH, 60)) return { error: 'busy' }
   const sql = await db()
-  // The same global hourly cap as the short enquiry form.
   const [row] = await sql`
     insert into leads (id, name, contact, details)
     select ${nanoid()}, ${person}, ${`${phone} · ${email}`}, ${details}
-    where (select count(*) from leads where created > now() - interval '1 hour') < 20
+    where (select count(*) from leads where created > now() - interval '1 hour') < ${MAX_LEADS_ALL}
     returning id`
   return row ? { sent: true } : { error: 'busy' }
 }
@@ -287,6 +315,7 @@ export async function postMessage(form: FormData) {
   const user = await member()
   const body = text(form, 'body', 2000)
   if (!body) return
+  if (user.role !== 'admin' && (await overLimit('message', 20, 5, user.id))) return
   const sql = await db()
   const projectId = text(form, 'projectId', 40)
   await sql`
@@ -312,12 +341,13 @@ export async function sendLead(_: LeadState, form: FormData): Promise<LeadState>
   // Sent from a service in Recent work: say which one.
   const topic = text(form, 'topic', 60)
   const message = topic ? `${topic}\n\n${details}` : details
+  // One visitor cannot use up everyone's share: a few each, then a cap on the whole hour.
+  if (await overLimit('lead', MAX_LEADS_EACH, 60)) return { error: 'busy' }
   const sql = await db()
-  // ponytail: one global hourly cap against flooding; per-visitor limits if real traffic ever hits it.
   const [row] = await sql`
     insert into leads (id, name, contact, details)
     select ${nanoid()}, ${name}, ${contact}, ${message}
-    where (select count(*) from leads where created > now() - interval '1 hour') < 20
+    where (select count(*) from leads where created > now() - interval '1 hour') < ${MAX_LEADS_ALL}
     returning id`
   return row ? { sent: true } : { error: 'busy' }
 }

@@ -52,18 +52,11 @@ const router = createBrowserRouter(
   {
     // /ar/ is the Arabic entry page (its own meta tags for sharing); the app runs under it.
     basename: location.pathname.startsWith('/ar') ? '/ar' : '/',
-    future: {
-      v7_relativeSplatPath: true,
-      v7_fetcherPersist: true,
-      v7_normalizeFormMethod: true,
-      v7_partialHydration: true,
-      v7_skipActionErrorRevalidation: true,
-    },
   },
 );
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} future={{ v7_startTransition: true }} />
+    <RouterProvider router={router} />
   </StrictMode>,
 );

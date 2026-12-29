@@ -46,6 +46,7 @@ const team = await import('@/lib/portal/team')
 const requests = await import('@/lib/portal/requests')
 const auth = await import('@/lib/portal/auth')
 const { db } = await import('@/lib/portal/db')
+const files = await import('@/app/api/file/[kind]/[id]/[n]/route')
 
 const form = (fields: Record<string, string>) => {
   const data = new FormData()
@@ -211,5 +212,47 @@ describe('other people’s data and flooding', () => {
     expect(await outcome(actions.sendLead(undefined, form({ name: evil, contact: 'a@b.co', details: evil })))).toBe('sent')
     expect((await pg.query<{ details: string }>('select details from leads')).rows[0]!.details).toBe(evil)
     expect((await pg.query('select * from users')).rows).toEqual([])
+  })
+})
+
+describe('files customers send', () => {
+  const stored = 'https://abc123.public.blob.vercel-storage.com/enquiries/plan-x1.pdf'
+  const open = (kind: string, id: string, n = '0') =>
+    files.GET(new Request('http://localhost'), { params: Promise.resolve({ kind, id, n }) })
+
+  it('opens for the customer and the admin only, as a download, and never from another address', async () => {
+    const fetched = vi.fn(async (_url: string) => new Response('data', { headers: { 'content-type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetched)
+    await register('owner@vizo.test')
+    const admin = jar.get('vz_session')!
+    await register('customer@x.test')
+    const customer = jar.get('vz_session')!
+    const { rows } = await pg.query<{ id: string }>(`select id from users where email = 'customer@x.test'`)
+    await pg.query(`insert into projects (id, name, client_id) values ('p1', 'P', $1)`, [rows[0]!.id])
+    await pg.query(`insert into messages (id, project_id, author_id, body) values ('m1', 'p1', $1, $2)`, [
+      rows[0]!.id,
+      `see https://evil.example/a.pdf\n- plan.pdf: ${stored}`,
+    ])
+    await pg.query(`insert into leads (id, name, contact, details) values ('l1', 'A', 'a@b.co', $1)`, [stored])
+
+    for (const session of [customer, admin]) {
+      jar.set('vz_session', session)
+      const response = await open('message', 'm1')
+      expect(response.status).toBe(200)
+      // Whatever type storage reports, it is saved to disk rather than run as a page of this site.
+      expect(response.headers.get('content-type')).toBe('application/octet-stream')
+      expect(response.headers.get('content-disposition')).toMatch(/^attachment/)
+    }
+    expect((await open('lead', 'l1')).status).toBe(200)
+    expect(new Set(fetched.mock.calls.map(([url]) => url))).toEqual(new Set([stored]))
+
+    jar.set('vz_session', customer)
+    expect((await open('lead', 'l1')).status).toBe(404)
+    for (const n of ['1', '-1', '1e1', 'x']) expect((await open('message', 'm1', n)).status).toBe(404)
+    await register('stranger@x.test')
+    expect((await open('message', 'm1')).status).toBe(404)
+    jar.clear()
+    expect((await open('message', 'm1')).status).toBe(404)
+    vi.unstubAllGlobals()
   })
 })

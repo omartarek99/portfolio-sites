@@ -8,7 +8,8 @@ import { SubmitButton } from '@/components/portal/SubmitButton'
 import { postMessage, reviewRequest } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
-import { REQUEST_STATUSES, splitLinks, whatsappHref, type RequestStatus } from '@/lib/portal/request'
+import { TextWithFiles } from '@/components/portal/TextWithFiles'
+import { REQUEST_STATUSES, whatsappHref, type RequestStatus } from '@/lib/portal/request'
 import { addNote, deleteNote, updateRequest } from '@/lib/portal/requests'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,7 +62,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
 
   const [[brief], notes, [counts], messages] = (await Promise.all([
     // What the customer wrote with the request: the first message they posted on it.
-    sql`select body from messages where project_id = ${id} and author_id = ${project.client_id} and event is null order by created limit 1`,
+    sql`select id, body from messages where project_id = ${id} and author_id = ${project.client_id} and event is null order by created limit 1`,
     sql`select n.id, n.body, u.name as author, n.created from notes n left join users u on u.id = n.author_id
         where n.project_id = ${id} order by n.created desc`,
     sql`select (select count(*)::int from projects where client_id = ${project.client_id}) as projects,
@@ -71,7 +72,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
     sql`select m.id, m.body, m.event, u.name as author, u.role, m.created
         from messages m join users u on u.id = m.author_id
         where m.project_id = ${id} order by m.created desc limit 200`,
-  ])) as [{ body: string }[], Note[], { projects: number; done: number; total: number }[], Message[]]
+  ])) as [{ id: string; body: string }[], Note[], { projects: number; done: number; total: number }[], Message[]]
 
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
@@ -134,21 +135,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
             </dl>
             {brief?.body && (
               <p className="vz-glass-soft mt-4 p-4 text-sm whitespace-pre-wrap" dir="auto">
-                {splitLinks(brief.body).map((part, i) =>
-                  i % 2 ? (
-                    <a
-                      key={i}
-                      href={part}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="break-all underline"
-                    >
-                      {part.split('/').pop()}
-                    </a>
-                  ) : (
-                    part
-                  ),
-                )}
+                <TextWithFiles kind="message" id={brief.id} text={brief.body} />
               </p>
             )}
           </section>
@@ -381,21 +368,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                   className={`rounded-2xl px-4 py-2 text-sm whitespace-pre-wrap ${ours ? 'bg-fg text-vz-bg' : 'bg-fg/[0.07]'}`}
                   dir="auto"
                 >
-                  {splitLinks(m.body).map((part, i) =>
-                    i % 2 ? (
-                      <a
-                        key={i}
-                        href={part}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="break-all underline"
-                      >
-                        {part.split('/').pop()}
-                      </a>
-                    ) : (
-                      part
-                    ),
-                  )}
+                  <TextWithFiles kind="message" id={m.id} text={m.body} />
                 </p>
               </li>
             )

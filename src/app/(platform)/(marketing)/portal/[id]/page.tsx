@@ -18,7 +18,7 @@ import {
 } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db, STATUSES, isStaff } from '@/lib/portal/db'
-import { splitLinks } from '@/lib/portal/request'
+import { TextWithFiles } from '@/components/portal/TextWithFiles'
 
 export const metadata: Metadata = { robots: { index: false } }
 
@@ -85,16 +85,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   }
   const glassField =
     'vz-glass-field mt-1 block w-full px-3 py-2 text-base outline-none transition focus:border-fg/40'
-  const links = (body: string) =>
-    splitLinks(body).map((part, i) =>
-      i % 2 ? (
-        <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all underline">
-          {part.split('/').pop()}
-        </a>
-      ) : (
-        part
-      ),
-    )
 
   return (
     <Wrap>
@@ -157,7 +147,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </dl>
             {first && (
               <p className="vz-glass-soft mt-4 p-4 text-sm whitespace-pre-wrap" dir="auto">
-                {links(first.body)}
+                <TextWithFiles kind="message" id={first.id} text={first.body} />
               </p>
             )}
           </section>
@@ -426,21 +416,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 <p
                   className={`rounded-2xl px-4 py-2 whitespace-pre-wrap ${m.author_id === user.id ? 'bg-fg text-vz-bg' : 'bg-fg/[0.07]'}`}
                 >
-                  {splitLinks(m.body).map((part, i) =>
-                    i % 2 ? (
-                      <a
-                        key={i}
-                        href={part}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="break-all underline"
-                      >
-                        {part.split('/').pop()}
-                      </a>
-                    ) : (
-                      part
-                    ),
-                  )}
+                  <TextWithFiles kind="message" id={m.id} text={m.body} />
                 </p>
               </li>
             ),

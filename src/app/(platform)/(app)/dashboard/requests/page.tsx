@@ -10,6 +10,7 @@ import { SubmitButton } from '@/components/portal/SubmitButton'
 import { createProject, deleteLead, reviewRequest } from '@/lib/portal/actions'
 import { currentUser } from '@/lib/portal/auth'
 import { db } from '@/lib/portal/db'
+import { TextWithFiles } from '@/components/portal/TextWithFiles'
 import { contactHref, REQUEST_STATUSES, type RequestStatus } from '@/lib/portal/request'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -247,7 +248,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                   )}
                 </p>
                 <p className="text-fg/80 mt-2 whitespace-pre-wrap" dir="auto">
-                  {lead.details}
+                  <TextWithFiles kind="lead" id={lead.id} text={lead.details} />
                 </p>
                 <form action={deleteLead} className="mt-2">
                   <input type="hidden" name="leadId" value={lead.id} />

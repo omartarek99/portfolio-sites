@@ -20,3 +20,8 @@ minimumReleaseAgeExclude:
   - expo-router@58.0.35
   - expo-secure-store@58.0.4
   - expo-status-bar@58.0.6
+  - node-forge@1.6.0
+# Tools of our tools that had known security problems at the versions they ask for.
+overrides:
+  ws@8: ^8.23.4
+  node-forge: ^1.6.0

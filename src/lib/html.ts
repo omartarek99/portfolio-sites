@@ -80,17 +80,22 @@ function rebuildTag(name: string, rawAttrs: string, closing: boolean): string {
   return `<${name}${kept.length ? ' ' + kept.join(' ') : ''}>`
 }
 
+/** Text between tags. Any "<" left here is not a tag we rebuilt, so it must not become one. */
+const escapeText = (text: string) => text.replace(/</g, '&lt;')
+
 function sanitize(html: string, allowed: Set<string>): string {
-  return html
-    .replace(DROP_WITH_CONTENT, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(TAG, (full: string, rawName: string, rawAttrs: string) => {
-      const name = rawName.toLowerCase()
-      if (!allowed.has(name)) return ''
-      return rebuildTag(name, rawAttrs, full.startsWith('</'))
-    })
-    // A lone "<" that still starts something tag-like is neutralised.
-    .replace(/<(?![a-zA-Z/])/g, '&lt;')
+  const source = html.replace(DROP_WITH_CONTENT, '').replace(/<!--[\s\S]*?-->/g, '')
+  // The output is assembled from tags rebuilt here and escaped text, never by deleting tags in place:
+  // deleting joins what stood on either side, so `<<x>img onerror=...>` would turn into a live tag.
+  let out = ''
+  let end = 0
+  for (const match of source.matchAll(TAG)) {
+    const name = match[1].toLowerCase()
+    out += escapeText(source.slice(end, match.index))
+    if (allowed.has(name)) out += rebuildTag(name, match[2], match[0].startsWith('</'))
+    end = match.index + match[0].length
+  }
+  return out + escapeText(source.slice(end))
 }
 
 /** Inline marks only. Safe for `dangerouslySetInnerHTML` inside headings, paragraphs and buttons. */

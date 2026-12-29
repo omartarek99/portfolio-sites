@@ -292,3 +292,27 @@ describe('hasMarkup', () => {
     expect(hasMarkup('ليلى حداد')).toBe(false)
   })
 })
+
+/** Pieces that become a live tag if the cleaner deletes markup in place, or that the page would complete. */
+const REASSEMBLED = [
+  // Removing the inner tag must not join the pieces around it into a new one.
+  '<<x>img src=x onerror=alert(1)>',
+  '<<x>script>alert(1)<<x>/script>',
+  '<<x><x>svg/onload=alert(1)>',
+  '<<x>a href="javascript:alert(1)">x<<x>/a>',
+  '<<!---->img src=x onerror=alert(1)>',
+  '<<script></script>img src=x onerror=alert(1)>',
+  // Never closed here: the next tag of the page would close it.
+  '<img src=x onerror=alert(1) ',
+  '<img src="x" onerror="alert(1)" title="',
+]
+
+describe.each(SANITIZERS)('%s and markup in pieces', (_, sanitizeHtml) => {
+  it.each(REASSEMBLED)('leaves no tag at all in %j', (payload) => {
+    expect(sanitizeHtml(payload)).not.toContain('<')
+  })
+
+  it('keeps allowed marks and shows a stray "<" as text', () => {
+    expect(sanitizeHtml('<b>5 < 6</b> and <i>a<b</i>')).toMatch(/^<b>5 &lt; 6<\/b> and <i>a/)
+  })
+})
